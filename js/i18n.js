@@ -16,7 +16,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: '媒體藝術・軟體開發',
+        subtitle: '媒體藝術・互動影音程式設計',
         description: ''
       },
       section: {
@@ -1122,7 +1122,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: 'メディアアート・ソフトウェア開発',
+        subtitle: 'メディアアート・インタラクティブ・オーディオビジュアル・コーディング',
         description: ''
       },
       section: {
