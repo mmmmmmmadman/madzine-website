@@ -10,7 +10,7 @@ const I18N = {
       nav: {
         home: '首頁',
         works: '作品',
-        software: '軟體',
+        software: 'Programming',
         contact: '聯絡',
         opencall: 'Open Call'
       },
@@ -26,7 +26,7 @@ const I18N = {
           more: '查看全部作品'
         },
         software: {
-          title: '軟體作品',
+          title: 'Programming',
           desc: '自製應用程式',
           more: '查看全部軟體',
           filter: {
@@ -570,7 +570,7 @@ const I18N = {
       nav: {
         home: 'Home',
         works: 'Works',
-        software: 'Software',
+        software: 'Programming',
         contact: 'Contact',
         opencall: 'Open Call'
       },
@@ -586,7 +586,7 @@ const I18N = {
           more: 'View All Works'
         },
         software: {
-          title: 'Software',
+          title: 'Programming',
           desc: 'Original applications',
           more: 'View All Software',
           filter: {
@@ -1130,7 +1130,7 @@ const I18N = {
       nav: {
         home: 'ホーム',
         works: '作品',
-        software: 'ソフトウェア',
+        software: 'Programming',
         contact: 'お問い合わせ',
         opencall: 'Open Call'
       },
@@ -1146,7 +1146,7 @@ const I18N = {
           more: 'すべての作品を見る'
         },
         software: {
-          title: 'ソフトウェア',
+          title: 'Programming',
           desc: 'オリジナルアプリケーション',
           more: 'すべてのソフトウェアを見る',
           filter: {
