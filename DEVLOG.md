@@ -12,6 +12,7 @@
 - 語言來源：各介紹頁技術資訊「開發語言」欄；未寫者：AU Bundle 依 MADZINEAUBundle 專案檔（Swift + C++）、VCV 模組 C++、Oscilloscope 為網頁 JavaScript；Vision MOD、MADO 另加 Python（背景 service）
 - 同日追加：Programming 標籤補中日翻譯（使用者裁示）。`nav.software` 中文「程式」、日文「プログラミング」；`section.software.title` 中文「程式作品」、日文「プログラミング」；英文維持 Programming。35 頁導覽 fallback 改「程式」；research-jazzarchitect 三頁寫死英文導覽維持 Programming。使用者決定不加 `?v=` 版本號，手機可能暫時看到快取的舊 i18n.js
 - 同日追加：頁尾版權年份 2025 → 2026（使用者裁示）：`js/i18n.js` 三語 `footer.copyright` 與全站 HTML fallback（`2025 MADZINE` 全部取代）
+- 同日追加：版權年份改為自動顯示當年（使用者裁示，以後不用每年手改）。三語 `footer.copyright` 字串改用 `{year}` 佔位，`I18N.t()` 回傳時以 `new Date().getFullYear()` 代入；沒有 data-i18n 的寫死頁尾（research-jazzarchitect 三頁）由 `applyTranslations` 把 `.bottom-bar__copyright` 內的四位數年份換成當年。HTML fallback 仍寫 2026，JS 載入後即改寫。驗證：無頭 Chromium 以 `page.clock` 固定 2027 年，index / software 三語與 research 兩頁皆顯示 2027、實際日期顯示 2026、零錯誤
 - HONKI 列平台文字由「iPad」改「iPad, macOS」（與 i18n 及介紹頁一致）
 - 驗證：無頭 Chromium 390 / 1280 寬、中 / EN / JP：篩選結果與分類表一致、無結果訊息出現、tag 文字正確、無橫向溢出、零 console error
 

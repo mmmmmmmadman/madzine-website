@@ -517,7 +517,7 @@ const I18N = {
         tagline: '台灣聲音設計師，現居東京'
       },
       footer: {
-        copyright: '\u00A9 2026 MADZINE. 保留所有權利。'
+        copyright: '\u00A9 {year} MADZINE. 保留所有權利。'
       },
       tutorial: {
         handout: '模組合成器聲音設計',
@@ -1073,7 +1073,7 @@ const I18N = {
         tagline: 'Taiwanese Sound Designer based in Tokyo'
       },
       footer: {
-        copyright: '\u00A9 2026 MADZINE. All rights reserved.'
+        copyright: '\u00A9 {year} MADZINE. All rights reserved.'
       },
       tutorial: {
         handout: 'Modular Synth Sound Design',
@@ -1629,7 +1629,7 @@ const I18N = {
         tagline: '東京在住の台湾人サウンドデザイナー'
       },
       footer: {
-        copyright: '\u00A9 2026 MADZINE. All rights reserved.'
+        copyright: '\u00A9 {year} MADZINE. All rights reserved.'
       },
       tutorial: {
         handout: 'モジュラーシンセ サウンドデザイン',
@@ -1734,13 +1734,21 @@ const I18N = {
       result = result[parts[i]];
     }
 
-    return (result != null && typeof result !== 'object') ? String(result) : key;
+    if (result == null || typeof result === 'object') return key;
+    // {year} = current year (footer copyright updates itself every year)
+    return String(result).replace(/\{year\}/g, String(new Date().getFullYear()));
   },
 
   /**
    * 更新所有帶有 data-i18n 系列屬性的 DOM 元素
    */
   updateDOM() {
+    // Hard-coded footer copyright (pages without data-i18n): keep the year current
+    var cps = document.querySelectorAll('.bottom-bar__copyright:not([data-i18n])');
+    for (var c = 0; c < cps.length; c++) {
+      cps[c].textContent = cps[c].textContent.replace(/\b(19|20)\d{2}\b/, String(new Date().getFullYear()));
+    }
+
     // data-i18n → textContent
     var els = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < els.length; i++) {
