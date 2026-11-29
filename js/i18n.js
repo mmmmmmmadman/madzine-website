@@ -30,10 +30,6 @@ const I18N = {
           desc: '自製應用程式',
           more: '查看全部軟體',
           filter: {
-            category: '類別',
-            platform: '平台',
-            language: '開發語言',
-            all: '全部',
             empty: '沒有符合條件的作品'
           }
         },
@@ -590,10 +586,6 @@ const I18N = {
           desc: 'Original applications',
           more: 'View All Software',
           filter: {
-            category: 'Category',
-            platform: 'Platform',
-            language: 'Language',
-            all: 'All',
             empty: 'No works match these filters'
           }
         },
@@ -1150,10 +1142,6 @@ const I18N = {
           desc: 'オリジナルアプリケーション',
           more: 'すべてのソフトウェアを見る',
           filter: {
-            category: 'カテゴリー',
-            platform: 'プラットフォーム',
-            language: '開発言語',
-            all: 'すべて',
             empty: '条件に合う作品はありません'
           }
         },

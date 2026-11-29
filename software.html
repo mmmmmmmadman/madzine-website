@@ -144,26 +144,21 @@
       opacity: 1;
     }
 
-    /* ── Filter tabs (category / platform / language) ── */
+    /* ── Filter chips: toggle on/off, all selected must match ── */
 
     .works-filter {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      margin-bottom: var(--space-8);
-    }
-
-    .works-filter__group {
       justify-content: flex-start;
-      align-items: center;
-      margin-bottom: 0;
+      gap: var(--space-1-5);
+      margin-bottom: var(--space-6);
     }
 
-    .works-filter__label {
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      color: var(--text-tertiary);
-      min-width: 6em;
+    .works-filter__btn {
+      padding: 0 var(--space-3);
+      line-height: var(--leading-snug);
+    }
+
+    .works-filter__btn--gap {
+      margin-left: var(--space-3);
     }
 
     .works-v1__row.is-hidden {
@@ -180,12 +175,6 @@
       color: var(--text-tertiary);
       padding: var(--space-4) 0;
       border-top: 1px solid var(--border-default);
-    }
-
-    @media (max-width: 640px) {
-      .works-filter__label {
-        width: 100%;
-      }
     }
 
     /* ── Bottom Bar ── */
@@ -268,33 +257,21 @@
       </div>
 
 
-      <div class="works-filter">
-        <div class="filter works-filter__group" data-filter="cat" role="group">
-          <span class="works-filter__label" data-i18n="section.software.filter.category">類別</span>
-          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
-          <button type="button" class="filter__btn" data-value="audio">Audio</button>
-          <button type="button" class="filter__btn" data-value="visual">Visual</button>
-          <button type="button" class="filter__btn" data-value="tool">Tool</button>
-        </div>
-        <div class="filter works-filter__group" data-filter="platform" role="group">
-          <span class="works-filter__label" data-i18n="section.software.filter.platform">平台</span>
-          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
-          <button type="button" class="filter__btn" data-value="macos">macOS</button>
-          <button type="button" class="filter__btn" data-value="windows">Windows</button>
-          <button type="button" class="filter__btn" data-value="linux">Linux</button>
-          <button type="button" class="filter__btn" data-value="ios">iOS</button>
-          <button type="button" class="filter__btn" data-value="ipados">iPadOS</button>
-          <button type="button" class="filter__btn" data-value="web">Web</button>
-        </div>
-        <div class="filter works-filter__group" data-filter="lang" role="group">
-          <span class="works-filter__label" data-i18n="section.software.filter.language">開發語言</span>
-          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
-          <button type="button" class="filter__btn" data-value="rust">Rust</button>
-          <button type="button" class="filter__btn" data-value="swift">Swift</button>
-          <button type="button" class="filter__btn" data-value="cpp">C++</button>
-          <button type="button" class="filter__btn" data-value="javascript">JavaScript</button>
-          <button type="button" class="filter__btn" data-value="python">Python</button>
-        </div>
+      <div class="filter works-filter" role="group">
+        <button type="button" class="filter__btn works-filter__btn" data-key="cat" data-value="audio" aria-pressed="false">Audio</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="cat" data-value="visual" aria-pressed="false">Visual</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="cat" data-value="tool" aria-pressed="false">Tool</button>
+        <button type="button" class="filter__btn works-filter__btn works-filter__btn--gap" data-key="platform" data-value="macos" aria-pressed="false">macOS</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="platform" data-value="windows" aria-pressed="false">Windows</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="platform" data-value="linux" aria-pressed="false">Linux</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="platform" data-value="ios" aria-pressed="false">iOS</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="platform" data-value="ipados" aria-pressed="false">iPadOS</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="platform" data-value="web" aria-pressed="false">Web</button>
+        <button type="button" class="filter__btn works-filter__btn works-filter__btn--gap" data-key="lang" data-value="rust" aria-pressed="false">Rust</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="lang" data-value="swift" aria-pressed="false">Swift</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="lang" data-value="cpp" aria-pressed="false">C++</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="lang" data-value="javascript" aria-pressed="false">JavaScript</button>
+        <button type="button" class="filter__btn works-filter__btn" data-key="lang" data-value="python" aria-pressed="false">Python</button>
       </div>
 
       <div class="works-v1__list">
@@ -464,19 +441,21 @@
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
-    /* ── Filter tabs: one choice per group, groups combine (AND) ── */
+    /* ── Filter chips: toggle on/off; none selected = show all; selected chips combine (AND) ── */
     (function () {
       var rows = document.querySelectorAll('.works-v1__row');
-      var groups = document.querySelectorAll('.works-filter__group');
+      var btns = document.querySelectorAll('.works-filter__btn');
       var empty = document.getElementById('works-filter-empty');
-      var state = {};
 
       function apply() {
+        var picked = [];
+        btns.forEach(function (b) {
+          if (b.classList.contains('active')) picked.push(b);
+        });
         var shown = 0;
         rows.forEach(function (row) {
-          var ok = Object.keys(state).every(function (k) {
-            var v = state[k];
-            return v === 'all' || (row.dataset[k] || '').split(' ').indexOf(v) !== -1;
+          var ok = picked.every(function (b) {
+            return (row.dataset[b.dataset.key] || '').split(' ').indexOf(b.dataset.value) !== -1;
           });
           row.classList.toggle('is-hidden', !ok);
           row.classList.toggle('is-first', ok && shown === 0);
@@ -485,19 +464,11 @@
         empty.hidden = shown !== 0;
       }
 
-      groups.forEach(function (group) {
-        var key = group.dataset.filter;
-        state[key] = 'all';
-        group.querySelectorAll('.filter__btn').forEach(function (btn) {
-          btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
-          btn.addEventListener('click', function () {
-            group.querySelectorAll('.filter__btn').forEach(function (b) {
-              b.classList.toggle('active', b === btn);
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-            state[key] = btn.dataset.value;
-            apply();
-          });
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var on = btn.classList.toggle('active');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          apply();
         });
       });
       apply();
