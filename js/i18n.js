@@ -16,7 +16,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: '媒體藝術・互動影音程式設計',
+        subtitle: 'Audio. Visual. Programming',
         description: ''
       },
       section: {
@@ -576,7 +576,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: 'Media Art \u00B7 Interactive Audio Visual Coding',
+        subtitle: 'Audio. Visual. Programming',
         description: ''
       },
       section: {
@@ -1136,7 +1136,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: 'メディアアート・インタラクティブ・オーディオビジュアル・コーディング',
+        subtitle: 'Audio. Visual. Programming',
         description: ''
       },
       section: {
