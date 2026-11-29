@@ -1,5 +1,18 @@
 # MADZINE Website 開發紀錄
 
+## 2026-11-29
+
+### 首頁副標、Software 改名 Programming、Programming 頁篩選按鈕與 tag
+
+- 首頁副標三語統一為 `Audio. Visual. Programming`（使用者裁示；中途版本「Media Art · Interactive Audio Visual Coding」與中日對應譯文已被取代）。改 `js/i18n.js` 三語 `hero.subtitle` 與 `index.html` 的 zh fallback
+- 「Software」三語改名 `Programming`：`nav.software`、`section.software.title`（三語）、全站 35 頁導覽 fallback、research-jazzarchitect 三頁寫死英文導覽、software.html `<title>`。網址維持 `software.html`（不打斷已分享連結）；`section.software.desc`（自製應用程式）與只在 index-original.html 用到的 `section.software.more` 未改
+- software.html 新增一排篩選按鈕（無標題列、無「全部」）：Audio / Visual / Tool / Game ‖ macOS / Windows / Linux / iOS / iPadOS / Web ‖ Rust / Swift / C++ / JavaScript / Python。點一下開、再點關；沒開任何按鈕時顯示全部，開多顆時須全部符合（AND）；無結果時顯示三語 `section.software.filter.empty`。沿用 style.css 既有但未被使用的 `.filter` / `.filter__btn` 樣式，本頁行內縮小內距（按鈕高 23px，電腦一行、390 寬三行）
+- 每列作品以 `data-cat` / `data-platform` / `data-lang` 標記；標題後的灰色小字 tag（分類 + 語言，不含平台，平台已在列尾）由 JS 依按鈕文字產生，改分類只需改 data 屬性
+- 分類（使用者確認）：HONKI Audio·Visual、Vision MOD Audio·Visual、AU Bundle Audio、VCV Audio、Edgy Tool、AnyAni Visual·Tool、Session Guide Tool、WatchNext Tool、VFM Audio·Visual、Artist Talk Translator Tool、MADO Visual·Tool、OSC Bounce Audio·Game、Modular Fighters Audio·Game、Oscilloscope Audio·Visual·Tool
+- 語言來源：各介紹頁技術資訊「開發語言」欄；未寫者：AU Bundle 依 MADZINEAUBundle 專案檔（Swift + C++）、VCV 模組 C++、Oscilloscope 為網頁 JavaScript；Vision MOD、MADO 另加 Python（背景 service）
+- HONKI 列平台文字由「iPad」改「iPad, macOS」（與 i18n 及介紹頁一致）
+- 驗證：無頭 Chromium 390 / 1280 寬、中 / EN / JP：篩選結果與分類表一致、無結果訊息出現、tag 文字正確、無橫向溢出、零 console error
+
 ## 2026-11-28
 
 ### AU Bundle 頁：Mac 版已上架
