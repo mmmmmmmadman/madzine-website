@@ -28,7 +28,14 @@ const I18N = {
         software: {
           title: '軟體作品',
           desc: '自製應用程式',
-          more: '查看全部軟體'
+          more: '查看全部軟體',
+          filter: {
+            category: '類別',
+            platform: '平台',
+            language: '開發語言',
+            all: '全部',
+            empty: '沒有符合條件的作品'
+          }
         },
         contact: {
           desc: '合作洽談與社群連結'
@@ -581,7 +588,14 @@ const I18N = {
         software: {
           title: 'Software',
           desc: 'Original applications',
-          more: 'View All Software'
+          more: 'View All Software',
+          filter: {
+            category: 'Category',
+            platform: 'Platform',
+            language: 'Language',
+            all: 'All',
+            empty: 'No works match these filters'
+          }
         },
         contact: {
           desc: 'Collaboration inquiries and social links'
@@ -1134,7 +1148,14 @@ const I18N = {
         software: {
           title: 'ソフトウェア',
           desc: 'オリジナルアプリケーション',
-          more: 'すべてのソフトウェアを見る'
+          more: 'すべてのソフトウェアを見る',
+          filter: {
+            category: 'カテゴリー',
+            platform: 'プラットフォーム',
+            language: '開発言語',
+            all: 'すべて',
+            empty: '条件に合う作品はありません'
+          }
         },
         contact: {
           desc: 'コラボレーションのお問い合わせとソーシャルリンク'

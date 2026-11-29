@@ -144,6 +144,50 @@
       opacity: 1;
     }
 
+    /* ── Filter tabs (category / platform / language) ── */
+
+    .works-filter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+
+    .works-filter__group {
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 0;
+    }
+
+    .works-filter__label {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+      min-width: 6em;
+    }
+
+    .works-v1__row.is-hidden {
+      display: none;
+    }
+
+    .works-v1__list .works-v1__row.is-first {
+      border-top: 1px solid var(--border-default);
+    }
+
+    .works-filter__empty {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--border-default);
+    }
+
+    @media (max-width: 640px) {
+      .works-filter__label {
+        width: 100%;
+      }
+    }
+
     /* ── Bottom Bar ── */
     .bottom-bar {
       flex-shrink: 0;
@@ -223,29 +267,59 @@
         <p class="works-v1__subtitle" data-i18n="section.software.desc">VCV Rack 模組與自製應用程式</p>
       </div>
 
+
+      <div class="works-filter">
+        <div class="filter works-filter__group" data-filter="cat" role="group">
+          <span class="works-filter__label" data-i18n="section.software.filter.category">類別</span>
+          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
+          <button type="button" class="filter__btn" data-value="audio">Audio</button>
+          <button type="button" class="filter__btn" data-value="visual">Visual</button>
+          <button type="button" class="filter__btn" data-value="tool">Tool</button>
+        </div>
+        <div class="filter works-filter__group" data-filter="platform" role="group">
+          <span class="works-filter__label" data-i18n="section.software.filter.platform">平台</span>
+          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
+          <button type="button" class="filter__btn" data-value="macos">macOS</button>
+          <button type="button" class="filter__btn" data-value="windows">Windows</button>
+          <button type="button" class="filter__btn" data-value="linux">Linux</button>
+          <button type="button" class="filter__btn" data-value="ios">iOS</button>
+          <button type="button" class="filter__btn" data-value="ipados">iPadOS</button>
+          <button type="button" class="filter__btn" data-value="web">Web</button>
+        </div>
+        <div class="filter works-filter__group" data-filter="lang" role="group">
+          <span class="works-filter__label" data-i18n="section.software.filter.language">開發語言</span>
+          <button type="button" class="filter__btn active" data-value="all" data-i18n="section.software.filter.all">全部</button>
+          <button type="button" class="filter__btn" data-value="rust">Rust</button>
+          <button type="button" class="filter__btn" data-value="swift">Swift</button>
+          <button type="button" class="filter__btn" data-value="cpp">C++</button>
+          <button type="button" class="filter__btn" data-value="javascript">JavaScript</button>
+          <button type="button" class="filter__btn" data-value="python">Python</button>
+        </div>
+      </div>
+
       <div class="works-v1__list">
-        <a href="honki.html" class="works-v1__row" data-preview="honki">
+        <a href="honki.html" class="works-v1__row" data-preview="honki" data-cat="audio" data-platform="ipados macos" data-lang="swift">
           <span class="works-v1__row-title">HONKI</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.honki.desc">iPad 8 軌 sequencer 與音源工作站，六個分頁涵蓋音源、混音、調變、表演控件與影像</span>
-          <span class="works-v1__row-platform">iPad</span>
+          <span class="works-v1__row-platform">iPad, macOS</span>
         </a>
 
-        <a href="visionmod.html" class="works-v1__row" data-preview="visionmod">
+        <a href="visionmod.html" class="works-v1__row" data-preview="visionmod" data-cat="visual audio" data-platform="macos windows" data-lang="rust python">
           <span class="works-v1__row-title">Vision MOD</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.visionmod.desc">用影像調變聲音，承襲 Complex Oscillator 精神，不接複雜配線就能產生豐富動態</span>
           <span class="works-v1__row-platform">macOS, Windows</span>
         </a>
 
-        <a href="aubundle.html" class="works-v1__row" data-preview="aubundle">
+        <a href="aubundle.html" class="works-v1__row" data-preview="aubundle" data-cat="audio" data-platform="ios ipados macos" data-lang="swift cpp">
           <span class="works-v1__row-title">MADZINE AU Bundle</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.aubundle.desc">一個 app 內含四個 AUv3 外掛：MOD HUB、Universal Rhythm、ChaosTrio、Oscilloscope</span>
           <span class="works-v1__row-platform">iOS, iPadOS, macOS</span>
         </a>
 
-        <a href="modules.html" class="works-v1__row" data-preview="vcv">
+        <a href="modules.html" class="works-v1__row" data-preview="vcv" data-cat="audio" data-platform="macos windows linux" data-lang="cpp">
           <span class="works-v1__row-title">VCV Rack Module Manual</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="software.vcv.desc">MADZINE 系列模組，為模組化合成器帶來獨特的聲音處理工具</span>
@@ -253,21 +327,21 @@
         </a>
 
         <!-- HIDDEN 2026-06-26
-        <a href="decapyramid.html" class="works-v1__row" data-preview="decapyramid">
+        <a href="decapyramid.html" class="works-v1__row" data-preview="decapyramid" data-cat="audio" data-platform="macos ios" data-lang="swift cpp">
           <span class="works-v1__row-title">DECAPyramid</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.decapyramid.desc">8 軌 3D VBAP 空間混音器</span>
           <span class="works-v1__row-platform">macOS, iOS</span>
         </a>
 
-        <a href="jazzarchitect.html" class="works-v1__row" data-preview="jazzarchitect">
+        <a href="jazzarchitect.html" class="works-v1__row" data-preview="jazzarchitect" data-cat="audio" data-platform="macos ios" data-lang="swift cpp">
           <span class="works-v1__row-title">JazzArchitect</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.jazzarchitect.desc">爵士和弦分析與音樂生成 AU 插件</span>
           <span class="works-v1__row-platform">macOS, iOS</span>
         </a>
 
-        <a href="complexrhythmer.html" class="works-v1__row" data-preview="complexrhythmer">
+        <a href="complexrhythmer.html" class="works-v1__row" data-preview="complexrhythmer" data-cat="audio" data-platform="macos ios" data-lang="swift cpp">
           <span class="works-v1__row-title">ComplexRhythmer</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.complexrhythmer.desc">8 軌多拍號複合節奏機</span>
@@ -276,35 +350,35 @@
         -->
 
 
-        <a href="edgy.html" class="works-v1__row" data-preview="edgy">
+        <a href="edgy.html" class="works-v1__row" data-preview="edgy" data-cat="tool" data-platform="macos ios" data-lang="swift">
           <span class="works-v1__row-title">Edgy</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.edgy.desc">手勢偵測影像處理，MIDI/OSC 輸出</span>
           <span class="works-v1__row-platform">macOS, iOS</span>
         </a>
 
-        <a href="anyani.html" class="works-v1__row" data-preview="anyani">
+        <a href="anyani.html" class="works-v1__row" data-preview="anyani" data-cat="visual tool" data-platform="macos windows" data-lang="rust">
           <span class="works-v1__row-title">AnyAni</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.anyani.desc">定格動畫製作工具，影片匯入、AI 超解析與補幀</span>
           <span class="works-v1__row-platform">macOS, Windows</span>
         </a>
 
-        <a href="sessionguide.html" class="works-v1__row" data-preview="sessionguide">
+        <a href="sessionguide.html" class="works-v1__row" data-preview="sessionguide" data-cat="tool" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">Session Guide</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.sessionguide.desc">樂團即興指揮工具，多人手機同步顯示指令與小節倒數</span>
           <span class="works-v1__row-platform">Web</span>
         </a>
 
-        <a href="watchnext.html" class="works-v1__row" data-preview="watchnext">
+        <a href="watchnext.html" class="works-v1__row" data-preview="watchnext" data-cat="tool" data-platform="macos ios" data-lang="swift">
           <span class="works-v1__row-title">WatchNext</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.watchnext.desc">跨串流平台影視搜尋工具</span>
           <span class="works-v1__row-platform">macOS, iOS</span>
         </a>
 
-        <a href="visual-feedback-machine.html" class="works-v1__row" data-preview="vfm">
+        <a href="visual-feedback-machine.html" class="works-v1__row" data-preview="vfm" data-cat="audio visual" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">Visual Feedback Machine</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.vfm.desc">即時混沌音訊處理，Lorenz 吸引子與相機輪廓偵測</span>
@@ -312,7 +386,7 @@
         </a>
 
 <!-- HIDDEN 2026-06-26
-        <a href="vav.html" class="works-v1__row" data-preview="vav">
+        <a href="vav.html" class="works-v1__row" data-preview="vav" data-cat="audio visual" data-platform="macos" data-lang="python">
           <span class="works-v1__row-title">VAV</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.vav.desc">Eurorack 視覺音訊系統，攝影機/音訊輸入與 CV 輸出</span>
@@ -321,40 +395,41 @@
 -->
 
 
-        <a href="artist-talk-translator.html" class="works-v1__row" data-preview="artisttalktranslator">
+        <a href="artist-talk-translator.html" class="works-v1__row" data-preview="artisttalktranslator" data-cat="tool" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">Artist Talk Translator</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.artisttalktranslator.desc">AI 即時語音翻譯，專為藝術座談設計</span>
           <span class="works-v1__row-platform">Web</span>
         </a>
 
-        <a href="mado.html" class="works-v1__row" data-preview="mado">
+        <a href="mado.html" class="works-v1__row" data-preview="mado" data-cat="visual tool" data-platform="macos windows" data-lang="rust python">
           <span class="works-v1__row-title">MADO</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.mado.desc">無邊框影像／影片預覽工具，拖曳載入、播放清單、音訊輸出</span>
           <span class="works-v1__row-platform">macOS, Windows</span>
         </a>
 
-        <a href="oscbounce.html" class="works-v1__row" data-preview="oscbounce">
+        <a href="oscbounce.html" class="works-v1__row" data-preview="oscbounce" data-cat="audio" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">OSC Bounce</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.oscbounce.desc">瀏覽器互動音樂玩具</span>
           <span class="works-v1__row-platform">Web</span>
         </a>
 
-        <a href="modularfighters.html" class="works-v1__row" data-preview="modularfighters">
+        <a href="modularfighters.html" class="works-v1__row" data-preview="modularfighters" data-cat="audio" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">Modular Fighters</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.modularfighters.desc">瀏覽器模組接線對戰遊戲</span>
           <span class="works-v1__row-platform">Web</span>
         </a>
 
-        <a href="oscilloscope-app.html" class="works-v1__row" data-preview="oscilloscope">
+        <a href="oscilloscope-app.html" class="works-v1__row" data-preview="oscilloscope" data-cat="audio visual" data-platform="web" data-lang="javascript">
           <span class="works-v1__row-title">Oscilloscope</span>
           <span class="works-v1__row-sep">/</span>
           <span class="works-v1__row-desc" data-i18n="apps.oscilloscope.desc">示波器與頻譜，3D 翻轉顯示波形與頻譜的對應</span>
           <span class="works-v1__row-platform">Web</span>
         </a>
+        <p class="works-filter__empty" id="works-filter-empty" data-i18n="section.software.filter.empty" hidden>沒有符合條件的作品</p>
       </div>
     </div>
 
@@ -389,6 +464,45 @@
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
+    /* ── Filter tabs: one choice per group, groups combine (AND) ── */
+    (function () {
+      var rows = document.querySelectorAll('.works-v1__row');
+      var groups = document.querySelectorAll('.works-filter__group');
+      var empty = document.getElementById('works-filter-empty');
+      var state = {};
+
+      function apply() {
+        var shown = 0;
+        rows.forEach(function (row) {
+          var ok = Object.keys(state).every(function (k) {
+            var v = state[k];
+            return v === 'all' || (row.dataset[k] || '').split(' ').indexOf(v) !== -1;
+          });
+          row.classList.toggle('is-hidden', !ok);
+          row.classList.toggle('is-first', ok && shown === 0);
+          if (ok) shown++;
+        });
+        empty.hidden = shown !== 0;
+      }
+
+      groups.forEach(function (group) {
+        var key = group.dataset.filter;
+        state[key] = 'all';
+        group.querySelectorAll('.filter__btn').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.filter__btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            state[key] = btn.dataset.value;
+            apply();
+          });
+        });
+      });
+      apply();
+    })();
+
     /* ── Floating preview on row hover ── */
     (function () {
       var rows = document.querySelectorAll('.works-v1__row');
