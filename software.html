@@ -161,6 +161,21 @@
       margin-left: var(--space-3);
     }
 
+    .works-v1__row-tags {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-regular);
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color var(--duration-normal) var(--ease-default);
+    }
+
+    .works-v1__row:hover .works-v1__row-tags {
+      color: var(--color-primary);
+      opacity: 0.5;
+    }
+
     .works-v1__row.is-hidden {
       display: none;
     }
@@ -447,6 +462,22 @@
       var rows = document.querySelectorAll('.works-v1__row');
       var btns = document.querySelectorAll('.works-filter__btn');
       var empty = document.getElementById('works-filter-empty');
+
+      /* Small tag text after each title, built from the chip labels (category + language) */
+      rows.forEach(function (row) {
+        var tags = [];
+        btns.forEach(function (b) {
+          var k = b.dataset.key;
+          if (k === 'platform') return;
+          if ((row.dataset[k] || '').split(' ').indexOf(b.dataset.value) !== -1) tags.push(b.textContent);
+        });
+        var title = row.querySelector('.works-v1__row-title');
+        if (!title || !tags.length) return;
+        var span = document.createElement('span');
+        span.className = 'works-v1__row-tags';
+        span.textContent = tags.join(' · ');
+        title.insertAdjacentElement('afterend', span);
+      });
 
       function apply() {
         var picked = [];
