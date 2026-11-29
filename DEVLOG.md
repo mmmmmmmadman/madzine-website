@@ -10,6 +10,7 @@
 - 每列作品以 `data-cat` / `data-platform` / `data-lang` 標記；標題後的灰色小字 tag（分類 + 語言，不含平台，平台已在列尾）由 JS 依按鈕文字產生，改分類只需改 data 屬性
 - 分類（使用者確認）：HONKI Audio·Visual、Vision MOD Audio·Visual、AU Bundle Audio、VCV Audio、Edgy Tool、AnyAni Visual·Tool、Session Guide Tool、WatchNext Tool、VFM Audio·Visual、Artist Talk Translator Tool、MADO Visual·Tool、OSC Bounce Audio·Game、Modular Fighters Audio·Game、Oscilloscope Audio·Visual·Tool
 - 語言來源：各介紹頁技術資訊「開發語言」欄；未寫者：AU Bundle 依 MADZINEAUBundle 專案檔（Swift + C++）、VCV 模組 C++、Oscilloscope 為網頁 JavaScript；Vision MOD、MADO 另加 Python（背景 service）
+- 同日追加：Programming 標籤補中日翻譯（使用者裁示）。`nav.software` 中文「程式」、日文「プログラミング」；`section.software.title` 中文「程式作品」、日文「プログラミング」；英文維持 Programming。35 頁導覽 fallback 改「程式」；research-jazzarchitect 三頁寫死英文導覽維持 Programming。使用者決定不加 `?v=` 版本號，手機可能暫時看到快取的舊 i18n.js
 - HONKI 列平台文字由「iPad」改「iPad, macOS」（與 i18n 及介紹頁一致）
 - 驗證：無頭 Chromium 390 / 1280 寬、中 / EN / JP：篩選結果與分類表一致、無結果訊息出現、tag 文字正確、無橫向溢出、零 console error
 
