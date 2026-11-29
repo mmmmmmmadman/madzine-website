@@ -569,7 +569,7 @@ const I18N = {
       },
       hero: {
         title: 'MADZINE',
-        subtitle: 'Media Art \u00B7 Software Coding',
+        subtitle: 'Media Art \u00B7 Interactive Audio Visual Coding',
         description: ''
       },
       section: {
