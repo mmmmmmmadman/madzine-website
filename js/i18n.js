@@ -517,7 +517,7 @@ const I18N = {
         tagline: '台灣聲音設計師，現居東京'
       },
       footer: {
-        copyright: '\u00A9 2025 MADZINE. 保留所有權利。'
+        copyright: '\u00A9 2026 MADZINE. 保留所有權利。'
       },
       tutorial: {
         handout: '模組合成器聲音設計',
@@ -1073,7 +1073,7 @@ const I18N = {
         tagline: 'Taiwanese Sound Designer based in Tokyo'
       },
       footer: {
-        copyright: '\u00A9 2025 MADZINE. All rights reserved.'
+        copyright: '\u00A9 2026 MADZINE. All rights reserved.'
       },
       tutorial: {
         handout: 'Modular Synth Sound Design',
@@ -1629,7 +1629,7 @@ const I18N = {
         tagline: '東京在住の台湾人サウンドデザイナー'
       },
       footer: {
-        copyright: '\u00A9 2025 MADZINE. All rights reserved.'
+        copyright: '\u00A9 2026 MADZINE. All rights reserved.'
       },
       tutorial: {
         handout: 'モジュラーシンセ サウンドデザイン',
