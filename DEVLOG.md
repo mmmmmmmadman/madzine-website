@@ -1,5 +1,14 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-01
+
+### Open Call 報名截止，從網站撤下
+
+- 使用者指示：報名已截止（12/1），先從網站撤掉
+- 刪除 `open-call.html`；首頁第四欄移除（flex 版面自動回到三欄等寬）；全站 36 頁頂端導覽的 Open Call 連結移除
+- 保留未刪：`js/i18n.js` 的 `nav.opencall` / `section.opencall.desc` / `opencall.*` 三語文字、`assets/images/opencall/` 海報、`assets/video/opencall_poster.mp4`、`css/style.css` 相關註解。日後要公布結果或重新上架，可從 git 歷史取回 `open-call.html`
+- 舊的 open-call.html 網址現在會是找不到頁面
+
 ## 2026-11-29
 
 ### 首頁副標、Software 改名 Programming、Programming 頁篩選按鈕與 tag
