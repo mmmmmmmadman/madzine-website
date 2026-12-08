@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADZINE — HONKI Experiment</title>
+  <meta name="description" content="HONKI 的實驗聲響版本，iPad 與 macOS 單機 App：在最多 8 軌畫布上畫線，輸出 CV、包絡與 MIDI，含 4 聲道 MIXER 與 VISUAL">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bg-hero {
+      position: relative;
+      height: 50vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .bg-hero__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.1;
+    }
+    .bg-hero__gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, var(--surface-base) 100%);
+    }
+    .bg-hero__content {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-16) var(--padding-page-x) var(--space-8);
+      max-width: var(--content-narrow);
+      margin: 0 auto;
+      width: 100%;
+    }
+    .bg-hero__content h1 {
+      font-size: var(--text-4xl);
+      margin-bottom: var(--space-3);
+    }
+    .bg-hero__content .card__tag {
+      margin-bottom: var(--space-4);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+    .col-text {
+      position: sticky;
+      top: var(--space-16);
+    }
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      overflow: hidden;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .col-right > img {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      transition: opacity var(--duration-slow) var(--ease-default);
+      cursor: pointer;
+    }
+    .shot-caption {
+      margin-top: calc(-1 * var(--space-6));
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+    }
+    .thumb-strip {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .thumb-strip__item {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-default);
+      cursor: pointer;
+      opacity: 0.6;
+      transition:
+        opacity var(--duration-normal) var(--ease-default),
+        border-color var(--duration-normal) var(--ease-default);
+    }
+    .thumb-strip__item:hover {
+      opacity: 0.85;
+    }
+    .thumb-strip__item.active {
+      opacity: 1;
+      border-color: var(--color-primary);
+    }
+    .feature-list {
+      padding-left: var(--space-6);
+      margin-top: var(--space-4);
+    }
+    .feature-list li {
+      margin-bottom: var(--space-2);
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+    }
+    .manual-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      font-size: var(--text-base);
+    }
+    .manual-list a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      transition: color var(--duration-normal) var(--ease-default);
+    }
+    .manual-list a:hover {
+      color: var(--color-primary);
+    }
+    .tech-table {
+      margin-top: var(--space-4);
+      font-size: var(--text-base);
+    }
+    .tech-table dt {
+      color: var(--text-tertiary);
+      margin-top: var(--space-3);
+    }
+    .tech-table dd {
+      margin-left: 0;
+      color: var(--text-primary);
+    }
+    @media (max-width: 768px) {
+      .bg-hero {
+        height: auto;
+        min-height: 50vh;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .col-text {
+        position: static;
+      }
+      .thumb-strip__item {
+        width: 80px;
+        height: 80px;
+      }
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: oklch(0.10 0.005 55 / 0.92);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+    .launch-btn {
+      display: inline-block;
+      margin-top: var(--space-6);
+      padding: var(--space-3) var(--space-8);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: white;
+      background: var(--color-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: opacity var(--duration-normal) var(--ease-default);
+    }
+    .launch-btn:hover {
+      opacity: 0.85;
+    }
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-6);
+      border-top: 1px solid var(--border-default);
+      font-size: var(--text-sm);
+    }
+    .bottom-bar__copyright { color: var(--text-tertiary); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar: nav + language + mode (moved from bottom bar 2026-11-28) -->
+  <div class="top-bar">
+    <nav class="top-bar__nav">
+      <a href="index.html" data-i18n="nav.home">首頁</a>
+      <a href="software.html" data-i18n="nav.software">程式</a>
+      <a href="works.html" data-i18n="nav.works">作品</a>
+      <a href="contact.html" data-i18n="nav.contact">聯絡</a>
+    </nav>
+    <div class="top-bar__controls">
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="zh-TW" onclick="I18N.setLang('zh-TW')">中</button>
+        <button class="lang-btn" data-lang="en" onclick="I18N.setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="I18N.setLang('ja')">JP</button>
+      </div>
+      <button id="mode-toggle" class="mode-toggle" aria-label="切換深色模式">☽</button>
+    </div>
+  </div>
+
+  <!-- Hero background -->
+  <div class="bg-hero">
+    <img class="bg-hero__img" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment">
+    <div class="bg-hero__gradient"></div>
+    <div class="bg-hero__content">
+      <a href="software.html" class="section__back" style="color: var(--text-primary);">
+        <span data-i18n="common.back">返回</span>
+      </a>
+      <h1>HONKI Experiment</h1>
+      <p class="card__tag">iPad / macOS</p>
+      <p data-i18n="apps.honkiexperiment.subtitle">HONKI 的實驗聲響版本：手繪線條 CV 與包絡音序器</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="two-col">
+          <div class="col-text">
+            <h2 data-i18n="common.intro">功能介紹</h2>
+            <p class="intro-text" data-i18n-html="apps.honkiexperiment.intro">HONKI Experiment 是 HONKI 的實驗聲響版本，iPad 與 macOS 上的單機 App。介面分為 MAIN、MIXER、VISUAL 三個分頁。<br><br>MAIN 最多 8 軌，每軌是一條橫向畫布，由上到下排列，軌數少時畫布撐滿整個高度。在畫布上直接畫線，橫向為時間、縱向為電壓；同一軌可有多段不相連的線條，但同一時間點只有一個值，重畫時新線取代舊線，沒畫線的位置輸出 0 V。SPEED 設定畫面從左走到右一趟的時間（0.1 至 60 秒），每軌另有 /8 至 x8 共 15 檔速度倍率，各軌各自循環。OFFSET 對所有軌的線條加減電壓（±10 V）。<br><br>每軌可設定 THRESHOLD，線條由下往上穿越門檻時觸發 Decay 包絡，DECAY（10 至 2000 ms）、SHAPE 與 ATTACK（0.5 至 20 ms）可調，GLOBAL DECAY 一次設定所有軌。每軌可開啟 S&amp;H 分段取樣，電壓範圍可切換 -10 至 +10 V 或 0 至 +10 V。每軌也可從 DRAW 切換為 EUCLID：以 LENGTH、FILL、SHIFT 產生歐幾里得節奏，每個擊點觸發包絡，每個擊點的包絡高度可在畫布上個別設定。<br><br>每軌的線條電壓（CV）與包絡（ENV）是兩路分開的輸出，可在 SETTING 指定到音訊介面的任一聲道。MIDI OUT 每軌可送 CC 與音符，送往虛擬 MIDI 來源或外部裝置。所有推桿與按鈕支援 MIDI Learn，專案可存為 .honkiexp 檔。<br><br>MIXER 有 4 個聲道，每聲道有 GAIN、FILTER、旁鏈、PAN、MUTE、LEVEL 與 DIRECT OUT；MASTER 有 LIMITER DRIVE、音量與 RECORD，可將 4 軌 stem 與 master 錄成 32-bit float WAV 檔。另有 LOOPER（1、2、4 或 8 小節、三段 LOOP EQ、LIVE / LOOP CROSSFADE）與 DELAY（TIME L / R、FEEDBACK、MIX、CHAOS、RATE）。每個聲道的來源可選音訊輸入或 Audio Unit 樂器：以一軌的 CV 為音高、一軌的觸發為音符，經量化（AMOUNT、OFFSET、SCALE、ROOT）後送往 AU；AU 視窗有 8 支 MACRO FADERS 與 GLIDE、MOD、SUSTAIN。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由 MIXER 4 個聲道的音訊驅動，並可輸出到外接螢幕。</p>
+          </div>
+
+          <div class="col-right">
+            <img id="main-image" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment MAIN">
+            <p class="shot-caption" id="shot-caption" data-i18n="apps.honkiexperiment.captions.main">MAIN：多軌手繪線條畫布</p>
+            <div class="thumb-strip">
+              <img class="thumb-strip__item active" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment MAIN" data-full="assets/images/software/HONKIExperiment_1.png" data-caption="apps.honkiexperiment.captions.main" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_2.png" alt="HONKI Experiment EUCLID" data-full="assets/images/software/HONKIExperiment_2.png" data-caption="apps.honkiexperiment.captions.euclid" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_3.png" alt="HONKI Experiment MIXER" data-full="assets/images/software/HONKIExperiment_3.png" data-caption="apps.honkiexperiment.captions.mixer" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_4.png" alt="HONKI Experiment AU" data-full="assets/images/software/HONKIExperiment_4.png" data-caption="apps.honkiexperiment.captions.au" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_5.png" alt="HONKI Experiment VISUAL" data-full="assets/images/software/HONKIExperiment_5.png" data-caption="apps.honkiexperiment.captions.visual" onclick="switchImage(this)">
+            </div>
+
+            <a href="https://apps.apple.com/app/id6844572095" target="_blank" rel="noopener" class="launch-btn" data-i18n="apps.honkiexperiment.appstore">前往 App Store</a>
+
+            <div>
+              <h2 data-i18n="apps.honkiexperiment.manual">使用手冊</h2>
+              <ul class="manual-list">
+                <li><a href="assets/manuals/honkiexperiment/HONKIExperiment_Manual_zh-Hant.html" target="_blank" rel="noopener">繁體中文</a></li>
+                <li><a href="assets/manuals/honkiexperiment/HONKIExperiment_Manual_en.html" target="_blank" rel="noopener">English</a></li>
+                <li><a href="assets/manuals/honkiexperiment/HONKIExperiment_Manual_ja.html" target="_blank" rel="noopener">日本語</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 data-i18n="common.tech">技術資訊</h2>
+              <dl class="tech-table">
+                <dt data-i18n="common.platform">平台</dt>
+                <dd>iPad / macOS</dd>
+                <dt data-i18n="common.language">開發語言</dt>
+                <dd>Swift / SwiftUI / C / Rust</dd>
+                <dt>Audio</dt>
+                <dd>Audio Unit host (instrument / MIDI effect)</dd>
+                <dt>Control</dt>
+                <dd>MIDI Learn / CV output / MIDI output</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function switchImage(thumb) {
+      var mainImg = document.getElementById('main-image');
+      mainImg.src = thumb.dataset.full;
+      mainImg.alt = thumb.alt;
+      var caption = document.getElementById('shot-caption');
+      caption.setAttribute('data-i18n', thumb.dataset.caption);
+      caption.textContent = I18N.t(thumb.dataset.caption);
+      var allThumbs = document.querySelectorAll('.thumb-strip__item');
+      for (var i = 0; i < allThumbs.length; i++) {
+        allThumbs[i].classList.remove('active');
+      }
+      thumb.classList.add('active');
+    }
+
+    document.getElementById('main-image').addEventListener('click', function() {
+      var lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = this.src;
+      document.getElementById('lightbox-img').alt = this.alt;
+      lb.classList.add('is-open');
+    });
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('is-open');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

@@ -12,6 +12,17 @@
 - 截圖 `assets/images/software/DECAPyramid_{mac,ipad}_0{1_main,2_outputs,3_settings}.png` 與說明書 `assets/manuals/decapyramid/DECAPyramid_Manual_{zh-Hant,en,ja}.html` 尚未放入，放入前為無效連結；圖說依檔名撰寫，圖到位後需核對
 - 驗證：無頭 Chrome 390×844 與 1280×800 × 中 / EN / JP × 三頁與 software.html：無橫向溢出、i18n key 全部解析、縮圖切換說明文字正確；console 錯誤只有尚未放入的圖檔
 
+### 新增 HONKI Experiment 介紹頁
+
+- 新增 `honkiexperiment.html`：整頁複製 honki.html（行內 CSS、hero、two-col、thumb-strip 截圖切換、lightbox、`.launch-btn`、使用手冊三語連結、技術資訊表、頁首導覽與語言切換、頁尾），只有 title / description meta，無 OG（同 honki.html）。無介紹影片，`.video-frame` 區塊未放
+- 內容只取自 `Commercial/HONKIExperiment` 的 REQUIREMENTS / DEVLOG / HANDOFF 與程式字串。不寫價格（honki.html 未標價）
+- App Store 鈕連 `https://apps.apple.com/app/id6844572095`：App 尚未上架，上架前此連結無效
+- 使用手冊連 `assets/manuals/honkiexperiment/HONKIExperiment_Manual_{zh-Hant,en,ja}.html`：檔案尚未放入，放入前連結無效
+- 截圖位置 `assets/images/software/HONKIExperiment_1.png` 至 `_5.png`（MAIN、EUCLID、MIXER、AU 視窗、VISUAL），hero 背景與 software.html 預覽圖用 `_1`：圖檔尚未放入
+- `software.html` 在 HONKI 下方新增一列（`data-preview="honkiexperiment"`、`data-cat="audio visual"`、`data-platform="ipados macos"`、`data-lang="swift rust"`）與預覽圖
+- `js/i18n.js` 三語新增 `apps.honkiexperiment`（name / desc / subtitle / platform / appstore / manual / intro / captions 五條）。用詞：旁鏈
+- 驗證：無頭 Chromium（離線、外部網路截斷）390×844 與 1280×800 × 中 / EN / JP：無橫向溢出、i18n key 全部解析、縮圖切換說明文字正確、App Store 連結正確；console 錯誤只有 5 張尚未放入的截圖檔；software.html 新列在 HONKI 之後
+
 ## 2026-12-01
 
 ### Open Call 報名截止，從網站撤下
