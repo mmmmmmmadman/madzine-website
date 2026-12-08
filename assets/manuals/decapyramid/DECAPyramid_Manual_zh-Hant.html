@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECA PYRAMID 使用手冊 v1.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Barlow Condensed","Noto Sans TC",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>DECA PYRAMID</h1>
+  <div class="sub">使用手冊 — v1.3 — 繁體中文</div>
+  <div class="langs"><a href="DECAPyramid_Manual_en.html">English</a> <a href="DECAPyramid_Manual_ja.html">日本語</a> <a href="DECAPyramid_Manual_zh-Hant.html" class="cur">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. 概要</a></li>
+<li><a href="#install">2. 系統需求與安裝</a></li>
+<li><a href="#layout">3. 畫面配置</a></li>
+<li><a href="#routing">4. 音訊輸入、輸出與路由</a></li>
+<li><a href="#tracks">5. 軌道</a></li>
+<li><a href="#views">6. 3D 檢視與拖曳</a></li>
+<li><a href="#lfo">7. LFO</a></li>
+<li><a href="#panrecord">8. PAN RECORD</a></li>
+<li><a href="#outputeditor">9. 輸出點編輯器</a></li>
+<li><a href="#trackoutputs">10. 每軌的輸出選用</a></li>
+<li><a href="#returnmaster">11. Return 與 Master</a></li>
+<li><a href="#meters">12. 電平表</a></li>
+<li><a href="#hue">13. HUE</a></li>
+<li><a href="#presets">14. 預設檔與自動存檔</a></li>
+<li><a href="#faq">15. 常見問題</a></li>
+<li><a href="#contact">16. 聯絡方式</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 概要</h2>
+<p>DECA PYRAMID 是 macOS 與 iPad 用的 3D 空間混音器。每一軌是一個單聲道輸入，放在三維空間中的某個位置，再分配到一組輸出點。輸出點代表喇叭。</p>
+<ul>
+<li>軌道：1 到 64 軌，可新增與刪除。</li>
+<li>輸出點：1 到 64 個，可新增、移動與刪除。</li>
+<li>每一軌可以選擇要使用哪些輸出點。</li>
+<li>每一軌的三個軸各有一組 LFO，並可錄製移動路徑。</li>
+<li>兩組 send（SEND A、SEND B）與兩組立體聲 return（RETURN A、RETURN B）。</li>
+</ul>
+<p>全新的設定為一軌、八個輸出點，輸出點位於立方體的八個頂點。</p>
+<div class="fig"><img src="img/mac_01_main.png" alt="Mac 主視窗"></div>
+<div class="cap">Mac 主視窗。</div>
+
+<!-- ============================================================ -->
+<h2 id="install">2. 系統需求與安裝</h2>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 以上。在 Mac App Store 發佈。</td></tr>
+<tr><td class="k">iPad</td><td>iPadOS 17 以上。在 App Store 發佈。只支援橫向。</td></tr>
+<tr><td class="k">iPhone</td><td>不支援。</td></tr>
+</table>
+<p>系統會詢問麥克風權限。請允許，程式才能接收音訊輸入。</p>
+<p>Mac 上主視窗關閉後，可從 Window 選單的 <span class="term">DECA PYRAMID Main Window</span> 或點 Dock 圖示重新開啟。</p>
+
+<!-- ============================================================ -->
+<h2 id="layout">3. 畫面配置</h2>
+<h3>頂列</h3>
+<table>
+<tr><td class="k">TRACKS n / 64</td><td>目前的軌道數。</td></tr>
+<tr><td class="k">ADD TRACK</td><td>新增一軌。達 64 軌時停用。</td></tr>
+<tr><td class="k">HUE 色塊</td><td>開啟 <span class="term">ACCENT HUE</span>。見第 13 章。</td></tr>
+<tr><td class="k">齒輪</td><td>開啟設定畫面：預設檔、音訊路由、版本。</td></tr>
+<tr><td class="k">紅字</td><td>音訊發生問題時顯示。</td></tr>
+</table>
+<h3>Mac</h3>
+<ul>
+<li>左側：軌道條。一個畫面寬度可排八條，超過八軌時左右捲動。新增的軌道會自動捲到畫面內。</li>
+<li>右側上半：3D 總覽，顯示所有軌道與所有輸出點。</li>
+<li>右側下半：<span class="term">RETURN A</span>、<span class="term">RETURN B</span> 與 <span class="term">MASTER</span>。</li>
+</ul>
+<h3>iPad</h3>
+<ul>
+<li>左側：軌道條。拖曳頂列的捲動條來捲動軌道區。</li>
+<li>右側上半：3D 總覽。</li>
+<li>右側下半：<span class="term">RETURN A</span> 與 <span class="term">RETURN B</span>。</li>
+<li>底部一排：每個輸出點一顆音量旋鈕，標示 1 到 N，最右邊是 <span class="term">MASTER</span> 旋鈕。旋鈕放不下時可左右捲動。</li>
+</ul>
+<div class="fig"><img src="img/ipad_01_main.png" alt="iPad 主畫面"></div>
+<div class="cap">iPad 主畫面。</div>
+<h3>旋鈕與推桿</h3>
+<ul>
+<li>旋鈕：上下拖曳。點兩下回到預設值。</li>
+<li><span class="term">LEVEL</span> 推桿：填滿式直向桿。按在桿上的任一位置即設定數值，拖曳調整。點兩下回到 0.7。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="routing">4. 音訊輸入、輸出與路由</h2>
+<h3>訊號種類</h3>
+<table>
+<tr><td class="k">軌道輸入</td><td>每軌一個單聲道輸入。</td></tr>
+<tr><td class="k">Return 輸入</td><td>Return A Left / Right 與 Return B Left / Right。</td></tr>
+<tr><td class="k">喇叭輸出</td><td>每個輸出點一個輸出。</td></tr>
+<tr><td class="k">Send 輸出</td><td>Send A 與 Send B，各一個單聲道輸出。</td></tr>
+</table>
+<h3>Mac：逐通道路由</h3>
+<p>按齒輪開啟設定畫面。每個訊號各有一列，含裝置選單與 <span class="term">Channel</span> 選單，不同的列可以使用不同的音訊裝置。</p>
+<table>
+<tr><td class="k">Outputs</td><td>每個輸出點一列 <span class="term">Speaker n</span>，接著是 <span class="term">Send A</span> 與 <span class="term">Send B</span>。</td></tr>
+<tr><td class="k">Inputs</td><td>每軌一列 <span class="term">Track n</span>，接著是 <span class="term">Return A Left</span>、<span class="term">Return A Right</span>、<span class="term">Return B Left</span>、<span class="term">Return B Right</span>。</td></tr>
+<tr><td class="k">裝置選單</td><td><span class="term">None</span>，或裝置名稱與其通道數。</td></tr>
+<tr><td class="k">Refresh Devices</td><td>重新讀取裝置清單。</td></tr>
+<tr><td class="k">Done</td><td>關閉設定畫面。</td></tr>
+</table>
+<ul>
+<li>路由變更後自動套用。</li>
+<li>路由存在這台 Mac 上。裝置重新接上後，會重新對應原本的路由。</li>
+<li>第一次啟動時，輸出點從通道 1 起接到系統預設輸出裝置，軌道輸入從通道 1 起接到系統預設輸入裝置。Send 與 Return 未指定。</li>
+<li>之後新增的輸出點未指定裝置，請在這裡選擇裝置與通道。</li>
+</ul>
+<div class="fig"><img src="img/mac_03_settings.png" alt="Mac 設定畫面"></div>
+<div class="cap">Mac 設定畫面：預設檔與路由。</div>
+<h3>iPad：固定通道對應</h3>
+<p>iPad 使用系統目前選用的音訊裝置。通道對應固定，不能編輯。設定畫面會顯示對應表與目前的裝置。</p>
+<table>
+<tr><td class="k">Track 1 到 8</td><td>輸入通道 1 到 8</td></tr>
+<tr><td class="k">Return A Left / Right</td><td>輸入通道 9 / 10</td></tr>
+<tr><td class="k">Return B Left / Right</td><td>輸入通道 11 / 12</td></tr>
+<tr><td class="k">Track 9 以後</td><td>輸入通道 13 起</td></tr>
+<tr><td class="k">Speaker 1 到 8</td><td>輸出通道 1 到 8</td></tr>
+<tr><td class="k">Send A</td><td>輸出通道 9</td></tr>
+<tr><td class="k">Send B</td><td>輸出通道 10</td></tr>
+<tr><td class="k">Speaker 9 以後</td><td>輸出通道 11 起</td></tr>
+</table>
+<p><span class="term">Audio Device</span> 顯示 Output Device、Input Device、Sample Rate、Input Channels、Output Channels、Buffer Size。這些數值只能看，不能改。</p>
+<p>切換到其他 app 或鎖定螢幕時，音訊繼續。</p>
+<div class="fig"><img src="img/ipad_03_settings.png" alt="iPad 設定畫面"></div>
+<div class="cap">iPad 設定畫面：預設檔、音訊裝置與通道對應。</div>
+
+<!-- ============================================================ -->
+<h2 id="tracks">5. 軌道</h2>
+<h3>軌道條</h3>
+<p>由上到下：標題 <span class="term">TRACK n</span>、此軌的 3D 檢視、旋鈕、<span class="term">DELETE</span> 與 <span class="term">OUTPUT</span> 兩個按鈕、LFO 區。每一軌有自己的顏色。</p>
+<table>
+<tr><td class="k">X</td><td>左右位置。-1 到 1，預設 0。</td></tr>
+<tr><td class="k">Y</td><td>下上位置。-1 到 1，預設 0。</td></tr>
+<tr><td class="k">Z</td><td>後前位置。-1 到 1，預設 0。</td></tr>
+<tr><td class="k">FILTER</td><td>-1 到 1，預設 0。小於 0 為低通濾波，越接近 -1 截止頻率越低。大於 0 為高通濾波，越接近 1 截止頻率越高。0 附近不濾波。</td></tr>
+<tr><td class="k">SEND A</td><td>送到 Send A 輸出的量。0 到 1，預設 0。</td></tr>
+<tr><td class="k">SEND B</td><td>送到 Send B 輸出的量。0 到 1，預設 0。</td></tr>
+<tr><td class="k">ALL</td><td>在定位訊號之外，把此軌以相同音量送到此軌使用的每個輸出點。0 到 1，預設 0。</td></tr>
+<tr><td class="k">LEVEL</td><td>軌道音量。0 到 1，預設 0.7。</td></tr>
+</table>
+<h3>訊號順序</h3>
+<ul>
+<li>輸入，接著 <span class="term">LEVEL</span>。</li>
+<li><span class="term">SEND A</span> 與 <span class="term">SEND B</span> 取自 <span class="term">LEVEL</span> 之後、<span class="term">FILTER</span> 之前。</li>
+<li><span class="term">FILTER</span>，接著依位置分配到輸出點，再加上 <span class="term">ALL</span> 的訊號。</li>
+</ul>
+<h3>定位</h3>
+<p>離軌道位置近的輸出點，得到的音量比遠的輸出點大。軌道靠近空間的某一側時，對側的輸出點會淡出。輸出點的數量與選用組合不受限制。</p>
+<h3>新增與刪除軌道</h3>
+<ul>
+<li>頂列的 <span class="term">ADD TRACK</span> 在最後新增一軌。</li>
+<li>軌道條上的 <span class="term">DELETE</span> 會詢問 <span class="term">Delete TRACK n?</span>。刪除後，後面的軌道往前遞補，被刪軌道的輸入路由一併移除。</li>
+<li>至少要保留一軌。只剩一軌時 <span class="term">DELETE</span> 停用。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="views">6. 3D 檢視與拖曳</h2>
+<h3>軌道 3D 檢視</h3>
+<ul>
+<li>顯示立方體線框、所有輸出點的編號與此軌的圓點。此軌未使用的輸出點以暗色顯示。</li>
+<li>拖曳圓點同時改變 X、Y、Z。拖曳中圓點會變大。</li>
+<li>LFO 作用時，圓點跟著實際位置移動。</li>
+</ul>
+<h3>3D 總覽</h3>
+<ul>
+<li>每一軌是一個軌道色的圓點。這裡的圓點只供顯示，不能拖曳。</li>
+<li>每個輸出點是一個帶編號的方形標記。拖曳標記可移動輸出點。每個軸可移到預設立方體的兩倍大小。</li>
+<li>在標記上點兩下，該輸出點回到預設位置。</li>
+<li><span class="term">EDIT</span> 開啟輸出點編輯器。見第 9 章。</li>
+<li><span class="term">RESET</span> 把輸出點 1 到 8 放回立方體配置。輸出點 9 以後不移動，也不刪除。</li>
+<li>輸出點有八個以上時，線框連接輸出點 1 到 8，並跟著移動後的位置。少於八個時，畫出標準立方體作為參考。</li>
+</ul>
+<h3>輸出點 1 到 8 的預設位置</h3>
+<table>
+<tr><td class="k">1</td><td>前、左、下</td></tr>
+<tr><td class="k">2</td><td>前、右、下</td></tr>
+<tr><td class="k">3</td><td>後、左、下</td></tr>
+<tr><td class="k">4</td><td>後、右、下</td></tr>
+<tr><td class="k">5</td><td>前、左、上</td></tr>
+<tr><td class="k">6</td><td>前、右、上</td></tr>
+<tr><td class="k">7</td><td>後、左、上</td></tr>
+<tr><td class="k">8</td><td>後、右、上</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="lfo">7. LFO</h2>
+<p>每一軌的三個軸各有自己的 LFO 模式。軌道條的 LFO 區以三行顯示 X、Y、Z 的模式，MANUAL 以外的模式以軌道色顯示。點一下這個區域開啟 <span class="term">TRACK n LFO</span>。</p>
+<h3>模式</h3>
+<table>
+<tr><td class="k">MANUAL</td><td>位置等於旋鈕的值。</td></tr>
+<tr><td class="k">SEQUENCER</td><td>循環播放用 PAN RECORD 錄下的路徑。沒有錄製路徑時，位置停在 HOME。</td></tr>
+<tr><td class="k">RANDOM</td><td>每個週期選一個新的隨機目標並移向它。以旋鈕位置為中心。</td></tr>
+<tr><td class="k">ROTATE</td><td>以旋鈕位置為中心的正弦波。轉動旋鈕會移動中心。</td></tr>
+</table>
+<p><span class="term">ALL</span> 列一次把三個軸設成同一個模式。切回 MANUAL 時，該軸立即回到旋鈕位置。</p>
+<h3>各軸旋鈕</h3>
+<p>該軸不是 MANUAL 時才會出現。</p>
+<table>
+<tr><td class="k">SPEED</td><td>只在 ROTATE 與 RANDOM。0 到 2。三個軸的起始速度不同。</td></tr>
+<tr><td class="k">SMOOTH</td><td>只在 RANDOM。0 到 1，預設 0.5。每個週期中用來滑向新目標的比例。0 為直接跳到目標，1 為在下一個目標選出時到達。</td></tr>
+<tr><td class="k">AMOUNT</td><td>0 到 1，預設 1。移動的深度。在 SEQUENCER 中以 HOME 為基準縮放路徑。</td></tr>
+</table>
+<h3>共用控制</h3>
+<table>
+<tr><td class="k">SEQUENCER SPEED</td><td>錄製路徑的播放速度。0 到 2，預設 1。設為 1 時每秒播完整條路徑一次。三個軸共用同一條路徑與播放位置。</td></tr>
+<tr><td class="k">HOME</td><td>把目前位置記為 HOME。HOME 由 SEQUENCER 使用。</td></tr>
+</table>
+<h3>LFO 作用時的顯示</h3>
+<ul>
+<li>X、Y 或 Z 旋鈕的標籤變成軌道色。</li>
+<li>旋鈕上的白點跟著實際數值移動。指針留在手動設定的值。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="panrecord">8. PAN RECORD</h2>
+<p><span class="term">PAN RECORD</span> 錄下一軌的移動，並循環播放。</p>
+<ul>
+<li>按軌道條上的 <span class="term">PAN RECORD</span>。按鈕變紅並顯示 <span class="term">STOP</span>。</li>
+<li>開始錄製時，此軌先前的路徑被清除，目前位置記為 HOME，三個軸切到 MANUAL。</li>
+<li>移動軌道：在軌道 3D 檢視拖曳圓點，或轉動 X、Y、Z。</li>
+<li>按 <span class="term">STOP</span>。有錄到移動時，三個軸切到 SEQUENCER，路徑開始循環。</li>
+<li>沒有移動時，路徑為空，三個軸留在 MANUAL。</li>
+</ul>
+<p>開始錄製時，此軌的 AMOUNT 設為 1、SMOOTH 設為 0、SEQUENCER SPEED 設為 1。一次錄一軌。刪除正在錄製的軌道會停止錄製。</p>
+
+<!-- ============================================================ -->
+<h2 id="outputeditor">9. 輸出點編輯器</h2>
+<p>從 3D 總覽的 <span class="term">EDIT</span> 開啟。標題為 <span class="term">OUTPUT EDITOR</span>。Mac 以浮動面板開啟，iPad 以全螢幕開啟。</p>
+<div class="fig"><img src="img/mac_02_outputs.png" alt="Mac 的輸出點編輯器"></div>
+<div class="cap">Mac 的輸出點編輯器。</div>
+<table>
+<tr><td class="k">OUTPUTS n / 64</td><td>目前的輸出點數。</td></tr>
+<tr><td class="k">ADD OUTPUT</td><td>在中心新增一個輸出點並選取它。達 64 個時停用。</td></tr>
+<tr><td class="k">DELETE OUTPUT</td><td>確認後刪除選取的輸出點。後面的輸出點往前遞補，通道路由與各軌設定一併跟著移動。至少要保留一個輸出點。</td></tr>
+<tr><td class="k">RESET</td><td>把輸出點 1 到 8 放回立方體配置。</td></tr>
+<tr><td class="k">CLOSE</td><td>關閉編輯器。Mac 也可按 Esc。</td></tr>
+</table>
+<h3>畫布</h3>
+<ul>
+<li>點一下輸出點即選取。選取的點以強調色填滿。</li>
+<li>拖曳輸出點即移動。虛線框表示可移動的範圍。</li>
+<li>畫布上方的文字顯示選取點的編號與 X、Y、Z 數值。</li>
+</ul>
+<h3>OUTPUT LEVEL</h3>
+<ul>
+<li>每個輸出點一顆音量旋鈕，標示其編號。0 到 1，預設 0.7。</li>
+<li>旋鈕內的填色顯示該輸出的電平。</li>
+<li>點旋鈕的格子也會選取該輸出點。兩個點在畫布上重疊時用這個方式分辨。</li>
+</ul>
+<p>Mac 的輸出音量旋鈕在這個編輯器裡。iPad 在主畫面底部一排也有。</p>
+<div class="fig"><img src="img/ipad_02_outputs.png" alt="iPad 的輸出點編輯器"></div>
+<div class="cap">iPad 的輸出點編輯器。</div>
+
+<!-- ============================================================ -->
+<h2 id="trackoutputs">10. 每軌的輸出選用</h2>
+<p>按軌道條上的 <span class="term">OUTPUT</span> 開啟 <span class="term">TRACK n OUTPUTS</span>。每個輸出點一列，各有兩個勾選框。</p>
+<table>
+<tr><td class="k">USE</td><td>勾選：此軌送到這個輸出點。取消：這個輸出點收不到此軌。音量只在勾選的點之間分配。Send 不受影響。</td></tr>
+<tr><td class="k">INVERT</td><td>此軌的 ALL 訊號在這個輸出點反相。定位訊號不反相。</td></tr>
+<tr><td class="k">ALL 列</td><td>一次設定所有輸出點的勾選框。</td></tr>
+</table>
+<p>此軌有未使用的輸出點或有反相時，<span class="term">OUTPUT</span> 按鈕以軌道色亮起。</p>
+
+<!-- ============================================================ -->
+<h2 id="returnmaster">11. Return 與 Master</h2>
+<h3>Send</h3>
+<p>所有軌道的 SEND A 加總後送到 Send A 輸出，SEND B 加總後送到 Send B 輸出。把這兩個輸出接到外部效果器。Send 輸出不受 MASTER 影響。</p>
+<h3>RETURN A / RETURN B</h3>
+<table>
+<tr><td class="k">LEVEL</td><td>Return 音量。0 到 1，預設 0.7。</td></tr>
+<tr><td class="k">FILTER</td><td>-1 到 1，預設 0。作用與軌道的 FILTER 相同。</td></tr>
+</table>
+<ul>
+<li>每組 return 是立體聲輸入。</li>
+<li>左聲道混入奇數編號的輸出點（1、3、5 等），右聲道混入偶數編號的輸出點（2、4、6 等）。</li>
+<li>Return 不受各軌 USE 設定影響。</li>
+</ul>
+<h3>輸出音量與 MASTER</h3>
+<ul>
+<li>每個輸出點有自己的音量旋鈕。0 到 1，預設 0.7。</li>
+<li><span class="term">MASTER</span> 控制所有輸出點的總音量。0 到 1，預設 0.7。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="meters">12. 電平表</h2>
+<table>
+<tr><td class="k">pre</td><td>軌道輸入電平，在 LEVEL 之前。顏色較暗。</td></tr>
+<tr><td class="k">post</td><td>LEVEL 之後、FILTER 之前的電平。顏色較亮。</td></tr>
+<tr><td class="k">輸出旋鈕填色</td><td>該輸出的電平。</td></tr>
+<tr><td class="k">MASTER 旋鈕填色</td><td>各輸出中最高的峰值。</td></tr>
+</table>
+<ul>
+<li>電平表的範圍是 -60 dB 到 0 dB。</li>
+<li>三段顏色：下段綠色、其上黃色、最上方紅色。</li>
+<li>Mac 的 pre 與 post 表在軌道條底部、LEVEL 旁邊。iPad 的在軌道條兩側。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="hue">13. HUE</h2>
+<p>點頂列的色塊開啟 <span class="term">ACCENT HUE</span>。</p>
+<ul>
+<li>在外圈拖曳改變色相。</li>
+<li>在中央標示 <span class="term">SATURATION</span> 的圓盤上下拖曳改變飽和度。</li>
+<li>強調色與所有軌道色跟著色相改變。軌道色與強調色的色相保持固定間隔。</li>
+<li>電平表的顏色、錄製的紅色與 MASTER 的金色色相固定，飽和度跟著飽和度設定改變。</li>
+</ul>
+<p>HUE 設定存在裝置上，不包含在預設檔內。</p>
+
+<!-- ============================================================ -->
+<h2 id="presets">14. 預設檔與自動存檔</h2>
+<h3>自動存檔</h3>
+<ul>
+<li>混音器狀態在變更後自動儲存，app 進入背景或結束時也會儲存。</li>
+<li>下次啟動時還原：軌道數、輸出點的數量與位置、各控制項。</li>
+</ul>
+<h3>預設檔</h3>
+<p>預設檔在設定畫面的 <span class="term">Presets</span> 區。</p>
+<table>
+<tr><td class="k">Save Current Setup</td><td>開啟 <span class="term">Save Preset</span>。輸入名稱後按 Save。</td></tr>
+<tr><td class="k">載入</td><td>點清單中的預設檔。目前載入的預設檔有勾號。軌道數與輸出點數跟著預設檔。</td></tr>
+<tr><td class="k">刪除</td><td>Mac：在預設檔上按右鍵選 Delete。iPad：把該列向左滑再點 Delete。會出現確認對話框。</td></tr>
+</table>
+<ul>
+<li>每一列顯示名稱與最後修改時間。</li>
+<li>Mac 的預設檔同時儲存音訊路由，載入時路由一併套用。含路由的預設檔有接頭圖示。</li>
+<li>iPad 的預設檔不含路由。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="faq">15. 常見問題</h2>
+<h3>Mac 沒有聲音</h3>
+<ul>
+<li>開啟設定畫面，確認每一列 Speaker 都有裝置與通道。</li>
+<li>確認 Inputs 下每一列 Track 都有裝置與通道。</li>
+<li>確認軌道的 LEVEL、輸出點編輯器裡的輸出音量旋鈕與 MASTER。</li>
+</ul>
+<h3>新增的輸出點沒有聲音</h3>
+<p>Mac 上新增的輸出點未指定裝置。請在設定畫面指定。</p>
+<h3>某一軌在部分輸出點聽不到</h3>
+<p>開啟軌道條的 OUTPUT，確認 USE。</p>
+<h3>SEQUENCER 沒有移動軌道</h3>
+<p>此軌沒有錄製路徑。用 PAN RECORD 錄一段。也請確認 AMOUNT 與 SEQUENCER SPEED。</p>
+<h3>RESET 沒有移動輸出點 9 以後</h3>
+<p>RESET 只作用在輸出點 1 到 8。</p>
+<h3>DELETE 或 DELETE OUTPUT 無法按</h3>
+<p>至少要保留一軌與一個輸出點。</p>
+<h3>頂列出現紅字</h3>
+<p>音訊系統回報問題。請確認裝置連接。Mac 請確認設定畫面的路由，並按 Refresh Devices。</p>
+<h3>iPad 的通道對應無法更改</h3>
+<p>對應表固定。請使用通道數足夠的音訊介面，並依第 4 章的表格接線。</p>
+
+<!-- ============================================================ -->
+<h2 id="contact">16. 聯絡方式</h2>
+<p>Email：<a href="mailto:mmmmmmmadman@yahoo.com.tw" style="color:#F27455;text-decoration:none">mmmmmmmadman@yahoo.com.tw</a></p>
+<p>網站：<a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
+
+<footer>MADZINE — DECA PYRAMID v1.3</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>

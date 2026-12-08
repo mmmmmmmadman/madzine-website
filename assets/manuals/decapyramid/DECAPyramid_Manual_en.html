@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECA PYRAMID Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>DECA PYRAMID</h1>
+  <div class="sub">User Manual — v1.3 — English</div>
+  <div class="langs"><a href="DECAPyramid_Manual_en.html" class="cur">English</a> <a href="DECAPyramid_Manual_ja.html">日本語</a> <a href="DECAPyramid_Manual_zh-Hant.html">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. Overview</a></li>
+<li><a href="#install">2. Requirements and Installation</a></li>
+<li><a href="#layout">3. Screen Layout</a></li>
+<li><a href="#routing">4. Audio Input, Output and Routing</a></li>
+<li><a href="#tracks">5. Tracks</a></li>
+<li><a href="#views">6. 3D Views and Dragging</a></li>
+<li><a href="#lfo">7. LFO</a></li>
+<li><a href="#panrecord">8. PAN RECORD</a></li>
+<li><a href="#outputeditor">9. Output Editor</a></li>
+<li><a href="#trackoutputs">10. Outputs per Track</a></li>
+<li><a href="#returnmaster">11. Return and Master</a></li>
+<li><a href="#meters">12. Meters</a></li>
+<li><a href="#hue">13. HUE</a></li>
+<li><a href="#presets">14. Presets and Autosave</a></li>
+<li><a href="#faq">15. Troubleshooting</a></li>
+<li><a href="#contact">16. Contact</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. Overview</h2>
+<p>DECA PYRAMID is a 3D spatial mixer for macOS and iPad. Each track is a mono input that is placed in a three-dimensional space and distributed to a set of output points. Output points stand for speakers.</p>
+<ul>
+<li>Tracks: 1 to 64. Tracks can be added and deleted.</li>
+<li>Output points: 1 to 64. Output points can be added, moved and deleted.</li>
+<li>Each track can choose which output points it uses.</li>
+<li>Each track has an LFO per axis and can record a movement path.</li>
+<li>Two sends (SEND A, SEND B) and two stereo returns (RETURN A, RETURN B).</li>
+</ul>
+<p>A new setup starts with one track and eight output points at the corners of a cube.</p>
+<div class="fig"><img src="img/mac_01_main.png" alt="Main window on Mac"></div>
+<div class="cap">Main window on Mac.</div>
+
+<!-- ============================================================ -->
+<h2 id="install">2. Requirements and Installation</h2>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 or later. Distributed on the Mac App Store.</td></tr>
+<tr><td class="k">iPad</td><td>iPadOS 17 or later. Distributed on the App Store. Landscape orientation only.</td></tr>
+<tr><td class="k">iPhone</td><td>Not supported.</td></tr>
+</table>
+<p>The system asks for microphone access. Allow it so that the app can receive audio input.</p>
+<p>On Mac the main window can be reopened from the Window menu with <span class="term">DECA PYRAMID Main Window</span>, or by clicking the Dock icon.</p>
+
+<!-- ============================================================ -->
+<h2 id="layout">3. Screen Layout</h2>
+<h3>Top bar</h3>
+<table>
+<tr><td class="k">TRACKS n / 64</td><td>Current number of tracks.</td></tr>
+<tr><td class="k">ADD TRACK</td><td>Adds one track. Disabled at 64 tracks.</td></tr>
+<tr><td class="k">HUE swatch</td><td>Opens <span class="term">ACCENT HUE</span>. See chapter 13.</td></tr>
+<tr><td class="k">Gear</td><td>Opens the settings screen: presets, audio routing, version.</td></tr>
+<tr><td class="k">Red text</td><td>Shown when there is an audio problem.</td></tr>
+</table>
+<h3>Mac</h3>
+<ul>
+<li>Left: track strips. Up to eight strips fit across the area. With more than eight, scroll sideways. A new track is scrolled into view.</li>
+<li>Right, upper half: the 3D overview with all tracks and all output points.</li>
+<li>Right, lower half: <span class="term">RETURN A</span>, <span class="term">RETURN B</span> and <span class="term">MASTER</span>.</li>
+</ul>
+<h3>iPad</h3>
+<ul>
+<li>Left: track strips. Drag the scroll bar in the top bar to scroll the track area.</li>
+<li>Right, upper half: the 3D overview.</li>
+<li>Right, lower half: <span class="term">RETURN A</span> and <span class="term">RETURN B</span>.</li>
+<li>Bottom row: one level knob per output point, labelled 1 to N, and the <span class="term">MASTER</span> knob at the right end. The row scrolls sideways when the knobs do not fit.</li>
+</ul>
+<div class="fig"><img src="img/ipad_01_main.png" alt="Main screen on iPad"></div>
+<div class="cap">Main screen on iPad.</div>
+<h3>Knobs and faders</h3>
+<ul>
+<li>Knob: drag up or down. Double-tap or double-click to return to the default value.</li>
+<li><span class="term">LEVEL</span> fader: a filled vertical bar. Press anywhere on it to set the value, drag to adjust. Double-tap to return to 0.7.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="routing">4. Audio Input, Output and Routing</h2>
+<h3>Signals</h3>
+<table>
+<tr><td class="k">Track inputs</td><td>One mono input per track.</td></tr>
+<tr><td class="k">Return inputs</td><td>Return A Left / Right and Return B Left / Right.</td></tr>
+<tr><td class="k">Speaker outputs</td><td>One output per output point.</td></tr>
+<tr><td class="k">Send outputs</td><td>Send A and Send B, one mono output each.</td></tr>
+</table>
+<h3>Mac: routing per channel</h3>
+<p>Open the settings screen with the gear. Every signal has its own row with a device menu and a <span class="term">Channel</span> menu, so different rows can use different audio devices.</p>
+<table>
+<tr><td class="k">Outputs</td><td><span class="term">Speaker n</span> for each output point, then <span class="term">Send A</span> and <span class="term">Send B</span>.</td></tr>
+<tr><td class="k">Inputs</td><td><span class="term">Track n</span> for each track, then <span class="term">Return A Left</span>, <span class="term">Return A Right</span>, <span class="term">Return B Left</span>, <span class="term">Return B Right</span>.</td></tr>
+<tr><td class="k">Device menu</td><td><span class="term">None</span>, or a device shown with its channel count.</td></tr>
+<tr><td class="k">Refresh Devices</td><td>Reloads the device list.</td></tr>
+<tr><td class="k">Done</td><td>Closes the settings screen.</td></tr>
+</table>
+<ul>
+<li>Routing changes are applied automatically.</li>
+<li>Routing is stored on the Mac. When a device is connected again, its routes are matched again.</li>
+<li>At the first launch, output points are routed to the system default output device from channel 1, and track inputs to the system default input device from channel 1. Sends and returns are not assigned.</li>
+<li>An output point added later is not assigned. Choose its device and channel here.</li>
+</ul>
+<div class="fig"><img src="img/mac_03_settings.png" alt="Settings on Mac"></div>
+<div class="cap">Settings on Mac: presets and routing.</div>
+<h3>iPad: fixed channel map</h3>
+<p>The iPad uses the audio device currently selected by the system. The channel map is fixed and cannot be edited. The settings screen shows the map and the current device.</p>
+<table>
+<tr><td class="k">Track 1 to 8</td><td>Input channels 1 to 8</td></tr>
+<tr><td class="k">Return A Left / Right</td><td>Input channels 9 / 10</td></tr>
+<tr><td class="k">Return B Left / Right</td><td>Input channels 11 / 12</td></tr>
+<tr><td class="k">Track 9 and later</td><td>Input channels 13 and later</td></tr>
+<tr><td class="k">Speaker 1 to 8</td><td>Output channels 1 to 8</td></tr>
+<tr><td class="k">Send A</td><td>Output channel 9</td></tr>
+<tr><td class="k">Send B</td><td>Output channel 10</td></tr>
+<tr><td class="k">Speaker 9 and later</td><td>Output channels 11 and later</td></tr>
+</table>
+<p><span class="term">Audio Device</span> shows Output Device, Input Device, Sample Rate, Input Channels, Output Channels and Buffer Size. These values are read-only.</p>
+<p>Audio continues when you switch to another app or lock the screen.</p>
+<div class="fig"><img src="img/ipad_03_settings.png" alt="Settings on iPad"></div>
+<div class="cap">Settings on iPad: presets, audio device and channel map.</div>
+
+<!-- ============================================================ -->
+<h2 id="tracks">5. Tracks</h2>
+<h3>Track strip</h3>
+<p>From top to bottom: the title <span class="term">TRACK n</span>, the track 3D view, the knobs, the two buttons <span class="term">DELETE</span> and <span class="term">OUTPUT</span>, and the LFO area. Each track has its own colour.</p>
+<table>
+<tr><td class="k">X</td><td>Left to right position. -1 to 1, default 0.</td></tr>
+<tr><td class="k">Y</td><td>Bottom to top position. -1 to 1, default 0.</td></tr>
+<tr><td class="k">Z</td><td>Rear to front position. -1 to 1, default 0.</td></tr>
+<tr><td class="k">FILTER</td><td>-1 to 1, default 0. Below 0 is a low-pass filter; the cutoff goes lower toward -1. Above 0 is a high-pass filter; the cutoff goes higher toward 1. Around 0 the signal is not filtered.</td></tr>
+<tr><td class="k">SEND A</td><td>Amount sent to the Send A output. 0 to 1, default 0.</td></tr>
+<tr><td class="k">SEND B</td><td>Amount sent to the Send B output. 0 to 1, default 0.</td></tr>
+<tr><td class="k">ALL</td><td>Sends the track at the same level to every output point the track uses, in addition to the positioned signal. 0 to 1, default 0.</td></tr>
+<tr><td class="k">LEVEL</td><td>Track level. 0 to 1, default 0.7.</td></tr>
+</table>
+<h3>Signal order</h3>
+<ul>
+<li>Input, then <span class="term">LEVEL</span>.</li>
+<li><span class="term">SEND A</span> and <span class="term">SEND B</span> are taken after <span class="term">LEVEL</span> and before <span class="term">FILTER</span>.</li>
+<li><span class="term">FILTER</span>, then distribution to the output points by position, plus the <span class="term">ALL</span> signal.</li>
+</ul>
+<h3>Positioning</h3>
+<p>An output point close to the track position receives more level than a distant one. When the track is near one side of the space, the output points on the opposite side fade out. The calculation works with any number of output points and with any selection of them.</p>
+<h3>Adding and deleting tracks</h3>
+<ul>
+<li><span class="term">ADD TRACK</span> in the top bar adds one track at the end.</li>
+<li><span class="term">DELETE</span> on a strip asks <span class="term">Delete TRACK n?</span>. After deletion the tracks after it move up, and the input route of the deleted track is removed.</li>
+<li>At least one track is required. <span class="term">DELETE</span> is disabled when only one track is left.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="views">6. 3D Views and Dragging</h2>
+<h3>Track 3D view</h3>
+<ul>
+<li>Shows the cube frame, the numbers of all output points and the dot of this track. Output points the track does not use are drawn dark.</li>
+<li>Drag the dot to change X, Y and Z together. The dot grows while it is dragged.</li>
+<li>When an LFO is running, the dot follows the actual position.</li>
+</ul>
+<h3>3D overview</h3>
+<ul>
+<li>Each track is a dot in its track colour. The dots are for display and cannot be dragged here.</li>
+<li>Each output point is a square marker with its number. Drag a marker to move the output point. Each axis can go to twice the size of the default cube.</li>
+<li>Double-tap a marker to return that output point to its default position.</li>
+<li><span class="term">EDIT</span> opens the output editor. See chapter 9.</li>
+<li><span class="term">RESET</span> returns output points 1 to 8 to the cube layout. Output points 9 and later are not moved and not deleted.</li>
+<li>With eight or more output points, the frame lines connect output points 1 to 8 and follow them when they are moved. With fewer than eight, a standard cube is drawn as a reference.</li>
+</ul>
+<h3>Default positions of output points 1 to 8</h3>
+<table>
+<tr><td class="k">1</td><td>Front left bottom</td></tr>
+<tr><td class="k">2</td><td>Front right bottom</td></tr>
+<tr><td class="k">3</td><td>Rear left bottom</td></tr>
+<tr><td class="k">4</td><td>Rear right bottom</td></tr>
+<tr><td class="k">5</td><td>Front left top</td></tr>
+<tr><td class="k">6</td><td>Front right top</td></tr>
+<tr><td class="k">7</td><td>Rear left top</td></tr>
+<tr><td class="k">8</td><td>Rear right top</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="lfo">7. LFO</h2>
+<p>Each of the three axes of a track has its own LFO mode. The LFO area of the strip shows the mode of X, Y and Z in three lines. A mode other than MANUAL is shown in the track colour. Tap the area to open <span class="term">TRACK n LFO</span>.</p>
+<h3>Modes</h3>
+<table>
+<tr><td class="k">MANUAL</td><td>The position is the knob value.</td></tr>
+<tr><td class="k">SEQUENCER</td><td>Loops the path recorded with PAN RECORD. Without a recorded path the position stays at HOME.</td></tr>
+<tr><td class="k">RANDOM</td><td>Picks a new random target every cycle and moves toward it. The knob position is the centre.</td></tr>
+<tr><td class="k">ROTATE</td><td>A sine wave around the knob position. Turning the knob moves the centre.</td></tr>
+</table>
+<p>The <span class="term">ALL</span> row sets the same mode on all three axes. Switching back to MANUAL returns the axis to the knob position at once.</p>
+<h3>Knobs per axis</h3>
+<p>The knobs appear when the axis is not in MANUAL.</p>
+<table>
+<tr><td class="k">SPEED</td><td>ROTATE and RANDOM only. 0 to 2. The three axes start with different speeds.</td></tr>
+<tr><td class="k">SMOOTH</td><td>RANDOM only. 0 to 1, default 0.5. The part of each cycle used to glide to the new target. 0 jumps. 1 arrives when the next target is picked.</td></tr>
+<tr><td class="k">AMOUNT</td><td>0 to 1, default 1. Depth of the movement. In SEQUENCER it scales the path around HOME.</td></tr>
+</table>
+<h3>Shared controls</h3>
+<table>
+<tr><td class="k">SEQUENCER SPEED</td><td>Playback speed of the recorded path. 0 to 2, default 1. At 1 the whole path plays once per second. The three axes share one path and one playback position.</td></tr>
+<tr><td class="k">HOME</td><td>Stores the current position as HOME. HOME is used by SEQUENCER.</td></tr>
+</table>
+<h3>Display while an LFO is running</h3>
+<ul>
+<li>The label of the X, Y or Z knob turns to the track colour.</li>
+<li>A white dot on the knob follows the actual value. The pointer stays at the manual value.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="panrecord">8. PAN RECORD</h2>
+<p><span class="term">PAN RECORD</span> records a movement of one track and plays it back as a loop.</p>
+<ul>
+<li>Press <span class="term">PAN RECORD</span> on the strip. The button turns red and shows <span class="term">STOP</span>.</li>
+<li>Recording clears the previous path of the track, stores the current position as HOME and sets all three axes to MANUAL.</li>
+<li>Move the track: drag the dot in the track 3D view, or turn X, Y and Z.</li>
+<li>Press <span class="term">STOP</span>. When a movement was recorded, all three axes switch to SEQUENCER and the path loops.</li>
+<li>When nothing was moved, the path stays empty and the axes stay in MANUAL.</li>
+</ul>
+<p>Starting a recording also sets AMOUNT to 1, SMOOTH to 0 and SEQUENCER SPEED to 1 on that track. One track records at a time. Deleting the track that is recording stops the recording.</p>
+
+<!-- ============================================================ -->
+<h2 id="outputeditor">9. Output Editor</h2>
+<p>Open it with <span class="term">EDIT</span> in the 3D overview. The title is <span class="term">OUTPUT EDITOR</span>. On Mac it opens as a sheet; on iPad it fills the screen.</p>
+<div class="fig"><img src="img/mac_02_outputs.png" alt="Output editor on Mac"></div>
+<div class="cap">Output editor on Mac.</div>
+<table>
+<tr><td class="k">OUTPUTS n / 64</td><td>Current number of output points.</td></tr>
+<tr><td class="k">ADD OUTPUT</td><td>Adds an output point at the centre and selects it. Disabled at 64.</td></tr>
+<tr><td class="k">DELETE OUTPUT</td><td>Deletes the selected output point after confirmation. The output points after it move up, together with their channel routes and track settings. At least one output point is required.</td></tr>
+<tr><td class="k">RESET</td><td>Returns output points 1 to 8 to the cube layout.</td></tr>
+<tr><td class="k">CLOSE</td><td>Closes the editor. On Mac the Esc key also closes it.</td></tr>
+</table>
+<h3>Canvas</h3>
+<ul>
+<li>Tap an output point to select it. The selected point is filled with the accent colour.</li>
+<li>Drag an output point to move it. The dashed frame shows the range it can be moved in.</li>
+<li>The line above the canvas shows the number and the X, Y, Z values of the selected point.</li>
+</ul>
+<h3>OUTPUT LEVEL</h3>
+<ul>
+<li>One level knob per output point, labelled with its number. 0 to 1, default 0.7.</li>
+<li>The fill inside the knob shows the level of that output.</li>
+<li>Tapping a knob cell also selects that output point. Use this when two points overlap on the canvas.</li>
+</ul>
+<p>On Mac the output level knobs are in this editor. On iPad they are also in the bottom row of the main screen.</p>
+<div class="fig"><img src="img/ipad_02_outputs.png" alt="Output editor on iPad"></div>
+<div class="cap">Output editor on iPad.</div>
+
+<!-- ============================================================ -->
+<h2 id="trackoutputs">10. Outputs per Track</h2>
+<p>Press <span class="term">OUTPUT</span> on a track strip to open <span class="term">TRACK n OUTPUTS</span>. There is one row per output point with two checkboxes.</p>
+<table>
+<tr><td class="k">USE</td><td>Checked: the track is sent to this output point. Unchecked: this output point does not receive the track. The level is distributed among the checked points only. Sends are not affected.</td></tr>
+<tr><td class="k">INVERT</td><td>Inverts the polarity of the ALL signal of this track at this output point. The positioned signal is not inverted.</td></tr>
+<tr><td class="k">ALL row</td><td>Sets the checkbox for every output point at once.</td></tr>
+</table>
+<p>The <span class="term">OUTPUT</span> button lights in the track colour when the track has an unused output point or an inverted one.</p>
+
+<!-- ============================================================ -->
+<h2 id="returnmaster">11. Return and Master</h2>
+<h3>Send</h3>
+<p>The SEND A amounts of all tracks are summed to the Send A output, and the SEND B amounts to the Send B output. Connect these outputs to external effects. The send outputs are not affected by MASTER.</p>
+<h3>RETURN A / RETURN B</h3>
+<table>
+<tr><td class="k">LEVEL</td><td>Return level. 0 to 1, default 0.7.</td></tr>
+<tr><td class="k">FILTER</td><td>-1 to 1, default 0. Same behaviour as the track FILTER.</td></tr>
+</table>
+<ul>
+<li>Each return is a stereo input.</li>
+<li>The left channel is mixed into the odd-numbered output points (1, 3, 5 and so on). The right channel is mixed into the even-numbered output points (2, 4, 6 and so on).</li>
+<li>Returns are not affected by the USE setting of the tracks.</li>
+</ul>
+<h3>Output level and MASTER</h3>
+<ul>
+<li>Each output point has its own level knob. 0 to 1, default 0.7.</li>
+<li><span class="term">MASTER</span> scales all output points. 0 to 1, default 0.7.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="meters">12. Meters</h2>
+<table>
+<tr><td class="k">pre</td><td>Track input level, before LEVEL. Drawn darker.</td></tr>
+<tr><td class="k">post</td><td>Track level after LEVEL and before FILTER. Drawn brighter.</td></tr>
+<tr><td class="k">Output knob fill</td><td>Level of that output.</td></tr>
+<tr><td class="k">MASTER knob fill</td><td>The highest peak among the outputs.</td></tr>
+</table>
+<ul>
+<li>The meters cover -60 dB to 0 dB.</li>
+<li>Three colours: green in the lower part, yellow above it, red at the top.</li>
+<li>On Mac the pre and post meters are at the bottom of the strip next to LEVEL. On iPad they are at the two sides of the strip.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="hue">13. HUE</h2>
+<p>Tap the colour swatch in the top bar to open <span class="term">ACCENT HUE</span>.</p>
+<ul>
+<li>Drag on the outer ring to change the hue.</li>
+<li>Drag up or down on the centre disc, labelled <span class="term">SATURATION</span>, to change the saturation.</li>
+<li>The accent colour and all track colours follow the hue. Track colours keep a fixed distance from the accent hue.</li>
+<li>The meter colours, the recording red and the MASTER gold keep their hue. Their saturation follows the saturation setting.</li>
+</ul>
+<p>The HUE setting is stored on the device. It is not part of a preset.</p>
+
+<!-- ============================================================ -->
+<h2 id="presets">14. Presets and Autosave</h2>
+<h3>Autosave</h3>
+<ul>
+<li>The mixer state is saved automatically after a change, and when the app goes to the background or quits.</li>
+<li>The state is restored at the next launch: the number of tracks, the number and positions of output points, and the controls.</li>
+</ul>
+<h3>Presets</h3>
+<p>Presets are in the <span class="term">Presets</span> section of the settings screen.</p>
+<table>
+<tr><td class="k">Save Current Setup</td><td>Opens <span class="term">Save Preset</span>. Enter a name and press Save.</td></tr>
+<tr><td class="k">Load</td><td>Tap a preset in the list. The loaded preset has a check mark. The number of tracks and output points follows the preset.</td></tr>
+<tr><td class="k">Delete</td><td>Mac: right-click the preset and choose Delete. iPad: swipe the row to the left and tap Delete. A confirmation is shown.</td></tr>
+</table>
+<ul>
+<li>Each row shows the name and the time of the last change.</li>
+<li>On Mac a preset also stores the audio routing, and loading it applies the routing. A preset with routing is marked with a connector icon.</li>
+<li>On iPad a preset does not store routing.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="faq">15. Troubleshooting</h2>
+<h3>No sound on Mac</h3>
+<ul>
+<li>Open the settings screen and check that each Speaker row has a device and a channel.</li>
+<li>Check that each Track row under Inputs has a device and a channel.</li>
+<li>Check LEVEL on the track, the output level knobs in the output editor, and MASTER.</li>
+</ul>
+<h3>A new output point is silent</h3>
+<p>On Mac a new output point is not assigned to a device. Assign it in the settings screen.</p>
+<h3>A track is missing from some output points</h3>
+<p>Open OUTPUT on the track strip and check USE.</p>
+<h3>SEQUENCER does not move the track</h3>
+<p>The track has no recorded path. Record one with PAN RECORD. Also check AMOUNT and SEQUENCER SPEED.</p>
+<h3>RESET does not move output points 9 and later</h3>
+<p>RESET only applies to output points 1 to 8.</p>
+<h3>DELETE or DELETE OUTPUT is disabled</h3>
+<p>At least one track and one output point are required.</p>
+<h3>Red text in the top bar</h3>
+<p>The audio system reported a problem. Check the device connection. On Mac, check the routing in the settings screen and press Refresh Devices.</p>
+<h3>The iPad channel map cannot be changed</h3>
+<p>The map is fixed. Use an audio interface with enough channels and connect according to the table in chapter 4.</p>
+
+<!-- ============================================================ -->
+<h2 id="contact">16. Contact</h2>
+<p>Email: <a href="mailto:mmmmmmmadman@yahoo.com.tw" style="color:#F27455;text-decoration:none">mmmmmmmadman@yahoo.com.tw</a></p>
+<p>Website: <a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
+
+<footer>MADZINE — DECA PYRAMID v1.3</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>

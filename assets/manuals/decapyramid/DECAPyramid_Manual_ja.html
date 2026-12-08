@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECA PYRAMID 取扱説明書</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Noto Sans JP",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>DECA PYRAMID</h1>
+  <div class="sub">取扱説明書 — v1.3 — 日本語</div>
+  <div class="langs"><a href="DECAPyramid_Manual_en.html">English</a> <a href="DECAPyramid_Manual_ja.html" class="cur">日本語</a> <a href="DECAPyramid_Manual_zh-Hant.html">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. 概要</a></li>
+<li><a href="#install">2. 動作環境とインストール</a></li>
+<li><a href="#layout">3. 画面構成</a></li>
+<li><a href="#routing">4. オーディオ入出力とルーティング</a></li>
+<li><a href="#tracks">5. トラック</a></li>
+<li><a href="#views">6. 3D ビューとドラッグ</a></li>
+<li><a href="#lfo">7. LFO</a></li>
+<li><a href="#panrecord">8. PAN RECORD</a></li>
+<li><a href="#outputeditor">9. 出力エディター</a></li>
+<li><a href="#trackoutputs">10. トラックごとの出力選択</a></li>
+<li><a href="#returnmaster">11. リターンとマスター</a></li>
+<li><a href="#meters">12. メーター</a></li>
+<li><a href="#hue">13. HUE</a></li>
+<li><a href="#presets">14. プリセットと自動保存</a></li>
+<li><a href="#faq">15. よくある質問</a></li>
+<li><a href="#contact">16. お問い合わせ</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 概要</h2>
+<p>DECA PYRAMID は macOS と iPad 用の 3D 空間ミキサーです。各トラックはモノラル入力で、三次元空間内の位置に置かれ、複数の出力ポイントに振り分けられます。出力ポイントはスピーカーを表します。</p>
+<ul>
+<li>トラック：1 から 64。追加と削除ができます。</li>
+<li>出力ポイント：1 から 64。追加、移動、削除ができます。</li>
+<li>トラックごとに、使用する出力ポイントを選べます。</li>
+<li>各トラックは軸ごとに LFO を持ち、動きのパスを録音できます。</li>
+<li>センド 2 系統（SEND A、SEND B）とステレオリターン 2 系統（RETURN A、RETURN B）。</li>
+</ul>
+<p>新規の状態はトラック 1 本、出力ポイント 8 個で、出力ポイントは立方体の頂点に置かれます。</p>
+<div class="fig"><img src="img/mac_01_main.png" alt="Mac のメインウインドウ"></div>
+<div class="cap">Mac のメインウインドウ。</div>
+
+<!-- ============================================================ -->
+<h2 id="install">2. 動作環境とインストール</h2>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 以降。Mac App Store で配信。</td></tr>
+<tr><td class="k">iPad</td><td>iPadOS 17 以降。App Store で配信。横向きのみ。</td></tr>
+<tr><td class="k">iPhone</td><td>非対応。</td></tr>
+</table>
+<p>システムがマイクへのアクセスを確認します。音声入力を受け取るために許可してください。</p>
+<p>Mac でメインウインドウを閉じた場合は、Window メニューの <span class="term">DECA PYRAMID Main Window</span>、または Dock のアイコンから開き直せます。</p>
+
+<!-- ============================================================ -->
+<h2 id="layout">3. 画面構成</h2>
+<h3>トップバー</h3>
+<table>
+<tr><td class="k">TRACKS n / 64</td><td>現在のトラック数。</td></tr>
+<tr><td class="k">ADD TRACK</td><td>トラックを 1 本追加します。64 本で無効になります。</td></tr>
+<tr><td class="k">HUE の色見本</td><td><span class="term">ACCENT HUE</span> を開きます。第 13 章を参照。</td></tr>
+<tr><td class="k">歯車</td><td>設定画面を開きます：プリセット、オーディオルーティング、バージョン。</td></tr>
+<tr><td class="k">赤い文字</td><td>オーディオに問題があるときに表示されます。</td></tr>
+</table>
+<h3>Mac</h3>
+<ul>
+<li>左：トラックストリップ。画面幅に 8 本まで並びます。8 本を超えると横にスクロールします。追加したトラックは表示位置まで自動でスクロールされます。</li>
+<li>右上：3D オーバービュー。すべてのトラックと出力ポイントを表示します。</li>
+<li>右下：<span class="term">RETURN A</span>、<span class="term">RETURN B</span>、<span class="term">MASTER</span>。</li>
+</ul>
+<h3>iPad</h3>
+<ul>
+<li>左：トラックストリップ。トップバーのスクロールバーをドラッグしてトラック領域をスクロールします。</li>
+<li>右上：3D オーバービュー。</li>
+<li>右下：<span class="term">RETURN A</span> と <span class="term">RETURN B</span>。</li>
+<li>下段：出力ポイントごとのレベルノブ（1 から N）と、右端の <span class="term">MASTER</span> ノブ。収まらない場合は横にスクロールします。</li>
+</ul>
+<div class="fig"><img src="img/ipad_01_main.png" alt="iPad のメイン画面"></div>
+<div class="cap">iPad のメイン画面。</div>
+<h3>ノブとフェーダー</h3>
+<ul>
+<li>ノブ：上下にドラッグします。ダブルタップまたはダブルクリックで初期値に戻ります。</li>
+<li><span class="term">LEVEL</span> フェーダー：塗りつぶし式の縦バー。バー上の任意の位置を押すとその値になり、ドラッグで調整します。ダブルタップで 0.7 に戻ります。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="routing">4. オーディオ入出力とルーティング</h2>
+<h3>信号の種類</h3>
+<table>
+<tr><td class="k">トラック入力</td><td>トラックごとにモノラル入力 1 つ。</td></tr>
+<tr><td class="k">リターン入力</td><td>Return A Left / Right と Return B Left / Right。</td></tr>
+<tr><td class="k">スピーカー出力</td><td>出力ポイントごとに出力 1 つ。</td></tr>
+<tr><td class="k">センド出力</td><td>Send A と Send B。それぞれモノラル出力 1 つ。</td></tr>
+</table>
+<h3>Mac：チャンネルごとのルーティング</h3>
+<p>歯車で設定画面を開きます。信号ごとに 1 行あり、デバイスメニューと <span class="term">Channel</span> メニューを持ちます。行ごとに別のオーディオデバイスを使えます。</p>
+<table>
+<tr><td class="k">Outputs</td><td>出力ポイントごとの <span class="term">Speaker n</span>、続いて <span class="term">Send A</span> と <span class="term">Send B</span>。</td></tr>
+<tr><td class="k">Inputs</td><td>トラックごとの <span class="term">Track n</span>、続いて <span class="term">Return A Left</span>、<span class="term">Return A Right</span>、<span class="term">Return B Left</span>、<span class="term">Return B Right</span>。</td></tr>
+<tr><td class="k">デバイスメニュー</td><td><span class="term">None</span>、またはデバイス名とそのチャンネル数。</td></tr>
+<tr><td class="k">Refresh Devices</td><td>デバイス一覧を読み込み直します。</td></tr>
+<tr><td class="k">Done</td><td>設定画面を閉じます。</td></tr>
+</table>
+<ul>
+<li>ルーティングの変更は自動で適用されます。</li>
+<li>ルーティングはこの Mac に保存されます。デバイスを接続し直すと、元のルーティングに対応し直されます。</li>
+<li>初回起動時、出力ポイントはシステム標準の出力デバイスのチャンネル 1 から、トラック入力はシステム標準の入力デバイスのチャンネル 1 から割り当てられます。センドとリターンは未割り当てです。</li>
+<li>後から追加した出力ポイントは未割り当てです。ここでデバイスとチャンネルを選んでください。</li>
+</ul>
+<div class="fig"><img src="img/mac_03_settings.png" alt="Mac の設定画面"></div>
+<div class="cap">Mac の設定画面：プリセットとルーティング。</div>
+<h3>iPad：固定のチャンネル対応</h3>
+<p>iPad はシステムが現在選択しているオーディオデバイスを使います。チャンネル対応は固定で、編集できません。設定画面に対応表と現在のデバイスが表示されます。</p>
+<table>
+<tr><td class="k">Track 1 から 8</td><td>入力チャンネル 1 から 8</td></tr>
+<tr><td class="k">Return A Left / Right</td><td>入力チャンネル 9 / 10</td></tr>
+<tr><td class="k">Return B Left / Right</td><td>入力チャンネル 11 / 12</td></tr>
+<tr><td class="k">Track 9 以降</td><td>入力チャンネル 13 以降</td></tr>
+<tr><td class="k">Speaker 1 から 8</td><td>出力チャンネル 1 から 8</td></tr>
+<tr><td class="k">Send A</td><td>出力チャンネル 9</td></tr>
+<tr><td class="k">Send B</td><td>出力チャンネル 10</td></tr>
+<tr><td class="k">Speaker 9 以降</td><td>出力チャンネル 11 以降</td></tr>
+</table>
+<p><span class="term">Audio Device</span> には Output Device、Input Device、Sample Rate、Input Channels、Output Channels、Buffer Size が表示されます。これらは表示のみです。</p>
+<p>ほかの app に切り替えたときや画面をロックしたときも、オーディオは続きます。</p>
+<div class="fig"><img src="img/ipad_03_settings.png" alt="iPad の設定画面"></div>
+<div class="cap">iPad の設定画面：プリセット、オーディオデバイス、チャンネル対応。</div>
+
+<!-- ============================================================ -->
+<h2 id="tracks">5. トラック</h2>
+<h3>トラックストリップ</h3>
+<p>上から順に：タイトル <span class="term">TRACK n</span>、トラックの 3D ビュー、ノブ、<span class="term">DELETE</span> と <span class="term">OUTPUT</span> の 2 つのボタン、LFO エリア。トラックごとに色があります。</p>
+<table>
+<tr><td class="k">X</td><td>左右の位置。-1 から 1、初期値 0。</td></tr>
+<tr><td class="k">Y</td><td>下上の位置。-1 から 1、初期値 0。</td></tr>
+<tr><td class="k">Z</td><td>後ろ前の位置。-1 から 1、初期値 0。</td></tr>
+<tr><td class="k">FILTER</td><td>-1 から 1、初期値 0。0 より下はローパスフィルターで、-1 に近いほどカットオフが低くなります。0 より上はハイパスフィルターで、1 に近いほどカットオフが高くなります。0 付近ではフィルターはかかりません。</td></tr>
+<tr><td class="k">SEND A</td><td>Send A 出力へ送る量。0 から 1、初期値 0。</td></tr>
+<tr><td class="k">SEND B</td><td>Send B 出力へ送る量。0 から 1、初期値 0。</td></tr>
+<tr><td class="k">ALL</td><td>定位された信号に加えて、トラックが使用するすべての出力ポイントへ同じレベルで送ります。0 から 1、初期値 0。</td></tr>
+<tr><td class="k">LEVEL</td><td>トラックのレベル。0 から 1、初期値 0.7。</td></tr>
+</table>
+<h3>信号の順序</h3>
+<ul>
+<li>入力、次に <span class="term">LEVEL</span>。</li>
+<li><span class="term">SEND A</span> と <span class="term">SEND B</span> は <span class="term">LEVEL</span> の後、<span class="term">FILTER</span> の前から取り出されます。</li>
+<li><span class="term">FILTER</span>、次に位置に応じた出力ポイントへの振り分けと <span class="term">ALL</span> の信号。</li>
+</ul>
+<h3>定位</h3>
+<p>トラックの位置に近い出力ポイントほど、遠い出力ポイントよりレベルが大きくなります。トラックが空間の片側に近いとき、反対側の出力ポイントはフェードアウトします。出力ポイントの数と選択の組み合わせに制限はありません。</p>
+<h3>トラックの追加と削除</h3>
+<ul>
+<li>トップバーの <span class="term">ADD TRACK</span> で末尾に 1 本追加します。</li>
+<li>ストリップの <span class="term">DELETE</span> を押すと <span class="term">Delete TRACK n?</span> と確認されます。削除後、後ろのトラックが前に詰まり、削除したトラックの入力ルーティングも取り除かれます。</li>
+<li>トラックは 1 本以上必要です。残り 1 本のとき <span class="term">DELETE</span> は無効です。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="views">6. 3D ビューとドラッグ</h2>
+<h3>トラックの 3D ビュー</h3>
+<ul>
+<li>立方体の枠、すべての出力ポイントの番号、このトラックのドットを表示します。このトラックが使用しない出力ポイントは暗く表示されます。</li>
+<li>ドットをドラッグすると X、Y、Z が同時に変わります。ドラッグ中はドットが大きくなります。</li>
+<li>LFO の動作中、ドットは実際の位置に追従します。</li>
+</ul>
+<h3>3D オーバービュー</h3>
+<ul>
+<li>各トラックはトラック色のドットです。ここのドットは表示のみで、ドラッグできません。</li>
+<li>各出力ポイントは番号付きの四角いマーカーです。マーカーをドラッグすると出力ポイントが動きます。各軸は初期の立方体の 2 倍の大きさまで動かせます。</li>
+<li>マーカーをダブルタップすると、その出力ポイントが初期位置に戻ります。</li>
+<li><span class="term">EDIT</span> で出力エディターを開きます。第 9 章を参照。</li>
+<li><span class="term">RESET</span> で出力ポイント 1 から 8 を立方体の配置に戻します。出力ポイント 9 以降は動かず、削除もされません。</li>
+<li>出力ポイントが 8 個以上のとき、枠線は出力ポイント 1 から 8 を結び、移動後の位置に追従します。8 個未満のときは、標準の立方体が参考として描かれます。</li>
+</ul>
+<h3>出力ポイント 1 から 8 の初期位置</h3>
+<table>
+<tr><td class="k">1</td><td>前、左、下</td></tr>
+<tr><td class="k">2</td><td>前、右、下</td></tr>
+<tr><td class="k">3</td><td>後ろ、左、下</td></tr>
+<tr><td class="k">4</td><td>後ろ、右、下</td></tr>
+<tr><td class="k">5</td><td>前、左、上</td></tr>
+<tr><td class="k">6</td><td>前、右、上</td></tr>
+<tr><td class="k">7</td><td>後ろ、左、上</td></tr>
+<tr><td class="k">8</td><td>後ろ、右、上</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="lfo">7. LFO</h2>
+<p>トラックの 3 つの軸は、それぞれ LFO モードを持ちます。ストリップの LFO エリアには X、Y、Z のモードが 3 行で表示され、MANUAL 以外のモードはトラック色で表示されます。このエリアをタップすると <span class="term">TRACK n LFO</span> が開きます。</p>
+<h3>モード</h3>
+<table>
+<tr><td class="k">MANUAL</td><td>位置はノブの値です。</td></tr>
+<tr><td class="k">SEQUENCER</td><td>PAN RECORD で録音したパスをループ再生します。録音したパスがないとき、位置は HOME にとどまります。</td></tr>
+<tr><td class="k">RANDOM</td><td>周期ごとに新しいランダムな目標を選び、そこへ向かって動きます。ノブの位置が中心です。</td></tr>
+<tr><td class="k">ROTATE</td><td>ノブの位置を中心としたサイン波。ノブを回すと中心が動きます。</td></tr>
+</table>
+<p><span class="term">ALL</span> の行は 3 つの軸を同じモードにします。MANUAL に戻すと、その軸はすぐにノブの位置へ戻ります。</p>
+<h3>軸ごとのノブ</h3>
+<p>その軸が MANUAL 以外のときに表示されます。</p>
+<table>
+<tr><td class="k">SPEED</td><td>ROTATE と RANDOM のみ。0 から 2。3 つの軸の初期の速さは異なります。</td></tr>
+<tr><td class="k">SMOOTH</td><td>RANDOM のみ。0 から 1、初期値 0.5。各周期のうち、新しい目標へ滑らかに移るために使う割合。0 は目標へ直接跳び、1 は次の目標が選ばれるときに到達します。</td></tr>
+<tr><td class="k">AMOUNT</td><td>0 から 1、初期値 1。動きの深さ。SEQUENCER では HOME を基準にパスを拡大縮小します。</td></tr>
+</table>
+<h3>共通のコントロール</h3>
+<table>
+<tr><td class="k">SEQUENCER SPEED</td><td>録音したパスの再生速度。0 から 2、初期値 1。1 のとき、パス全体を 1 秒に 1 回再生します。3 つの軸は 1 本のパスと 1 つの再生位置を共有します。</td></tr>
+<tr><td class="k">HOME</td><td>現在の位置を HOME として記憶します。HOME は SEQUENCER で使われます。</td></tr>
+</table>
+<h3>LFO 動作中の表示</h3>
+<ul>
+<li>X、Y、Z ノブのラベルがトラック色になります。</li>
+<li>ノブ上の白い点が実際の値に追従します。指針は手動で設定した値にとどまります。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="panrecord">8. PAN RECORD</h2>
+<p><span class="term">PAN RECORD</span> はトラック 1 本の動きを録音し、ループ再生します。</p>
+<ul>
+<li>ストリップの <span class="term">PAN RECORD</span> を押します。ボタンが赤くなり <span class="term">STOP</span> と表示されます。</li>
+<li>録音を始めると、そのトラックの以前のパスが消去され、現在の位置が HOME として記憶され、3 つの軸が MANUAL になります。</li>
+<li>トラックを動かします：トラックの 3D ビューでドットをドラッグするか、X、Y、Z を回します。</li>
+<li><span class="term">STOP</span> を押します。動きが録音されていれば、3 つの軸が SEQUENCER に切り替わり、パスがループします。</li>
+<li>何も動かさなかった場合、パスは空のままで、軸は MANUAL のままです。</li>
+</ul>
+<p>録音を始めると、そのトラックの AMOUNT は 1、SMOOTH は 0、SEQUENCER SPEED は 1 になります。録音できるのは一度に 1 トラックです。録音中のトラックを削除すると録音は止まります。</p>
+
+<!-- ============================================================ -->
+<h2 id="outputeditor">9. 出力エディター</h2>
+<p>3D オーバービューの <span class="term">EDIT</span> から開きます。タイトルは <span class="term">OUTPUT EDITOR</span> です。Mac ではシートとして、iPad では全画面で開きます。</p>
+<div class="fig"><img src="img/mac_02_outputs.png" alt="Mac の出力エディター"></div>
+<div class="cap">Mac の出力エディター。</div>
+<table>
+<tr><td class="k">OUTPUTS n / 64</td><td>現在の出力ポイント数。</td></tr>
+<tr><td class="k">ADD OUTPUT</td><td>中心に出力ポイントを追加して選択します。64 個で無効になります。</td></tr>
+<tr><td class="k">DELETE OUTPUT</td><td>確認の後、選択中の出力ポイントを削除します。後ろの出力ポイントが前に詰まり、チャンネルルーティングと各トラックの設定も一緒に移動します。出力ポイントは 1 個以上必要です。</td></tr>
+<tr><td class="k">RESET</td><td>出力ポイント 1 から 8 を立方体の配置に戻します。</td></tr>
+<tr><td class="k">CLOSE</td><td>エディターを閉じます。Mac では Esc キーでも閉じます。</td></tr>
+</table>
+<h3>キャンバス</h3>
+<ul>
+<li>出力ポイントをタップして選択します。選択中のポイントはアクセント色で塗りつぶされます。</li>
+<li>出力ポイントをドラッグして動かします。破線の枠は動かせる範囲を示します。</li>
+<li>キャンバスの上の行に、選択中のポイントの番号と X、Y、Z の値が表示されます。</li>
+</ul>
+<h3>OUTPUT LEVEL</h3>
+<ul>
+<li>出力ポイントごとに、番号の付いたレベルノブがあります。0 から 1、初期値 0.7。</li>
+<li>ノブ内の塗りはその出力のレベルを示します。</li>
+<li>ノブのマスをタップしても、その出力ポイントが選択されます。2 つのポイントがキャンバス上で重なっているときに使います。</li>
+</ul>
+<p>Mac の出力レベルノブはこのエディターにあります。iPad ではメイン画面の下段にもあります。</p>
+<div class="fig"><img src="img/ipad_02_outputs.png" alt="iPad の出力エディター"></div>
+<div class="cap">iPad の出力エディター。</div>
+
+<!-- ============================================================ -->
+<h2 id="trackoutputs">10. トラックごとの出力選択</h2>
+<p>ストリップの <span class="term">OUTPUT</span> を押すと <span class="term">TRACK n OUTPUTS</span> が開きます。出力ポイントごとに 1 行あり、チェックボックスが 2 つあります。</p>
+<table>
+<tr><td class="k">USE</td><td>チェックあり：トラックがこの出力ポイントへ送られます。チェックなし：この出力ポイントはトラックを受け取りません。レベルはチェックされたポイントの間だけで振り分けられます。センドには影響しません。</td></tr>
+<tr><td class="k">INVERT</td><td>このトラックの ALL の信号を、この出力ポイントで逆相にします。定位された信号は逆相になりません。</td></tr>
+<tr><td class="k">ALL の行</td><td>すべての出力ポイントのチェックボックスをまとめて設定します。</td></tr>
+</table>
+<p>使用しない出力ポイントまたは逆相の設定があるとき、<span class="term">OUTPUT</span> ボタンはトラック色で点灯します。</p>
+
+<!-- ============================================================ -->
+<h2 id="returnmaster">11. リターンとマスター</h2>
+<h3>センド</h3>
+<p>全トラックの SEND A は合算されて Send A 出力へ、SEND B は合算されて Send B 出力へ送られます。これらの出力を外部エフェクトに接続します。センド出力は MASTER の影響を受けません。</p>
+<h3>RETURN A / RETURN B</h3>
+<table>
+<tr><td class="k">LEVEL</td><td>リターンのレベル。0 から 1、初期値 0.7。</td></tr>
+<tr><td class="k">FILTER</td><td>-1 から 1、初期値 0。トラックの FILTER と同じ動作です。</td></tr>
+</table>
+<ul>
+<li>各リターンはステレオ入力です。</li>
+<li>左チャンネルは奇数番号の出力ポイント（1、3、5 など）に、右チャンネルは偶数番号の出力ポイント（2、4、6 など）にミックスされます。</li>
+<li>リターンは各トラックの USE 設定の影響を受けません。</li>
+</ul>
+<h3>出力レベルと MASTER</h3>
+<ul>
+<li>出力ポイントごとにレベルノブがあります。0 から 1、初期値 0.7。</li>
+<li><span class="term">MASTER</span> はすべての出力ポイントの全体レベルです。0 から 1、初期値 0.7。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="meters">12. メーター</h2>
+<table>
+<tr><td class="k">pre</td><td>トラックの入力レベル。LEVEL の前。暗めに表示されます。</td></tr>
+<tr><td class="k">post</td><td>LEVEL の後、FILTER の前のレベル。明るめに表示されます。</td></tr>
+<tr><td class="k">出力ノブの塗り</td><td>その出力のレベル。</td></tr>
+<tr><td class="k">MASTER ノブの塗り</td><td>各出力のうち最も高いピーク。</td></tr>
+</table>
+<ul>
+<li>メーターの範囲は -60 dB から 0 dB です。</li>
+<li>3 色：下側が緑、その上が黄、最上部が赤。</li>
+<li>Mac では pre と post のメーターはストリップ下部、LEVEL の隣にあります。iPad ではストリップの両側にあります。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="hue">13. HUE</h2>
+<p>トップバーの色見本をタップすると <span class="term">ACCENT HUE</span> が開きます。</p>
+<ul>
+<li>外側のリングをドラッグして色相を変えます。</li>
+<li>中央の <span class="term">SATURATION</span> と表示された円を上下にドラッグして彩度を変えます。</li>
+<li>アクセント色とすべてのトラック色は色相に追従します。トラック色はアクセント色の色相から一定の間隔を保ちます。</li>
+<li>メーターの色、録音の赤、MASTER の金色は色相が固定で、彩度だけが彩度設定に追従します。</li>
+</ul>
+<p>HUE の設定はデバイスに保存されます。プリセットには含まれません。</p>
+
+<!-- ============================================================ -->
+<h2 id="presets">14. プリセットと自動保存</h2>
+<h3>自動保存</h3>
+<ul>
+<li>ミキサーの状態は変更の後に自動で保存され、app がバックグラウンドに移るときと終了するときにも保存されます。</li>
+<li>次回の起動時に復元されます：トラック数、出力ポイントの数と位置、各コントロール。</li>
+</ul>
+<h3>プリセット</h3>
+<p>プリセットは設定画面の <span class="term">Presets</span> にあります。</p>
+<table>
+<tr><td class="k">Save Current Setup</td><td><span class="term">Save Preset</span> が開きます。名前を入力して Save を押します。</td></tr>
+<tr><td class="k">読み込み</td><td>一覧のプリセットをタップします。読み込み中のプリセットにはチェックマークが付きます。トラック数と出力ポイント数はプリセットに従います。</td></tr>
+<tr><td class="k">削除</td><td>Mac：プリセットを右クリックして Delete を選びます。iPad：行を左にスワイプして Delete をタップします。確認が表示されます。</td></tr>
+</table>
+<ul>
+<li>各行には名前と最終変更日時が表示されます。</li>
+<li>Mac のプリセットはオーディオルーティングも保存し、読み込むとルーティングも適用されます。ルーティングを含むプリセットにはコネクタのアイコンが付きます。</li>
+<li>iPad のプリセットはルーティングを含みません。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="faq">15. よくある質問</h2>
+<h3>Mac で音が出ない</h3>
+<ul>
+<li>設定画面を開き、Speaker の各行にデバイスとチャンネルが設定されているか確認します。</li>
+<li>Inputs の Track の各行にデバイスとチャンネルが設定されているか確認します。</li>
+<li>トラックの LEVEL、出力エディターの出力レベルノブ、MASTER を確認します。</li>
+</ul>
+<h3>追加した出力ポイントから音が出ない</h3>
+<p>Mac では、追加した出力ポイントはデバイスが未割り当てです。設定画面で割り当ててください。</p>
+<h3>あるトラックが一部の出力ポイントから聞こえない</h3>
+<p>ストリップの OUTPUT を開き、USE を確認します。</p>
+<h3>SEQUENCER でトラックが動かない</h3>
+<p>そのトラックに録音したパスがありません。PAN RECORD で録音してください。AMOUNT と SEQUENCER SPEED も確認します。</p>
+<h3>RESET で出力ポイント 9 以降が動かない</h3>
+<p>RESET は出力ポイント 1 から 8 にのみ作用します。</p>
+<h3>DELETE または DELETE OUTPUT が押せない</h3>
+<p>トラックと出力ポイントはそれぞれ 1 つ以上必要です。</p>
+<h3>トップバーに赤い文字が出る</h3>
+<p>オーディオシステムが問題を報告しています。デバイスの接続を確認してください。Mac では設定画面のルーティングを確認し、Refresh Devices を押します。</p>
+<h3>iPad のチャンネル対応を変更できない</h3>
+<p>対応表は固定です。チャンネル数の足りるオーディオインターフェースを使い、第 4 章の表に従って接続してください。</p>
+
+<!-- ============================================================ -->
+<h2 id="contact">16. お問い合わせ</h2>
+<p>Email：<a href="mailto:mmmmmmmadman@yahoo.com.tw" style="color:#F27455;text-decoration:none">mmmmmmmadman@yahoo.com.tw</a></p>
+<p>ウェブサイト：<a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
+
+<footer>MADZINE — DECA PYRAMID v1.3</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>

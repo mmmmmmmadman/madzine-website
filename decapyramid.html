@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MADZINE — DECAPyramid</title>
-  <meta name="description" content="8 軌 3D VBAP 空間混音器">
+  <title>MADZINE — DECA PYRAMID</title>
+  <meta name="description" content="iPad 與 macOS 的 3D 空間混音器，最多 64 軌、64 個輸出點，每軌 X / Y / Z 各有 LFO">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -43,6 +43,10 @@
     .bg-hero__content .card__tag {
       margin-bottom: var(--space-4);
     }
+    .hero-collab {
+      margin-top: var(--space-2);
+      color: var(--text-secondary);
+    }
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -64,6 +68,11 @@
       border: 1px solid var(--border-default);
       transition: opacity var(--duration-slow) var(--ease-default);
       cursor: pointer;
+    }
+    .shot-caption {
+      margin-top: calc(-1 * var(--space-6));
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
     }
     .thumb-strip {
       display: flex;
@@ -90,14 +99,22 @@
       opacity: 1;
       border-color: var(--color-primary);
     }
-    .feature-list {
-      padding-left: var(--space-6);
+    .manual-list {
+      list-style: none;
+      padding-left: 0;
       margin-top: var(--space-4);
-    }
-    .feature-list li {
-      margin-bottom: var(--space-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
       font-size: var(--text-base);
+    }
+    .manual-list a {
       color: var(--text-secondary);
+      text-decoration: underline;
+      transition: color var(--duration-normal) var(--ease-default);
+    }
+    .manual-list a:hover {
+      color: var(--color-primary);
     }
     .tech-table {
       margin-top: var(--space-4);
@@ -122,9 +139,6 @@
       .col-text {
         position: static;
       }
-      .thumb-strip {
-        flex-wrap: wrap;
-      }
       .thumb-strip__item {
         width: 80px;
         height: 80px;
@@ -148,6 +162,36 @@
       max-height: 90vh;
       object-fit: contain;
       border-radius: var(--radius-sm);
+    }
+    .launch-btn {
+      display: inline-block;
+      margin-top: var(--space-6);
+      padding: var(--space-3) var(--space-8);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: white;
+      background: var(--color-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: opacity var(--duration-normal) var(--ease-default);
+    }
+    .launch-btn:hover {
+      opacity: 0.85;
+    }
+    /* Non-clickable placeholder (copied from aubundle.html 2026-11-25) */
+    .launch-btn--disabled {
+      color: var(--text-tertiary);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-default);
+      cursor: default;
+      user-select: none;
+    }
+    .launch-btn--disabled:hover {
+      opacity: 1;
+    }
+    .launch-row {
+      align-self: flex-start;
     }
     .bottom-bar {
       display: flex;
@@ -182,70 +226,78 @@
 
   <!-- Hero background -->
   <div class="bg-hero">
-    <img class="bg-hero__img" src="assets/images/software/deca_full.png" alt="DECAPyramid Full">
+    <img class="bg-hero__img" src="assets/images/software/DECAPyramid_mac_01_main.png" alt="DECA PYRAMID">
     <div class="bg-hero__gradient"></div>
     <div class="bg-hero__content">
       <a href="software.html" class="section__back" style="color: var(--text-primary);">
         <span data-i18n="common.back">返回</span>
       </a>
-      <h1>DECAPyramid</h1>
-      <p class="card__tag">macOS, iOS</p>
-      <p data-i18n="apps.decapyramid.desc">8 軌 3D VBAP 空間混音器</p>
+      <h1>DECA PYRAMID</h1>
+      <p class="card__tag">iPad / macOS</p>
+      <p data-i18n="apps.decapyramid.subtitle">3D 空間混音器</p>
+      <p class="hero-collab" data-i18n="apps.decapyramid.collab">Collaborate with HATAKEN</p>
     </div>
   </div>
 
-  <!-- Two-column: text + selected large image -->
   <main>
     <section class="section">
       <div class="container">
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.decapyramid.intro">DECAPyramid 是一款 8 軌 3D VBAP 空間混音器，從 MADZINE VCV Rack 模組獨立發展為商業版本。程式使用 8 喇叭立方體配置的 Vector Base Amplitude Panning（VBAP）演算法，在三維空間中對每軌的聲源進行即時定位。使用者透過等距投影的 3D 視圖拖曳聲源位置，介面同時提供全域總覽與單軌操作兩種模式。<br><br>每軌內建 4 種模式的 3D LFO：手動模式允許直接操控位置、序列器模式依預設路徑點循環移動、隨機模式產生不可預測的空間軌跡、旋轉模式沿指定軸進行週期性旋轉。LFO 支援速度、振幅與平滑度參數調整，並可錄製自定義移動路徑。每軌另配備 7 種 Biquad 濾波器（低通、高通、帶通、陷波、峰值、低架、高架）、Peak/RMS 雙模式 VU 表，以及獨立的 Send A/B 控制。<br><br>音訊路由透過 macOS CoreAudio IOProc 實現多裝置同時輸出，最多支援 22 聲道的輸出配置，每個輸出聲道可獨立指定對應的物理裝置與聲道位置。C++17 DSP 核心處理所有即時音訊運算，Swift/SwiftUI 前端負責介面呈現，支援 macOS 與 iOS 雙平台。預設檔系統使用 JSON 格式儲存完整的混音器狀態。</p>
+            <p class="intro-text" data-i18n-html="apps.decapyramid.intro">DECA PYRAMID 是 iPad 與 macOS 上的 3D 空間混音器，與 HATAKEN 合作開發。</p>
           </div>
 
           <div class="col-right">
-            <img id="main-image" src="assets/images/software/deca_full.png" alt="DECAPyramid Full">
-            <!-- Thumbnail strip under main image -->
+            <img id="main-image" src="assets/images/software/DECAPyramid_mac_01_main.png" alt="DECA PYRAMID macOS">
+            <p class="shot-caption" id="shot-caption" data-i18n="apps.decapyramid.captions.macMain">macOS：軌道與 3D 總覽</p>
             <div class="thumb-strip">
-              <img class="thumb-strip__item active"
-                   src="assets/images/software/deca_full.png"
-                   alt="DECAPyramid Full"
-                   data-full="assets/images/software/deca_full.png"
-                   onclick="switchImage(this)">
-              <img class="thumb-strip__item"
-                   src="assets/images/software/deca_LFO.png"
-                   alt="DECAPyramid LFO"
-                   data-full="assets/images/software/deca_LFO.png"
-                   onclick="switchImage(this)">
-              <img class="thumb-strip__item"
-                   src="assets/images/software/deca_setting.png"
-                   alt="DECAPyramid Setting"
-                   data-full="assets/images/software/deca_setting.png"
-                   onclick="switchImage(this)">
+              <img class="thumb-strip__item active" src="assets/images/software/DECAPyramid_mac_01_main.png" alt="DECA PYRAMID macOS" data-full="assets/images/software/DECAPyramid_mac_01_main.png" data-caption="apps.decapyramid.captions.macMain" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_mac_02_outputs.png" alt="DECA PYRAMID macOS OUTPUT" data-full="assets/images/software/DECAPyramid_mac_02_outputs.png" data-caption="apps.decapyramid.captions.macOutputs" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_mac_03_settings.png" alt="DECA PYRAMID macOS SETTINGS" data-full="assets/images/software/DECAPyramid_mac_03_settings.png" data-caption="apps.decapyramid.captions.macSettings" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_01_main.png" alt="DECA PYRAMID iPad" data-full="assets/images/software/DECAPyramid_ipad_01_main.png" data-caption="apps.decapyramid.captions.ipadMain" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_02_outputs.png" alt="DECA PYRAMID iPad OUTPUT" data-full="assets/images/software/DECAPyramid_ipad_02_outputs.png" data-caption="apps.decapyramid.captions.ipadOutputs" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_03_settings.png" alt="DECA PYRAMID iPad SETTINGS" data-full="assets/images/software/DECAPyramid_ipad_03_settings.png" data-caption="apps.decapyramid.captions.ipadSettings" onclick="switchImage(this)">
+            </div>
+
+            <!-- TODO App Store: replace this span with
+                 <a href="https://apps.apple.com/app/idXXXXXXXXXX" target="_blank" rel="noopener" class="launch-btn" data-i18n="apps.decapyramid.appstore">
+                 and change the three-language apps.decapyramid.appstore text in js/i18n.js to
+                 前往 App Store / View on the App Store / App Store で見る -->
+            <div class="launch-row">
+              <span class="launch-btn launch-btn--disabled" data-i18n="apps.decapyramid.appstore">App Store 連結待補</span>
             </div>
 
             <div>
-              <h2 data-i18n="common.features">特色一覽</h2>
-              <ul class="feature-list">
-                <li data-i18n="apps.decapyramid.features.vbap">8-speaker cube VBAP panning</li>
-                <li data-i18n="apps.decapyramid.features.lfo">4-mode 3D LFO</li>
-                <li data-i18n="apps.decapyramid.features.filter">7 Biquad filter types</li>
-                <li data-i18n="apps.decapyramid.features.vu">Peak / RMS VU meters</li>
-                <li data-i18n="apps.decapyramid.features.routing">Multi-device audio routing (22 channels)</li>
-                <li data-i18n="apps.decapyramid.features.preset">Preset file management</li>
+              <h2 data-i18n="apps.decapyramid.manual">使用手冊</h2>
+              <ul class="manual-list">
+                <li><a href="assets/manuals/decapyramid/DECAPyramid_Manual_zh-Hant.html" target="_blank" rel="noopener">繁體中文</a></li>
+                <li><a href="assets/manuals/decapyramid/DECAPyramid_Manual_en.html" target="_blank" rel="noopener">English</a></li>
+                <li><a href="assets/manuals/decapyramid/DECAPyramid_Manual_ja.html" target="_blank" rel="noopener">日本語</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 data-i18n="apps.decapyramid.supportTitle">支援與隱私權</h2>
+              <ul class="manual-list">
+                <li><a href="decapyramid-support.html" data-i18n="apps.decapyramid.supportLink">支援與聯絡</a></li>
+                <li><a href="decapyramid-privacy.html" data-i18n="apps.decapyramid.privacyLink">隱私權政策</a></li>
               </ul>
             </div>
 
             <div>
               <h2 data-i18n="common.tech">技術資訊</h2>
               <dl class="tech-table">
-                <dt data-i18n="common.language">開發語言</dt>
-                <dd>C++17 (DSP) + Swift / SwiftUI</dd>
                 <dt data-i18n="common.platform">平台</dt>
-                <dd>macOS, iOS</dd>
-                <dt data-i18n="common.version">版本</dt>
-                <dd>v1.2</dd>
+                <dd>iPad / macOS</dd>
+                <dt data-i18n="apps.decapyramid.requirements">系統需求</dt>
+                <dd data-i18n="apps.decapyramid.requirementsValue">macOS 14 以上 / iPadOS 17 以上（只支援 iPad，不含 iPhone）</dd>
+                <dt data-i18n="common.language">開發語言</dt>
+                <dd>C++17 / Swift / SwiftUI</dd>
+                <dt>Spatial</dt>
+                <dd>VBAP, 1–64 tracks, 1–64 output points</dd>
+                <dt>Audio I/O</dt>
+                <dd>macOS: CoreAudio multi-device routing / iPad: USB audio interface</dd>
               </dl>
             </div>
           </div>
@@ -270,6 +322,9 @@
       var mainImg = document.getElementById('main-image');
       mainImg.src = thumb.dataset.full;
       mainImg.alt = thumb.alt;
+      var caption = document.getElementById('shot-caption');
+      caption.setAttribute('data-i18n', thumb.dataset.caption);
+      caption.textContent = I18N.t(thumb.dataset.caption);
       var allThumbs = document.querySelectorAll('.thumb-strip__item');
       for (var i = 0; i < allThumbs.length; i++) {
         allThumbs[i].classList.remove('active');

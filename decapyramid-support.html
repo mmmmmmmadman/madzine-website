@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADZINE — DECA PYRAMID Support</title>
+  <meta name="description" content="DECA PYRAMID 支援與聯絡、常見問題">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-6);
+      border-top: 1px solid var(--border-default);
+      font-size: var(--text-sm);
+    }
+    .bottom-bar__copyright { color: var(--text-tertiary); }
+    .doc-app {
+      color: var(--text-secondary);
+      margin-top: var(--space-2);
+    }
+    .doc h2 {
+      font-size: var(--text-xl);
+      margin-top: var(--space-10);
+      margin-bottom: var(--space-3);
+    }
+    .doc h3 {
+      font-size: var(--text-lg);
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+    .doc p,
+    .doc li {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .doc ul {
+      padding-left: var(--space-6);
+      margin: 0;
+    }
+    .doc li {
+      margin-bottom: var(--space-2);
+    }
+    .doc a {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+    .doc-contact {
+      margin-top: var(--space-4);
+      padding: var(--space-4) var(--space-6);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      background: var(--surface-raised);
+      overflow-wrap: anywhere;
+    }
+    .doc .doc-links {
+      list-style: none;
+      padding-left: 0;
+      margin-top: var(--space-12);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar: nav + language + mode (moved from bottom bar 2026-11-28) -->
+  <div class="top-bar">
+    <nav class="top-bar__nav">
+      <a href="index.html" data-i18n="nav.home">首頁</a>
+      <a href="software.html" data-i18n="nav.software">程式</a>
+      <a href="works.html" data-i18n="nav.works">作品</a>
+      <a href="contact.html" data-i18n="nav.contact">聯絡</a>
+    </nav>
+    <div class="top-bar__controls">
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="zh-TW" onclick="I18N.setLang('zh-TW')">中</button>
+        <button class="lang-btn" data-lang="en" onclick="I18N.setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="I18N.setLang('ja')">JP</button>
+      </div>
+      <button id="mode-toggle" class="mode-toggle" aria-label="切換深色模式">☽</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container container--narrow doc">
+        <a href="decapyramid.html" class="section__back" style="color: var(--text-primary); text-decoration: none;">
+          <span data-i18n="common.back">返回</span>
+        </a>
+        <div class="section__header">
+          <h1 class="section__title" data-i18n="apps.decapyramid.support.title">支援</h1>
+          <p class="doc-app">DECA PYRAMID — <span data-i18n="apps.decapyramid.subtitle">3D 空間混音器</span></p>
+        </div>
+
+        <h2 data-i18n="apps.decapyramid.support.contactTitle">聯絡方式</h2>
+        <p data-i18n="apps.decapyramid.support.contactBody">使用上遇到問題或有建議，請以電子郵件聯絡，通常在 48 小時內回覆。</p>
+        <p class="doc-contact">Email: <a href="mailto:mmmmmmmadman@yahoo.com.tw">mmmmmmmadman@yahoo.com.tw</a></p>
+
+        <h2 data-i18n="apps.decapyramid.support.faqTitle">常見問題</h2>
+
+        <h3 data-i18n="apps.decapyramid.support.q1">如何連接音訊介面？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a1"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q2">什麼是 VBAP？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a2"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q3">如何增加或刪除軌道？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a3"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q4">如何編輯輸出點？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a4"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q5">每軸 LFO 如何運作？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a5"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q6">如何錄製空間移動路徑？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a6"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q7">如何調整軌道音量？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a7"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q8">如何改變介面顏色？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a8"></p>
+
+        <h3 data-i18n="apps.decapyramid.support.q9">系統需求</h3>
+        <div data-i18n-html="apps.decapyramid.support.a9"></div>
+
+        <ul class="doc-links">
+          <li><a href="decapyramid.html">DECA PYRAMID</a></li>
+          <li><a href="decapyramid-privacy.html" data-i18n="apps.decapyramid.privacyLink">隱私權政策</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

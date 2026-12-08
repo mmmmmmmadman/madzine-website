@@ -1,5 +1,17 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-08
+
+### DECA PYRAMID 頁改版、新增支援頁與隱私權頁
+
+- `decapyramid.html` 整頁照 honki.html 結構重做（hero、two-col、thumb-strip 六張截圖切換、lightbox、使用手冊三語連結、技術資訊表）；無介紹影片。名稱統一 DECA PYRAMID，平台 iPad / macOS，系統需求 macOS 14 以上 / iPadOS 17 以上（只支援 iPad，不含 iPhone），保留 Collaborate with HATAKEN
+- App Store 位置為不可點的 `.launch-btn--disabled`（樣式自 aubundle.html 複製），三語「App Store 連結待補」；HTML 註解寫明上架後換成 `<a>` 的做法
+- 新增 `decapyramid-support.html`、`decapyramid-privacy.html`（可當 App Store 支援網址與隱私權網址），內容從 DECAPyramid 專案 docs/support.html、docs/privacy.html 搬來並改成現況（64 軌、64 輸出點、OUTPUT EDITOR、PAN RECORD、ACCENT HUE、iPad 固定聲道對應、不支援 iPhone），三語走 `data-i18n-html`
+- `js/i18n.js` 三語 `apps.decapyramid` 整塊換新（57 鍵，三語齊全）；舊 `features.*` 刪除
+- `software.html` 隱藏註解內的 DECA 列同步改名、平台、`data-platform="ipados macos"`；仍維持隱藏
+- 截圖 `assets/images/software/DECAPyramid_{mac,ipad}_0{1_main,2_outputs,3_settings}.png` 與說明書 `assets/manuals/decapyramid/DECAPyramid_Manual_{zh-Hant,en,ja}.html` 尚未放入，放入前為無效連結；圖說依檔名撰寫，圖到位後需核對
+- 驗證：無頭 Chrome 390×844 與 1280×800 × 中 / EN / JP × 三頁與 software.html：無橫向溢出、i18n key 全部解析、縮圖切換說明文字正確；console 錯誤只有尚未放入的圖檔
+
 ## 2026-12-01
 
 ### Open Call 報名截止，從網站撤下
