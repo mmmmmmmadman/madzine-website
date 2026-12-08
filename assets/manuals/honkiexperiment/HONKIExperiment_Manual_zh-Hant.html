@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HONKI Experiment 使用手冊 v0.1</title>
+<title>HONKI Experiment 使用手冊 v1.0.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root { --accent: #F27455; }
@@ -113,7 +113,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">使用手冊 — v0.1 — 繁體中文</div>
+  <div class="sub">使用手冊 — v1.0.0 — 繁體中文</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html" class="cur">繁體中文</a></div>
 </header>
 
@@ -142,7 +142,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <p>程式有三個頁面：</p>
 <table>
 <tr><td class="k">MAIN</td><td>最多 8 軌。畫線或設定歐幾里得節奏，調整每軌的包絡。</td></tr>
-<tr><td class="k">MIXER</td><td>4 聲道混音器，來源為音訊輸入或 Audio Unit 樂器，含 LOOPER、DELAY、LIMITER 與錄音。</td></tr>
+<tr><td class="k">MIXER</td><td>4 聲道混音器，來源為音訊輸入或 Audio Unit（樂器或 MIDI 效果器），含 LOOPER、DELAY、LIMITER 與錄音。</td></tr>
 <tr><td class="k">VISUAL</td><td>由 MIXER 各軌驅動的影像效果，可輸出到外接螢幕。</td></tr>
 </table>
 <p>輸出：</p>
@@ -228,7 +228,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <!-- ============================================================ -->
 <h2 id="mixer">6. MIXER</h2>
 <div class="fig"><img src="img/mixer_full.png" alt="MIXER 頁"></div><div class="cap">MIXER 頁</div>
-<p>4 聲道混音器，與音序器各自獨立。每聲道的來源是音訊輸入（在 SETTING 的 MIXER 分頁指定）或 Audio Unit 樂器（見 MIXER AU）。訊號路徑：TRACK 1-4 加總、LOOPER、DELAY、LIMITER、MASTER VOLUME。設為 DIRECT OUT 的軌不經 LOOPER 與加總。MIXER 設定在關閉程式後保留。</p>
+<p>4 聲道混音器，與音序器各自獨立。每聲道的來源是音訊輸入（在 SETTING 的 MIXER 分頁指定）或 Audio Unit 樂器或 MIDI 效果器（見 MIXER AU）。訊號路徑：TRACK 1-4 加總、LOOPER、DELAY、LIMITER、MASTER VOLUME。設為 DIRECT OUT 的軌不經 LOOPER 與加總。MIXER 設定在關閉程式後保留。</p>
 <h3>TRACK 1-4</h3>
 <table>
 <tr><td class="k">AU</td><td>在軌名右側。開啟此聲道的 AU 視窗。聲道來源為 AU 時填滿顯示。</td></tr>
@@ -315,7 +315,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <div class="fig"><img src="img/visual_full.png" alt="VISUAL 頁"></div><div class="cap">VISUAL 頁</div>
 <p>由 HONKI 的 VISUAL 頁移植。</p>
 <ul>
-<li>SOURCE：相機、照片或影片。</li>
+<li>SOURCE：相機、照片或影片。相機是預設來源，因此第一次顯示 VISUAL 頁時會詢問相機權限（Mac 開啟 VISUAL 輸出視窗時也會）。相機畫面不會被儲存。</li>
 <li>四個模組：CHROMASCOPE、PARTICLE、MESH、FEEDBACK，拖曳改變串接順序。</li>
 <li>RANDOM、RANGE、GLIDE TIME、WARP SPEED 與 HONKI 相同。</li>
 <li>音訊驅動取自 MIXER TRACK 1-4（FILTER 之後、乘上 LEVEL）。ALL 為四軌平均。CHROMASCOPE 最多 4 層顏色（LEVEL 1-4）。</li>
@@ -358,7 +358,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <h3>MIXER</h3>
 <div class="fig"><img src="img/setting_mixer.png" alt="MIXER 設定"></div><div class="cap">MIXER 設定</div>
 <ul>
-<li>INPUT：輸入裝置（Mac；預設跟隨系統）與 ALLOW INPUT。iPad 需要麥克風權限。</li>
+<li>INPUT：輸入裝置（Mac；預設跟隨系統）與 ALLOW INPUT。第一次開啟 MIXER 頁時會詢問麥克風權限；ALLOW INPUT 可在此提出詢問。</li>
 <li>TRACK 1-4 INPUT：每個 MIXER 聲道的輸入聲道。</li>
 <li>DIRECT OUT：MIXER 聲道直接送到自己的輸出聲道，不經 LOOPER 與 MASTER。</li>
 <li>MASTER OUT L / OUT R：MASTER 的輸出聲道，與 CV / ENV 共用聲道，預設 OFF。</li>
@@ -382,7 +382,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>可用 CC、音符與 pitch bend。連續控件使用接住（pickup）：控制器越過目前數值後才開始跟隨。</li>
 <li>已對應控件角落的叉叉清除對應。</li>
-<li>可對應：頁籤、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH；每軌 SPEED 倍率、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電壓範圍、CLEAR 與 MIDI 輸出設定；MIXER 全部控件（含 RECORD）；AU 視窗控件；VISUAL 推桿、RANDOM 與各模組 ON。</li>
+<li>可對應：頁籤、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH；每軌 SPEED 倍率、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電壓範圍、CLEAR 與 MIDI 輸出設定；MIXER 全部控件（含 RECORD）；AU 視窗控件；VISUAL 推桿、RANDOM、各模組 ON 與 OUTPUT WINDOW（Mac）。</li>
 <li>不可對應：MIDI、HUE、SETTING、SAVE / LOAD、軌號鈕、樂器名稱鈕、VISUAL RANGE。</li>
 <li>刪軌時該軌的對應一併刪除，之後各軌的對應跟著往上移。</li>
 <li>對應在關閉程式後保留。</li>
@@ -396,7 +396,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li>檔名：HONKI Experiment_日期_時間_track1.wav 至 _track4.wav 與 _master.wav。不覆寫既有檔案，同名時加 _2、_3。</li>
 <li>iPad：存在程式的 Recordings 資料夾（檔案 App 可見）。</li>
 <li>Mac：每次按 RECORD 開啟資料夾選擇視窗，起點為上次的資料夾。由 MIDI 開始錄音時使用上次的資料夾。</li>
-<li>取樣率改變、寫檔失敗、程式結束（Mac）或進入背景（iPad）時停止錄音。</li>
+<li>取樣率改變、寫檔失敗（例如磁碟已滿）、檔案達到 WAV 4 GB 上限、磁碟太慢而掉音訊、程式結束（Mac），或程式進入背景、音訊被中斷（iPad）時停止錄音。停止前已錄的部分會保留。</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -404,11 +404,12 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>CV 輸出裝置：SETTING 的 CV OUTPUT 下拉選單。</li>
 <li>MIXER 輸入裝置：SETTING 的 MIXER 分頁。</li>
-<li>關閉主視窗後，點 Dock 圖示會重新開啟。</li>
+<li>關閉主視窗後，點 Dock 圖示或選 Window 選單的 HONKI Experiment Main Window（Cmd-0）會重新開啟。</li>
+<li>Help 選單的 HONKI Experiment Manual 會在瀏覽器開啟本說明書（英文版）。</li>
 <li>VISUAL 輸出視窗：見 VISUAL。</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v0.1</footer>
+<footer>MADZINE — HONKI Experiment v1.0.0</footer>
 </main>
 </div>
 <script>

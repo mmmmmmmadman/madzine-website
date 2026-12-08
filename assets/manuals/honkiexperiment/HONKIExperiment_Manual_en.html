@@ -113,7 +113,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">User Manual — v0.1 — English</div>
+  <div class="sub">User Manual — v1.0.0 — English</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html" class="cur">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
@@ -142,7 +142,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <p>The app has three pages:</p>
 <table>
 <tr><td class="k">MAIN</td><td>Up to 8 tracks. Draw lines or set Euclidean rhythms, and shape each track's envelope.</td></tr>
-<tr><td class="k">MIXER</td><td>A 4-channel mixer for audio inputs or Audio Unit instruments, with LOOPER, DELAY, LIMITER and recording.</td></tr>
+<tr><td class="k">MIXER</td><td>A 4-channel mixer for audio inputs or Audio Units (instruments or MIDI effects), with LOOPER, DELAY, LIMITER and recording.</td></tr>
 <tr><td class="k">VISUAL</td><td>Video effects driven by the MIXER tracks, with external display output.</td></tr>
 </table>
 <p>Outputs:</p>
@@ -228,7 +228,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <!-- ============================================================ -->
 <h2 id="mixer">6. MIXER</h2>
 <div class="fig"><img src="img/mixer_full.png" alt="MIXER page"></div><div class="cap">MIXER page</div>
-<p>A 4-channel mixer, independent of the sequencer. Each channel takes an audio input (assigned in SETTING &gt; MIXER) or an Audio Unit instrument (see MIXER AU). Signal path: sum of tracks 1-4, LOOPER, DELAY, LIMITER, MASTER VOLUME. Tracks set to DIRECT OUT skip the LOOPER and the sum. MIXER settings are kept when the app is closed.</p>
+<p>A 4-channel mixer, independent of the sequencer. Each channel takes an audio input (assigned in SETTING &gt; MIXER) or an Audio Unit instrument or MIDI effect (see MIXER AU). Signal path: sum of tracks 1-4, LOOPER, DELAY, LIMITER, MASTER VOLUME. Tracks set to DIRECT OUT skip the LOOPER and the sum. MIXER settings are kept when the app is closed.</p>
 <h3>TRACK 1-4</h3>
 <table>
 <tr><td class="k">AU</td><td>Next to the track title. Opens the AU window of this channel. Filled when the channel source is AU.</td></tr>
@@ -315,7 +315,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <div class="fig"><img src="img/visual_full.png" alt="VISUAL page"></div><div class="cap">VISUAL page</div>
 <p>The VISUAL page of HONKI, ported to this app.</p>
 <ul>
-<li>SOURCE: camera, photo or video.</li>
+<li>SOURCE: camera, photo or video. The camera is the default source, so camera access is asked the first time the VISUAL page is shown (on Mac also when the VISUAL output window opens). Camera images are not saved.</li>
 <li>Four modules: CHROMASCOPE, PARTICLE, MESH and FEEDBACK. Drag to change the order of the chain.</li>
 <li>RANDOM, RANGE, GLIDE TIME and WARP SPEED work as in HONKI.</li>
 <li>Audio drive comes from MIXER tracks 1-4 (after FILTER, multiplied by LEVEL). ALL is the average of the four tracks. CHROMASCOPE has up to 4 color layers (LEVEL 1-4).</li>
@@ -358,7 +358,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <h3>MIXER</h3>
 <div class="fig"><img src="img/setting_mixer.png" alt="MIXER settings"></div><div class="cap">MIXER settings</div>
 <ul>
-<li>INPUT: input device (Mac; default follows the system) and ALLOW INPUT. On iPad, microphone access is required.</li>
+<li>INPUT: input device (Mac; default follows the system) and ALLOW INPUT. Microphone access is asked the first time the MIXER page is opened; ALLOW INPUT asks for it from here.</li>
 <li>TRACK 1-4 INPUT: input channel of each MIXER channel.</li>
 <li>DIRECT OUT: sends a MIXER channel to its own output channel, skipping the LOOPER and the master.</li>
 <li>MASTER OUT L / OUT R: output channels of the master. They share channels with CV / ENV; default OFF.</li>
@@ -382,7 +382,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>CC, notes and pitch bend can be used. Continuous controls use pickup: the control follows after the controller passes the current value.</li>
 <li>The X at the corner of a mapped control removes its mapping.</li>
-<li>Mappable: page tabs, SPEED, OFFSET, GLOBAL DECAY, RT, PLAY / STOP, +CH, -CH; per track SPEED ratio, EUCLID, THRESHOLD, LENGTH, FILL, SHIFT, DECAY, SHAPE, ATTACK, S&amp;H, voltage range, CLEAR and the MIDI output settings; all MIXER controls including RECORD; the AU window controls; VISUAL sliders, RANDOM and module ON.</li>
+<li>Mappable: page tabs, SPEED, OFFSET, GLOBAL DECAY, RT, PLAY / STOP, +CH, -CH; per track SPEED ratio, EUCLID, THRESHOLD, LENGTH, FILL, SHIFT, DECAY, SHAPE, ATTACK, S&amp;H, voltage range, CLEAR and the MIDI output settings; all MIXER controls including RECORD; the AU window controls; VISUAL sliders, RANDOM, module ON and OUTPUT WINDOW (Mac).</li>
 <li>Not mappable: MIDI, HUE, SETTING, SAVE / LOAD, the track number buttons, the instrument name button, VISUAL RANGE.</li>
 <li>When a track is deleted its mappings are deleted, and the mappings of later tracks move up with them.</li>
 <li>Mappings are kept when the app is closed.</li>
@@ -396,7 +396,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li>File names: HONKI Experiment_date_time_track1.wav to _track4.wav and _master.wav. Existing files are not overwritten; _2, _3 are added.</li>
 <li>iPad: saved in the Recordings folder of the app (visible in the Files app).</li>
 <li>Mac: each time RECORD is pressed, a folder dialog opens, starting at the last folder. When recording is started by MIDI, the last folder is used.</li>
-<li>Recording stops when the sample rate changes, writing fails, the app quits (Mac) or goes to the background (iPad).</li>
+<li>Recording stops when the sample rate changes, writing fails (for example the disk is full), a file reaches the 4 GB WAV limit, the disk is too slow and audio is dropped, the app quits (Mac), or the app goes to the background or audio is interrupted (iPad). The audio recorded until then is kept.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -404,11 +404,12 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>CV output device: SETTING &gt; CV OUTPUT dropdown.</li>
 <li>MIXER input device: SETTING &gt; MIXER.</li>
-<li>Clicking the Dock icon after closing the main window opens it again.</li>
+<li>After closing the main window, click the Dock icon or choose Window &gt; HONKI Experiment Main Window (Cmd-0) to open it again.</li>
+<li>Help &gt; HONKI Experiment Manual opens this manual (English) in the browser.</li>
 <li>VISUAL output window: see VISUAL.</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v0.1</footer>
+<footer>MADZINE — HONKI Experiment v1.0.0</footer>
 </main>
 </div>
 <script>

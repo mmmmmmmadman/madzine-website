@@ -2,6 +2,12 @@
 
 ## 2026-12-08
 
+### HONKI Experiment 介紹頁與說明書對照程式碼校正
+
+- `js/i18n.js` 三語 `apps.honkiexperiment.intro` 與 `honkiexperiment.html` 中文 fallback：ATTACK 範圍 0.5–20 ms 改 0.5–100 ms（程式範圍）；「所有推桿與按鈕支援 MIDI Learn」改「幾乎所有」（MIDI、HUE、SETTING、SAVE/LOAD、軌號鈕、VISUAL RANGE 不可對應）；MIXER 來源「Audio Unit 樂器」改「Audio Unit（樂器或 MIDI 效果器）」（宿主載入 aumu 與 aumf）；VISUAL 句補 Mac 獨立輸出視窗
+- 三語說明書 `assets/manuals/honkiexperiment/`：版本 v0.1 改 v1.0.0；AU 來源補 MIDI 效果器；相機為預設來源、第一次顯示 VISUAL 頁時詢問（Mac 開輸出視窗時亦會）、相機畫面不儲存；麥克風改為第一次開 MIXER 頁詢問（兩平台）；MIDI Learn 清單補 OUTPUT WINDOW（Mac）；錄音自動停止條件補齊（磁碟滿、4 GB 上限、磁碟太慢掉音訊、iPad 音訊中斷），已錄部分保留；Mac 段補 Window 選單 Main Window（Cmd-0）與 Help 選單開英文說明書
+- 每語 15 個 img 標籤與 img/ 檔名全部對上
+
 ### DECA PYRAMID 頁改版、新增支援頁與隱私權頁
 
 - `decapyramid.html` 整頁照 honki.html 結構重做（hero、two-col、thumb-strip 六張截圖切換、lightbox、使用手冊三語連結、技術資訊表）；無介紹影片。名稱統一 DECA PYRAMID，平台 iPad / macOS，系統需求 macOS 14 以上 / iPadOS 17 以上（只支援 iPad，不含 iPhone），保留 Collaborate with HATAKEN

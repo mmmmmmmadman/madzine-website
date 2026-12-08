@@ -113,7 +113,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">取扱説明書 — v0.1 — 日本語</div>
+  <div class="sub">取扱説明書 — v1.0.0 — 日本語</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html" class="cur">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
@@ -142,7 +142,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <p>アプリは 3 つのページで構成されます。</p>
 <table>
 <tr><td class="k">MAIN</td><td>最大 8 トラック。線を描くかユークリッドリズムを設定し、各トラックのエンベロープを調整します。</td></tr>
-<tr><td class="k">MIXER</td><td>オーディオ入力または Audio Unit インストゥルメント用の 4 チャンネルミキサー。LOOPER、DELAY、LIMITER、録音を含みます。</td></tr>
+<tr><td class="k">MIXER</td><td>オーディオ入力または Audio Unit（インストゥルメントまたは MIDI エフェクト）用の 4 チャンネルミキサー。LOOPER、DELAY、LIMITER、録音を含みます。</td></tr>
 <tr><td class="k">VISUAL</td><td>MIXER の各トラックで駆動する映像エフェクト。外部ディスプレイへ出力できます。</td></tr>
 </table>
 <p>出力：</p>
@@ -228,7 +228,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <!-- ============================================================ -->
 <h2 id="mixer">6. MIXER</h2>
 <div class="fig"><img src="img/mixer_full.png" alt="MIXER ページ"></div><div class="cap">MIXER ページ</div>
-<p>シーケンサーとは独立した 4 チャンネルミキサーです。各チャンネルのソースはオーディオ入力（SETTING の MIXER タブで指定）または Audio Unit インストゥルメント（MIXER AU を参照）。信号経路：TRACK 1-4 の合計、LOOPER、DELAY、LIMITER、MASTER VOLUME。DIRECT OUT に設定したトラックは LOOPER と合計を通りません。MIXER の設定はアプリを閉じても保持されます。</p>
+<p>シーケンサーとは独立した 4 チャンネルミキサーです。各チャンネルのソースはオーディオ入力（SETTING の MIXER タブで指定）または Audio Unit インストゥルメントまたは MIDI エフェクト（MIXER AU を参照）。信号経路：TRACK 1-4 の合計、LOOPER、DELAY、LIMITER、MASTER VOLUME。DIRECT OUT に設定したトラックは LOOPER と合計を通りません。MIXER の設定はアプリを閉じても保持されます。</p>
 <h3>TRACK 1-4</h3>
 <table>
 <tr><td class="k">AU</td><td>トラック名の右。このチャンネルの AU ウィンドウを開きます。ソースが AU のとき塗りつぶし表示になります。</td></tr>
@@ -315,7 +315,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <div class="fig"><img src="img/visual_full.png" alt="VISUAL ページ"></div><div class="cap">VISUAL ページ</div>
 <p>HONKI の VISUAL ページを移植したものです。</p>
 <ul>
-<li>SOURCE：カメラ、写真、ビデオ。</li>
+<li>SOURCE：カメラ、写真、ビデオ。カメラが初期ソースのため、VISUAL ページを初めて表示したときにカメラへのアクセス許可を求めます（Mac では VISUAL 出力ウィンドウを開いたときも）。カメラ映像は保存されません。</li>
 <li>4 つのモジュール：CHROMASCOPE、PARTICLE、MESH、FEEDBACK。ドラッグで接続順を変更できます。</li>
 <li>RANDOM、RANGE、GLIDE TIME、WARP SPEED は HONKI と同じです。</li>
 <li>オーディオ駆動は MIXER TRACK 1-4（FILTER の後、LEVEL を掛けた信号）から取ります。ALL は 4 トラックの平均です。CHROMASCOPE は最大 4 層の色（LEVEL 1-4）を持ちます。</li>
@@ -358,7 +358,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <h3>MIXER</h3>
 <div class="fig"><img src="img/setting_mixer.png" alt="MIXER 設定"></div><div class="cap">MIXER 設定</div>
 <ul>
-<li>INPUT：入力デバイス（Mac。初期値はシステムに従う）と ALLOW INPUT。iPad ではマイクへのアクセス許可が必要です。</li>
+<li>INPUT：入力デバイス（Mac。初期値はシステムに従う）と ALLOW INPUT。MIXER ページを初めて開いたときにマイクへのアクセス許可を求めます。ALLOW INPUT からも許可を求められます。</li>
 <li>TRACK 1-4 INPUT：各 MIXER チャンネルの入力チャンネル。</li>
 <li>DIRECT OUT：MIXER チャンネルを LOOPER と MASTER を通さず専用の出力チャンネルへ送ります。</li>
 <li>MASTER OUT L / OUT R：MASTER の出力チャンネル。CV / ENV とチャンネルを共有します。初期値 OFF。</li>
@@ -382,7 +382,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>CC、ノート、ピッチベンドが使えます。連続値の操作子はピックアップ方式で、コントローラーが現在値を越えてから追従します。</li>
 <li>割り当て済みの操作子の角にある × で割り当てを解除します。</li>
-<li>割り当て可能：ページタブ、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH。トラックごとの SPEED 比、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電圧範囲、CLEAR と MIDI 出力設定。MIXER の全操作子（RECORD を含む）。AU ウィンドウの操作子。VISUAL のスライダー、RANDOM、各モジュールの ON。</li>
+<li>割り当て可能：ページタブ、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH。トラックごとの SPEED 比、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電圧範囲、CLEAR と MIDI 出力設定。MIXER の全操作子（RECORD を含む）。AU ウィンドウの操作子。VISUAL のスライダー、RANDOM、各モジュールの ON、OUTPUT WINDOW（Mac）。</li>
 <li>割り当て不可：MIDI、HUE、SETTING、SAVE / LOAD、トラック番号ボタン、インストゥルメント名ボタン、VISUAL の RANGE。</li>
 <li>トラックを削除すると、そのトラックの割り当ては削除され、後のトラックの割り当ては一緒に上へ移ります。</li>
 <li>割り当てはアプリを閉じても保持されます。</li>
@@ -396,7 +396,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li>ファイル名：HONKI Experiment_日付_時刻_track1.wav から _track4.wav、_master.wav。既存のファイルは上書きせず、_2、_3 を付けます。</li>
 <li>iPad：アプリの Recordings フォルダに保存されます（ファイル App から見えます）。</li>
 <li>Mac：RECORD を押すたびにフォルダ選択画面が開き、前回のフォルダから始まります。MIDI で録音を開始した場合は前回のフォルダを使います。</li>
-<li>サンプルレートの変更、書き込みの失敗、アプリの終了（Mac）、バックグラウンドへの移行（iPad）で録音は停止します。</li>
+<li>サンプルレートの変更、書き込みの失敗（ディスクの空き不足など）、ファイルが WAV の 4 GB 上限に達したとき、ディスクが遅くオーディオが欠落したとき、アプリの終了（Mac）、バックグラウンドへの移行やオーディオの中断（iPad）で録音は停止します。停止までに録音した部分は残ります。</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -404,11 +404,12 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <ul>
 <li>CV 出力デバイス：SETTING の CV OUTPUT のドロップダウン。</li>
 <li>MIXER 入力デバイス：SETTING の MIXER タブ。</li>
-<li>メインウィンドウを閉じた後、Dock アイコンをクリックすると再び開きます。</li>
+<li>メインウィンドウを閉じた後、Dock アイコンをクリックするか、Window メニューの HONKI Experiment Main Window（Cmd-0）を選ぶと再び開きます。</li>
+<li>Help メニューの HONKI Experiment Manual でこの取扱説明書（英語版）をブラウザで開きます。</li>
 <li>VISUAL 出力ウィンドウ：VISUAL を参照。</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v0.1</footer>
+<footer>MADZINE — HONKI Experiment v1.0.0</footer>
 </main>
 </div>
 <script>
