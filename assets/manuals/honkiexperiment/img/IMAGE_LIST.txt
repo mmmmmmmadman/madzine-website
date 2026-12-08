@@ -1,0 +1,18 @@
+HONKI Experiment manual - planned screenshots (none captured yet)
+Place PNG files in this folder with these exact names. All three languages share the same images.
+
+main_full.png  MAIN page, several tracks, one track enlarged
+topbar.png  Top bar on MAIN (logo, tabs, PLAY, SPEED, OFFSET, GLOBAL DECAY, RT, +CH, -CH, MIDI, HUE, SETTING)
+main_trackrow_draw.png  Selected-track controls in DRAW mode
+main_trackrow_euclid.png  A track in EUCLID mode with hit heights and LENGTH/FILL/SHIFT
+mixer_full.png  MIXER page (TRACK 1-4, MASTER, LOOPER, DELAY)
+mixer_looper.png  LOOPER and DELAY sections
+mixer_au.png  TRACK n AU window with an instrument loaded (tall)
+au_list.png  INSTALLED AUDIO UNITS list
+au_scale_editor.png  USER SCALE EDITOR (tall)
+visual_full.png  VISUAL page
+setting_cvout.png  SETTING - CV OUTPUT tab
+setting_midiout.png  SETTING - MIDI OUTPUT tab
+setting_midiin.png  SETTING - MIDI INPUT tab
+setting_mixer.png  SETTING - MIXER tab
+midilearn_on.png  MIDI Learn mode active on MAIN

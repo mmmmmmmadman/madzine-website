@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HONKI Experiment 使用手冊 v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  /* very tall UI shots get more height so they stay legible */
+  .fig img[src$="mixer_au.png"], .fig img[src$="au_scale_editor.png"] { max-height:172mm; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>HONKI Experiment</h1>
+  <div class="sub">使用手冊 — v0.1 — 繁體中文</div>
+  <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html" class="cur">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. 概要</a></li>
+<li><a href="#topbar">2. 頂列</a></li>
+<li><a href="#main">3. MAIN</a></li>
+<li><a href="#draw">4. DRAW 模式</a></li>
+<li><a href="#euclid">5. EUCLID 模式</a></li>
+<li><a href="#mixer">6. MIXER</a></li>
+<li><a href="#mixerau">7. MIXER AU</a></li>
+<li><a href="#visual">8. VISUAL</a></li>
+<li><a href="#setting">9. SETTING</a></li>
+<li><a href="#midilearn">10. MIDI Learn</a></li>
+<li><a href="#recording">11. 錄音</a></li>
+<li><a href="#mac">12. Mac</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 概要</h2>
+<p>HONKI Experiment 是 iPad 與 Mac 上的手繪線條音序器。在每一軌的畫布上畫線，線條以控制電壓（CV）播放；線條每次由下往上越過該軌門檻，就觸發一次衰減包絡（ENV）。每一軌也可以改用歐幾里得節奏（EUCLID）取代手繪線條。</p>
+<p>程式有三個頁面：</p>
+<table>
+<tr><td class="k">MAIN</td><td>最多 8 軌。畫線或設定歐幾里得節奏，調整每軌的包絡。</td></tr>
+<tr><td class="k">MIXER</td><td>4 聲道混音器，來源為音訊輸入或 Audio Unit 樂器，含 LOOPER、DELAY、LIMITER 與錄音。</td></tr>
+<tr><td class="k">VISUAL</td><td>由 MIXER 各軌驅動的影像效果，可輸出到外接螢幕。</td></tr>
+</table>
+<p>輸出：</p>
+<ul>
+<li>每軌的 CV 與 ENV 送到音訊介面的輸出聲道（用於 DC 耦合介面與模組合成器）。</li>
+<li>每軌的 MIDI 音符與 CC。</li>
+<li>送 MIDI 音符給 MIXER 聲道 1-4 載入的 Audio Unit 樂器。</li>
+</ul>
+<div class="fig"><img src="img/main_full.png" alt="MAIN 頁"></div><div class="cap">MAIN 頁</div>
+
+<!-- ============================================================ -->
+<h2 id="topbar">2. 頂列</h2>
+<div class="fig"><img src="img/topbar.png" alt="頂列"></div><div class="cap">MAIN 頁的頂列</div>
+<p>由左到右：HONKI EXPERIMENT 字標、頁籤、播放與全域控件（只在 MAIN），最右端是 MIDI、HUE、SETTING。在 MIXER 與 VISUAL 頁，播放與全域控件隱藏。</p>
+<table>
+<tr><td class="k">MAIN / MIXER / VISUAL</td><td>頁籤。</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>開始與停止播放。</td></tr>
+<tr><td class="k">SPEED</td><td>一圈的長度，0.1-60 秒，預設 4 秒。對數刻度，往右一圈變短（變快）。</td></tr>
+<tr><td class="k">OFFSET</td><td>所有軌的線條電壓加上 -10 至 +10 V。預設 0 V。</td></tr>
+<tr><td class="k">GLOBAL DECAY</td><td>一次設定所有軌的 DECAY，10-2000 ms。顯示值為所有軌的平均。</td></tr>
+<tr><td class="k">RT</td><td>重觸發，預設開。開啟時，新的觸發從目前包絡高度重新開始 attack，整段 attack 所需時間等於 ATTACK 設定。</td></tr>
+<tr><td class="k">+CH</td><td>新增一軌並選取。最多 8 軌，8 軌時變灰不可按。</td></tr>
+<tr><td class="k">-CH</td><td>刪除選取的軌。第一次按顯示 SURE?，再按一次才刪。換選取軌、改參數、開始畫線或約 3 秒沒按就取消。只剩一軌時不可按。被刪軌之後的軌連同線條、參數與 MIDI 對應往上補。</td></tr>
+<tr><td class="k">MIDI</td><td>開關 MIDI Learn 模式，見 MIDI Learn。</td></tr>
+<tr><td class="k">HUE</td><td>開啟色相圈，設定介面主色。</td></tr>
+<tr><td class="k">SETTING</td><td>開啟 SETTING 面板（輸出聲道、MIDI、MIXER 音訊、SAVE / LOAD）。</td></tr>
+</table>
+<p>啟動時為 1 軌。視窗夠寬時全域控件排成一列；視窗較窄時 GLOBAL DECAY、RT、+CH、-CH 移到第二列。整頁依視窗等比縮放。</p>
+
+<!-- ============================================================ -->
+<h2 id="main">3. MAIN</h2>
+<p>每軌一列：軌號鈕（含包絡電平）、電壓刻度、畫布。選取軌的控件顯示在頁面下方。</p>
+<h3>選取與放大</h3>
+<ul>
+<li>點軌號選取該軌並放大。再點同一軌號回到各軌等高；點另一軌號則改放大那一軌。</li>
+<li>在畫布上畫線會選取該軌，不會放大。</li>
+</ul>
+<h3>單軌控件</h3>
+<div class="fig"><img src="img/main_trackrow_draw.png" alt="DRAW 模式的單軌控件"></div><div class="cap">單軌控件（DRAW）</div>
+<table>
+<tr><td class="k">SPEED</td><td>此軌相對全域 SPEED 的速度倍率：/8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8。預設 1x。x2 為一圈快一倍。</td></tr>
+<tr><td class="k">EUCLID</td><td>切換此軌為 DRAW（預設）或 EUCLID 模式。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>只在 DRAW。-10 至 +10 V，預設 1 V。按住推桿時畫布上以虛線顯示門檻。</td></tr>
+<tr><td class="k">LENGTH / FILL / SHIFT</td><td>只在 EUCLID，見 EUCLID 模式。</td></tr>
+<tr><td class="k">DECAY</td><td>包絡衰減時間，10-2000 ms，預設 100 ms，對數刻度。</td></tr>
+<tr><td class="k">SHAPE</td><td>衰減曲線，0-0.99，預設 0.50。</td></tr>
+<tr><td class="k">ATTACK</td><td>包絡上升時間，0.5-100 ms，預設 1 ms，對數刻度。</td></tr>
+<tr><td class="k">S&amp;H</td><td>只在 DRAW。把一圈平分成 2-64 格，每格保持該格的線條電壓。OFF（預設）為連續輸出。開啟時畫布上疊畫階梯。</td></tr>
+<tr><td class="k">-10..+10 V / 0..+10 V</td><td>只在 DRAW。畫布的電壓範圍，預設 0..+10 V。</td></tr>
+<tr><td class="k">CLEAR</td><td>DRAW：清除線條。EUCLID：所有擊點高度回到最上方。</td></tr>
+</table>
+<p>視窗較窄時單軌控件排成兩列。切換模式不改變列數。</p>
+<h3>包絡預覽</h3>
+<p>畫布顯示依目前設定算出的包絡。改線條或任何參數時更新，播放與停止中皆同，每秒最多 30 次。</p>
+
+<!-- ============================================================ -->
+<h2 id="draw">4. DRAW 模式</h2>
+<ul>
+<li>用手指、Apple Pencil 或滑鼠在畫布上畫線。橫軸為一圈，縱軸為此軌的電壓範圍。</li>
+<li>沒有畫線的位置為 0 V。</li>
+<li>CV 輸出 = 線條電壓 + OFFSET，限制在電壓範圍內（S&amp;H 開啟時為保持後的值）。</li>
+<li>CV 由低於門檻變成等於或高於門檻時，觸發一次包絡。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="euclid">5. EUCLID 模式</h2>
+<div class="fig"><img src="img/main_trackrow_euclid.png" alt="EUCLID 模式的軌"></div><div class="cap">EUCLID 模式的軌</div>
+<p>一圈平分成 LENGTH 步，擊點由歐幾里得演算法配置（取自 MADZINE VCV 模組 EuclideanRhythm）。擊點直接觸發包絡，不經門檻。</p>
+<table>
+<tr><td class="k">LENGTH</td><td>步數，1-32，預設 16。</td></tr>
+<tr><td class="k">FILL</td><td>擊點比例，0-100 %，預設 100 %。擊點數 = FILL × LENGTH 四捨五入。</td></tr>
+<tr><td class="k">SHIFT</td><td>旋轉節奏型，0 至 LENGTH-1，預設 0。</td></tr>
+</table>
+<ul>
+<li>在擊點步上下拖曳，設定該擊點的高度。一指橫掃可一次設定多個擊點，掃過時跳過的步以線性內插補上。非擊點步不受影響。</li>
+<li>未設定的擊點為滿高（10 V），顯示在最上方。CLEAR 讓所有擊點回到最上方。</li>
+<li>擊點高度即包絡最高點，加上 OFFSET 後限制在 0-10 V。</li>
+<li>只輸出包絡，CV 為 0 V。不顯示門檻線，電壓範圍與 S&amp;H 隱藏。</li>
+<li>DRAW 模式畫的線條保留，切回 DRAW 時還在。</li>
+<li>播放中切到 EUCLID 不會觸發當下這一步，從下一個擊點開始。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mixer">6. MIXER</h2>
+<div class="fig"><img src="img/mixer_full.png" alt="MIXER 頁"></div><div class="cap">MIXER 頁</div>
+<p>4 聲道混音器，與音序器各自獨立。每聲道的來源是音訊輸入（在 SETTING 的 MIXER 分頁指定）或 Audio Unit 樂器（見 MIXER AU）。訊號路徑：TRACK 1-4 加總、LOOPER、DELAY、LIMITER、MASTER VOLUME。設為 DIRECT OUT 的軌不經 LOOPER 與加總。MIXER 設定在關閉程式後保留。</p>
+<h3>TRACK 1-4</h3>
+<table>
+<tr><td class="k">AU</td><td>在軌名右側。開啟此聲道的 AU 視窗。聲道來源為 AU 時填滿顯示。</td></tr>
+<tr><td class="k">GAIN</td><td>-60 至 +12 dB，預設 0 dB。</td></tr>
+<tr><td class="k">FILTER</td><td>中間為 OFF，往左 LOW PASS，往右 HIGH PASS。</td></tr>
+<tr><td class="k">SC</td><td>旁鏈來源：OFF 或另外三軌之一。</td></tr>
+<tr><td class="k">DEPTH</td><td>旁鏈深度，0-1。</td></tr>
+<tr><td class="k">PAN</td><td>左右定位，中間顯示 CENTER。</td></tr>
+<tr><td class="k">MUTE</td><td>靜音。開啟時紅色填滿。</td></tr>
+<tr><td class="k">LEVEL</td><td>聲道推桿，0-2，預設 1，附電平表。一指橫掃可一次設定四支推桿。</td></tr>
+</table>
+<h3>MASTER</h3>
+<table>
+<tr><td class="k">LIMITER DRIVE</td><td>0-24 dB，預設 0 dB。</td></tr>
+<tr><td class="k">RECORD</td><td>開始與停止錄音，錄音中顯示 RECORD mm:ss。見錄音。</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>0-1，預設 1，附左右電平表。</td></tr>
+</table>
+<h3>LOOPER</h3>
+<div class="fig"><img src="img/mixer_looper.png" alt="LOOPER 與 DELAY"></div><div class="cap">LOOPER 與 DELAY</div>
+<table>
+<tr><td class="k">REC</td><td>在下一小節開始錄（4 拍；速度 = 240 / SPEED，限制在 20-300 BPM）。等待中顯示 REC WAIT。停止播放時立即開始錄。等待或錄音中再按一次取消。錄滿自動播放。</td></tr>
+<tr><td class="k">1 BAR / 2 BARS / 4 BARS / 8 BARS</td><td>循環長度，預設 4 BARS。超過 48 秒時小節數減半。</td></tr>
+<tr><td class="k">進度</td><td>WAIT FOR BAR / REC n BARS / PLAY n BARS / STOPPED n BARS / EMPTY。</td></tr>
+<tr><td class="k">EQ LOW / MID / HIGH</td><td>循環的三段 EQ（分頻點 300 Hz 與 3000 Hz）。最下為切除、中間 0 dB、最上 +6 dB。點兩下回到 0 dB。三支推桿可一指橫掃。</td></tr>
+<tr><td class="k">CROSSFADE</td><td>LIVE（左，預設）與 LOOP（右）的比例。</td></tr>
+</table>
+<p>循環錄音不會存進專案。</p>
+<h3>DELAY</h3>
+<table>
+<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>0.001-2 秒，預設 0.25 秒。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0-0.95，預設 0.3。</td></tr>
+<tr><td class="k">MIX</td><td>0-1，預設 0.5。</td></tr>
+<tr><td class="k">CHAOS</td><td>0-1，預設 0。</td></tr>
+<tr><td class="k">RATE</td><td>0.01-2，預設 0.5。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mixerau">7. MIXER AU</h2>
+<div class="fig"><img src="img/mixer_au.png" alt="AU 視窗"></div><div class="cap">MIXER 聲道的 AU 視窗</div>
+<p>MIXER 聲道 1-4 各可用一個 Audio Unit 樂器發聲。音高取自 MAIN 的某一軌、觸發取自另一軌，音高量化到音階後以 MIDI 音符送給樂器。樂器輸出取代該聲道的輸入，經過 MIXER 訊號鏈。</p>
+<p>按 TRACK 1-4 旁的 AU 開啟 TRACK n AU 視窗，右上角 CLOSE 關閉。</p>
+<h3>狀態列</h3>
+<ul>
+<li>未載入：NO INSTRUMENT LOADED 與 LOAD。</li>
+<li>載入中：LOADING 與名稱、CANCEL。</li>
+<li>已載入：樂器名稱（點一下可換）、OPEN EDITOR、UNLOAD。</li>
+</ul>
+<h3>樂器清單</h3>
+<div class="fig"><img src="img/au_list.png" alt="Audio Unit 清單"></div><div class="cap">INSTALLED AUDIO UNITS</div>
+<p>列出已安裝的樂器與 MIDI 效果，依製造商分組，每列標示 INSTRUMENT 或 MIDI FX。FILTER BY NAME 篩選，CLEAR 清除篩選。</p>
+<h3>聲道設定</h3>
+<table>
+<tr><td class="k">SOURCE</td><td>INPUT 或 AU。載入樂器時設為 AU。UNLOAD 不改 SOURCE，所以沒有樂器的 AU 聲道沒有聲音。</td></tr>
+<tr><td class="k">PITCH</td><td>以第 1-8 軌的 CV 決定音高（0 V = MIDI 音符 60，1 V/oct）。</td></tr>
+<tr><td class="k">TRIG</td><td>以第 1-8 軌的包絡觸發音符。包絡開始時發音，包絡結束時放開。重觸發時先送 note off 再送新的 note on。</td></tr>
+<tr><td class="k">SCALE</td><td>16 種內建音階（與 HONKI 相同）、自訂音階、USER SCALE EDITOR。</td></tr>
+<tr><td class="k">ROOT</td><td>音階主音。</td></tr>
+<tr><td class="k">AMOUNT</td><td>音高 CV 的縮放，0-200 %，預設 100 %。</td></tr>
+<tr><td class="k">OFFSET</td><td>移調，-12 至 +12 半音。</td></tr>
+</table>
+<p>量化照 VCV Quantizer 的做法：音高先取最接近的半音，再移到音階中最接近的音。音高在 note on 時固定。力度：EUCLID 軌為擊點高度，DRAW 軌為 127。</p>
+<h3>USER SCALE EDITOR</h3>
+<div class="fig"><img src="img/au_scale_editor.png" alt="USER SCALE EDITOR"></div><div class="cap">USER SCALE EDITOR</div>
+<ul>
+<li>輸入 SCALE NAME，至少選一個音級。音級以聲道的 ROOT 為準。</li>
+<li>SAVE NEW SCALE 存成新音階；編輯中 SAVE CHANGES 儲存、CANCEL EDIT 放棄。</li>
+<li>SAVED USER SCALES 列出自訂音階，各有 SELECT、EDIT、DELETE。</li>
+</ul>
+<h3>MACRO FADERS、GLIDE、MOD、SUSTAIN</h3>
+<table>
+<tr><td class="k">MACRO FADERS</td><td>8 支推桿，各綁定樂器的一個參數。點 ASSIGN PARAMETER 綁定，CLEAR BINDING 解除。可一指橫掃。樂器沒有可自動化參數時顯示提示。</td></tr>
+<tr><td class="k">GLIDE</td><td>送滑音（CC65 與 CC5）。</td></tr>
+<tr><td class="k">MOD</td><td>送調變輪（CC1）。</td></tr>
+<tr><td class="k">SUSTAIN</td><td>按住時送延音（CC64）。</td></tr>
+</table>
+<ul>
+<li>OPEN EDITOR 顯示樂器本身的介面：Mac 為獨立視窗，iPad 為全螢幕。</li>
+<li>立體聲樂器輸出混成單聲道進入聲道。</li>
+<li>載入的樂器與其狀態在程式啟動時恢復。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="visual">8. VISUAL</h2>
+<div class="fig"><img src="img/visual_full.png" alt="VISUAL 頁"></div><div class="cap">VISUAL 頁</div>
+<p>由 HONKI 的 VISUAL 頁移植。</p>
+<ul>
+<li>SOURCE：相機、照片或影片。</li>
+<li>四個模組：CHROMASCOPE、PARTICLE、MESH、FEEDBACK，拖曳改變串接順序。</li>
+<li>RANDOM、RANGE、GLIDE TIME、WARP SPEED 與 HONKI 相同。</li>
+<li>音訊驅動取自 MIXER TRACK 1-4（FILTER 之後、乘上 LEVEL）。ALL 為四軌平均。CHROMASCOPE 最多 4 層顏色（LEVEL 1-4）。</li>
+<li>OUTPUT 切換外接螢幕顯示程式畫面或 VISUAL 輸出。</li>
+<li>不含 HONKI 的 MOD ROUTE、PERFORM、MOTION。</li>
+</ul>
+<h3>VISUAL 輸出視窗（Mac）</h3>
+<ul>
+<li>預覽右上角的 OUTPUT WINDOW 勾選框開啟名為 HONKI EXPERIMENT VISUAL OUTPUT 的視窗。接著外接螢幕時填滿該螢幕，沒有時在主視窗所在螢幕開一般視窗。取消勾選即關閉。</li>
+<li>接上外接螢幕時，輸出自動在該螢幕全螢幕開啟。</li>
+<li>雙擊輸出畫面切換全螢幕與視窗。Esc 離開全螢幕。Window 選單的 Visual Output Full Screen 作用相同。</li>
+<li>關閉視窗（關閉鈕或 Cmd-W）會關掉 VISUAL 輸出並取消勾選 OUTPUT WINDOW。</li>
+<li>拔掉外接螢幕時，全螢幕輸出關閉；視窗狀態的輸出移到剩下的螢幕。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="setting">9. SETTING</h2>
+<p>按頂列最右端的齒輪。面板有四個分頁與 SAVE / LOAD。</p>
+<h3>CV OUTPUT</h3>
+<div class="fig"><img src="img/setting_cvout.png" alt="CV OUTPUT"></div><div class="cap">CV OUTPUT</div>
+<ul>
+<li>iPad：CV OUT 勾選框綁定目前的輸出裝置，只對綁定的裝置送電壓。裝置不在時顯示 NOT CONNECTED. CV OUT IS 0 V.。</li>
+<li>Mac：從下拉選單選輸出裝置。</li>
+<li>每軌有 CV 與 ENV 兩列，點 OFF 或聲道編號。</li>
+<li>一個聲道只送一個訊號。選到已被使用的聲道時，兩個訊號互換，或把原本的訊號改為 OFF。</li>
+<li>預設：第 n 軌 CV 送第 2n-1 聲道，ENV 送第 2n 聲道。</li>
+<li>這些設定屬於這台裝置，不存進專案檔。</li>
+</ul>
+<h3>MIDI OUTPUT</h3>
+<div class="fig"><img src="img/setting_midiout.png" alt="MIDI OUTPUT"></div><div class="cap">MIDI OUTPUT</div>
+<ul>
+<li>MIDI OUT 開關 MIDI 輸出（預設開）。選擇目的地，第一項是虛擬來源 HONKI Experiment。</li>
+<li>每軌：CHANNEL（1-16，預設 1）、CV CC（預設 20 + 軌號 - 1）、ENV CC（預設 28 + 軌號 - 1）、CV CC RANGE（預設 0..+10 V）。CC 可設為 OFF。</li>
+<li>音符：包絡觸發時送 note on（0 V = 音符 60，1 V/oct，力度 100），包絡結束時送 note off。EUCLID 軌送音符 60。</li>
+<li>CC 只在數值改變時送出。</li>
+</ul>
+<h3>MIDI INPUT</h3>
+<p>勾選要用於 MIDI Learn 的 MIDI 輸入裝置。</p>
+<div class="fig"><img src="img/setting_midiin.png" alt="MIDI INPUT"></div><div class="cap">MIDI INPUT</div>
+<h3>MIXER</h3>
+<div class="fig"><img src="img/setting_mixer.png" alt="MIXER 設定"></div><div class="cap">MIXER 設定</div>
+<ul>
+<li>INPUT：輸入裝置（Mac；預設跟隨系統）與 ALLOW INPUT。iPad 需要麥克風權限。</li>
+<li>TRACK 1-4 INPUT：每個 MIXER 聲道的輸入聲道。</li>
+<li>DIRECT OUT：MIXER 聲道直接送到自己的輸出聲道，不經 LOOPER 與 MASTER。</li>
+<li>MASTER OUT L / OUT R：MASTER 的輸出聲道，與 CV / ENV 共用聲道，預設 OFF。</li>
+</ul>
+<h3>SAVE / LOAD</h3>
+<ul>
+<li>SAVE 寫出 .honkiexp 檔，內容為線條、所有參數、軌數與每軌 MIDI 設定。</li>
+<li>LOAD 開啟 .honkiexp 檔（也能開啟 Draw Sequencer 的 .drawseq 檔）。目前專案有內容時先詢問 Replace current project?。</li>
+<li>目前狀態會自動存檔，下次啟動時恢復。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="midilearn">10. MIDI Learn</h2>
+<div class="fig"><img src="img/midilearn_on.png" alt="MIDI Learn 模式"></div><div class="cap">MIDI Learn 模式</div>
+<ol style="padding-left:22px">
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">在 SETTING 的 MIDI INPUT 勾選控制器。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">按頂列的 MIDI。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">點一個控件，然後轉控制器的旋鈕或按鍵。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">再按一次 MIDI 離開 learn 模式。</li>
+</ol>
+<ul>
+<li>可用 CC、音符與 pitch bend。連續控件使用接住（pickup）：控制器越過目前數值後才開始跟隨。</li>
+<li>已對應控件角落的叉叉清除對應。</li>
+<li>可對應：頁籤、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH；每軌 SPEED 倍率、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電壓範圍、CLEAR 與 MIDI 輸出設定；MIXER 全部控件（含 RECORD）；AU 視窗控件；VISUAL 推桿、RANDOM 與各模組 ON。</li>
+<li>不可對應：MIDI、HUE、SETTING、SAVE / LOAD、軌號鈕、樂器名稱鈕、VISUAL RANGE。</li>
+<li>刪軌時該軌的對應一併刪除，之後各軌的對應跟著往上移。</li>
+<li>對應在關閉程式後保留。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="recording">11. 錄音</h2>
+<ul>
+<li>MIXER MASTER 欄的 RECORD 同時錄五個檔：TRACK 1-4（推桿之後）與 MASTER。</li>
+<li>格式：WAV、32-bit float、立體聲、裝置取樣率。</li>
+<li>檔名：HONKI Experiment_日期_時間_track1.wav 至 _track4.wav 與 _master.wav。不覆寫既有檔案，同名時加 _2、_3。</li>
+<li>iPad：存在程式的 Recordings 資料夾（檔案 App 可見）。</li>
+<li>Mac：每次按 RECORD 開啟資料夾選擇視窗，起點為上次的資料夾。由 MIDI 開始錄音時使用上次的資料夾。</li>
+<li>取樣率改變、寫檔失敗、程式結束（Mac）或進入背景（iPad）時停止錄音。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mac">12. Mac</h2>
+<ul>
+<li>CV 輸出裝置：SETTING 的 CV OUTPUT 下拉選單。</li>
+<li>MIXER 輸入裝置：SETTING 的 MIXER 分頁。</li>
+<li>關閉主視窗後，點 Dock 圖示會重新開啟。</li>
+<li>VISUAL 輸出視窗：見 VISUAL。</li>
+</ul>
+
+<footer>MADZINE — HONKI Experiment v0.1</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>

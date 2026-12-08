@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HONKI Experiment 取扱説明書</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  /* very tall UI shots get more height so they stay legible */
+  .fig img[src$="mixer_au.png"], .fig img[src$="au_scale_editor.png"] { max-height:172mm; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>HONKI Experiment</h1>
+  <div class="sub">取扱説明書 — v0.1 — 日本語</div>
+  <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html" class="cur">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. 概要</a></li>
+<li><a href="#topbar">2. トップバー</a></li>
+<li><a href="#main">3. MAIN</a></li>
+<li><a href="#draw">4. DRAW モード</a></li>
+<li><a href="#euclid">5. EUCLID モード</a></li>
+<li><a href="#mixer">6. MIXER</a></li>
+<li><a href="#mixerau">7. MIXER AU</a></li>
+<li><a href="#visual">8. VISUAL</a></li>
+<li><a href="#setting">9. SETTING</a></li>
+<li><a href="#midilearn">10. MIDI Learn</a></li>
+<li><a href="#recording">11. 録音</a></li>
+<li><a href="#mac">12. Mac</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 概要</h2>
+<p>HONKI Experiment は iPad と Mac 用の手描きラインシーケンサーです。各トラックのキャンバスに線を描くと、線はコントロール電圧（CV）として再生されます。線がトラックのしきい値を下から上へ越えるたびに、ディケイエンベロープ（ENV）がトリガーされます。各トラックは手描きの線の代わりにユークリッドリズム（EUCLID）でも動作します。</p>
+<p>アプリは 3 つのページで構成されます。</p>
+<table>
+<tr><td class="k">MAIN</td><td>最大 8 トラック。線を描くかユークリッドリズムを設定し、各トラックのエンベロープを調整します。</td></tr>
+<tr><td class="k">MIXER</td><td>オーディオ入力または Audio Unit インストゥルメント用の 4 チャンネルミキサー。LOOPER、DELAY、LIMITER、録音を含みます。</td></tr>
+<tr><td class="k">VISUAL</td><td>MIXER の各トラックで駆動する映像エフェクト。外部ディスプレイへ出力できます。</td></tr>
+</table>
+<p>出力：</p>
+<ul>
+<li>各トラックの CV と ENV をオーディオインターフェースの出力チャンネルへ（DC カップリング対応インターフェースとモジュラーシンセ用）。</li>
+<li>各トラックの MIDI ノートと CC。</li>
+<li>MIXER チャンネル 1-4 に読み込んだ Audio Unit インストゥルメントへの MIDI ノート。</li>
+</ul>
+<div class="fig"><img src="img/main_full.png" alt="MAIN ページ"></div><div class="cap">MAIN ページ</div>
+
+<!-- ============================================================ -->
+<h2 id="topbar">2. トップバー</h2>
+<div class="fig"><img src="img/topbar.png" alt="トップバー"></div><div class="cap">MAIN ページのトップバー</div>
+<p>左から、HONKI EXPERIMENT ロゴ、ページタブ、再生とグローバル操作（MAIN のみ）、右端に MIDI、HUE、SETTING。MIXER と VISUAL では再生とグローバル操作は表示されません。</p>
+<table>
+<tr><td class="k">MAIN / MIXER / VISUAL</td><td>ページタブ。</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>再生の開始と停止。</td></tr>
+<tr><td class="k">SPEED</td><td>1 ループの長さ、0.1-60 秒、初期値 4 秒。対数スケールで、右へ動かすとループが短く（速く）なります。</td></tr>
+<tr><td class="k">OFFSET</td><td>全トラックの線の電圧に -10 から +10 V を加えます。初期値 0 V。</td></tr>
+<tr><td class="k">GLOBAL DECAY</td><td>全トラックの DECAY を一度に設定、10-2000 ms。表示は全トラックの平均です。</td></tr>
+<tr><td class="k">RT</td><td>リトリガー。初期値オン。オンのとき、新しいトリガーは現在のエンベロープの高さからアタックをやり直し、アタック全体は ATTACK の時間で進みます。</td></tr>
+<tr><td class="k">+CH</td><td>トラックを追加して選択します。最大 8 トラック。8 トラックではグレー表示になり押せません。</td></tr>
+<tr><td class="k">-CH</td><td>選択中のトラックを削除します。1 回目は SURE? と表示され、もう一度押すと削除します。別のトラックの選択、パラメーターの変更、描画の開始、または約 3 秒経過で取り消されます。1 トラックだけのときは押せません。削除したトラックより後のトラックは、線、パラメーター、MIDI 割り当てごと上に詰められます。</td></tr>
+<tr><td class="k">MIDI</td><td>MIDI Learn モードのオン / オフ。MIDI Learn を参照。</td></tr>
+<tr><td class="k">HUE</td><td>インターフェースのアクセントカラーを設定するカラーホイールを開きます。</td></tr>
+<tr><td class="k">SETTING</td><td>SETTING パネル（出力チャンネル、MIDI、MIXER オーディオ、SAVE / LOAD）を開きます。</td></tr>
+</table>
+<p>起動時は 1 トラックです。ウィンドウが広いときはグローバル操作が 1 列に並び、狭いときは GLOBAL DECAY、RT、+CH、-CH が 2 列目に移ります。ページはウィンドウに合わせて拡大縮小されます。</p>
+
+<!-- ============================================================ -->
+<h2 id="main">3. MAIN</h2>
+<p>各トラックは 1 行で、トラック番号ボタン（エンベロープレベル表示付き）、電圧目盛り、キャンバスで構成されます。選択中のトラックの操作はページ下部に表示されます。</p>
+<h3>選択と拡大</h3>
+<ul>
+<li>トラック番号をタップすると、そのトラックを選択して拡大します。同じ番号をもう一度タップすると全トラックが同じ高さに戻ります。別の番号をタップするとそのトラックを拡大します。</li>
+<li>キャンバスに描くとそのトラックが選択されますが、拡大はされません。</li>
+</ul>
+<h3>トラック操作</h3>
+<div class="fig"><img src="img/main_trackrow_draw.png" alt="DRAW モードのトラック操作"></div><div class="cap">トラック操作（DRAW）</div>
+<table>
+<tr><td class="k">SPEED</td><td>グローバル SPEED に対するこのトラックの速度比：/8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8。初期値 1x。x2 でループが 2 倍速になります。</td></tr>
+<tr><td class="k">EUCLID</td><td>トラックを DRAW（初期値）と EUCLID モードで切り替えます。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>DRAW のみ。-10 から +10 V、初期値 1 V。スライダーを押している間、キャンバスにしきい値が破線で表示されます。</td></tr>
+<tr><td class="k">LENGTH / FILL / SHIFT</td><td>EUCLID のみ。EUCLID モードを参照。</td></tr>
+<tr><td class="k">DECAY</td><td>エンベロープのディケイ時間、10-2000 ms、初期値 100 ms。対数スケール。</td></tr>
+<tr><td class="k">SHAPE</td><td>ディケイカーブ、0-0.99、初期値 0.50。</td></tr>
+<tr><td class="k">ATTACK</td><td>エンベロープのアタック時間、0.5-100 ms、初期値 1 ms。対数スケール。</td></tr>
+<tr><td class="k">S&amp;H</td><td>DRAW のみ。1 ループを 2-64 の等しいステップに分け、各ステップの線の電圧を保持します。OFF（初期値）は連続出力。オンのときキャンバスに階段が重ねて描かれます。</td></tr>
+<tr><td class="k">-10..+10 V / 0..+10 V</td><td>DRAW のみ。キャンバスの電圧範囲。初期値 0..+10 V。</td></tr>
+<tr><td class="k">CLEAR</td><td>DRAW：線を消去します。EUCLID：すべてのヒットの高さを一番上に戻します。</td></tr>
+</table>
+<p>ウィンドウが狭いときはトラック操作が 2 列になります。モードを切り替えても列数は変わりません。</p>
+<h3>エンベロープのプレビュー</h3>
+<p>キャンバスには現在の設定から計算したエンベロープが表示されます。線やパラメーターを変えると、再生中も停止中も更新されます（毎秒最大 30 回）。</p>
+
+<!-- ============================================================ -->
+<h2 id="draw">4. DRAW モード</h2>
+<ul>
+<li>指、Apple Pencil、マウスでキャンバスに描きます。横軸は 1 ループ、縦軸はトラックの電圧範囲です。</li>
+<li>何も描かれていない位置は 0 V です。</li>
+<li>CV 出力 = 線の電圧 + OFFSET。電圧範囲内に制限されます（S&amp;H オン時は保持後の値）。</li>
+<li>CV がしきい値未満からしきい値以上になったとき、エンベロープが 1 回トリガーされます。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="euclid">5. EUCLID モード</h2>
+<div class="fig"><img src="img/main_trackrow_euclid.png" alt="EUCLID モードのトラック"></div><div class="cap">EUCLID モードのトラック</div>
+<p>1 ループを LENGTH ステップに分け、ユークリッドアルゴリズム（MADZINE の VCV モジュール EuclideanRhythm より）でヒットを配置します。ヒットはしきい値を通さず直接エンベロープをトリガーします。</p>
+<table>
+<tr><td class="k">LENGTH</td><td>ステップ数、1-32、初期値 16。</td></tr>
+<tr><td class="k">FILL</td><td>ヒットの割合、0-100 %、初期値 100 %。ヒット数 = FILL × LENGTH を四捨五入。</td></tr>
+<tr><td class="k">SHIFT</td><td>パターンの回転、0 から LENGTH-1、初期値 0。</td></tr>
+</table>
+<ul>
+<li>ヒットのステップ上で上下にドラッグすると、そのヒットの高さを設定できます。1 本指でなぞると複数のヒットを一度に設定でき、飛ばしたステップは線形補間で埋められます。ヒット以外のステップは変わりません。</li>
+<li>未設定のヒットは最大の高さ（10 V）で、一番上に表示されます。CLEAR ですべてのヒットが一番上に戻ります。</li>
+<li>ヒットの高さがエンベロープのピークになります。OFFSET が加わり、0-10 V に制限されます。</li>
+<li>出力はエンベロープのみで、CV は 0 V です。しきい値の線は表示されず、電圧範囲と S&amp;H は隠れます。</li>
+<li>DRAW モードで描いた線は残り、DRAW に戻すと再び表示されます。</li>
+<li>再生中に EUCLID へ切り替えても現在のステップはトリガーされず、次のヒットから再生されます。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mixer">6. MIXER</h2>
+<div class="fig"><img src="img/mixer_full.png" alt="MIXER ページ"></div><div class="cap">MIXER ページ</div>
+<p>シーケンサーとは独立した 4 チャンネルミキサーです。各チャンネルのソースはオーディオ入力（SETTING の MIXER タブで指定）または Audio Unit インストゥルメント（MIXER AU を参照）。信号経路：TRACK 1-4 の合計、LOOPER、DELAY、LIMITER、MASTER VOLUME。DIRECT OUT に設定したトラックは LOOPER と合計を通りません。MIXER の設定はアプリを閉じても保持されます。</p>
+<h3>TRACK 1-4</h3>
+<table>
+<tr><td class="k">AU</td><td>トラック名の右。このチャンネルの AU ウィンドウを開きます。ソースが AU のとき塗りつぶし表示になります。</td></tr>
+<tr><td class="k">GAIN</td><td>-60 から +12 dB、初期値 0 dB。</td></tr>
+<tr><td class="k">FILTER</td><td>中央が OFF、左が LOW PASS、右が HIGH PASS。</td></tr>
+<tr><td class="k">SC</td><td>サイドチェーンのソース：OFF または他の 3 トラックのいずれか。</td></tr>
+<tr><td class="k">DEPTH</td><td>サイドチェーンの深さ、0-1。</td></tr>
+<tr><td class="k">PAN</td><td>左右の定位。中央は CENTER と表示。</td></tr>
+<tr><td class="k">MUTE</td><td>ミュート。オンのとき赤で塗りつぶし。</td></tr>
+<tr><td class="k">LEVEL</td><td>チャンネルフェーダー、0-2、初期値 1、レベルメーター付き。1 本指でなぞると 4 本を一度に設定できます。</td></tr>
+</table>
+<h3>MASTER</h3>
+<table>
+<tr><td class="k">LIMITER DRIVE</td><td>0-24 dB、初期値 0 dB。</td></tr>
+<tr><td class="k">RECORD</td><td>録音の開始と停止。録音中は RECORD mm:ss と表示。録音を参照。</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>0-1、初期値 1、左右メーター付き。</td></tr>
+</table>
+<h3>LOOPER</h3>
+<div class="fig"><img src="img/mixer_looper.png" alt="LOOPER と DELAY"></div><div class="cap">LOOPER と DELAY</div>
+<table>
+<tr><td class="k">REC</td><td>次の小節（4 拍。テンポ = 240 / SPEED、20-300 BPM に制限）から録音します。待機中は REC WAIT と表示。再生停止中はすぐに録音を開始します。待機中または録音中にもう一度押すと取り消します。録音が満了すると自動で再生します。</td></tr>
+<tr><td class="k">1 BAR / 2 BARS / 4 BARS / 8 BARS</td><td>ループの長さ、初期値 4 BARS。48 秒を超える場合は小節数が半分になります。</td></tr>
+<tr><td class="k">進行表示</td><td>WAIT FOR BAR / REC n BARS / PLAY n BARS / STOPPED n BARS / EMPTY。</td></tr>
+<tr><td class="k">EQ LOW / MID / HIGH</td><td>ループの 3 バンド EQ（クロスオーバー 300 Hz と 3000 Hz）。一番下でカット、中央で 0 dB、一番上で +6 dB。ダブルタップで 0 dB に戻ります。3 本を 1 本指でなぞって設定できます。</td></tr>
+<tr><td class="k">CROSSFADE</td><td>LIVE（左、初期値）と LOOP（右）のバランス。</td></tr>
+</table>
+<p>ループの録音はプロジェクトに保存されません。</p>
+<h3>DELAY</h3>
+<table>
+<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>0.001-2 秒、初期値 0.25 秒。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0-0.95、初期値 0.3。</td></tr>
+<tr><td class="k">MIX</td><td>0-1、初期値 0.5。</td></tr>
+<tr><td class="k">CHAOS</td><td>0-1、初期値 0。</td></tr>
+<tr><td class="k">RATE</td><td>0.01-2、初期値 0.5。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mixerau">7. MIXER AU</h2>
+<div class="fig"><img src="img/mixer_au.png" alt="AU ウィンドウ"></div><div class="cap">MIXER チャンネルの AU ウィンドウ</div>
+<p>MIXER チャンネル 1-4 はそれぞれ Audio Unit インストゥルメントを鳴らせます。音程は MAIN のあるトラック、トリガーは別のトラックから取り、音程をスケールにクオンタイズして MIDI ノートとしてインストゥルメントへ送ります。インストゥルメントの出力はチャンネルの入力の代わりとなり、MIXER の信号経路を通ります。</p>
+<p>TRACK 1-4 の横の AU を押すと TRACK n AU ウィンドウが開きます。右上の CLOSE で閉じます。</p>
+<h3>ステータスバー</h3>
+<ul>
+<li>未読み込み：NO INSTRUMENT LOADED と LOAD。</li>
+<li>読み込み中：LOADING と名前、CANCEL。</li>
+<li>読み込み済み：インストゥルメント名（タップで変更）、OPEN EDITOR、UNLOAD。</li>
+</ul>
+<h3>インストゥルメント一覧</h3>
+<div class="fig"><img src="img/au_list.png" alt="Audio Unit 一覧"></div><div class="cap">INSTALLED AUDIO UNITS</div>
+<p>インストールされたインストゥルメントと MIDI エフェクトをメーカー別に一覧表示し、各行に INSTRUMENT または MIDI FX と表示します。FILTER BY NAME で絞り込み、CLEAR で解除します。</p>
+<h3>チャンネル設定</h3>
+<table>
+<tr><td class="k">SOURCE</td><td>INPUT または AU。インストゥルメントを読み込むと AU になります。UNLOAD しても SOURCE は変わらないため、インストゥルメントのない AU チャンネルは無音です。</td></tr>
+<tr><td class="k">PITCH</td><td>音程を決めるトラック 1-8 の CV（0 V = MIDI ノート 60、1 V/oct）。</td></tr>
+<tr><td class="k">TRIG</td><td>ノートをトリガーするトラック 1-8 のエンベロープ。エンベロープの開始でノートが始まり、終了でノートが終わります。リトリガー時は新しいノートオンの前にノートオフを送ります。</td></tr>
+<tr><td class="k">SCALE</td><td>16 種類の内蔵スケール（HONKI と同じ）、ユーザースケール、USER SCALE EDITOR。</td></tr>
+<tr><td class="k">ROOT</td><td>スケールのルート音。</td></tr>
+<tr><td class="k">AMOUNT</td><td>音程 CV の倍率、0-200 %、初期値 100 %。</td></tr>
+<tr><td class="k">OFFSET</td><td>移調、-12 から +12 半音。</td></tr>
+</table>
+<p>クオンタイズは VCV Quantizer の方式です。音程を最も近い半音に丸めてから、スケール内の最も近い音に移します。音程はノートオンの時点で固定されます。ベロシティは EUCLID トラックではヒットの高さ、DRAW トラックでは 127 です。</p>
+<h3>USER SCALE EDITOR</h3>
+<div class="fig"><img src="img/au_scale_editor.png" alt="USER SCALE EDITOR"></div><div class="cap">USER SCALE EDITOR</div>
+<ul>
+<li>SCALE NAME を入力し、ピッチクラスを 1 つ以上選びます。ピッチクラスはチャンネルの ROOT を基準とします。</li>
+<li>SAVE NEW SCALE で新しいスケールとして保存します。編集中は SAVE CHANGES で保存、CANCEL EDIT で破棄します。</li>
+<li>SAVED USER SCALES にユーザースケールが並び、それぞれ SELECT、EDIT、DELETE があります。</li>
+</ul>
+<h3>MACRO FADERS、GLIDE、MOD、SUSTAIN</h3>
+<table>
+<tr><td class="k">MACRO FADERS</td><td>8 本のフェーダー。それぞれインストゥルメントのパラメーター 1 つに割り当てます。ASSIGN PARAMETER をタップして割り当て、CLEAR BINDING で解除します。1 本指でなぞって設定できます。インストゥルメントにオートメーション可能なパラメーターがない場合はメッセージが表示されます。</td></tr>
+<tr><td class="k">GLIDE</td><td>ポルタメント（CC65 と CC5）を送ります。</td></tr>
+<tr><td class="k">MOD</td><td>モジュレーションホイール（CC1）を送ります。</td></tr>
+<tr><td class="k">SUSTAIN</td><td>押している間サステイン（CC64）を送ります。</td></tr>
+</table>
+<ul>
+<li>OPEN EDITOR でインストゥルメント自身の画面を表示します。Mac では別ウィンドウ、iPad では全画面です。</li>
+<li>ステレオのインストゥルメント出力はモノラルにまとめてチャンネルに入ります。</li>
+<li>読み込んだインストゥルメントとその状態は、アプリの起動時に復元されます。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="visual">8. VISUAL</h2>
+<div class="fig"><img src="img/visual_full.png" alt="VISUAL ページ"></div><div class="cap">VISUAL ページ</div>
+<p>HONKI の VISUAL ページを移植したものです。</p>
+<ul>
+<li>SOURCE：カメラ、写真、ビデオ。</li>
+<li>4 つのモジュール：CHROMASCOPE、PARTICLE、MESH、FEEDBACK。ドラッグで接続順を変更できます。</li>
+<li>RANDOM、RANGE、GLIDE TIME、WARP SPEED は HONKI と同じです。</li>
+<li>オーディオ駆動は MIXER TRACK 1-4（FILTER の後、LEVEL を掛けた信号）から取ります。ALL は 4 トラックの平均です。CHROMASCOPE は最大 4 層の色（LEVEL 1-4）を持ちます。</li>
+<li>OUTPUT で外部ディスプレイの表示をアプリ画面と VISUAL 出力で切り替えます。</li>
+<li>HONKI の MOD ROUTE、PERFORM、MOTION は含まれません。</li>
+</ul>
+<h3>VISUAL 出力ウィンドウ（Mac）</h3>
+<ul>
+<li>プレビュー右上の OUTPUT WINDOW チェックボックスで、HONKI EXPERIMENT VISUAL OUTPUT というウィンドウを開きます。外部ディスプレイがあればその画面全体に、なければメインウィンドウのある画面に通常のウィンドウで開きます。チェックを外すと閉じます。</li>
+<li>外部ディスプレイを接続すると、出力がそのディスプレイに自動で全画面表示されます。</li>
+<li>出力をダブルクリックすると全画面とウィンドウを切り替えます。Esc で全画面を終了します。Window メニューの Visual Output Full Screen でも同じ操作ができます。</li>
+<li>ウィンドウを閉じる（閉じるボタンまたは Cmd-W）と VISUAL 出力がオフになり、OUTPUT WINDOW のチェックが外れます。</li>
+<li>外部ディスプレイを外すと、全画面の出力は閉じ、ウィンドウ表示の出力は残った画面へ移動します。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="setting">9. SETTING</h2>
+<p>トップバー右端の歯車を押します。パネルには 4 つのタブと SAVE / LOAD があります。</p>
+<h3>CV OUTPUT</h3>
+<div class="fig"><img src="img/setting_cvout.png" alt="CV OUTPUT"></div><div class="cap">CV OUTPUT</div>
+<ul>
+<li>iPad：CV OUT チェックボックスで現在の出力デバイスを登録します。電圧は登録したデバイスにのみ送られます。接続されていないときは NOT CONNECTED. CV OUT IS 0 V. と表示されます。</li>
+<li>Mac：ドロップダウンから出力デバイスを選びます。</li>
+<li>各トラックに CV と ENV の 2 行があり、OFF またはチャンネル番号をタップします。</li>
+<li>1 つのチャンネルには 1 つの信号のみ送られます。使用中のチャンネルを選ぶと、2 つの信号が入れ替わるか、元の信号が OFF になります。</li>
+<li>初期設定：トラック n の CV はチャンネル 2n-1、ENV はチャンネル 2n。</li>
+<li>これらの設定はこのデバイスに属し、プロジェクトファイルには保存されません。</li>
+</ul>
+<h3>MIDI OUTPUT</h3>
+<div class="fig"><img src="img/setting_midiout.png" alt="MIDI OUTPUT"></div><div class="cap">MIDI OUTPUT</div>
+<ul>
+<li>MIDI OUT で MIDI 出力をオンにします（初期値オン）。送り先を選びます。最初の項目は仮想ソース HONKI Experiment です。</li>
+<li>トラックごと：CHANNEL（1-16、初期値 1）、CV CC（初期値 20 + トラック番号 - 1）、ENV CC（初期値 28 + トラック番号 - 1）、CV CC RANGE（初期値 0..+10 V）。CC は OFF にできます。</li>
+<li>ノート：エンベロープがトリガーされるとノートオン（0 V = ノート 60、1 V/oct、ベロシティ 100）、エンベロープが終わるとノートオフを送ります。EUCLID トラックはノート 60 を送ります。</li>
+<li>CC は値が変わったときのみ送られます。</li>
+</ul>
+<h3>MIDI INPUT</h3>
+<p>MIDI Learn に使う MIDI 入力デバイスをオンにします。</p>
+<div class="fig"><img src="img/setting_midiin.png" alt="MIDI INPUT"></div><div class="cap">MIDI INPUT</div>
+<h3>MIXER</h3>
+<div class="fig"><img src="img/setting_mixer.png" alt="MIXER 設定"></div><div class="cap">MIXER 設定</div>
+<ul>
+<li>INPUT：入力デバイス（Mac。初期値はシステムに従う）と ALLOW INPUT。iPad ではマイクへのアクセス許可が必要です。</li>
+<li>TRACK 1-4 INPUT：各 MIXER チャンネルの入力チャンネル。</li>
+<li>DIRECT OUT：MIXER チャンネルを LOOPER と MASTER を通さず専用の出力チャンネルへ送ります。</li>
+<li>MASTER OUT L / OUT R：MASTER の出力チャンネル。CV / ENV とチャンネルを共有します。初期値 OFF。</li>
+</ul>
+<h3>SAVE / LOAD</h3>
+<ul>
+<li>SAVE で .honkiexp ファイルを書き出します。内容は線、全パラメーター、トラック数、トラックごとの MIDI 設定です。</li>
+<li>LOAD で .honkiexp ファイルを開きます（Draw Sequencer の .drawseq ファイルも開けます）。現在のプロジェクトに内容がある場合は、先に Replace current project? と確認されます。</li>
+<li>現在の状態は自動保存され、次回の起動時に復元されます。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="midilearn">10. MIDI Learn</h2>
+<div class="fig"><img src="img/midilearn_on.png" alt="MIDI Learn モード"></div><div class="cap">MIDI Learn モード</div>
+<ol style="padding-left:22px">
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">SETTING の MIDI INPUT でコントローラーをオンにします。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">トップバーの MIDI を押します。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">操作子をタップし、コントローラーのノブを回すかキーを押します。</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">もう一度 MIDI を押して learn モードを終了します。</li>
+</ol>
+<ul>
+<li>CC、ノート、ピッチベンドが使えます。連続値の操作子はピックアップ方式で、コントローラーが現在値を越えてから追従します。</li>
+<li>割り当て済みの操作子の角にある × で割り当てを解除します。</li>
+<li>割り当て可能：ページタブ、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH。トラックごとの SPEED 比、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電圧範囲、CLEAR と MIDI 出力設定。MIXER の全操作子（RECORD を含む）。AU ウィンドウの操作子。VISUAL のスライダー、RANDOM、各モジュールの ON。</li>
+<li>割り当て不可：MIDI、HUE、SETTING、SAVE / LOAD、トラック番号ボタン、インストゥルメント名ボタン、VISUAL の RANGE。</li>
+<li>トラックを削除すると、そのトラックの割り当ては削除され、後のトラックの割り当ては一緒に上へ移ります。</li>
+<li>割り当てはアプリを閉じても保持されます。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="recording">11. 録音</h2>
+<ul>
+<li>MIXER の MASTER 列にある RECORD は 5 つのファイルを同時に録音します：TRACK 1-4（フェーダー後）と MASTER。</li>
+<li>フォーマット：WAV、32-bit float、ステレオ、デバイスのサンプルレート。</li>
+<li>ファイル名：HONKI Experiment_日付_時刻_track1.wav から _track4.wav、_master.wav。既存のファイルは上書きせず、_2、_3 を付けます。</li>
+<li>iPad：アプリの Recordings フォルダに保存されます（ファイル App から見えます）。</li>
+<li>Mac：RECORD を押すたびにフォルダ選択画面が開き、前回のフォルダから始まります。MIDI で録音を開始した場合は前回のフォルダを使います。</li>
+<li>サンプルレートの変更、書き込みの失敗、アプリの終了（Mac）、バックグラウンドへの移行（iPad）で録音は停止します。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mac">12. Mac</h2>
+<ul>
+<li>CV 出力デバイス：SETTING の CV OUTPUT のドロップダウン。</li>
+<li>MIXER 入力デバイス：SETTING の MIXER タブ。</li>
+<li>メインウィンドウを閉じた後、Dock アイコンをクリックすると再び開きます。</li>
+<li>VISUAL 出力ウィンドウ：VISUAL を参照。</li>
+</ul>
+
+<footer>MADZINE — HONKI Experiment v0.1</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>

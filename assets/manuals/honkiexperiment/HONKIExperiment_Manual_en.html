@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HONKI Experiment Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #F27455; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed Light","Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+.layout > header { grid-area:head; padding-top:64px; }
+.wrap { grid-area:main; min-width:0; padding:0 0 120px; }
+header { border-bottom:1px solid #2A2A2A; padding-bottom:28px; margin-bottom:40px; }
+header .brand { font-size:16px; letter-spacing:0.32em; color:#F27455; text-transform:uppercase; }
+header h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:0.02em; }
+header .sub { font-size:17px; color:#9A9A9A; }
+header .langs { margin-top:10px; font-size:16px; letter-spacing:0.06em; }
+header .langs a { color:#9A9A9A; text-decoration:none; margin-right:14px; }
+header .langs a:hover, header .langs a.cur { color:#F27455; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2A2A2A; letter-spacing:0.04em; scroll-margin-top:24px; }
+.wrap > h2:first-child { margin-top:0; }
+h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; }
+ul { margin:8px 0; padding-left:22px; }
+li { font-size:18px; color:#C9C9C9; margin:6px 0; }
+.term { color:#ECECEC; font-weight:500; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:16px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; }
+td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
+.fig { margin:20px 0 0; }
+.fig img { width:100%; border:1px solid #2A2A2A; display:block; }
+.cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#666; letter-spacing:0.08em; }
+/* ===== NARROW: single column, table of contents becomes a sticky horizontal bar ===== */
+@media (max-width:899px) {
+  .layout { display:block; padding:0; }
+  .layout > header { padding:40px 24px 24px; margin-bottom:0; }
+  .wrap { padding:32px 24px 80px; }
+  nav.toc { position:sticky; top:0; z-index:10; height:auto; overflow-x:auto; overflow-y:hidden;
+    padding:0; border-right:0; border-bottom:1px solid #2A2A2A; scrollbar-width:none; }
+  nav.toc::-webkit-scrollbar { display:none; }
+  nav.toc ul { display:flex; white-space:nowrap; padding:0 14px; }
+  nav.toc a { padding:12px 10px 10px; border-left:0; border-bottom:2px solid transparent; }
+  nav.toc a.active { border-bottom-color:#F27455; }
+  h2 { scroll-margin-top:64px; }
+}
+@media (max-width:600px) { .layout > header { padding:32px 16px 20px; } .wrap { padding:24px 16px 80px; } td.k { white-space:normal; } }
+/* ===== PRINT / PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; background: #0B0B0B; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background:#0B0B0B; }
+  body { background:#0B0B0B; color:#ECECEC; font-size:10.5pt; line-height:1.5; }
+  .layout { display:block; max-width:none; width:100%; margin:0; padding:0; }
+  .wrap { max-width:none; width:100%; margin:0; padding:0; }
+  .layout > header { padding:0 0 14px; margin-bottom:22px; }
+
+  header { padding-bottom:14px; margin-bottom:22px; break-after:avoid; break-inside:avoid; }
+  header .brand { font-size:9.5pt; }
+  header h1 { font-size:34pt; margin:4px 0 2px; }
+  header .sub { font-size:11pt; }
+  header .langs { font-size:9.5pt; }
+
+  h2 { font-size:15pt; margin-top:22px; margin-bottom:10px; padding-bottom:6px;
+       break-after:avoid; break-inside:avoid; }
+  .wrap > h2:first-child { margin-top:22px; }
+  h3 { font-size:11.5pt; margin-top:14px; margin-bottom:5px;
+       break-after:avoid; break-inside:avoid; }
+  p, li { font-size:10.5pt; orphans:2; widows:2; }
+  p { margin:5px 0; break-inside:auto; }
+  ul { margin:5px 0; break-inside:auto; }
+  li { margin:3px 0; break-inside:avoid; }
+
+  table { margin:10px 0; break-inside:auto; }
+  tr { break-inside:avoid; break-after:auto; }
+  td { font-size:10pt; padding:5px 7px; }
+
+  .fig { margin:9px 0 0; break-inside:avoid; break-after:avoid; page-break-inside:avoid; page-break-after:avoid; }
+  /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
+     screenshot; width:100% would squash it */
+  .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  /* very tall UI shots get more height so they stay legible */
+  .fig img[src$="mixer_au.png"], .fig img[src$="au_scale_editor.png"] { max-height:172mm; }
+  .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
+         page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
+
+  nav.toc { position:static; height:auto; overflow:visible; padding:0; border:0; background:none;
+            break-after:page; page-break-after:always; break-inside:avoid; }
+  nav.toc ul { display:block; columns:2; padding:0; }
+  nav.toc li { margin:4px 0; }
+  nav.toc a, nav.toc a.active { display:inline; padding:0; border:0; color:#C9C9C9; font-size:11pt; }
+  a { text-decoration:none; }
+
+  footer { margin-top:28px; padding-top:14px; font-size:9.5pt; break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<header>
+  <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
+  <h1>HONKI Experiment</h1>
+  <div class="sub">User Manual — v0.1 — English</div>
+  <div class="langs"><a href="HONKIExperiment_Manual_en.html" class="cur">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
+</header>
+
+<nav class="toc">
+<ul>
+<li><a href="#overview">1. Overview</a></li>
+<li><a href="#topbar">2. Top Bar</a></li>
+<li><a href="#main">3. MAIN</a></li>
+<li><a href="#draw">4. DRAW Mode</a></li>
+<li><a href="#euclid">5. EUCLID Mode</a></li>
+<li><a href="#mixer">6. MIXER</a></li>
+<li><a href="#mixerau">7. MIXER AU</a></li>
+<li><a href="#visual">8. VISUAL</a></li>
+<li><a href="#setting">9. SETTING</a></li>
+<li><a href="#midilearn">10. MIDI Learn</a></li>
+<li><a href="#recording">11. Recording</a></li>
+<li><a href="#mac">12. Mac</a></li>
+</ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<h2 id="overview">1. Overview</h2>
+<p>HONKI Experiment is a line-drawing sequencer for iPad and Mac. You draw a line on each track's canvas; the line is played back as a control voltage (CV), and every time the line rises across the track's threshold a decay envelope (ENV) is triggered. Each track can also run as a Euclidean rhythm (EUCLID) instead of a drawn line.</p>
+<p>The app has three pages:</p>
+<table>
+<tr><td class="k">MAIN</td><td>Up to 8 tracks. Draw lines or set Euclidean rhythms, and shape each track's envelope.</td></tr>
+<tr><td class="k">MIXER</td><td>A 4-channel mixer for audio inputs or Audio Unit instruments, with LOOPER, DELAY, LIMITER and recording.</td></tr>
+<tr><td class="k">VISUAL</td><td>Video effects driven by the MIXER tracks, with external display output.</td></tr>
+</table>
+<p>Outputs:</p>
+<ul>
+<li>CV and ENV of each track to the output channels of an audio interface (for DC-coupled interfaces and modular systems).</li>
+<li>MIDI notes and CC for each track.</li>
+<li>MIDI notes to Audio Unit instruments loaded on MIXER channels 1-4.</li>
+</ul>
+<div class="fig"><img src="img/main_full.png" alt="MAIN page"></div><div class="cap">MAIN page</div>
+
+<!-- ============================================================ -->
+<h2 id="topbar">2. Top Bar</h2>
+<div class="fig"><img src="img/topbar.png" alt="Top bar"></div><div class="cap">Top bar on the MAIN page</div>
+<p>From left to right: the HONKI EXPERIMENT wordmark, the page tabs, the playback and global controls (MAIN only), then MIDI, HUE and SETTING at the right end. On MIXER and VISUAL the playback and global controls are hidden.</p>
+<table>
+<tr><td class="k">MAIN / MIXER / VISUAL</td><td>Page tabs.</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>Starts and stops playback.</td></tr>
+<tr><td class="k">SPEED</td><td>Length of one loop, 0.1-60 s, default 4 s. Logarithmic; moving right makes the loop shorter (faster).</td></tr>
+<tr><td class="k">OFFSET</td><td>Adds -10 to +10 V to the line voltage of every track. Default 0 V.</td></tr>
+<tr><td class="k">GLOBAL DECAY</td><td>Sets DECAY of all tracks at once, 10-2000 ms. It shows the average of all tracks.</td></tr>
+<tr><td class="k">RT</td><td>Retrigger. On by default. When on, a new trigger restarts the attack from the current envelope level, and the whole attack takes the ATTACK time.</td></tr>
+<tr><td class="k">+CH</td><td>Adds a track and selects it. Up to 8 tracks; at 8 the button is greyed out.</td></tr>
+<tr><td class="k">-CH</td><td>Deletes the selected track. The first press shows SURE?; press again to delete. The confirmation is cancelled when you select another track, change a parameter, start drawing, or wait about 3 seconds. Disabled when only one track remains. Tracks after the deleted one move up together with their lines, parameters and MIDI mappings.</td></tr>
+<tr><td class="k">MIDI</td><td>Turns MIDI Learn mode on and off. See MIDI Learn.</td></tr>
+<tr><td class="k">HUE</td><td>Opens the color wheel that sets the interface accent color.</td></tr>
+<tr><td class="k">SETTING</td><td>Opens the SETTING panel (output channels, MIDI, MIXER audio, SAVE / LOAD).</td></tr>
+</table>
+<p>The app starts with one track. In a wide window the global controls fit in one row; in a narrow window GLOBAL DECAY, RT, +CH and -CH move to a second row. The page is scaled to fit the window.</p>
+
+<!-- ============================================================ -->
+<h2 id="main">3. MAIN</h2>
+<p>Each track is one row: the track number button (with an envelope level meter), a voltage scale and the canvas. The controls of the selected track are shown at the bottom of the page.</p>
+<h3>Selecting and enlarging tracks</h3>
+<ul>
+<li>Tap a track number to select that track and enlarge it. Tap the same number again to return all tracks to equal height. Tapping another number enlarges that track instead.</li>
+<li>Drawing on a canvas selects that track without enlarging it.</li>
+</ul>
+<h3>Track controls</h3>
+<div class="fig"><img src="img/main_trackrow_draw.png" alt="Track controls in DRAW mode"></div><div class="cap">Track controls (DRAW)</div>
+<table>
+<tr><td class="k">SPEED</td><td>Speed ratio of this track against the global SPEED: /8, /6, /4, /3, /2.5, /2, /1.5, 1x, x1.5, x2, x2.5, x3, x4, x6, x8. Default 1x. x2 plays the loop twice as fast.</td></tr>
+<tr><td class="k">EUCLID</td><td>Switches the track between DRAW (default) and EUCLID mode.</td></tr>
+<tr><td class="k">THRESHOLD</td><td>DRAW only. -10 to +10 V, default 1 V. While you hold the slider, a dashed line shows the threshold on the canvas.</td></tr>
+<tr><td class="k">LENGTH / FILL / SHIFT</td><td>EUCLID only. See EUCLID Mode.</td></tr>
+<tr><td class="k">DECAY</td><td>Envelope decay time, 10-2000 ms, default 100 ms. Logarithmic.</td></tr>
+<tr><td class="k">SHAPE</td><td>Decay curve, 0-0.99, default 0.50.</td></tr>
+<tr><td class="k">ATTACK</td><td>Envelope attack time, 0.5-100 ms, default 1 ms. Logarithmic.</td></tr>
+<tr><td class="k">S&amp;H</td><td>DRAW only. Divides one loop into 2-64 equal steps and holds the line voltage of each step. OFF (default) outputs the line continuously. When on, a staircase is drawn over the line.</td></tr>
+<tr><td class="k">-10..+10 V / 0..+10 V</td><td>DRAW only. Voltage range of the canvas. Default 0..+10 V.</td></tr>
+<tr><td class="k">CLEAR</td><td>DRAW: erases the line. EUCLID: returns all hit heights to the top.</td></tr>
+</table>
+<p>In a narrow window the track controls use two rows. Switching modes does not change the number of rows.</p>
+<h3>Envelope preview</h3>
+<p>The canvas shows the envelope calculated from the current settings. It updates when you change the line or any parameter, during playback and when stopped, up to 30 times per second.</p>
+
+<!-- ============================================================ -->
+<h2 id="draw">4. DRAW Mode</h2>
+<ul>
+<li>Draw on the canvas with a finger, Apple Pencil or mouse. The horizontal axis is one loop; the vertical axis is the voltage range of the track.</li>
+<li>Where nothing is drawn the line is 0 V.</li>
+<li>CV output = line voltage + OFFSET, limited to the voltage range (after S&amp;H when S&amp;H is on).</li>
+<li>When the CV rises from below the threshold to the threshold or above, the envelope is triggered once.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="euclid">5. EUCLID Mode</h2>
+<div class="fig"><img src="img/main_trackrow_euclid.png" alt="Track in EUCLID mode"></div><div class="cap">Track in EUCLID mode</div>
+<p>The loop is divided into LENGTH steps, and hits are placed by the Euclidean algorithm (from the MADZINE VCV module EuclideanRhythm). Each hit triggers the envelope directly, without the threshold.</p>
+<table>
+<tr><td class="k">LENGTH</td><td>Number of steps, 1-32, default 16.</td></tr>
+<tr><td class="k">FILL</td><td>Ratio of hits, 0-100 %, default 100 %. Number of hits = FILL x LENGTH, rounded.</td></tr>
+<tr><td class="k">SHIFT</td><td>Rotates the pattern, 0 to LENGTH-1, default 0.</td></tr>
+</table>
+<ul>
+<li>Drag up and down on a hit step to set the height of that hit. A one-finger sweep sets several hits; steps skipped during the sweep are filled in by linear interpolation. Non-hit steps are not changed.</li>
+<li>A hit that has not been set is full height (10 V) and is shown at the top. CLEAR returns all hits to the top.</li>
+<li>The hit height is the envelope peak. OFFSET is added, and the result is limited to 0-10 V.</li>
+<li>Only the envelope is output; CV is 0 V. No threshold line is shown, and the voltage range and S&amp;H are hidden.</li>
+<li>The line drawn in DRAW mode is kept and returns when you switch back.</li>
+<li>Switching to EUCLID during playback does not trigger the current step; playback continues from the next hit.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mixer">6. MIXER</h2>
+<div class="fig"><img src="img/mixer_full.png" alt="MIXER page"></div><div class="cap">MIXER page</div>
+<p>A 4-channel mixer, independent of the sequencer. Each channel takes an audio input (assigned in SETTING &gt; MIXER) or an Audio Unit instrument (see MIXER AU). Signal path: sum of tracks 1-4, LOOPER, DELAY, LIMITER, MASTER VOLUME. Tracks set to DIRECT OUT skip the LOOPER and the sum. MIXER settings are kept when the app is closed.</p>
+<h3>TRACK 1-4</h3>
+<table>
+<tr><td class="k">AU</td><td>Next to the track title. Opens the AU window of this channel. Filled when the channel source is AU.</td></tr>
+<tr><td class="k">GAIN</td><td>-60 to +12 dB, default 0 dB.</td></tr>
+<tr><td class="k">FILTER</td><td>Center is OFF; left is LOW PASS, right is HIGH PASS.</td></tr>
+<tr><td class="k">SC</td><td>Sidechain source: OFF or one of the other three tracks.</td></tr>
+<tr><td class="k">DEPTH</td><td>Sidechain depth, 0-1.</td></tr>
+<tr><td class="k">PAN</td><td>Left to right; center shows CENTER.</td></tr>
+<tr><td class="k">MUTE</td><td>Mutes the channel. Red fill when on.</td></tr>
+<tr><td class="k">LEVEL</td><td>Channel fader, 0-2, default 1, with a level meter. Drag across the four faders with one finger to set them in one motion.</td></tr>
+</table>
+<h3>MASTER</h3>
+<table>
+<tr><td class="k">LIMITER DRIVE</td><td>0-24 dB, default 0 dB.</td></tr>
+<tr><td class="k">RECORD</td><td>Starts and stops recording. Shows RECORD mm:ss while recording. See Recording.</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>0-1, default 1, with left and right meters.</td></tr>
+</table>
+<h3>LOOPER</h3>
+<div class="fig"><img src="img/mixer_looper.png" alt="LOOPER and DELAY"></div><div class="cap">LOOPER and DELAY</div>
+<table>
+<tr><td class="k">REC</td><td>Starts recording at the next bar (4 beats; tempo = 240 / SPEED, limited to 20-300 BPM). Shows REC WAIT while waiting. When playback is stopped, recording starts immediately. Pressing again while waiting or recording cancels. When the recording is full it plays back automatically.</td></tr>
+<tr><td class="k">1 BAR / 2 BARS / 4 BARS / 8 BARS</td><td>Loop length, default 4 BARS. If the length exceeds 48 seconds, the number of bars is halved.</td></tr>
+<tr><td class="k">Progress</td><td>WAIT FOR BAR / REC n BARS / PLAY n BARS / STOPPED n BARS / EMPTY.</td></tr>
+<tr><td class="k">EQ LOW / MID / HIGH</td><td>3-band EQ on the loop (crossovers 300 Hz and 3000 Hz). Bottom cuts the band, middle is 0 dB, top is +6 dB. Double-tap returns to 0 dB. One-finger sweep across the three faders.</td></tr>
+<tr><td class="k">CROSSFADE</td><td>Balance between LIVE (left, default) and LOOP (right).</td></tr>
+</table>
+<p>The loop recording is not saved with the project.</p>
+<h3>DELAY</h3>
+<table>
+<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>0.001-2 s, default 0.25 s.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0-0.95, default 0.3.</td></tr>
+<tr><td class="k">MIX</td><td>0-1, default 0.5.</td></tr>
+<tr><td class="k">CHAOS</td><td>0-1, default 0.</td></tr>
+<tr><td class="k">RATE</td><td>0.01-2, default 0.5.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mixerau">7. MIXER AU</h2>
+<div class="fig"><img src="img/mixer_au.png" alt="AU window"></div><div class="cap">AU window of a MIXER channel</div>
+<p>Each of MIXER channels 1-4 can play an Audio Unit instrument. The pitch comes from one MAIN track and the trigger from another; the pitch is quantized to a scale and sent to the instrument as MIDI notes. The instrument output replaces the channel input and goes through the MIXER chain.</p>
+<p>Press AU next to TRACK 1-4 to open the TRACK n AU window. CLOSE at the top right closes it.</p>
+<h3>Status bar</h3>
+<ul>
+<li>No instrument: NO INSTRUMENT LOADED and LOAD.</li>
+<li>Loading: LOADING with the name, and CANCEL.</li>
+<li>Loaded: the instrument name (tap to choose another), OPEN EDITOR and UNLOAD.</li>
+</ul>
+<h3>Instrument list</h3>
+<div class="fig"><img src="img/au_list.png" alt="Audio Unit list"></div><div class="cap">INSTALLED AUDIO UNITS</div>
+<p>Lists the installed instruments and MIDI effects, grouped by manufacturer, each tagged INSTRUMENT or MIDI FX. FILTER BY NAME narrows the list; CLEAR resets the filter.</p>
+<h3>Channel settings</h3>
+<table>
+<tr><td class="k">SOURCE</td><td>INPUT or AU. Loading an instrument sets AU. UNLOAD does not change SOURCE, so an AU channel without an instrument is silent.</td></tr>
+<tr><td class="k">PITCH</td><td>Track 1-8 whose CV sets the pitch (0 V = MIDI note 60, 1 V/oct).</td></tr>
+<tr><td class="k">TRIG</td><td>Track 1-8 whose envelope triggers notes. A note starts when the envelope starts and ends when the envelope ends. A retrigger sends note off before the new note on.</td></tr>
+<tr><td class="k">SCALE</td><td>16 built-in scales (the same as HONKI), your user scales, and USER SCALE EDITOR.</td></tr>
+<tr><td class="k">ROOT</td><td>Root note of the scale.</td></tr>
+<tr><td class="k">AMOUNT</td><td>Scales the pitch CV, 0-200 %, default 100 %.</td></tr>
+<tr><td class="k">OFFSET</td><td>Transposes, -12 to +12 semitones.</td></tr>
+</table>
+<p>Quantizing follows the VCV Quantizer method: the pitch is rounded to the nearest semitone, then moved to the nearest note of the scale. The pitch is fixed at note on. Velocity is the hit height for EUCLID tracks and 127 for DRAW tracks.</p>
+<h3>USER SCALE EDITOR</h3>
+<div class="fig"><img src="img/au_scale_editor.png" alt="USER SCALE EDITOR"></div><div class="cap">USER SCALE EDITOR</div>
+<ul>
+<li>Enter SCALE NAME and select at least one pitch class. The pitch classes are relative to the channel ROOT.</li>
+<li>SAVE NEW SCALE saves a new scale; when editing, SAVE CHANGES saves and CANCEL EDIT discards.</li>
+<li>SAVED USER SCALES lists your scales with SELECT, EDIT and DELETE.</li>
+</ul>
+<h3>MACRO FADERS, GLIDE, MOD, SUSTAIN</h3>
+<table>
+<tr><td class="k">MACRO FADERS</td><td>8 faders, each bound to one parameter of the instrument. Tap ASSIGN PARAMETER to bind; CLEAR BINDING removes it. One-finger sweep across the faders. If the instrument has no automatable parameters, a message says so.</td></tr>
+<tr><td class="k">GLIDE</td><td>Sends portamento (CC65 and CC5).</td></tr>
+<tr><td class="k">MOD</td><td>Sends modulation wheel (CC1).</td></tr>
+<tr><td class="k">SUSTAIN</td><td>Sends sustain (CC64) while held.</td></tr>
+</table>
+<ul>
+<li>OPEN EDITOR shows the instrument's own interface: a separate window on Mac, full screen on iPad.</li>
+<li>Stereo instrument output is mixed to mono for the channel.</li>
+<li>The loaded instruments and their states are restored when the app starts.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="visual">8. VISUAL</h2>
+<div class="fig"><img src="img/visual_full.png" alt="VISUAL page"></div><div class="cap">VISUAL page</div>
+<p>The VISUAL page of HONKI, ported to this app.</p>
+<ul>
+<li>SOURCE: camera, photo or video.</li>
+<li>Four modules: CHROMASCOPE, PARTICLE, MESH and FEEDBACK. Drag to change the order of the chain.</li>
+<li>RANDOM, RANGE, GLIDE TIME and WARP SPEED work as in HONKI.</li>
+<li>Audio drive comes from MIXER tracks 1-4 (after FILTER, multiplied by LEVEL). ALL is the average of the four tracks. CHROMASCOPE has up to 4 color layers (LEVEL 1-4).</li>
+<li>OUTPUT switches the external display between the app screen and the VISUAL output.</li>
+<li>MOD ROUTE, PERFORM and MOTION of HONKI are not included.</li>
+</ul>
+<h3>VISUAL output window (Mac)</h3>
+<ul>
+<li>The OUTPUT WINDOW checkbox at the top right of the preview opens a window named HONKI EXPERIMENT VISUAL OUTPUT. With an external display connected it fills that display; otherwise it opens as a normal window on the screen of the main window. Unchecking closes it.</li>
+<li>When an external display is connected, the output opens on it full screen automatically.</li>
+<li>Double-click the output to switch between full screen and window. Esc leaves full screen. The Window menu item Visual Output Full Screen does the same.</li>
+<li>Closing the window (close button or Cmd-W) turns the VISUAL output off and unchecks OUTPUT WINDOW.</li>
+<li>When the external display is disconnected, a full-screen output closes; a windowed output moves to the remaining screen.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="setting">9. SETTING</h2>
+<p>Press the gear at the right end of the top bar. The panel has four tabs and SAVE / LOAD.</p>
+<h3>CV OUTPUT</h3>
+<div class="fig"><img src="img/setting_cvout.png" alt="CV OUTPUT"></div><div class="cap">CV OUTPUT</div>
+<ul>
+<li>iPad: the CV OUT checkbox binds the current output device. Voltages are sent only to the bound device. When it is not connected, NOT CONNECTED. CV OUT IS 0 V. is shown.</li>
+<li>Mac: choose the output device from the dropdown.</li>
+<li>Each track has a CV row and an ENV row. Tap OFF or a channel number.</li>
+<li>One channel carries one signal. Choosing a channel that is in use swaps the two signals, or sets the other signal to OFF.</li>
+<li>Default: track n CV to channel 2n-1, ENV to channel 2n.</li>
+<li>These settings belong to this device and are not saved in the project file.</li>
+</ul>
+<h3>MIDI OUTPUT</h3>
+<div class="fig"><img src="img/setting_midiout.png" alt="MIDI OUTPUT"></div><div class="cap">MIDI OUTPUT</div>
+<ul>
+<li>MIDI OUT turns MIDI output on (default on). Choose the destination; the first item is the virtual source HONKI Experiment.</li>
+<li>Per track: CHANNEL (1-16, default 1), CV CC (default 20 + track number - 1), ENV CC (default 28 + track number - 1), CV CC RANGE (default 0..+10 V). CC can be set to OFF.</li>
+<li>Notes: when the envelope is triggered a note on is sent (0 V = note 60, 1 V/oct, velocity 100); when the envelope ends a note off is sent. EUCLID tracks send note 60.</li>
+<li>CC is sent only when the value changes.</li>
+</ul>
+<h3>MIDI INPUT</h3>
+<p>Turn on the MIDI input devices used for MIDI Learn.</p>
+<div class="fig"><img src="img/setting_midiin.png" alt="MIDI INPUT"></div><div class="cap">MIDI INPUT</div>
+<h3>MIXER</h3>
+<div class="fig"><img src="img/setting_mixer.png" alt="MIXER settings"></div><div class="cap">MIXER settings</div>
+<ul>
+<li>INPUT: input device (Mac; default follows the system) and ALLOW INPUT. On iPad, microphone access is required.</li>
+<li>TRACK 1-4 INPUT: input channel of each MIXER channel.</li>
+<li>DIRECT OUT: sends a MIXER channel to its own output channel, skipping the LOOPER and the master.</li>
+<li>MASTER OUT L / OUT R: output channels of the master. They share channels with CV / ENV; default OFF.</li>
+</ul>
+<h3>SAVE / LOAD</h3>
+<ul>
+<li>SAVE writes a .honkiexp file with the lines, all parameters, the number of tracks and the per-track MIDI settings.</li>
+<li>LOAD opens .honkiexp files (files from Draw Sequencer, .drawseq, can also be opened). If the current project has content, Replace current project? is asked first.</li>
+<li>The current state is saved automatically and restored at the next launch.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="midilearn">10. MIDI Learn</h2>
+<div class="fig"><img src="img/midilearn_on.png" alt="MIDI Learn mode"></div><div class="cap">MIDI Learn mode</div>
+<ol style="padding-left:22px">
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Turn on your controller in SETTING &gt; MIDI INPUT.</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Press MIDI in the top bar.</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Tap a control, then move a knob or press a key on the controller.</li>
+<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Press MIDI again to leave learn mode.</li>
+</ol>
+<ul>
+<li>CC, notes and pitch bend can be used. Continuous controls use pickup: the control follows after the controller passes the current value.</li>
+<li>The X at the corner of a mapped control removes its mapping.</li>
+<li>Mappable: page tabs, SPEED, OFFSET, GLOBAL DECAY, RT, PLAY / STOP, +CH, -CH; per track SPEED ratio, EUCLID, THRESHOLD, LENGTH, FILL, SHIFT, DECAY, SHAPE, ATTACK, S&amp;H, voltage range, CLEAR and the MIDI output settings; all MIXER controls including RECORD; the AU window controls; VISUAL sliders, RANDOM and module ON.</li>
+<li>Not mappable: MIDI, HUE, SETTING, SAVE / LOAD, the track number buttons, the instrument name button, VISUAL RANGE.</li>
+<li>When a track is deleted its mappings are deleted, and the mappings of later tracks move up with them.</li>
+<li>Mappings are kept when the app is closed.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="recording">11. Recording</h2>
+<ul>
+<li>RECORD in the MIXER MASTER column records five files at the same time: TRACK 1-4 (after the fader) and MASTER.</li>
+<li>Format: WAV, 32-bit float, stereo, at the device sample rate.</li>
+<li>File names: HONKI Experiment_date_time_track1.wav to _track4.wav and _master.wav. Existing files are not overwritten; _2, _3 are added.</li>
+<li>iPad: saved in the Recordings folder of the app (visible in the Files app).</li>
+<li>Mac: each time RECORD is pressed, a folder dialog opens, starting at the last folder. When recording is started by MIDI, the last folder is used.</li>
+<li>Recording stops when the sample rate changes, writing fails, the app quits (Mac) or goes to the background (iPad).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="mac">12. Mac</h2>
+<ul>
+<li>CV output device: SETTING &gt; CV OUTPUT dropdown.</li>
+<li>MIXER input device: SETTING &gt; MIXER.</li>
+<li>Clicking the Dock icon after closing the main window opens it again.</li>
+<li>VISUAL output window: see VISUAL.</li>
+</ul>
+
+<footer>MADZINE — HONKI Experiment v0.1</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc');
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h) items.push({ a: a, h: h });
+  });
+  if (!items.length) return;
+  var current = null, pending = false;
+  function reveal(a) {
+    if (nav.scrollWidth > nav.clientWidth + 1) {
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    } else if (nav.scrollHeight > nav.clientHeight + 1) {
+      if (a.offsetTop < nav.scrollTop) nav.scrollTop = a.offsetTop - 16;
+      else if (a.offsetTop + a.offsetHeight > nav.scrollTop + nav.clientHeight)
+        nav.scrollTop = a.offsetTop + a.offsetHeight - nav.clientHeight + 16;
+    }
+  }
+  function update() {
+    pending = false;
+    var narrow = window.innerWidth < 900;
+    var line = narrow ? nav.offsetHeight + 32 : 120;
+    var active = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].h.getBoundingClientRect().top <= line) active = items[i]; else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    if (current) current.a.classList.remove('active');
+    current = active;
+    active.a.classList.add('active');
+    reveal(active.a);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { current = null; schedule(); });
+  update();
+})();
+</script>
+</body>
+</html>
