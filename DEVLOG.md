@@ -2,6 +2,17 @@
 
 ## 2026-12-09
 
+### 新增 EZ Tuber 介紹頁與 DMG 下載
+
+- 新增 `eztuber.html`：整頁複製 honkiexperiment.html（行內 CSS、hero、two-col、lightbox、`.launch-btn`、技術資訊表、頁首導覽與語言切換、頁尾）。無影片、無使用手冊；截圖只有一張，thumb-strip 的 HTML 與 `switchImage` 拿掉，lightbox 保留（行內 CSS 原樣未刪）
+- 截圖 `assets/images/software/EZTuber_1.png`（920×576，使用者指定桌面 2026-12-09 10.24.26 截圖），hero 背景與 software.html 預覽圖共用
+- DMG 放 `assets/downloads/EZ_Tuber_0.1.1.dmg`（新資料夾，1,244,422 bytes）；下載鈕為 `.launch-btn` 加 `download` 屬性，三語 下載 macOS 版（DMG）/ Download for macOS (DMG) / macOS 版をダウンロード（DMG）
+- `software.html` 在 WatchNext 之後（Tool 類 macOS 程式後）新增一列：`data-cat="tool"`、`data-platform="macos"`、`data-lang="swift"`，平台文字 macOS
+- `js/i18n.js` 三語新增 `apps.eztuber`（name / desc / subtitle / platform / download / requirements / requirementsValue / caption / intro 五段）。內容只取使用者提供的事實：自用螢幕錄影、免費、錄螢幕或單一視窗、麥克風與電腦聲音推桿／靜音／音量表、日期時間資料夾內四類檔案與三檔同起點、macOS 內建語音辨識逐字稿、逐字稿可改並自動更新檔案、英日翻譯需 Claude Code 與自己的帳號額度、介面 EN / JP / TW、macOS 26 以上、權限與重開程式、Apple 公證。不寫價格。日文權限名稱以敘述方式寫，未引用 macOS 日文介面原字
+- 技術資訊表：平台 macOS、開發語言 Swift、版本 0.1.1、系統需求 macOS 26 以上
+- 驗證：本機 http 伺服器 + 無頭 Chromium（外部網路以空回應替代）eztuber.html 與 software.html × 390×844 / 1280×800 × 中 / EN / JP 共 12 組：無橫向溢出、i18n key 全部解析、圖片載入、DMG 連結回 200 且大小與原檔相同、lightbox 開關（含 Esc）正常、零 console error；software.html 新列位於 WatchNext 與 Visual Feedback Machine 之間
+- 模組頁未提交修改不在本次範圍，未一起推
+
 ### DECA PYRAMID App Store 連結、放回程式列表
 
 - 公開 App Store 查詢（itunes lookup）確認 DECA PYRAMID id 6844573479、HONKI Experiment id 6844572095 皆已上架（2026-12-08）

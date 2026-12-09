@@ -237,6 +237,17 @@ const I18N = {
             visual: 'VISUAL：音訊驅動影像'
           }
         },
+        eztuber: {
+          name: "EZ Tuber",
+          desc: "MADZINE 自用的 Mac 螢幕錄影程式，畫面、麥克風、電腦聲音分檔輸出，錄影時即時產生逐字稿",
+          subtitle: "MADZINE 自用的 Mac 螢幕錄影程式，免費下載",
+          platform: "macOS",
+          download: "下載 macOS 版（DMG）",
+          requirements: "系統需求",
+          requirementsValue: "macOS 26 以上",
+          caption: "錄影設定、混音推桿與逐字稿",
+          intro: "EZ Tuber 是 MADZINE 自用的 Mac 螢幕錄影程式，免費下載。可錄整個螢幕或單一視窗；麥克風與電腦聲音各有推桿、靜音與音量表。<br><br>每次錄影會在輸出資料夾（預設為桌面）自動建立一個以日期時間命名的資料夾，內含只有畫面的影片、麥克風聲音 WAV、電腦聲音 WAV，以及字幕檔與逐字稿。影片與兩個 WAV 共三個檔起點相同，可在剪輯或編曲軟體中對齊開頭合併。<br><br>錄影時以 macOS 內建語音辨識即時產生逐字稿。逐字稿每一句都可在程式內直接修改；錄完後修改，會自動更新資料夾裡的字幕檔與逐字稿。<br><br>英文與日文字幕翻譯需要電腦上已安裝 Claude Code，並以自己的 Claude 帳號登入，翻譯使用的是該帳號的額度。沒有安裝時，錄影與原語言逐字稿照常運作。介面語言可切換 EN / JP / TW。<br><br>系統需求為 macOS 26 以上。第一次錄影時需允許「螢幕與系統錄音」與「麥克風」權限；開啟螢幕錄製權限後需要重新開啟程式。本程式已通過 Apple 公證（Developer ID）。"
+        },
         sessionguide: {
           name: 'Session Guide',
           desc: '樂團即興指揮工具，多人手機同步顯示指令與小節倒數',
@@ -860,6 +871,17 @@ const I18N = {
             visual: 'VISUAL: audio-driven visuals'
           }
         },
+        eztuber: {
+          name: "EZ Tuber",
+          desc: "The Mac screen recorder MADZINE uses itself: screen, microphone and system audio saved as separate files, with a live transcript while recording",
+          subtitle: "The Mac screen recorder MADZINE uses itself, free to download",
+          platform: "macOS",
+          download: "Download for macOS (DMG)",
+          requirements: "Requirements",
+          requirementsValue: "macOS 26 or later",
+          caption: "Recording settings, mixer faders and transcript",
+          intro: "EZ Tuber is the Mac screen recorder MADZINE uses for its own work, free to download. It records the entire screen or a single window. Microphone and system audio each have a fader, mute and level meter.<br><br>Each recording automatically creates a folder named with the date and time inside the output folder (Desktop by default). It contains a screen-only video, a microphone WAV, a system audio WAV, and subtitle and transcript files. The video and the two WAV files start at the same point, so they can be aligned at the start and combined in an editing or music production app.<br><br>While recording, a live transcript is generated with the speech recognition built into macOS. Every line of the transcript can be edited directly in the app; edits made after recording automatically update the subtitle and transcript files in the folder.<br><br>English and Japanese subtitle translation requires Claude Code installed on the computer and signed in with your own Claude account; translation uses that account's usage. Without it, recording and the original-language transcript work as usual. The interface language can be switched between EN / JP / TW.<br><br>Requires macOS 26 or later. On the first recording, allow the Screen &amp; System Audio Recording and Microphone permissions; after turning on screen recording permission, the app needs to be reopened. Notarized by Apple (Developer ID)."
+        },
         sessionguide: {
           name: 'Session Guide',
           desc: 'Band conducting tool with synced cues and bar countdown across phones',
@@ -1482,6 +1504,17 @@ const I18N = {
             au: 'AU ウィンドウ：音源、量子化、MACRO FADERS',
             visual: 'VISUAL：オーディオ駆動の映像'
           }
+        },
+        eztuber: {
+          name: "EZ Tuber",
+          desc: "MADZINE が自分で使う Mac 用画面録画アプリ。画面・マイク・パソコンの音声を別々のファイルに書き出し、録画中に文字起こしを生成",
+          subtitle: "MADZINE が自分で使う Mac 用画面録画アプリ、無料ダウンロード",
+          platform: "macOS",
+          download: "macOS 版をダウンロード（DMG）",
+          requirements: "動作環境",
+          requirementsValue: "macOS 26 以降",
+          caption: "録画設定、ミキサーのフェーダーと文字起こし",
+          intro: "EZ Tuber は MADZINE が自分で使うための Mac 用画面録画アプリで、無料でダウンロードできます。画面全体または単一のウィンドウを録画できます。マイクとパソコンの音声にはそれぞれフェーダー、ミュート、レベルメーターがあります。<br><br>録画のたびに、出力フォルダ（初期設定はデスクトップ）の中に日時を名前にしたフォルダが自動で作られ、画面のみの動画、マイク音声の WAV、パソコン音声の WAV、字幕ファイルと文字起こしが入ります。動画と 2 つの WAV の 3 ファイルは開始位置が同じなので、編集ソフトや音楽制作ソフトで先頭を揃えて合わせられます。<br><br>録画中は macOS 内蔵の音声認識でリアルタイムに文字起こしを生成します。文字起こしは一文ずつアプリ内で直接修正でき、録画後に修正するとフォルダ内の字幕ファイルと文字起こしも自動で更新されます。<br><br>英語と日本語の字幕翻訳には、パソコンに Claude Code がインストールされ、自分の Claude アカウントでログインしている必要があり、翻訳にはそのアカウントの利用枠が使われます。インストールされていない場合も、録画と元の言語の文字起こしは通常どおり動作します。インターフェース言語は EN / JP / TW を切り替えられます。<br><br>動作環境は macOS 26 以降です。初回の録画時に、画面とシステム音声の録音、およびマイクの使用を許可する必要があります。画面収録の許可をオンにした後はアプリの再起動が必要です。Apple の公証（Developer ID）済みです。"
         },
         sessionguide: {
           name: 'Session Guide',
