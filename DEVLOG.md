@@ -1,5 +1,15 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-09
+
+### DECA PYRAMID App Store 連結、放回程式列表
+
+- 公開 App Store 查詢（itunes lookup）確認 DECA PYRAMID id 6844573479、HONKI Experiment id 6844572095 皆已上架（2026-12-08）
+- `decapyramid.html` 不可點的「App Store 連結待補」換成 `.launch-btn` 連結（同 honkiexperiment.html 寫法）；三語 `apps.decapyramid.appstore` 改為 前往 App Store / View on the App Store / App Store で見る
+- `software.html` DECA PYRAMID 列移出 HIDDEN 註解（JazzArchitect 等其餘列仍隱藏），預覽圖由舊 `deca_full.png` 改 `DECAPyramid_mac_01_main.png`
+- HONKI Experiment 頁原本已連正確網址，未改
+- 模組頁 Universal Rhythm 說明的未提交修改不在本次範圍，未一起推
+
 ## 2026-12-08
 
 ### HONKI Experiment 介紹頁與說明書對照程式碼校正
