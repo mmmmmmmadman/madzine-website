@@ -2,6 +2,21 @@
 
 ## 2026-12-09
 
+### 介紹頁截圖 lightbox：點圖切換原尺寸、可平移
+
+- 症狀（量測）：各介紹頁 lightbox 圖片是行內 CSS `.lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain }`，只能整張塞進畫面。手機 390×844 時 24 頁頁面主圖寬 358px、lightbox 351px，等於沒放大；桌機 1440×900 時 decapyramid 原圖 2880×1800 只顯示 1296 寬（45%），honkiexperiment（2400）、visionmod、edgy、vav 同類，介面字仍看不清
+- 根因：lightbox 只有「塞進畫面」一種顯示，沒有原尺寸模式；且 overlay 的 `onclick="closeLightbox()"` 會收到圖片點擊冒泡，點圖就關
+- 修法：只改 `js/main.js`，新增 `LightboxZoom`（獨立於 `Lightbox`，不受「縮圖少於 2 張就 return」影響，eztuber 單張圖也有效），25 頁 HTML 與行內 CSS 未改
+  - 啟動時把 `#lightbox-img` 包進 `.lightbox__scroller`（absolute inset 0 的捲動容器）；導覽鈕仍掛在 overlay 上，放大捲動時位置固定
+  - 開啟時維持整張塞進畫面。原圖比顯示大時游標 zoom-in，點圖 → 圖片寬高設為 naturalWidth / naturalHeight（CSS px，不用 CSS `zoom`），容器改 overflow auto，捲到讓點擊處留在手指／游標下；再點 → 回整張。原圖不比顯示大時點圖不做事
+  - 圖片置中用 flex 容器 + 圖片 `margin: auto`（超出時自動貼齊起點，不會被 flex 置中裁掉上緣）
+  - 點擊在 capture 階段攔截：點圖片 stopPropagation，不再觸發各頁 closeLightbox；按下到放開移動超過 8px 視為拖曳，吞掉該次 click，拖曳平移不會誤關或誤切換。觸控拖曳走原生捲動（pointercancel 時不產生點擊）；滑鼠拖曳由 pointer 事件改 scrollLeft / scrollTop
+  - 回整張的時機：lightbox 開關（MutationObserver 只看 is-open 的轉變，自己加的 is-zoomed 不算）、圖片 src 改變（上一張／下一張鈕、方向鍵、各頁 switchImage）
+  - 樣式由 JS 注入 `<style id="lightbox-zoom-styles">`，比照 `lightbox-nav-styles`；無新增顏色或間距數值。本站無 `?v=` 慣例（2026-11-29 使用者決定不加），未加
+- 驗證：無頭 Chromium，scratchpad `verify_zoom.mjs`，1440×900（滑鼠）與 390×844（iPhone 觸控模擬，isMobile、hasTouch、DPR 3）× 25 頁 = 50 組全部通過：開啟為整張；點圖後顯示寬 = 原圖寬、原圖大於視窗時可捲動；游標 zoom-in / zoom-out；放大時導覽鈕位置不變；觸控（CDP touch）與滑鼠拖曳會平移且不關閉、不退出放大；再點回整張；點背景關閉；Esc 關閉並回整張；下一張鈕與方向鍵切換後為整張；零 console error；docElement 無橫向溢出。桌機 artist-talk-translator（752×769）與 eztuber（920×576）原圖比顯示小，點圖不放大（正確）；complexrhythmer、sessionguide 桌機原圖小於視窗，放大後為原尺寸不需捲動
+- 附帶發現（未修，非本次造成）：artist-talk-translator.html 手機 390 寬時 `.col-text` 等內文寬 400px，頁面被撐到 400（以 HEAD 版 main.js 對照相同）
+- 未在實機 iPhone Safari 驗證
+
 ### 新增 EZ Tuber 介紹頁與 DMG 下載
 
 - 新增 `eztuber.html`：整頁複製 honkiexperiment.html（行內 CSS、hero、two-col、lightbox、`.launch-btn`、技術資訊表、頁首導覽與語言切換、頁尾）。無影片、無使用手冊；截圖只有一張，thumb-strip 的 HTML 與 `switchImage` 拿掉，lightbox 保留（行內 CSS 原樣未刪）

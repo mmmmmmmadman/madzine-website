@@ -334,7 +334,182 @@ const Lightbox = {
 };
 
 /* =========================================================
-   8. Initialization
+   8. Lightbox Zoom (tap image: fit <-> actual pixels, pan)
+   Independent of Lightbox above so single-image pages work.
+   ========================================================= */
+const LightboxZoom = {
+  DRAG_SLOP: 8,
+
+  init() {
+    const lightbox = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    if (!lightbox || !img) return;
+
+    this._injectStyles();
+    this.lightbox = lightbox;
+    this.img = img;
+    this.zoomed = false;
+
+    /* Scroll container: nav buttons stay fixed on the overlay, image scrolls inside */
+    const scroller = document.createElement('div');
+    scroller.className = 'lightbox__scroller';
+    img.parentNode.insertBefore(scroller, img);
+    scroller.appendChild(img);
+    this.scroller = scroller;
+
+    img.draggable = false;
+
+    /* Drag tracking: a pointer that moved is a pan, never a click */
+    let down = null;
+    let mousePan = null;
+    lightbox.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY };
+      if (this.zoomed && e.pointerType === 'mouse' && e.button === 0 && scroller.contains(e.target)) {
+        e.preventDefault();
+        mousePan = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
+        lightbox.classList.add('is-panning');
+      }
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!mousePan) return;
+      scroller.scrollLeft = mousePan.left - (e.clientX - mousePan.x);
+      scroller.scrollTop = mousePan.top - (e.clientY - mousePan.y);
+    });
+    const endPan = () => {
+      mousePan = null;
+      lightbox.classList.remove('is-panning');
+    };
+    window.addEventListener('pointerup', endPan);
+    window.addEventListener('pointercancel', () => {
+      endPan();
+      down = null; /* browser took over for native touch scroll */
+    });
+
+    /* Capture phase: runs before the page's inline onclick="closeLightbox()" */
+    lightbox.addEventListener('click', (e) => {
+      const moved = !down ||
+        Math.abs(e.clientX - down.x) > this.DRAG_SLOP ||
+        Math.abs(e.clientY - down.y) > this.DRAG_SLOP;
+      /* Keyboard-triggered clicks (detail 0) have no pointer history */
+      if (e.detail !== 0 && moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        return;
+      }
+      if (e.target === img) {
+        e.stopPropagation();
+        this._toggle(e.clientX, e.clientY);
+      }
+    }, true);
+
+    /* Reset to fit whenever the lightbox opens/closes or the image changes.
+       Only the is-open transition counts: our own is-zoomed class must not reset. */
+    let wasOpen = lightbox.classList.contains('is-open');
+    new MutationObserver(() => {
+      const isOpen = lightbox.classList.contains('is-open');
+      if (isOpen === wasOpen) return;
+      wasOpen = isOpen;
+      this._setFit();
+      requestAnimationFrame(() => this._updateZoomable());
+    }).observe(lightbox, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => {
+      this._setFit();
+      requestAnimationFrame(() => this._updateZoomable());
+    }).observe(img, { attributes: true, attributeFilter: ['src'] });
+    img.addEventListener('load', () => this._updateZoomable());
+    window.addEventListener('resize', () => {
+      if (!this.zoomed) this._updateZoomable();
+    });
+  },
+
+  _canZoom() {
+    const img = this.img;
+    if (!img.naturalWidth || !img.naturalHeight) return false;
+    const r = img.getBoundingClientRect();
+    return img.naturalWidth > r.width + 1 || img.naturalHeight > r.height + 1;
+  },
+
+  _updateZoomable() {
+    if (this.zoomed) return;
+    this.lightbox.classList.toggle('is-zoomable', this.lightbox.classList.contains('is-open') && this._canZoom());
+  },
+
+  _toggle(clientX, clientY) {
+    if (this.zoomed) {
+      this._setFit();
+      this._updateZoomable();
+      return;
+    }
+    if (!this._canZoom()) return;
+
+    const img = this.img;
+    const r = img.getBoundingClientRect();
+    const fx = Math.min(Math.max((clientX - r.left) / r.width, 0), 1);
+    const fy = Math.min(Math.max((clientY - r.top) / r.height, 0), 1);
+
+    this.zoomed = true;
+    img.style.width = img.naturalWidth + 'px';
+    img.style.height = img.naturalHeight + 'px';
+    this.lightbox.classList.remove('is-zoomable');
+    this.lightbox.classList.add('is-zoomed');
+
+    /* Keep the tapped point under the finger / cursor */
+    const s = this.scroller;
+    const sr = s.getBoundingClientRect();
+    s.scrollLeft = img.offsetLeft + fx * img.naturalWidth - (clientX - sr.left);
+    s.scrollTop = img.offsetTop + fy * img.naturalHeight - (clientY - sr.top);
+  },
+
+  _setFit() {
+    if (!this.zoomed && !this.lightbox.classList.contains('is-zoomed')) return;
+    this.zoomed = false;
+    this.img.style.width = '';
+    this.img.style.height = '';
+    this.lightbox.classList.remove('is-zoomed', 'is-panning');
+    this.scroller.scrollLeft = 0;
+    this.scroller.scrollTop = 0;
+  },
+
+  _injectStyles() {
+    if (document.getElementById('lightbox-zoom-styles')) return;
+    const css = `
+.lightbox__scroller {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.lightbox__scroller > img {
+  margin: auto;
+  flex: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.lightbox.is-zoomable .lightbox__scroller > img { cursor: zoom-in; }
+.lightbox.is-zoomed .lightbox__scroller {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.lightbox.is-zoomed .lightbox__scroller > img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.lightbox.is-panning .lightbox__scroller > img { cursor: grabbing; }
+`;
+    const style = document.createElement('style');
+    style.id = 'lightbox-zoom-styles';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+};
+
+/* =========================================================
+   9. Initialization
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   DarkMode.init();
@@ -344,4 +519,5 @@ document.addEventListener('DOMContentLoaded', () => {
   Slideshow.init();
   PageTransition.init();
   Lightbox.init();
+  LightboxZoom.init();
 });
