@@ -1,5 +1,15 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-10
+
+### Open Call 頁放回，最上方加截止公告
+
+- 使用者指示：把 Open Call 頁拿回來，最上面放「已截止報名、結果在 12/15 發表」
+- 以 git revert 取回 d41e736 刪掉的 `open-call.html`、首頁第四欄、全站導覽連結（DEVLOG 不還原）；之後新增的 honkiexperiment、eztuber、decapyramid-support、decapyramid-privacy 四頁導覽也補上 Open Call
+- 頁面標題上方新增 `.oc-closed` 公告框（primary 色邊框與字），三語 `opencall.closed`
+- 重點五格下方「前往報名表單」大按鈕移除（已截止）；「三、報名方式」內文的表單連結保留未動
+- 驗證：i18n.js 語法檢查；無頭 Chrome 截圖確認公告在標題上方
+
 ## 2026-12-09
 
 ### 介紹頁截圖 lightbox：點圖切換原尺寸、可平移

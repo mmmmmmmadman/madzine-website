@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADZINE — Open Call</title>
+  <meta name="description" content="HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour 藝術家徵選辦法：台北、台中、高雄各徵選 2 名模組合成器藝術家，報名期間 2026/10/20 至 12/1">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-6);
+      border-top: 1px solid var(--border-default);
+      font-size: var(--text-sm);
+    }
+    .bottom-bar__copyright { color: var(--text-tertiary); }
+    .section__title { color: #FF6B6B; }
+    .section__subtitle { letter-spacing: var(--tracking-wide); }
+
+    /* ── Hero: animated poster + poster thumbnails ── */
+    .oc-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      margin: 0 0 var(--space-16);
+    }
+    .oc-hero__video {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      background: var(--surface-sunken);
+    }
+    .thumb-strip {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .thumb-strip__item {
+      width: 120px;
+      height: 150px;
+      object-fit: cover;
+      object-position: top;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-default);
+      cursor: pointer;
+      opacity: 0.75;
+      transition:
+        opacity var(--duration-normal) var(--ease-default),
+        border-color var(--duration-normal) var(--ease-default);
+    }
+    .thumb-strip__item:hover { opacity: 1; }
+    .thumb-strip__item.active {
+      opacity: 1;
+      border-color: var(--color-primary);
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: oklch(0.10 0.005 55 / 0.92);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ── Apply button ── */
+    .oc-closed {
+      margin: 0 0 var(--space-8);
+      padding: var(--space-4) var(--space-6);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font-size: var(--text-md);
+      text-align: center;
+    }
+    .oc-apply { text-align: center; margin: calc(-1 * var(--space-8)) 0 var(--space-16); }
+    .launch-btn {
+      display: inline-block;
+      padding: var(--space-3) var(--space-8);
+      font-size: var(--text-base);
+      letter-spacing: var(--tracking-wider);
+      color: white;
+      background: var(--color-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: opacity var(--duration-normal) var(--ease-default);
+    }
+    .launch-btn:hover { opacity: 0.85; }
+
+    /* ── Artists ── */
+    .oc-artists { margin-bottom: var(--space-12); }
+    .oc-artist { margin-bottom: var(--space-12); }
+    .oc-artist:last-child { margin-bottom: 0; }
+    .oc-artist__name {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-light);
+      letter-spacing: var(--tracking-wide);
+      color: var(--text-primary);
+      margin: 0 0 var(--space-1);
+    }
+    .oc-artist__role {
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-wider);
+      color: var(--text-tertiary);
+      margin: 0 0 var(--space-4);
+    }
+    .oc-artist__bio {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+      margin: 0 0 var(--space-4);
+    }
+    .oc-artist__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-6);
+      margin-bottom: var(--space-6);
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-wide);
+    }
+    .oc-artist__links a { color: var(--color-primary); text-decoration: none; }
+    .oc-artist__links a:hover { color: var(--text-primary); }
+    .oc-artist__caption {
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+      margin: var(--space-2) 0 0;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      overflow: hidden;
+      background: var(--surface-sunken);
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ── Key facts ── */
+    .oc-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4) var(--space-8);
+      margin: 0 0 var(--space-16);
+      padding: var(--space-6) 0;
+      border-top: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .oc-fact { margin: 0; }
+    .oc-fact__label {
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-wider);
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-1);
+    }
+    .oc-fact__value {
+      font-size: var(--text-md);
+      color: var(--text-primary);
+      line-height: var(--leading-snug);
+      margin: 0;
+    }
+
+    /* ── Sections ── */
+    .oc-section { margin-bottom: var(--space-12); }
+    .oc-section__title {
+      font-size: var(--text-md);
+      font-weight: var(--weight-medium);
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .oc-body {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+    .oc-body p { margin: 0 0 var(--space-4); }
+    .oc-body a { color: var(--color-primary); text-decoration: none; }
+    .oc-body a:hover { color: var(--text-primary); }
+    .oc-kv { list-style: none; margin: 0; padding: 0; }
+    .oc-kv > li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+    }
+    .oc-kv__key { color: var(--text-primary); }
+    .oc-kv__val { min-width: 0; }
+    .oc-bullets { margin: 0; padding-left: 1.2em; }
+    .oc-kv .oc-bullets { margin-top: var(--space-1); }
+    .oc-bullets li { margin-bottom: var(--space-2); }
+    .oc-bullets li:last-child { margin-bottom: 0; }
+    .oc-sub {
+      font-size: var(--text-base);
+      color: var(--text-primary);
+      margin: var(--space-6) 0 var(--space-2);
+    }
+    .oc-sub:first-child { margin-top: 0; }
+    .oc-credits {
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+      margin: var(--space-16) 0 0;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border-default);
+    }
+    .oc-credits a { color: var(--text-secondary); text-decoration: none; }
+    .oc-credits a:hover { color: var(--color-primary); }
+
+    @media (max-width: 640px) {
+      .oc-facts { grid-template-columns: 1fr; }
+      .thumb-strip__item { width: 96px; height: 120px; }
+      .oc-kv > li { grid-template-columns: 1fr; gap: var(--space-1); }
+      .bottom-bar { flex-wrap: wrap; gap: var(--space-3); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar: nav + language + mode (moved from bottom bar 2026-11-28) -->
+  <div class="top-bar">
+    <nav class="top-bar__nav">
+      <a href="index.html" data-i18n="nav.home">首頁</a>
+      <a href="software.html" data-i18n="nav.software">程式</a>
+      <a href="works.html" data-i18n="nav.works">作品</a>
+      <a href="contact.html" data-i18n="nav.contact">聯絡</a>
+      <a href="open-call.html" data-i18n="nav.opencall">Open Call</a>
+    </nav>
+    <div class="top-bar__controls">
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="zh-TW" onclick="I18N.setLang('zh-TW')">中</button>
+        <button class="lang-btn" data-lang="en" onclick="I18N.setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="I18N.setLang('ja')">JP</button>
+      </div>
+      <button id="mode-toggle" class="mode-toggle" aria-label="切換深色模式">☽</button>
+    </div>
+  </div>
+
+
+  <main>
+    <section class="section">
+      <div class="container container--narrow">
+        <p class="oc-closed" data-i18n="opencall.closed">報名已截止，結果將於 2026/12/15（二）公布</p>
+        <div class="section__header">
+          <h1 class="section__title" data-i18n="opencall.title">Open Call</h1>
+          <p class="section__subtitle" data-i18n="opencall.desc">HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour 藝術家徵選辦法</p>
+        </div>
+
+        <div class="oc-hero">
+          <video class="oc-hero__video" autoplay muted loop playsinline preload="metadata"
+                 poster="assets/images/opencall/poster_video_frame.jpg"
+                 aria-label="HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour Open Call">
+            <source src="assets/video/opencall_poster.mp4" type="video/mp4">
+            <img src="assets/images/opencall/poster_video_frame.jpg" alt="HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour Open Call">
+          </video>
+          <div class="thumb-strip">
+            <img class="thumb-strip__item" src="assets/images/opencall/poster_1.jpg" data-full="assets/images/opencall/poster_1.jpg" alt="Open Call poster 1" onclick="openLightbox(this)">
+            <img class="thumb-strip__item" src="assets/images/opencall/poster_2.jpg" data-full="assets/images/opencall/poster_2.jpg" alt="Open Call poster 2" onclick="openLightbox(this)">
+            <img class="thumb-strip__item" src="assets/images/opencall/poster_3.jpg" data-full="assets/images/opencall/poster_3.jpg" alt="2027 February Taipei / Taichung / Kaohsiung" onclick="openLightbox(this)">
+          </div>
+        </div>
+
+        <dl class="oc-facts">
+          <div class="oc-fact"><dt class="oc-fact__label" data-i18n="opencall.facts.dates.label">巡演日期</dt><dd class="oc-fact__value" data-i18n="opencall.facts.dates.value">2027/2/20 台北 · 2/24 台中 · 2/26 高雄</dd></div>
+          <div class="oc-fact"><dt class="oc-fact__label" data-i18n="opencall.facts.slots.label">徵選名額</dt><dd class="oc-fact__value" data-i18n="opencall.facts.slots.value">共 6 名，每地 2 名</dd></div>
+          <div class="oc-fact"><dt class="oc-fact__label" data-i18n="opencall.facts.period.label">報名期間</dt><dd class="oc-fact__value" data-i18n="opencall.facts.period.value">2026/10/20 – 12/1</dd></div>
+          <div class="oc-fact"><dt class="oc-fact__label" data-i18n="opencall.facts.fee.label">報名費</dt><dd class="oc-fact__value" data-i18n="opencall.facts.fee.value">NT$1,000，含三場 ALL PASS 與工作坊</dd></div>
+          <div class="oc-fact"><dt class="oc-fact__label" data-i18n="opencall.facts.announce.label">結果公布</dt><dd class="oc-fact__value" data-i18n="opencall.facts.announce.value">2026/12/15（二）</dd></div>
+        </dl>
+
+
+        <section class="oc-artists">
+          <h2 class="oc-section__title" data-i18n="opencall.artists.title">出演藝術家</h2>
+          <article class="oc-artist">
+            <h3 class="oc-artist__name" data-i18n="opencall.artists.hataken.name">HATAKEN</h3>
+            <p class="oc-artist__role" data-i18n="opencall.artists.hataken.role">Tokyo Festival of Modular 共同創辦人</p>
+            <p class="oc-artist__bio" data-i18n="opencall.artists.hataken.bio">以東京為據點的模組合成器演奏者與電子音樂製作人。1990 年代起活躍於北美、歐洲與亞洲的音樂節和俱樂部，從早期的古董類比合成器演出一路走向模組合成器，被譽為日本模組合成器的推廣者。曾與 Greg Hunter 組成 Wåveshåper、與 SUGIZO 以 SUGIZO × HATAKEN 名義合作，並在 Boom Festival 2012 完成七小時不間斷演出。2013 年共同創辦 Tokyo Festival of Modular（TFoM），在當時尚無模組場景的東京打造孕育新一代模組藝術家與樂迷的平台；2024 年起 TFoM 與 Kansai Festival of Modular 整併為 Festival of Modular（FoM）。近年持續於 DOMMUNE、Modular Commune（北京）等活動演出與授課。</p>
+            <div class="oc-artist__links"><a href="https://hataken.info/" target="_blank" rel="noopener">Official site</a><a href="https://www.youtube.com/@KenHata" target="_blank" rel="noopener">YouTube</a><a href="https://soundcloud.com/hataken" target="_blank" rel="noopener">SoundCloud</a><a href="https://x.com/Hataken_synthes" target="_blank" rel="noopener">X</a></div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/P5J1JC9RhE0?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
+                      title="HATAKEN" loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen></iframe>
+            </div>
+            <p class="oc-artist__caption" data-i18n="opencall.artists.hataken.video">HATAKEN at Modular Commune 24（北京，2024）</p>
+          </article>
+          <article class="oc-artist">
+            <h3 class="oc-artist__name" data-i18n="opencall.artists.sakaguchi.name">Masayoshi Sakaguchi</h3>
+            <p class="oc-artist__role" data-i18n="opencall.artists.sakaguchi.role">Festival of Modular 總籌</p>
+            <p class="oc-artist__bio" data-i18n="opencall.artists.sakaguchi.bio">以關西為據點的模組合成器即興演奏者與 DJ，風格在 industrial、noise、drone、ambient 與 minimal techno 之間自由穿梭。歷經二十年的音樂與聲音研究後，以模組合成器作為創作 IDM、ambient、glitch 與取樣操作的核心樂器。出於對硬體合成器的熱情，於日本各地舉辦工作坊與討論型活動。2019 年創辦 Kansai Festival of Modular（KFoM），2024 年接手 Tokyo Festival of Modular 並將兩者整合為 Festival of Modular（FoM），擔任總籌；2025 年於 EXPO 2025 大阪・關西萬博策劃 Festival of Modular 演出。另主辦 DIY 戶外音樂節 BonDisco，曾參與瀨戶內國際藝術祭 2019 與岡山藝術交流 2022。</p>
+            <div class="oc-artist__links"><a href="https://tfom.info/" target="_blank" rel="noopener">Festival of Modular</a><a href="https://ra.co/dj/masayoshisakaguchi" target="_blank" rel="noopener">Resident Advisor</a><a href="https://x.com/kguchi6" target="_blank" rel="noopener">X</a></div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/Z17ov9iTGGU?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
+                      title="Masayoshi Sakaguchi" loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen></iframe>
+            </div>
+            <p class="oc-artist__caption" data-i18n="opencall.artists.sakaguchi.video">Masayoshi Sakaguchi Live at NOON Osaka</p>
+          </article>
+        </section>
+
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s1.title">一、活動簡介</h2>
+          <div class="oc-body" data-i18n-html="opencall.s1.body"><p>TFoM 主辦人 HATAKEN、SAKAGUCHI 將與 MADZINE 共同展開台灣巡演，於台北、台中、高雄三地舉辦演出與工作坊，並同步公開徵選在地藝術家參與演出，入選藝術家演出內容為 30 分鐘。</p><ul class="oc-kv"><li><span class="oc-kv__key">巡演日期</span><span class="oc-kv__val">2027/2/20（六）台北、2/24（三）台中、2/26（五）高雄</span></li><li><span class="oc-kv__key">演出陣容</span><span class="oc-kv__val">TFoM 主辦人 HATAKEN、SAKAGUCHI、MADZINE，以及本次 Open Call 徵選藝術家（每地 2 名）</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s2.title">二、徵選名額與對象</h2>
+          <div class="oc-body" data-i18n-html="opencall.s2.body"><ul class="oc-kv"><li><span class="oc-kv__key">徵選名額</span><span class="oc-kv__val">共 6 名（台北、台中、高雄各 2 名）</span></li><li><span class="oc-kv__key">徵選對象</span><span class="oc-kv__val">以模組合成器（Modular Synthesizer）創作者為主，亦歡迎使用電腦或 iPad 執行 VCV Rack 等軟體模組合成器的藝術家報名，並可搭配其他樂器共同演出。演出風格不限，報名者須為可自行安排赴當地演出之藝術家。</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s3.title">三、報名方式</h2>
+          <div class="oc-body" data-i18n-html="opencall.s3.body"><ul class="oc-kv"><li><span class="oc-kv__key">報名期間</span><span class="oc-kv__val">2026 年 10 月 20 日起至 2026 年 12 月 1 日</span></li><li><span class="oc-kv__key">報名方式</span><span class="oc-kv__val"><a href="https://docs.google.com/forms/d/e/1FAIpQLSd-4GeCF0UU6O9Q1B5Atlmgwxje7bVctSFMkFLC6OjJR5UbVA/viewform" target="_blank" rel="noopener">填寫線上報名表單</a>（Google 表單，另開新視窗）</span></li><li><span class="oc-kv__key">應繳交資料</span><span class="oc-kv__val"><ul class="oc-bullets"><li>基本資料：姓名、E-Mail、聯絡方式、所在城市</li><li>作品／演出 Demo：20–30 分鐘純音樂檔（將上傳至街聲作為 PR 宣傳素材），並附上影片檔案，須能清楚呈現整段作品所使用之樂器與發聲方式</li><li>希望參與場次：台北／台中／高雄</li></ul></span></li><li><span class="oc-kv__key">報名費</span><span class="oc-kv__val">新台幣 1,000 元（含三場巡演通用 ALL PASS 及工作坊參與資格）</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s4.title">四、甄選方式</h2>
+          <div class="oc-body" data-i18n-html="opencall.s4.body"><ul class="oc-kv"><li><span class="oc-kv__key">評選方式</span><span class="oc-kv__val">由 HATAKEN、SAKAGUCHI、MADZINE 三位主理人共同評選，評分標準為完成度、聲音設計、模組使用比例</span></li><li><span class="oc-kv__key">公布方式與時間</span><span class="oc-kv__val">12/15（二）以 MADZINE 粉專公告，並以 E-Mail 發送入選通知</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s5.title">五、入選權益與義務</h2>
+          <div class="oc-body" data-i18n-html="opencall.s5.body"><ul class="oc-bullets"><li>完成報名繳費者，無論是否入選，均即可獲得 ALL PASS（含三場巡演演出＋工作坊參與資格）</li><li>入選者可登台共同演出，並須配合演出前彩排、宣傳素材拍攝與提供等相關事宜</li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s6.title">六、活動場次與地點</h2>
+          <div class="oc-body" data-i18n-html="opencall.s6.body"><ul class="oc-kv"><li><span class="oc-kv__key">2027/2/20（六）台北</span><span class="oc-kv__val">空總國家文化基地</span></li><li><span class="oc-kv__key">2027/2/24（三）台中</span><span class="oc-kv__val">The Pillars 柱</span></li><li><span class="oc-kv__key">2027/2/26（五）高雄</span><span class="oc-kv__val">LIVE WAREHOUSE 小庫</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s7.title">七、票券資訊</h2>
+          <div class="oc-body" data-i18n-html="opencall.s7.body"><ul class="oc-kv"><li><span class="oc-kv__key">演出票價</span><span class="oc-kv__val">預售 800 元，現場票 1,000 元</span></li><li><span class="oc-kv__key">售票平台</span><span class="oc-kv__val">活動上架中</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s8.title">八、聯絡窗口</h2>
+          <div class="oc-body" data-i18n-html="opencall.s8.body"><ul class="oc-kv"><li><span class="oc-kv__key">電子郵件</span><span class="oc-kv__val"><a href="mailto:madzinetw@gmail.com">madzinetw@gmail.com</a>（MADZINE）</span></li></ul></div>
+        </article>
+        <article class="oc-section">
+          <h2 class="oc-section__title" data-i18n="opencall.s9.title">九、其他注意事項</h2>
+          <div class="oc-body" data-i18n-html="opencall.s9.body"><h3 class="oc-sub">（一）報名資格限制</h3><ul class="oc-bullets"><li>報名者須年滿 18 歲，未滿 18 歲者須經法定代理人（監護人）同意後方可報名。</li><li>報名者須為可自行安排交通並赴指定場次演出之個人或團體，主辦單位不提供交通、住宿補助。</li><li>入選者須全程配合該場次之彩排及演出流程，無法配合者視同放棄資格，由備取藝術家遞補。</li><li>報名資料如有造假、冒名或重複報名等情事，主辦單位有權取消其參賽資格。</li></ul><h3 class="oc-sub">（二）肖像授權與影像使用</h3><ul class="oc-bullets"><li>報名者同意主辦單位及協辦單位於本活動期間（含報名、彩排、演出、工作坊）拍攝之照片、影片、錄音等素材，主辦單位得無償使用於本活動及後續之宣傳、紀錄、社群媒體、新聞稿、官方網站等用途，不限使用地區及次數。</li><li>前項影像之著作財產權歸主辦單位所有，報名者放棄主張任何形式之報酬或費用。</li><li>報名者於 Open Call 階段所提供之演出 Demo 影音檔案，主辦單位得將其用於街聲（StreetVoice）等合作平台之 Playlist 宣傳曝光，報名者同意授權前述用途。</li><li>若報名者對影像使用範圍有特殊疑慮，請於報名時另行書面告知，主辦單位將個別評估。</li></ul><h3 class="oc-sub">（三）活動取消或異動政策</h3><ul class="oc-bullets"><li>如遇不可抗力因素（如天災、疫情、政府法令限制等），主辦單位得取消、延期或變更場地、場次內容，並將盡速以 E-Mail 或官方管道通知已報名者。</li><li>如因前項因素導致活動取消，已繳交之報名費將依實際情況辦理退費或轉為下期活動抵用，詳細辦法屆時另行公告。</li><li>主辦單位保有依報名與甄選狀況調整徵選名額、場次內容及工作坊形式之權利，異動時將公告於官方宣傳管道。</li><li>入選藝術家如因個人因素無法於演出前完成彩排或如期演出，須提前告知主辦單位，以利安排備取遞補；未告知擅自缺席者，主辦單位保留追究相關責任之權利。</li></ul></div>
+        </article>
+
+        <p class="oc-credits" data-i18n-html="opencall.credits">活動企劃：熊也　／　視覺：<a href="https://www.instagram.com/xinhsin/" target="_blank" rel="noopener">@xinhsin</a>　／　<a href="https://www.patreon.com/madzinetw/posts/171658751" target="_blank" rel="noopener">Patreon 原文</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function switchImage(thumb) {
+      var all = document.querySelectorAll('.thumb-strip__item');
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+      thumb.classList.add('active');
+    }
+    function openLightbox(thumb) {
+      switchImage(thumb);
+      var img = document.getElementById('lightbox-img');
+      img.src = thumb.dataset.full;
+      img.alt = thumb.alt;
+      document.getElementById('lightbox').classList.add('is-open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('is-open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
