@@ -239,13 +239,13 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Mac 選單列翻譯與匯率換算工具，中文、英文、日文互譯",
+          desc: "Mac 選單列翻譯與匯率換算工具，可自選三種翻譯語言與換算幣別",
           subtitle: "Mac 選單列翻譯與匯率換算工具，免費下載",
           platform: "macOS",
           download: "下載 macOS 版（DMG）",
           requirements: "系統需求",
           requirementsValue: "macOS 26 以上",
-          intro: "Trans3 是在 Mac 選單列執行的翻譯與匯率換算工具，免費下載。按住 Command 與 Option 再放開，連續兩次，即可打開翻譯視窗；也可以點選單列的 Trans3 圖示打開。<br><br>目前版本會把輸入的文字翻譯成繁體中文、英文與日文，每種語言最多列出三種譯法，譯法語氣或用法不同時附簡短說明，每個譯法可單獨複製。翻譯需要電腦上已安裝 Claude Code，並以自己的 Claude 帳號登入，翻譯使用的是該帳號的額度。<br><br>輸入金額加幣別（目前為 JPY / TWD / USD / EUR），例如「15000 JPY」，會換算成其他幣別。匯率每日更新，需要網路連線。<br><br>系統需求為 macOS 26 以上。快速鍵需要「輔助使用」權限，第一次使用時請在「系統設定 > 隱私權與安全性 > 輔助使用」開啟 Trans3。Trans3 會在開機登入時自動啟動。本程式已通過 Apple 公證（Developer ID）。"
+          intro: "Trans3 是在 Mac 選單列執行的翻譯與匯率換算工具，免費下載，介面為英文。按住 Command 與 Option 再放開，連續兩次，即可打開翻譯視窗；也可以點選單列的 Trans3 圖示，選「Open Translator」打開。<br><br>翻譯語言有三種，可在選單列 Trans3 圖示的「Language 1」「Language 2」「Language 3」子選單自選，共 13 種語言可選（繁體中文、簡體中文、英文、日文、韓文、法文、德文、西班牙文、義大利文、葡萄牙文、泰文、越南文、印尼文），預設為繁體中文、英文、日文。輸入的文字會翻譯成另外兩種已選語言；輸入的語言不在三種之內時，三種都會翻譯。每種語言最多列出三種譯法，譯法語氣或用法不同時附簡短說明，每個譯法可單獨複製。翻譯需要電腦上已安裝 Claude Code，並以自己的 Claude 帳號登入，翻譯使用的是該帳號的額度。<br><br>輸入金額加幣別，例如「15000 JPY」，會換算成其他已勾選的幣別。換算幣別在「Currencies」子選單勾選，可複選，至少 2 種，共 13 種可選（JPY / TWD / USD / EUR / GBP / CNY / HKD / KRW / SGD / AUD / CAD / CHF / THB），預設為 JPY / TWD / USD / EUR。匯率每日更新，需要網路連線。<br><br>系統需求為 macOS 26 以上。快速鍵需要「輔助使用」權限，第一次使用時請在「系統設定 > 隱私權與安全性 > 輔助使用」開啟 Trans3。Trans3 會在開機登入時自動啟動。本程式已通過 Apple 公證（Developer ID）。"
         },
         eztuber: {
           name: "EZ Tuber",
@@ -884,13 +884,13 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Menu bar translation and currency conversion for Mac, between Chinese, English and Japanese",
+          desc: "Menu bar translation and currency conversion for Mac, with three selectable languages and selectable currencies",
           subtitle: "Menu bar translation and currency conversion for Mac, free to download",
           platform: "macOS",
           download: "Download for macOS (DMG)",
           requirements: "Requirements",
           requirementsValue: "macOS 26 or later",
-          intro: "Trans3 is a translation and currency conversion tool that runs in the Mac menu bar, free to download. Press and release Command and Option together twice in a row to open the translation window; you can also open it from the Trans3 icon in the menu bar.<br><br>The current version translates the text you enter into Traditional Chinese, English and Japanese, listing up to three options per language, with a short note when options differ in tone or usage. Each option can be copied on its own. Translation requires Claude Code installed on the computer and signed in with your own Claude account; translation uses that account's usage.<br><br>Enter an amount with a currency (currently JPY / TWD / USD / EUR), for example \"15000 JPY\", to convert it into the other currencies. Exchange rates are updated daily and require an internet connection.<br><br>Requires macOS 26 or later. The shortcut requires the Accessibility permission: the first time, turn on Trans3 in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Trans3 starts automatically when you log in. Notarized by Apple (Developer ID)."
+          intro: "Trans3 is a translation and currency conversion tool that runs in the Mac menu bar, free to download. The interface is in English. Press and release Command and Option together twice in a row to open the translation window; you can also click the Trans3 icon in the menu bar and choose \"Open Translator\".<br><br>You choose the three translation languages in the \"Language 1\", \"Language 2\" and \"Language 3\" submenus of the Trans3 menu bar icon. 13 languages are available (Traditional Chinese, Simplified Chinese, English, Japanese, Korean, French, German, Spanish, Italian, Portuguese, Thai, Vietnamese, Indonesian); the defaults are Traditional Chinese, English and Japanese. Text you enter is translated into the other two selected languages; if the input language is not one of the three, it is translated into all three. Up to three options are listed per language, with a short note when options differ in tone or usage. Each option can be copied on its own. Translation requires Claude Code installed on the computer and signed in with your own Claude account; translation uses that account's usage.<br><br>Enter an amount with a currency, for example \"15000 JPY\", to convert it into the other checked currencies. Check currencies in the \"Currencies\" submenu: several can be checked, with a minimum of 2, out of 13 (JPY / TWD / USD / EUR / GBP / CNY / HKD / KRW / SGD / AUD / CAD / CHF / THB). JPY / TWD / USD / EUR are checked by default. Exchange rates are updated daily and require an internet connection.<br><br>Requires macOS 26 or later. The shortcut requires the Accessibility permission: the first time, turn on Trans3 in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Trans3 starts automatically when you log in. Notarized by Apple (Developer ID)."
         },
         eztuber: {
           name: "EZ Tuber",
@@ -1529,13 +1529,13 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Mac のメニューバーで使う翻訳と為替換算のツール。中国語・英語・日本語の相互翻訳",
+          desc: "Mac のメニューバーで使う翻訳と為替換算のツール。翻訳する 3 言語と換算する通貨を選べます",
           subtitle: "Mac のメニューバーで使う翻訳と為替換算のツール、無料ダウンロード",
           platform: "macOS",
           download: "macOS 版をダウンロード（DMG）",
           requirements: "動作環境",
           requirementsValue: "macOS 26 以降",
-          intro: "Trans3 は Mac のメニューバーで動作する翻訳と為替換算のツールで、無料でダウンロードできます。Command と Option を同時に押して離す操作を 2 回続けると、翻訳ウインドウが開きます。メニューバーの Trans3 アイコンからも開けます。<br><br>現在のバージョンでは、入力した文章を繁体字中国語、英語、日本語に翻訳し、言語ごとに最大 3 つの訳を表示します。訳ごとに語調や用法が違う場合は短い説明が付き、それぞれの訳を個別にコピーできます。翻訳には、パソコンに Claude Code がインストールされ、自分の Claude アカウントでログインしている必要があり、翻訳にはそのアカウントの利用枠が使われます。<br><br>金額と通貨（現在は JPY / TWD / USD / EUR）を入力すると（例：「15000 JPY」）、ほかの通貨に換算します。為替レートは毎日更新され、インターネット接続が必要です。<br><br>動作環境は macOS 26 以降です。ショートカットにはアクセシビリティの権限が必要です。初めて使うときに、システム設定のプライバシーとセキュリティにあるアクセシビリティで Trans3 をオンにしてください。Trans3 はログイン時に自動で起動します。Apple の公証（Developer ID）済みです。"
+          intro: "Trans3 は Mac のメニューバーで動作する翻訳と為替換算のツールで、無料でダウンロードできます。インターフェイスは英語です。Command と Option を同時に押して離す操作を 2 回続けると、翻訳ウインドウが開きます。メニューバーの Trans3 アイコンをクリックし、「Open Translator」を選んでも開けます。<br><br>翻訳する 3 つの言語は、メニューバーの Trans3 アイコンの「Language 1」「Language 2」「Language 3」サブメニューで選べます。選べる言語は 13 種類（繁体字中国語、簡体字中国語、英語、日本語、韓国語、フランス語、ドイツ語、スペイン語、イタリア語、ポルトガル語、タイ語、ベトナム語、インドネシア語）で、初期設定は繁体字中国語、英語、日本語です。入力した文章は、選択したほかの 2 つの言語に翻訳されます。入力した言語が 3 つに含まれない場合は、3 つすべてに翻訳されます。言語ごとに最大 3 つの訳を表示し、訳ごとに語調や用法が違う場合は短い説明が付き、それぞれの訳を個別にコピーできます。翻訳には、パソコンに Claude Code がインストールされ、自分の Claude アカウントでログインしている必要があり、翻訳にはそのアカウントの利用枠が使われます。<br><br>金額と通貨を入力すると（例：「15000 JPY」）、チェックしたほかの通貨に換算します。換算する通貨は「Currencies」サブメニューでチェックします。複数選択でき、最低 2 つ必要です。選べる通貨は 13 種類（JPY / TWD / USD / EUR / GBP / CNY / HKD / KRW / SGD / AUD / CAD / CHF / THB）で、初期設定は JPY / TWD / USD / EUR です。為替レートは毎日更新され、インターネット接続が必要です。<br><br>動作環境は macOS 26 以降です。ショートカットにはアクセシビリティの権限が必要です。初めて使うときに、システム設定のプライバシーとセキュリティにあるアクセシビリティで Trans3 をオンにしてください。Trans3 はログイン時に自動で起動します。Apple の公証（Developer ID）済みです。"
         },
         eztuber: {
           name: "EZ Tuber",

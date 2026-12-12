@@ -2,6 +2,13 @@
 
 ## 2026-12-12
 
+### Trans3 0.1.1：可自選語言與幣別、介面英文
+
+- DMG 換成 `assets/downloads/Trans3_0.1.1.dmg`（3,686,104 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.0.dmg`；Trans3 repo commit `992c853`
+- `trans3.html`：下載連結、版本 0.1.1、meta description、中文備用 intro 更新
+- `js/i18n.js` 三語 `apps.trans3.desc` 與 `intro` 改寫：三種翻譯語言在選單列「Language 1/2/3」子選單自選（13 種）、換算幣別在「Currencies」子選單複選（13 種、至少 2 種、預設 JPY / TWD / USD / EUR）、介面為英文、選單項目「Open Translator」；`software.html` 中文備用描述同步
+- 未在瀏覽器實際開頁驗證版面
+
 ### 新增 Trans3 介紹頁與 DMG 下載
 
 - 新增 `trans3.html`：整頁複製 eztuber.html（行內 CSS、hero、two-col、lightbox、`.launch-btn`、技術資訊表、頁首導覽與語言切換、頁尾）；無截圖，主圖與 hero 背景用程式圖示 `assets/images/software/Trans3_1.png`（由 Tools/MADTranslate/design/icon/icon_1024.png 縮成 512×512 PNG），無圖說
