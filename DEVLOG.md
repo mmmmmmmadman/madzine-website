@@ -4,10 +4,10 @@
 
 ### Trans3 0.1.4：DMG 換新
 
-- DMG 換成 `assets/downloads/Trans3_0.1.4.dmg`（3,733,703 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.1.dmg`；Trans3 repo commit `d9a4166`
+- DMG 換成 `assets/downloads/Trans3_0.1.4.dmg`（3,733,703 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.1.dmg`；Trans3 repo commit `4e23eb3`（開源時改寫歷史前為 d9a4166）
 - 程式變更（0.1.2–0.1.4）：日文譯文加平假名讀音、各語言 More 鍵、翻譯失敗自動重試、錯誤只顯示短句
 - `trans3.html` 下載連結與版本改 0.1.4；介紹文字未提讀音與 More，`js/i18n.js` 未改
-- 介紹文字更新到 0.1.4（另一次 commit）：`js/i18n.js` 三語 `apps.trans3.intro` 加 More 鍵（每次最多再取三種不重複譯法、沒有時顯示 No more）、日文譯文漢字後全形括號附平假名讀音（Copy 複製不帶讀音、原文是日文時不加）、原始碼在 GitHub mmmmmmmadman/Trans3（MIT 授權）；`desc` / `subtitle` 加開源；`trans3.html` 中文備用 intro、subtitle、meta description 同步，技術資訊表新增「原始碼」列（照 artist-talk-translator.html 寫法，`common.sourceCode` 三語標籤）；`software.html` 中文備用描述同步。GitHub 倉庫建立前連結尚不存在
+- 介紹文字更新到 0.1.4（另一次 commit）：`js/i18n.js` 三語 `apps.trans3.intro` 加 More 鍵（每次最多再取三種不重複譯法、沒有時顯示 No more）、日文譯文漢字後全形括號附平假名讀音（Copy 複製不帶讀音、原文是日文時不加）、原始碼在 GitHub mmmmmmmadman/Trans3（MIT 授權）；`desc` / `subtitle` 加開源；`trans3.html` 中文備用 intro、subtitle、meta description 同步，技術資訊表新增「原始碼」列（照 artist-talk-translator.html 寫法，`common.sourceCode` 三語標籤）；`software.html` 中文備用描述同步。GitHub 公開倉庫同日建立（MIT），master `75d211b`
 
 ### Trans3 0.1.1：可自選語言與幣別、介面英文
 
