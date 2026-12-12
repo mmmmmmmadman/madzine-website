@@ -2,6 +2,14 @@
 
 ## 2026-12-12
 
+### 新增 Trans3 介紹頁與 DMG 下載
+
+- 新增 `trans3.html`：整頁複製 eztuber.html（行內 CSS、hero、two-col、lightbox、`.launch-btn`、技術資訊表、頁首導覽與語言切換、頁尾）；無截圖，主圖與 hero 背景用程式圖示 `assets/images/software/Trans3_1.png`（由 Tools/MADTranslate/design/icon/icon_1024.png 縮成 512×512 PNG），無圖說
+- DMG 放 `assets/downloads/Trans3_0.1.0.dmg`（3,647,669 bytes，Developer ID 簽署並通過 Apple 公證）；Trans3 repo commit `f51b24e`
+- `software.html` 在 EZ Tuber 之後新增一列（`data-preview="trans3"`、`data-cat="tool"`、`data-platform="macos"`、`data-lang="swift"`）與預覽圖
+- `js/i18n.js` 三語新增 `apps.trans3`（name / desc / subtitle / platform / download / requirements / requirementsValue / intro 四段）。內容取自程式原始碼：選單列執行、Command+Option 連按兩次、選單列圖示、繁中英日三語各最多三種譯法與短說明、需 Claude Code 與自己的帳號額度、JPY / TWD / USD / EUR 匯率每日更新需網路、輔助使用權限、登入自動啟動、macOS 26 以上、Apple 公證。語言與幣別寫「目前版本／目前為」，之後改為可選時要同步改 intro 與 desc
+- 未在瀏覽器實際開頁驗證版面
+
 ### EZ Tuber 0.1.2：DMG 換新
 
 - 程式 0.1.2（build 3）翻譯改用 Claude Opus（原 haiku）；EZTuber repo commit `344c0aa`
