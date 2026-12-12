@@ -2,6 +2,12 @@
 
 ## 2026-12-12
 
+### EZ Tuber 0.1.2：DMG 換新
+
+- 程式 0.1.2（build 3）翻譯改用 Claude Opus（原 haiku）；EZTuber repo commit `344c0aa`
+- `assets/downloads/EZ_Tuber_0.1.1.dmg` 刪除，換成 `EZ_Tuber_0.1.2.dmg`（1,244,404 bytes，Developer ID 簽署並通過 Apple 公證）；`eztuber.html` 下載連結與技術資訊表版本改 0.1.2
+- 頁面無更新紀錄區塊，介紹文字未提模型，`js/i18n.js` 未改
+
 ### Open Call 活動名稱年份 2026 → 2027
 
 - 使用者指出副標「2026 Taiwan Tour」錯誤，巡演在 2027 年 2 月；海報 poster_1 手寫亦為 2027
