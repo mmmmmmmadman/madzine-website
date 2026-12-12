@@ -37,7 +37,7 @@ const I18N = {
           desc: '合作洽談與社群連結'
         },
         opencall: {
-          desc: '2026 Taiwan Tour 藝術家徵選'
+          desc: '2027 Taiwan Tour 藝術家徵選'
         }
       },
       software: {
@@ -566,7 +566,7 @@ const I18N = {
       },
       opencall: {
         title: 'Open Call',
-        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour 藝術家徵選辦法',
+        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2027 Taiwan Tour 藝術家徵選辦法',
         closed: '報名已截止，結果將於 2026/12/15（二）公布',
         facts: {
           dates: { label: '巡演日期', value: '2027/2/20 台北 · 2/24 台中 · 2/26 高雄' },
@@ -672,7 +672,7 @@ const I18N = {
           desc: 'Collaboration inquiries and social links'
         },
         opencall: {
-          desc: '2026 Taiwan Tour call for artists'
+          desc: '2027 Taiwan Tour call for artists'
         }
       },
       software: {
@@ -1201,7 +1201,7 @@ const I18N = {
       },
       opencall: {
         title: 'Open Call',
-        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour — Call for Artists',
+        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2027 Taiwan Tour — Call for Artists',
         closed: 'Applications are closed. Results will be announced on Tue, December 15, 2026.',
         facts: {
           dates: { label: 'Tour dates', value: '20 Feb 2027 Taipei · 24 Feb Taichung · 26 Feb Kaohsiung' },
@@ -1307,7 +1307,7 @@ const I18N = {
           desc: 'コラボレーションのお問い合わせとソーシャルリンク'
         },
         opencall: {
-          desc: '2026 Taiwan Tour アーティスト公募'
+          desc: '2027 Taiwan Tour アーティスト公募'
         }
       },
       software: {
@@ -1836,7 +1836,7 @@ const I18N = {
       },
       opencall: {
         title: 'Open Call',
-        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2026 Taiwan Tour 出演アーティスト公募',
+        desc: 'HATAKEN × SAKAGUCHI × MADZINE 2027 Taiwan Tour 出演アーティスト公募',
         closed: '応募は締め切りました。結果は 2026/12/15（火）に発表します。',
         facts: {
           dates: { label: 'ツアー日程', value: '2027/2/20 台北 · 2/24 台中 · 2/26 高雄' },

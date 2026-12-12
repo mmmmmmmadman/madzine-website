@@ -1,5 +1,14 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-12
+
+### Open Call 活動名稱年份 2026 → 2027
+
+- 使用者指出副標「2026 Taiwan Tour」錯誤，巡演在 2027 年 2 月；海報 poster_1 手寫亦為 2027
+- `2026 Taiwan Tour` 全部改 `2027 Taiwan Tour`：open-call.html（meta、副標 fallback、影片 aria-label、img alt）、index.html 首頁第四欄 fallback、`js/i18n.js` 三語 `section.opencall.desc` 與 `opencall.desc`
+- 內文複查：巡演日期與星期（2027/2/20 六、2/24 三、2/26 五）、報名期間、結果公布 2026/12/15（二）皆正確，未改
+- 未改、待使用者裁示：「一、活動簡介」寫「TFoM 主辦人 HATAKEN、SAKAGUCHI」，同頁藝術家介紹寫 TFoM 已於 2024 整併為 Festival of Modular、HATAKEN 為共同創辦人
+
 ## 2026-12-10
 
 ### Open Call 頁放回，最上方加截止公告
