@@ -2,6 +2,12 @@
 
 ## 2026-12-12
 
+### Trans3 0.1.4：DMG 換新
+
+- DMG 換成 `assets/downloads/Trans3_0.1.4.dmg`（3,733,703 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.1.dmg`；Trans3 repo commit `d9a4166`
+- 程式變更（0.1.2–0.1.4）：日文譯文加平假名讀音、各語言 More 鍵、翻譯失敗自動重試、錯誤只顯示短句
+- `trans3.html` 下載連結與版本改 0.1.4；介紹文字未提讀音與 More，`js/i18n.js` 未改
+
 ### Trans3 0.1.1：可自選語言與幣別、介面英文
 
 - DMG 換成 `assets/downloads/Trans3_0.1.1.dmg`（3,686,104 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.0.dmg`；Trans3 repo commit `992c853`
