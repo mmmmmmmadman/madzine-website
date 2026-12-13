@@ -1,5 +1,13 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-13
+
+### Trans3 0.1.5：DMG 換新
+
+- DMG 換成 `assets/downloads/Trans3_0.1.5.dmg`（3,733,638 bytes，Developer ID 簽署並通過 Apple 公證），刪除 `Trans3_0.1.4.dmg`；Trans3 repo commit `9c307c0`（已推 GitHub）
+- 程式變更：介面顏色改為只用黑與淺灰，不再用珊瑚粉；版面不變
+- `trans3.html` 下載連結與版本改 0.1.5；介紹文字未提顏色，`js/i18n.js` 未改
+
 ## 2026-12-12
 
 ### Trans3 0.1.4：DMG 換新
