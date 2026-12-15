@@ -43,7 +43,7 @@ const I18N = {
       software: {
         vcv: {
           title: 'VCV Rack 模組',
-          desc: 'MADZINE 系列模組，為模組化合成器帶來獨特的聲音處理工具',
+          desc: "VCV Rack 用的模組，用來合成鼓聲、產生節奏、混音和擺放聲音位置",
           browse: '瀏覽完整模組說明書',
           count: '39 個模組，6 大分類'
         },
@@ -55,7 +55,7 @@ const I18N = {
       apps: {
         visionmod: {
           name: 'Vision MOD',
-          desc: '用影像調變聲音，承襲 Complex Oscillator 精神，不接複雜配線就能產生豐富動態',
+          desc: "即時影像合成器，用一個畫面或聲音去改變另一個畫面",
           platform: 'macOS, Windows',
           manual: '使用手冊',
           appstore: '前往 App Store',
@@ -72,7 +72,7 @@ const I18N = {
         },
         aubundle: {
           name: 'MADZINE AU Bundle',
-          desc: '一個 app 內含四個 AUv3 外掛：MOD HUB、Universal Rhythm、ChaosTrio、Oscilloscope',
+          desc: "一個 app 內含六個 AUv3 外掛，在支援 AUv3 的音樂軟體裡使用",
           platform: 'iOS, iPadOS, macOS',
           appstore: '前往 App Store',
           intro: 'MADZINE AU Bundle 是一個 app，內含四個 AUv3 外掛，在宿主中顯示為六個項目：MOD HUB（MIDI 版、CV 版）、Universal Rhythm（MIDI 版、內建鼓組版）、ChaosTrio、Oscilloscope。需要支援 AUv3 的宿主 app。<br><br>MOD HUB 是 CV / MIDI Modulation 訊號產生器，移植自 HONKI app。內含 8 stage MARF 風格音序器（A / B 兩組，可 CROSSFADE）、六個 LFO，以及 DRAW 手繪後可再修改的波形；mixer 把各來源混合送到四個輸出。MIDI 版送出 MIDI CC 與音符，並有 SCALE 量化；CV 版以音訊速率輸出控制訊號。<br><br>Universal Rhythm 是移植自 VCV Rack 與 HONKI 的 MADZINE 招牌節奏工作站。四個角色（Timeline / Foundation / Groove / Lead）、九個軌道，九種節奏風格可任意指定給四個角色。每一步可調整 velocity、probability、decay、ratchet，也可鎖定音符。MIDI 版在 MIDI channel 10 送出音符；鼓組版內建鼓聲，sampler 可讀取音訊檔、切片並以粒子合成播放，MULTI-OUTPUT 可分軌送到宿主的不同聲道。<br><br>ChaosTrio 是三個 slot 同時運作的複合效果器。每個 slot 可選 DELAY（Delay / Reverb）、weiii Documenta（移植自 VCV Rack 的取樣粒子效果器）、KARPLUS（基於 Karplus Strong 合成法的 Reverb）。slot 之間有五種接法，位置可更換；每個效果有自己的 mix、level 與 chaos 量，以 Lorenz chaos 調變。畫面分 SIMPLE / FULL 兩種。<br><br>Oscilloscope 包含示波器（含 trigger）、頻譜（可載入參考曲線），以及 FOURIER BOX：以 3D 示波器顯示波形與泛音的關聯。三個面板可拖曳換位置，音訊直通。<br><br>四個外掛都內建英文、繁體中文、日文說明模式，點到的功能會顯示說明；可切換黑底 / 白底並選擇主要配色；參數可被宿主 automation 與 MIDI CC 控制。',
@@ -96,7 +96,7 @@ const I18N = {
         },
         decapyramid: {
           name: 'DECA PYRAMID',
-          desc: 'iPad 與 macOS 的 3D 空間混音器，最多 64 軌、64 個輸出點，每軌 X / Y / Z 各有 LFO',
+          desc: "3D 空間混音器，把最多 64 軌聲音擺進空間，分配到最多 64 個輸出點",
           subtitle: '3D 空間混音器',
           collab: 'Collaborate with HATAKEN',
           platform: 'iPad / macOS',
@@ -189,7 +189,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
-          desc: '手勢偵測影像處理，MIDI/OSC 輸出',
+          desc: "拍下器材，在照片上放推桿和按鈕，送出 MIDI 和 OSC，也能用手勢操作",
           platform: 'macOS, iOS',
           intro: 'Edgy 是一款 MIDI/OSC 控制器應用程式，支援 macOS 與 iOS。程式的主要功能是將實體設備的照片轉換為可操作的控制面板。使用者透過相機拍攝合成器、混音器或其他音訊設備，將照片設為背景後，在影像上方自由放置滑桿、旋鈕、按鈕等觸控控制元件，每個元件可獨立設定對應的 MIDI CC 編號或 OSC 位址。<br><br>程式整合 MediaPipe 手勢偵測引擎，支援即時的手部地標追蹤與手勢辨識，可將偵測到的手勢動作映射為 MIDI 訊號輸出。多點觸控功能允許同時操作多個控制元件。Grid 模式提供最多 200 個訊號的網格控制介面，每格可獨立設定為 Continuous（連續值）、Trigger（單次觸發）或 Gate（持續觸發）模式。Grid 的 X 軸與 Y 軸可分別設定不同的控制行為，實現二維控制映射。<br><br>所有控制訊號透過 MIDI 或 OSC 協定輸出至外部軟體與硬體裝置。預設檔管理系統支援儲存與載入不同的控制配置，透過 iCloud Drive 在裝置間同步預設檔。程式提供 10 種色彩主題供切換。支援 macOS 與 iOS 雙平台，使用 Swift/SwiftUI 開發。',
           features: {
@@ -205,7 +205,7 @@ const I18N = {
         },
         honki: {
           name: 'HONKI',
-          desc: 'iPad 與 macOS 的 8 軌 sequencer 與音源工作站，六個分頁涵蓋音源、混音、調變、表演控件與影像',
+          desc: "8 軌 sequencer，內建音源和混音器，也能產生影像",
           subtitle: '8 軌 sequencer 與音源工作站',
           platform: 'iPad / macOS',
           appstore: '前往 App Store',
@@ -223,7 +223,7 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: 'HONKI 的實驗聲響版本，iPad 與 macOS 單機 App：在最多 8 軌畫布上畫線，輸出 CV、包絡與 MIDI，含 4 聲道 MIXER 與 VISUAL',
+          desc: "在畫面上畫線，轉成 CV 和 MIDI 送給合成器，最多 8 軌",
           subtitle: 'HONKI 的實驗聲響版本：手繪線條 CV 與包絡音序器',
           platform: 'iPad / macOS',
           appstore: '前往 App Store',
@@ -239,7 +239,7 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Mac 選單列翻譯與匯率換算工具，可自選三種翻譯語言與換算幣別，開源（MIT 授權）",
+          desc: "在 Mac 選單列翻譯文字、換算匯率，語言和幣別可以自己選，原始碼公開（MIT 授權）",
           subtitle: "Mac 選單列翻譯與匯率換算工具，免費下載，開源",
           platform: "macOS",
           download: "下載 macOS 版（DMG）",
@@ -249,7 +249,7 @@ const I18N = {
         },
         eztuber: {
           name: "EZ Tuber",
-          desc: "MADZINE 自用的 Mac 螢幕錄影程式，畫面、麥克風、電腦聲音分檔輸出，錄影時即時產生逐字稿",
+          desc: "MADZINE 自用的 Mac 錄影程式，畫面、麥克風和電腦聲音各存一個檔，錄影時同步產生逐字稿",
           subtitle: "MADZINE 自用的 Mac 螢幕錄影程式，免費下載",
           platform: "macOS",
           download: "下載 macOS 版（DMG）",
@@ -260,7 +260,7 @@ const I18N = {
         },
         sessionguide: {
           name: 'Session Guide',
-          desc: '樂團即興指揮工具，多人手機同步顯示指令與小節倒數',
+          desc: "樂團即興用的指揮工具，指令和剩下幾小節會同時顯示在每位團員的手機上",
           platform: 'Web',
           launch: '開啟應用程式',
           intro: 'Session Guide 是為樂團即興與現場演出設計的瀏覽器工具。團長在手機上發出指令，所有團員的手機同步顯示，取代排練與演出中不易傳達的手勢與眼神。<br><br>團長建立房間後會得到一組四字元房號，團員輸入房號即可加入。連線透過 WebRTC 點對點建立，不需要伺服器轉送資料。另有本地模式，不連線也能單機當視覺節拍器使用。<br><br>速度以 Tap Tempo 敲擊設定，取最近四次間隔平均計算 BPM，並支援 4/4、3/4、6/8、7/8、5/4 五種拍號。節拍器為純視覺圓點，拍數對應拍號分子，第一拍以強調色標示，另可選擇開啟提示音。<br><br>指令由格子組成，分為可自訂文字的動作格、力度與速度三組；文字格可自行改字、新增與刪除，設定保存於瀏覽器。指令分兩種：即時指令按下後立刻在所有人畫面全螢幕閃示；小節數指令則進入倒數，剩餘小節以超大字顯示，最後一小節轉為紅色警示，歸零時閃示指令內容。<br><br>各裝置的節拍與倒數皆在本地依時間戳推算，不逐拍依賴網路，並以定期校時修正裝置間的時鐘差。介面為深色極簡設計，支援繁體中文、英文、日文，並在演出期間透過 Wake Lock 保持螢幕常亮。',
@@ -280,7 +280,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
-          desc: '跨串流平台影視搜尋工具',
+          desc: "選一個串流平台和地區，列出在那裡能看的電影和影集",
           platform: 'macOS, iOS',
           intro: 'WatchNext 是一款跨串流平台的電影與電視節目搜尋工具，支援 macOS 與 iOS。程式整合 TMDB API 的 Watch Providers 介面，可同時查詢 Apple TV、Netflix、Prime Video、Disney+ 等主要串流平台的內容目錄。使用者選擇特定平台與地區後，系統自動列出該平台在該地區可供觀看的所有電影與節目，支援依熱門度、評分、上映日期等多種維度排序。<br><br>搜尋結果同時顯示 TMDB 評分資訊，並透過 OMDb API 整合 IMDb 評分與 Rotten Tomatoes 新鮮度指數，提供三個評分來源的並列比較。Genre 分類篩選功能可將結果限定至特定類型。區域選擇支援全球 120 個地區，系統依據所選地區自動過濾各平台的可用內容，並將最近使用的地區置頂以加速切換。支援以電影名稱、演員或導演進行關鍵字搜尋。<br><br>收藏功能允許使用者標記有興趣的電影與節目，收藏資料透過 iCloud 在裝置間同步。介面支援英文、日文與繁體中文三種語言。程式使用 Swift/SwiftUI 開發，資料層採用 SwiftData。開源專案，以 MIT 授權於 GitHub 釋出。',
           features: {
@@ -294,7 +294,7 @@ const I18N = {
         },
         anyani: {
           name: 'AnyAni',
-          desc: '定格動畫製作工具，影片匯入、AI 超解析與補幀',
+          desc: "把圖片或影片做成定格動畫，可用 AI 放大畫面和補幀",
           platform: 'macOS, Windows',
           intro: 'AnyAni 是一款定格動畫製作工具。可將圖片序列轉換為影片，也可匯入影片抽幀轉為定格動畫。支援逐幀縮放、位移、旋轉與色鍵去背，內建 Fade/Dissolve 轉場效果。<br><br>影片匯入功能支援 mp4、mov、avi、mkv、webm 等格式，依設定的 FPS 自動抽幀，可搭配播放速度控制（含反向播放）製作不同風格的定格動畫。內建 SNS 平台解析度預設（4K、YouTube、Reels/Shorts/TikTok、Instagram Feed 等），支援直式/橫式切換。<br><br>AI 超解析功能使用 Real-ESRGAN 模型，macOS 版透過 CoreML 驅動 Apple Neural Engine 加速（比傳統 Vulkan 快 2-6 倍），採用 512x512 分塊處理搭配重疊混合，保持原始畫面比例不變形。Windows 版使用 ncnn-vulkan，支援 NVIDIA、AMD、Intel 顯示卡。<br><br>RIFE AI 補幀可將影格數提升 2-16 倍，與轉場效果可同時運作。硬體影片編碼優先使用 VideoToolbox（macOS）或 NVENC/AMF/QSV（Windows），軟體回退使用 OpenH264（BSD 授權，無 GPL 依賴）。<br><br>介面使用 Rust + egui 開發，GPU 合成透過 wgpu compute shader 加速。支援英文、日文、繁體中文三語介面。',
           features: {
@@ -312,7 +312,7 @@ const I18N = {
         },
         mado: {
           name: 'MADO',
-          desc: '無邊框影像／影片預覽工具，拖曳載入、播放清單、音訊輸出',
+          desc: "沒有邊框的視窗，顯示相機畫面或播放影片清單，可以選聲音輸出裝置",
           platform: 'macOS, Windows',
           download: '下載 — macOS / Windows',
           intro: 'MADO 是無邊框的影像／影片預覽工具。視窗沒有標題列與邊框，畫面就是內容本身，適合疊在其他軟體上方當參考影像、即時 webcam 監看或現場演出投影。<br><br>來源可在即時 webcam 與影片播放之間切換。webcam 透過 AVFoundation 取像，可選擇相機裝置。影片直接拖曳檔案載入，多檔會累加到播放清單而非取代既有項目，並可在面板中排序、移除、為每支影片獨立設定翻轉。三態循環按鈕在「播完即停 / 單支循環 / 整個清單循環」之間切換。<br><br>視窗操作全部在無邊框畫面上完成：任意位置拖曳移動視窗、雙擊切換全螢幕、右下角拖曳縮放、可切換永遠置頂。鍵盤可全黑遮蓋、暫停／繼續、回到開頭。<br><br>音訊輸出可指定裝置與音量，RtAudio 列舉所有 CoreAudio 輸出裝置（含 External Headphones / HDMI 等）。介面強調色用 HUE 色相環即時調整，內建 Coral / Mint / Sky / Violet 四個預設，選擇會自動儲存。<br><br>以 Rust + egui 開發，影片解碼用 ffmpeg-next，音訊輸出用 RtAudio，相機透過 Python AVFoundation service 餵 RGBA frame。支援英文、日文、繁體中文三語介面與說明書。',
@@ -331,7 +331,7 @@ const I18N = {
         },
         oscbounce: {
           name: 'OSC Bounce',
-          desc: '瀏覽器互動音樂玩具',
+          desc: "在手機瀏覽器放角色，彈跳的球撞到角色就發出聲音，角色放得越高音越高",
           platform: 'Web',
           launch: '開啟應用程式',
           intro: 'OSC Bounce 是在瀏覽器執行的互動音樂玩具，以手機直向操作為主。球在場內彈跳，碰到角色就發出聲音，位置越高音越高；把四面牆往內拖曳縮小場地，球會變快。<br><br>角色有 SINE、TRI、SAW、PULSE 四種波形，選好角色後點一下放置，會開啟調整面板，拖曳可移動。每個角色各有 LENGTH、SPACE、ECHO 推桿與 SLIP。BALL 可換九種球：鋼珠、玻璃、彈珠、口香糖、網球、海綿、棉花、西瓜、石頭，各有不同的物理與音色，大球能一次碰到好幾個角色一起響，小球比較快，軟的球聲音比較柔和。<br><br>RANDOM 按鈕重新隨機產生角色、角色設定、球與球牆；CLEAR 按鈕移除所有角色並把牆放回全場。手掌按鈕開啟傾斜模式，球不再自己彈跳，改成傾斜手機讓球滾動，SLIP 越高滾得越快。右上角面板可切換黑底／白底與中、日、英三語。<br><br>角色插圖、手繪字與 logo 由 OSC兄弟繪製，程式由 MADZINE 開發。角色圖像與 logo 之著作權屬 OSC兄弟，程式著作權屬 MADZINE，未經許可請勿轉載。',
@@ -351,7 +351,7 @@ const I18N = {
         },
         modularfighters: {
           name: 'Modular Fighters',
-          desc: '瀏覽器模組接線對戰遊戲',
+          desc: "用隨機發到的模組接線做出聲音，接得越複雜攻擊越強，可和電腦或線上玩家對打",
           platform: 'Web',
           launch: '開啟應用程式',
           intro: 'Modular Fighters 是在瀏覽器執行的對戰遊戲，以手機直向操作為主。畫面上半是兩位角色與血量，下半是每回合隨機放入的模組。從輸出孔拖線到輸入孔，聲音接到 OUT 就會發出，接線時就聽得到。<br><br>攻擊力來自接線的複雜度：模組越多、線越多、調變越多，傷害越高。AUTO 會幫你接好一組簡單的線，按 SEND 才會攻擊；SEND 送出攻擊並換一批新模組，送出的聲音會循環播放成為配樂，攻擊力越高角色動作越快。對手的聲音會和你的一起播放。<br><br>建立房間後把房號給朋友，兩人即可連線對戰；沒有對手時可對戰電腦，有三種難度。六個角色任選，背景可匯入裝置內的照片或影片，只留在你的裝置上。整場對戰的聲音會自動錄下來，KO 後可下載 MP3。首頁右上角可切換中、日、英三語與色相色圈，說明頁內可切換黑底／白底主題。<br><br>角色圖像與 logo 由 OSC兄弟繪製，程式由 MADZINE 開發。角色圖像與 logo 之著作權屬 OSC兄弟，程式著作權屬 MADZINE，未經許可請勿轉載。',
@@ -372,12 +372,12 @@ const I18N = {
         },
         oscilloscope: {
           name: 'Oscilloscope',
-          desc: '示波器與頻譜，3D 翻轉顯示波形與頻譜的對應',
+          desc: "看麥克風或音訊檔的波形與頻譜，點 3D 畫面可在兩者之間翻轉",
           platform: 'Web'
         },
         vfm: {
           name: 'Visual Feedback Machine',
-          desc: '即時混沌音訊處理，Lorenz 吸引子、相機輪廓偵測與移動偵測',
+          desc: "在瀏覽器即時改變麥克風收到的聲音，變化由 Lorenz 混沌運算、相機拍到的輪廓或動作控制",
           intro: 'Visual Feedback Machine 是瀏覽器端的即時音訊處理工具，與 Liora 協作開發。<br><br>訊號鏈：麥克風 → 延遲迴路（含回饋）→ 粒子合成引擎（混沌調變）→ 帶通濾波器 → 輸出。三種混沌來源可切換：Lorenz 奇異吸引子（x/y/z 三軸）、網路攝影機即時輪廓偵測（X 軸距離、Y 軸距離、轉角角度），或網路攝影機移動偵測（後幀減前幀：移動的左右位置、上下位置、移動量）。<br><br>三個混沌通道獨立控制不同音訊參數：A → BPF 頻率 + 碎片位置、B → 延遲時間搖擺、C → 碎片大小 + 觸發密度。Chaos Amount 推桿統一控制三通道的調變深度。<br><br>無需安裝任何軟體，用瀏覽器開啟即可使用。需要麥克風權限，Camera 與 Movement 模式需要相機權限。<br><br>回饋過強時的處理：先把「回饋強度」往下拉，迴路會在幾秒內衰減；若喇叭的聲音又被麥克風收進去而持續增強，把「音量」降低、讓麥克風遠離喇叭，或改用耳機；按「停止」會清空延遲迴路，再按「開始」重新來過。',
           features: {
             chaos: '三種 Chaos 來源：Lorenz 吸引子 + 相機輪廓偵測 + 相機移動偵測',
@@ -404,7 +404,7 @@ const I18N = {
         },
         artisttalktranslator: {
           name: 'Artist Talk Translator',
-          desc: 'AI 即時語音翻譯，專為藝術座談設計',
+          desc: "座談用的即時口譯網頁，把講者的話翻成另一種語言，可先載入講稿讓專有名詞翻對",
           intro: 'Artist Talk Translator 是專為藝術家座談會、演講活動設計的即時語音翻譯工具。使用 ElevenLabs Scribe v2 進行高精度語音辨識（WER 2.3%），並透過 Claude AI 進行高品質即時翻譯。<br><br>核心特色是「預載文本」功能：在座談開始前可匯入多個文本檔案（藝術家講稿、作品說明、術語表等），翻譯引擎會參考這些內容正確翻譯專有名詞、作品名稱和藝術術語。這就像事先給翻譯人員一份參考資料，讓翻譯更精確。<br><br>支援 16 種語言自動偵測與雙向翻譯，語言切換完全自動（code-switching），無需手動操作。介面提供中文、英文、日文三語切換。無需安裝任何軟體，用 Chrome 瀏覽器開啟即可使用。',
           features: {
             realtime: 'ElevenLabs Scribe v2 語音辨識 + Claude AI 即時翻譯',
@@ -688,7 +688,7 @@ const I18N = {
       software: {
         vcv: {
           title: 'VCV Rack Modules',
-          desc: 'MADZINE module series, bringing unique sound processing tools to modular synthesis',
+          desc: "Modules for VCV Rack for drum synthesis, rhythm generation, mixing and placing sound in space",
           browse: 'Browse Full Module Manual',
           count: '39 modules across 6 categories'
         },
@@ -700,7 +700,7 @@ const I18N = {
       apps: {
         visionmod: {
           name: 'Vision MOD',
-          desc: 'Visual-to-audio modulation in the Complex Oscillator spirit—rich dynamics without complex patching',
+          desc: "A real-time visual synth where one image or sound reshapes another",
           platform: 'macOS, Windows',
           manual: 'User Manual',
           appstore: 'View on the App Store',
@@ -717,7 +717,7 @@ const I18N = {
         },
         aubundle: {
           name: 'MADZINE AU Bundle',
-          desc: 'One app with four AUv3 plug-ins: MOD HUB, Universal Rhythm, ChaosTrio and Oscilloscope',
+          desc: "One app with six AUv3 plug-ins for use in AUv3-compatible music apps",
           platform: 'iOS, iPadOS, macOS',
           appstore: 'View on the App Store',
           intro: 'MADZINE AU Bundle is one app containing four AUv3 plug-ins, which appear in the host as six items: MOD HUB (MIDI and CV versions), Universal Rhythm (MIDI and built-in drum kit versions), ChaosTrio and Oscilloscope. Requires a host app that supports AUv3.<br><br>MOD HUB is a CV / MIDI modulation signal generator, ported from the HONKI app. It has an 8-stage MARF-style sequencer (two sets, A / B, with CROSSFADE), six LFOs, and DRAW waveforms that can be edited after drawing; a mixer combines the sources into four outputs. The MIDI version sends MIDI CC and notes, with SCALE quantization; the CV version outputs control signals at audio rate.<br><br>Universal Rhythm is the MADZINE signature rhythm workstation, ported from VCV Rack and HONKI. Four roles (Timeline / Foundation / Groove / Lead), nine tracks, and nine rhythm styles that can be assigned freely to the four roles. Each step has its own velocity, probability, decay and ratchet, and notes can be locked. The MIDI version sends notes on MIDI channel 10; the drum kit version has built-in drum sounds, and its sampler loads audio files, slices them and plays them back with granular synthesis. MULTI-OUTPUT sends tracks to separate channels in the host.<br><br>ChaosTrio is a compound effect with three slots running at the same time. Each slot can be DELAY (Delay / Reverb), weiii Documenta (a sampling granular effect ported from VCV Rack) or KARPLUS (a reverb based on Karplus-Strong synthesis). There are five ways to connect the slots, and their positions can be swapped; each effect has its own mix, level and chaos amount, modulated by Lorenz chaos. Two views: SIMPLE and FULL.<br><br>Oscilloscope includes an oscilloscope (with trigger), a spectrum analyzer (reference curves can be loaded), and FOURIER BOX, a 3D oscilloscope that shows how a waveform relates to its overtones. The three panels can be rearranged by dragging, and audio passes through.<br><br>All four plug-ins have a built-in help mode in English, Traditional Chinese and Japanese that explains whichever control you tap; dark or light background with a selectable main color; parameters can be controlled by host automation and MIDI CC.',
@@ -741,7 +741,7 @@ const I18N = {
         },
         decapyramid: {
           name: 'DECA PYRAMID',
-          desc: '3D spatial mixer for iPad and macOS with up to 64 tracks and 64 output points, and an LFO on each track\'s X / Y / Z',
+          desc: "A 3D spatial mixer that places up to 64 tracks in space and spreads them across up to 64 outputs",
           subtitle: '3D spatial mixer',
           collab: 'Collaborate with HATAKEN',
           platform: 'iPad / macOS',
@@ -834,7 +834,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
-          desc: 'Gesture detection image processing with MIDI/OSC output',
+          desc: "Photograph your gear, put faders and buttons on the photo, and send MIDI and OSC. Hand gestures work too",
           platform: 'macOS, iOS',
           intro: 'Edgy is a MIDI/OSC controller application for macOS and iOS. Its primary function is converting photographs of physical equipment into operable control panels. Users photograph synthesizers, mixers, or other audio equipment through the camera, set the photo as a background, then freely place touch controls—sliders, knobs, buttons—over the image, with each element independently assignable to a specific MIDI CC number or OSC address.<br><br>The application integrates the MediaPipe gesture detection engine, supporting real-time hand landmark tracking and gesture recognition with detected gestures mappable to MIDI signal output. Multi-touch functionality allows simultaneous operation of multiple controls. Grid mode provides a grid control interface for up to 200 signals, with each cell independently configurable as Continuous (continuous value), Trigger (single fire), or Gate (sustained fire) mode. The grid\'s X and Y axes can be set to different control behaviors separately, enabling two-dimensional control mapping.<br><br>All control signals are output via MIDI or OSC protocol to external software and hardware devices. The preset management system supports saving and loading different control configurations, with iCloud Drive synchronization across devices. The application offers 10 color themes. Supports both macOS and iOS, developed with Swift/SwiftUI.',
           features: {
@@ -850,7 +850,7 @@ const I18N = {
         },
         honki: {
           name: 'HONKI',
-          desc: '8-track sequencer and sound-source workstation for iPad and macOS, six pages covering sources, mixing, modulation, performance controls and visuals',
+          desc: "An 8-track sequencer with built-in sounds and a mixer that also makes visuals",
           subtitle: '8-track sequencer and sound-source workstation',
           platform: 'iPad / macOS',
           appstore: 'View on the App Store',
@@ -868,7 +868,7 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: 'Experimental-sound version of HONKI, a standalone app for iPad and macOS: draw lines on up to 8 track canvases and output CV, envelopes and MIDI, with a 4-channel MIXER and VISUAL',
+          desc: "Draw lines on screen and send them to your synths as CV and MIDI, up to 8 tracks",
           subtitle: 'Experimental-sound version of HONKI: a hand-drawn CV and envelope sequencer',
           platform: 'iPad / macOS',
           appstore: 'View on the App Store',
@@ -884,7 +884,7 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Menu bar translation and currency conversion for Mac, with three selectable languages and selectable currencies, open source (MIT License)",
+          desc: "Translate text and convert currencies from the Mac menu bar. You pick the languages and currencies. Open source (MIT License)",
           subtitle: "Menu bar translation and currency conversion for Mac, free to download, open source",
           platform: "macOS",
           download: "Download for macOS (DMG)",
@@ -894,7 +894,7 @@ const I18N = {
         },
         eztuber: {
           name: "EZ Tuber",
-          desc: "The Mac screen recorder MADZINE uses itself: screen, microphone and system audio saved as separate files, with a live transcript while recording",
+          desc: "The Mac screen recorder MADZINE made for personal use. Screen, mic and computer audio are saved as separate files, and a transcript is written while you record",
           subtitle: "The Mac screen recorder MADZINE uses itself, free to download",
           platform: "macOS",
           download: "Download for macOS (DMG)",
@@ -905,7 +905,7 @@ const I18N = {
         },
         sessionguide: {
           name: 'Session Guide',
-          desc: 'Band conducting tool with synced cues and bar countdown across phones',
+          desc: "A conducting tool for band improvisation. Cues and the bars left show up on every member's phone at once",
           platform: 'Web',
           launch: 'Launch App',
           intro: 'Session Guide is a browser tool for band improvisation and live performance. The band leader sends cues from a phone and every member sees them at the same moment, replacing hand signals and eye contact that rarely carry across a stage.<br><br>The leader creates a room and receives a four-character code; members join by entering that code. Connections are peer-to-peer over WebRTC, so no server relays the data. A local mode is also available, running everything on a single device as a visual metronome.<br><br>Tempo is set by tapping, averaging the last four intervals to derive BPM, with five time signatures: 4/4, 3/4, 6/8, 7/8 and 5/4. The metronome is purely visual — one dot per beat, the downbeat marked in the accent color — with an optional click tone.<br><br>Cues are built from pads in three groups — editable text actions, intensity and tempo. The text pads can be renamed, added to and deleted, and are stored in the browser. Instant cues flash full-screen on every device immediately; bar cues start a countdown showing the remaining bars in oversized type, turning red on the final bar and flashing the cue when it reaches zero.<br><br>Each device derives beats and countdowns locally from timestamps rather than depending on the network beat by beat, with periodic clock synchronization correcting drift between devices. The interface is dark and minimal, available in Traditional Chinese, English and Japanese, and keeps the screen awake during performance via the Wake Lock API.',
@@ -925,7 +925,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
-          desc: 'Cross-platform streaming search tool',
+          desc: "Pick a streaming service and a region to see which movies and shows you can watch there",
           platform: 'macOS, iOS',
           intro: 'WatchNext is a cross-platform streaming search tool for movies and TV shows, available on macOS and iOS. The application integrates the TMDB API Watch Providers interface to query content catalogs across major streaming platforms including Apple TV, Netflix, Prime Video, and Disney+. After selecting a specific platform and region, the system automatically lists all available movies and shows for that platform in that region, with sorting by popularity, rating, release date, and other dimensions.<br><br>Search results display TMDB rating information alongside IMDb scores and Rotten Tomatoes freshness indexes integrated through the OMDb API, providing side-by-side comparison across three rating sources. Genre filtering narrows results to specific categories. Region selection supports 120 regions worldwide, with the system automatically filtering available content per platform based on the selected region and placing recently used regions at the top for quick switching. Keyword search by movie title, actor, or director is supported.<br><br>A favorites feature allows users to bookmark movies and shows of interest, with favorites data syncing across devices via iCloud. The interface supports English, Japanese, and Traditional Chinese. Built with Swift/SwiftUI using SwiftData for the data layer. Open-source project released under MIT license on GitHub.',
           features: {
@@ -939,7 +939,7 @@ const I18N = {
         },
         anyani: {
           name: 'AnyAni',
-          desc: 'Stop motion animation maker with video import, AI upscale and interpolation',
+          desc: "Turns images or video into stop-motion animation, with AI upscaling and frame interpolation",
           platform: 'macOS, Windows',
           intro: 'AnyAni is a stop motion animation maker. Convert image sequences into video, or import video and extract frames to create stop-motion animation. Supports per-frame scale, offset, rotation, and chroma key background removal, with built-in Fade/Dissolve transitions.<br><br>Video import supports mp4, mov, avi, mkv, webm and more. Frames are extracted at the configured FPS, with playback speed control (including reverse) for different stop-motion styles. Built-in SNS resolution presets (4K, YouTube, Reels/Shorts/TikTok, Instagram Feed, etc.) with portrait/landscape toggle.<br><br>AI upscaling uses Real-ESRGAN models. On macOS, CoreML drives the Apple Neural Engine for 2-6x faster processing compared to traditional Vulkan, using 512x512 tiling with overlap blending to preserve original aspect ratios. On Windows, ncnn-vulkan supports NVIDIA, AMD, and Intel GPUs.<br><br>RIFE AI interpolation boosts frame count by 2-16x and works simultaneously with transitions. Hardware video encoding prioritizes VideoToolbox (macOS) or NVENC/AMF/QSV (Windows), with OpenH264 (BSD licensed, no GPL dependencies) as software fallback.<br><br>Built with Rust + egui, GPU compositing via wgpu compute shader. Interface supports English, Japanese, and Traditional Chinese.',
           features: {
@@ -957,7 +957,7 @@ const I18N = {
         },
         mado: {
           name: 'MADO',
-          desc: 'Borderless camera & video preview, drag-drop loading, playlist, audio output',
+          desc: "A borderless window that shows a live camera feed or plays a video playlist, with a choice of audio output device",
           platform: 'macOS, Windows',
           download: 'Download — macOS / Windows',
           intro: 'MADO is a borderless camera & video preview tool. The window has no title bar or frame — the picture is the content — making it ideal as a floating reference image over other apps, a live webcam monitor, or a projection source for live performance.<br><br>The source switches between a live webcam and video playback. The webcam captures via AVFoundation with selectable camera devices. Video files are loaded by drag-and-drop; multiple files append to the playlist rather than replacing existing items, and each clip can be reordered, removed, or flipped independently in the playlist drawer. A three-state loop button cycles between play-through, repeat-one, and repeat-all.<br><br>All window operations happen on the borderless surface: drag anywhere to move the window, double-click to toggle fullscreen, drag the bottom-right corner to resize, and toggle always-on-top. The keyboard handles blackout, pause/resume, and return-to-start.<br><br>Audio output device and volume are configurable; RtAudio enumerates every CoreAudio output device (including External Headphones / HDMI). The accent colour is adjusted live with a HUE wheel, with four presets (Coral / Mint / Sky / Violet) that persist across launches.<br><br>Built with Rust + egui, video decoding via ffmpeg-next, audio output via RtAudio, and camera frames fed as RGBA via a Python AVFoundation service. Interface and manual support English, Japanese, and Traditional Chinese.',
@@ -976,7 +976,7 @@ const I18N = {
         },
         oscbounce: {
           name: 'OSC Bounce',
-          desc: 'Browser-based interactive music toy',
+          desc: "Place characters in your phone browser and a bouncing ball plays each one it hits. The higher a character sits, the higher its note",
           platform: 'Web',
           launch: 'Launch App',
           intro: 'OSC Bounce is an interactive music toy that runs in the browser, designed mainly for phones in portrait. A ball bounces around the field; each hit on a character makes a sound, and a higher spot gives a higher note. Drag the four walls inward to shrink the field and the ball gets faster.<br><br>There are four waveform characters: SINE, TRI, SAW and PULSE. Pick one, tap to place it and its panel opens; drag to move. Each character has LENGTH, SPACE and ECHO faders plus SLIP. BALL switches between nine balls: steel, glass, marble, gum, tennis ball, sponge, cotton, watermelon and stone, each with its own physics and sound. Big balls ring several characters at once, small ones are faster, soft ones sound mellow.<br><br>RANDOM makes a new random set of characters, their settings, the ball and the walls; CLEAR removes all characters and puts the walls back to the full field. The palm button turns on tilt mode: the ball stops bouncing on its own and rolls as you tilt the phone; a higher SLIP rolls faster. The panel in the top-right switches between black and white backgrounds and Chinese, Japanese and English.<br><br>Character art, hand lettering and logo by OSC兄弟; programming by MADZINE. Copyright of the character art and logo belongs to OSC兄弟; copyright of the program belongs to MADZINE. Do not reproduce without permission.',
@@ -996,7 +996,7 @@ const I18N = {
         },
         modularfighters: {
           name: 'Modular Fighters',
-          desc: 'Browser-based modular patching fighting game',
+          desc: "Patch the random modules you are dealt to make sound. More complex patches hit harder. Fight the computer or players online",
           platform: 'Web',
           launch: 'Launch App',
           intro: 'Modular Fighters is a fighting game that runs in the browser, designed mainly for phones in portrait. The top of the screen shows the two fighters and their HP; the bottom is a case filled with random modules every round. Drag cables from outputs to inputs; the sound plays as soon as it reaches OUT, so you hear it while you patch.<br><br>Attack power comes from patch complexity: more modules, more cables and more modulation mean more damage. AUTO wires a simple patch for you; press SEND to attack. SEND attacks and gives you new modules, the sound you sent loops as the music, and higher power makes your fighter move faster. The opponent\'s sound plays together with yours.<br><br>Create a room and give the code to a friend to fight online; with no opponent, fight the computer at one of three difficulties. Choose from six fighters, and use a photo or video from your device as the background; it stays on your device only. The sound of the whole match is recorded and can be downloaded as MP3 after KO. The top-right of the home screen switches between Chinese, Japanese and English and sets the hue with a colour ring; the help page switches between black and white themes.<br><br>Character art and logo by OSC兄弟; programming by MADZINE. Copyright of the character art and logo belongs to OSC兄弟; copyright of the program belongs to MADZINE. Do not reproduce without permission.',
@@ -1017,12 +1017,12 @@ const I18N = {
         },
         oscilloscope: {
           name: 'Oscilloscope',
-          desc: 'Oscilloscope and spectrum; a 3D flip shows how waveform and spectrum correspond',
+          desc: "See the waveform and spectrum of your mic or an audio file. Tap the 3D view to turn from one to the other",
           platform: 'Web'
         },
         vfm: {
           name: 'Visual Feedback Machine',
-          desc: 'Real-time chaotic audio processing with Lorenz attractor, camera contour detection and motion detection',
+          desc: "Changes the sound from your microphone in real time in the browser, driven by a Lorenz chaos system or by the outlines or movement your camera sees",
           intro: 'Visual Feedback Machine is a browser-based real-time audio processing tool, developed in collaboration with Liora.<br><br>Signal chain: microphone → delay loop (with feedback) → granular engine (chaos-modulated) → bandpass filter → output. Three chaos sources switchable: Lorenz strange attractor (x/y/z axes), webcam real-time contour detection (X-distance, Y-distance, turning angle), or webcam motion detection (frame difference: horizontal position, vertical position and amount of movement).<br><br>Three chaos channels independently control different audio parameters: A → BPF frequency + grain position, B → delay time wobble, C → grain size + trigger density. The Chaos Amount fader controls the master modulation depth for all three channels.<br><br>No installation required — open in a browser to use. Requires microphone permission; Camera and Movement modes require camera permission.<br><br>If feedback gets out of control: lower the Feedback fader first and the loop decays within a few seconds; if the speaker output is re-entering the microphone and keeps building, lower the Volume, move the microphone away from the speaker, or use headphones; pressing Stop clears the delay loop, then press Start to begin again.',
           features: {
             chaos: 'Three chaos sources: Lorenz attractor + camera contour detection + camera motion detection',
@@ -1049,7 +1049,7 @@ const I18N = {
         },
         artisttalktranslator: {
           name: 'Artist Talk Translator',
-          desc: 'AI real-time speech translation for artist talks',
+          desc: "A live interpretation web app for talks. It translates the speaker into another language, and you can load notes beforehand so names and terms come out right",
           intro: 'Artist Talk Translator is a real-time speech translation tool designed for artist talks and lecture events. It uses ElevenLabs Scribe v2 for high-accuracy speech recognition (WER 2.3%) and Claude AI for high-quality real-time translation.<br><br>The key feature is "Preloaded Text": before the talk begins, import multiple text files (artist statements, artwork descriptions, glossaries, etc.). The translation engine references this content to correctly translate proper nouns, artwork names, and art terminology — like giving an interpreter reference materials beforehand.<br><br>Supports 16 languages with fully automatic detection and bidirectional translation (code-switching). The UI is available in English, Chinese, and Japanese. No software installation required — just open it in Chrome.',
           features: {
             realtime: 'ElevenLabs Scribe v2 speech recognition + Claude AI real-time translation',
@@ -1333,7 +1333,7 @@ const I18N = {
       software: {
         vcv: {
           title: 'VCV Rack モジュール',
-          desc: 'MADZINEモジュールシリーズ。モジュラーシンセシスにユニークなサウンドプロセッシングツールを',
+          desc: "VCV Rack 用モジュール。ドラムの音作り、リズム生成、ミキシング、音の配置に使えます",
           browse: '完全なモジュールマニュアルを見る',
           count: '6カテゴリ、39モジュール'
         },
@@ -1345,7 +1345,7 @@ const I18N = {
       apps: {
         visionmod: {
           name: 'Vision MOD',
-          desc: '映像で音声を変調、Complex Oscillator の精神を継承、複雑な配線なしで豊かな動きを生み出す',
+          desc: "リアルタイム映像シンセ。ある映像や音で別の映像を変化させます",
           platform: 'macOS, Windows',
           manual: 'ユーザーマニュアル',
           appstore: 'App Store で見る',
@@ -1362,7 +1362,7 @@ const I18N = {
         },
         aubundle: {
           name: 'MADZINE AU Bundle',
-          desc: '1 つのアプリに 4 つの AUv3 プラグイン：MOD HUB、Universal Rhythm、ChaosTrio、Oscilloscope',
+          desc: "AUv3 プラグインを 6 つ収めたアプリ。AUv3 対応の音楽アプリで使います",
           platform: 'iOS, iPadOS, macOS',
           appstore: 'App Store で見る',
           intro: 'MADZINE AU Bundle は 4 つの AUv3 プラグインを収めた 1 つのアプリで、ホストでは 6 項目として表示されます：MOD HUB（MIDI 版、CV 版）、Universal Rhythm（MIDI 版、内蔵ドラムキット版）、ChaosTrio、Oscilloscope。AUv3 対応のホストアプリが必要です。<br><br>MOD HUB は CV / MIDI モジュレーション信号ジェネレーターで、HONKI アプリから移植しました。8 ステージの MARF 風シーケンサー（A / B の 2 組、CROSSFADE 可）、6 つの LFO、手描き後に修正できる DRAW 波形を備え、ミキサーで各ソースを混ぜて 4 つの出力へ送ります。MIDI 版は MIDI CC とノートを送り、SCALE クオンタイズがあります。CV 版はオーディオレートで制御信号を出力します。<br><br>Universal Rhythm は VCV Rack と HONKI から移植した MADZINE の看板リズムワークステーションです。4 つのロール（Timeline / Foundation / Groove / Lead）、9 トラック、9 種類のリズムスタイルを 4 つのロールに自由に割り当てられます。ステップごとに velocity、probability、decay、ratchet を調整でき、ノートをロックすることもできます。MIDI 版は MIDI チャンネル 10 でノートを送ります。ドラムキット版はドラム音源を内蔵し、サンプラーでオーディオファイルを読み込み、スライスしてグラニュラー合成で再生できます。MULTI-OUTPUT でトラックをホストの別チャンネルへ送れます。<br><br>ChaosTrio は 3 つのスロットが同時に動く複合エフェクトです。各スロットで DELAY（Delay / Reverb）、weiii Documenta（VCV Rack から移植したサンプリング・グラニュラーエフェクト）、KARPLUS（Karplus-Strong 合成法にもとづくリバーブ）を選べます。スロット間の接続は 5 種類、位置の入れ替えも可能。エフェクトごとに mix、level、chaos 量を持ち、Lorenz chaos で変調します。画面は SIMPLE / FULL の 2 種類。<br><br>Oscilloscope はオシロスコープ（トリガー付き）、スペクトラム（参照カーブを読み込み可）、そして波形と倍音の関係を 3D オシロスコープで表示する FOURIER BOX を備えます。3 つのパネルはドラッグで並べ替えでき、オーディオはスルーで出力されます。<br><br>4 つのプラグインすべてに英語・繁体字中国語・日本語のヘルプモードを内蔵し、触れた機能の説明が表示されます。黒背景 / 白背景とメインカラーを選べ、パラメーターはホストのオートメーションと MIDI CC で操作できます。',
@@ -1386,7 +1386,7 @@ const I18N = {
         },
         decapyramid: {
           name: 'DECA PYRAMID',
-          desc: 'iPad / macOS 用 3D 空間ミキサー、最大 64 トラック・64 出力ポイント、各トラックの X / Y / Z に LFO',
+          desc: "3D 空間ミキサー。最大 64 トラックを空間に置き、最大 64 の出力に振り分けます",
           subtitle: '3D 空間ミキサー',
           collab: 'Collaborate with HATAKEN',
           platform: 'iPad / macOS',
@@ -1479,7 +1479,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
-          desc: 'ジェスチャー検出画像処理、MIDI/OSC 出力',
+          desc: "機材を撮影し、写真の上にフェーダーやボタンを置いて MIDI と OSC を送ります。手の動きでも操作できます",
           platform: 'macOS, iOS',
           intro: 'Edgy は macOS と iOS に対応した MIDI/OSC コントローラーアプリケーションです。主な機能は実機の写真を操作可能なコントロールパネルに変換することです。カメラでシンセサイザー、ミキサー、その他のオーディオ機器を撮影し、写真を背景に設定した上で、画像上にスライダー、ノブ、ボタンなどのタッチコントロール要素を自由に配置でき、各要素に MIDI CC 番号または OSC アドレスを個別に割り当てられます。<br><br>MediaPipe ジェスチャー検出エンジンを統合し、リアルタイムの手のランドマーク追跡とジェスチャー認識に対応、検出されたジェスチャーを MIDI 信号出力にマッピングできます。マルチタッチ機能により複数のコントロールを同時に操作可能。グリッドモードでは最大 200 信号のグリッドコントロールインターフェースを提供し、各セルを Continuous（連続値）、Trigger（単発トリガー）、Gate（持続トリガー）モードに個別設定可能。グリッドの X 軸と Y 軸にそれぞれ異なる制御動作を設定でき、二次元のコントロールマッピングを実現します。<br><br>すべての制御信号は MIDI または OSC プロトコルで外部ソフトウェア・ハードウェアデバイスに出力されます。プリセット管理システムで異なるコントロール構成の保存・読み込みが可能で、iCloud Drive によるデバイス間同期に対応。10種のカラーテーマを搭載。macOS と iOS の両プラットフォームに対応し、Swift/SwiftUI で開発。',
           features: {
@@ -1495,7 +1495,7 @@ const I18N = {
         },
         honki: {
           name: 'HONKI',
-          desc: 'iPad / macOS 用 8 トラックシーケンサー兼音源ワークステーション、音源・ミックス・モジュレーション・パフォーマンス操作・映像を 6 ページで構成',
+          desc: "音源とミキサーを内蔵した 8 トラックのシーケンサー。映像も作れます",
           subtitle: '8 トラックシーケンサー兼音源ワークステーション',
           platform: 'iPad / macOS',
           appstore: 'App Store で見る',
@@ -1513,7 +1513,7 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: 'HONKI の実験音響版、iPad / macOS 用スタンドアロンアプリ：最大 8 トラックのキャンバスに線を描き、CV・エンベロープ・MIDI を出力、4 チャンネル MIXER と VISUAL を搭載',
+          desc: "画面に描いた線を CV や MIDI にしてシンセに送ります。最大 8 トラック",
           subtitle: 'HONKI の実験音響版：手描きラインの CV／エンベロープシーケンサー',
           platform: 'iPad / macOS',
           appstore: 'App Store で見る',
@@ -1529,7 +1529,7 @@ const I18N = {
         },
         trans3: {
           name: "Trans3",
-          desc: "Mac のメニューバーで使う翻訳と為替換算のツール。翻訳する 3 言語と換算する通貨を選べます。オープンソース（MIT ライセンス）",
+          desc: "Mac のメニューバーで翻訳と為替換算ができます。言語と通貨は自分で選べます。オープンソース（MIT ライセンス）",
           subtitle: "Mac のメニューバーで使う翻訳と為替換算のツール、無料ダウンロード、オープンソース",
           platform: "macOS",
           download: "macOS 版をダウンロード（DMG）",
@@ -1539,7 +1539,7 @@ const I18N = {
         },
         eztuber: {
           name: "EZ Tuber",
-          desc: "MADZINE が自分で使う Mac 用画面録画アプリ。画面・マイク・パソコンの音声を別々のファイルに書き出し、録画中に文字起こしを生成",
+          desc: "MADZINE が自分用に作った Mac の画面録画アプリ。画面、マイク、パソコンの音を別々のファイルに保存し、録画しながら文字起こしを作ります",
           subtitle: "MADZINE が自分で使う Mac 用画面録画アプリ、無料ダウンロード",
           platform: "macOS",
           download: "macOS 版をダウンロード（DMG）",
@@ -1550,7 +1550,7 @@ const I18N = {
         },
         sessionguide: {
           name: 'Session Guide',
-          desc: 'バンド即興指揮ツール、複数スマホでキューと小節カウントダウンを同期表示',
+          desc: "バンドの即興演奏で使う指揮ツール。合図と残りの小節数が全員のスマホに同時に表示されます",
           platform: 'Web',
           launch: 'アプリを開く',
           intro: 'Session Guide はバンドの即興演奏とライブのために設計されたブラウザツールです。バンドリーダーがスマートフォンからキューを送ると、全メンバーの画面に同時に表示され、ステージ上で伝わりにくいハンドサインやアイコンタクトを代替します。<br><br>リーダーがルームを作成すると4文字のルームコードが発行され、メンバーはそのコードを入力して参加します。接続は WebRTC によるピアツーピアで、サーバーがデータを中継しません。接続せずに単体のビジュアルメトロノームとして使うローカルモードも用意しています。<br><br>テンポはタップで設定し、直近4回の間隔の平均から BPM を算出します。拍子は 4/4、3/4、6/8、7/8、5/4 の5種類に対応。メトロノームは音を出さないドット表示で、拍子の分子と同数のドットが並び、1拍目はアクセントカラーで示されます。クリック音は任意でオンにできます。<br><br>キューはパッドで組み立てます。パッドは文言を編集できるアクション、強弱、テンポの3グループに分かれ、テキストパッドは変更・追加・削除が可能で、設定はブラウザに保存されます。即時キューは押した瞬間に全員の画面へ全画面表示され、小節キューはカウントダウンを開始して残り小節数を特大表示、最終小節で赤く警告し、ゼロでキュー内容を表示します。<br><br>各デバイスはタイムスタンプからビートとカウントダウンをローカルに算出するため、1拍ごとにネットワークへ依存しません。定期的な時刻同期によりデバイス間のずれを補正します。インターフェースはダークでミニマルな設計、繁体字中国語・英語・日本語に対応し、演奏中は Wake Lock API で画面の点灯を維持します。',
@@ -1570,7 +1570,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
-          desc: 'クロスプラットフォーム ストリーミング検索ツール',
+          desc: "配信サービスと地域を選ぶと、そこで見られる映画やドラマが一覧で出ます",
           platform: 'macOS, iOS',
           intro: 'WatchNext は macOS と iOS に対応したクロスプラットフォーム ストリーミング検索ツールです。TMDB API の Watch Providers インターフェースを統合し、Apple TV、Netflix、Prime Video、Disney+ などの主要ストリーミングプラットフォームのコンテンツカタログを一括検索できます。特定のプラットフォームと地域を選択すると、システムがその地域で視聴可能な全映画・番組を自動的にリスト表示し、人気度、評価、公開日など複数の基準でソート可能。<br><br>検索結果には TMDB 評価情報が表示され、OMDb API を通じて IMDb スコアと Rotten Tomatoes フレッシュネス指数も統合、3つの評価ソースの並列比較を提供します。ジャンルフィルタリングで結果を特定カテゴリに絞り込み可能。地域選択は世界 120 地域に対応し、選択した地域に基づいて各プラットフォームの利用可能コンテンツを自動フィルタリング、最近使用した地域を上位に表示して素早い切り替えを実現。映画タイトル、俳優、監督によるキーワード検索に対応。<br><br>お気に入り機能でユーザーが興味のある映画・番組をブックマークでき、お気に入りデータは iCloud を通じてデバイス間で同期されます。インターフェースは英語、日本語、繁体字中国語の 3言語に対応。Swift/SwiftUI で開発され、データ層に SwiftData を採用。MIT ライセンスで GitHub にて公開されているオープンソースプロジェクトです。',
           features: {
@@ -1584,7 +1584,7 @@ const I18N = {
         },
         anyani: {
           name: 'AnyAni',
-          desc: 'ストップモーション制作ツール、動画取り込み・AI超解像・補間',
+          desc: "画像や動画からストップモーション動画を作ります。AI による高解像度化とフレーム補間に対応",
           platform: 'macOS, Windows',
           intro: 'AnyAni はストップモーションアニメーション制作ツールです。画像シーケンスを動画に変換するだけでなく、動画を取り込んでフレーム抽出し、ストップモーションアニメーションに変換することもできます。フレームごとのスケール、オフセット、回転、クロマキー背景除去に対応し、Fade/Dissolve トランジション効果を内蔵しています。<br><br>動画取り込みは mp4、mov、avi、mkv、webm などに対応。設定した FPS でフレームを自動抽出し、再生速度コントロール（逆再生を含む）でさまざまなストップモーションスタイルを実現します。SNS 解像度プリセット（4K、YouTube、Reels/Shorts/TikTok、Instagram Feed など）を内蔵し、縦横切り替えにも対応。<br><br>AI 超解像機能は Real-ESRGAN モデルを使用。macOS 版では CoreML が Apple Neural Engine を駆動し、従来の Vulkan と比べ 2-6 倍高速に処理します。512x512 タイル分割とオーバーラップブレンディングにより、元のアスペクト比を維持します。Windows 版は ncnn-vulkan を使用し、NVIDIA、AMD、Intel GPU に対応。<br><br>RIFE AI 補間でフレーム数を 2-16 倍に増加でき、トランジション効果と同時に動作します。ハードウェアエンコードは VideoToolbox（macOS）または NVENC/AMF/QSV（Windows）を優先使用し、ソフトウェアフォールバックには OpenH264（BSD ライセンス、GPL 依存なし）を使用します。<br><br>Rust + egui で開発、wgpu compute shader による GPU 合成。英語、日本語、繁体字中国語の 3 言語インターフェースに対応。',
           features: {
@@ -1602,7 +1602,7 @@ const I18N = {
         },
         mado: {
           name: 'MADO',
-          desc: 'ボーダーレスのカメラ＆動画プレビュー、ドラッグ＆ドロップ・プレイリスト・音声出力',
+          desc: "枠のないウィンドウでカメラ映像や動画のプレイリストを表示します。音声の出力先を選べます",
           platform: 'macOS, Windows',
           download: 'ダウンロード — macOS / Windows',
           intro: 'MADO はボーダーレスのカメラ＆動画プレビューツールです。ウィンドウにはタイトルバーも枠もなく、映像そのものが画面になります。他のアプリの上に重ねる参照映像、ライブ webcam モニター、ライブパフォーマンスの投影ソースに最適です。<br><br>ソースはライブ webcam と動画再生を切り替えできます。webcam は AVFoundation で取り込み、カメラデバイスを選択可能。動画はファイルをドラッグ＆ドロップで読み込み、複数ファイルは既存項目を置き換えずプレイリストに追加され、並び替え・削除・クリップ毎の反転を一覧で設定できます。3 状態のループボタンで「最後まで再生して停止 / 1 本リピート / 全体リピート」を切り替えます。<br><br>ウィンドウ操作はすべてボーダーレス画面上で完結：任意の位置をドラッグして移動、ダブルクリックでフルスクリーン切替、右下隅をドラッグでリサイズ、常に最前面の切替。キーボードでブラックアウト、一時停止／再開、先頭に戻る操作が可能です。<br><br>音声の出力デバイスと音量を指定でき、RtAudio がすべての CoreAudio 出力デバイス（External Headphones / HDMI 等を含む）を列挙します。アクセントカラーは HUE ホイールでリアルタイムに調整でき、Coral / Mint / Sky / Violet の 4 プリセットを内蔵、選択は保存されます。<br><br>Rust + egui で開発、動画デコードは ffmpeg-next、音声出力は RtAudio、カメラは Python AVFoundation service が RGBA フレームを供給。英語・日本語・繁体字中国語の 3 言語インターフェースと説明書に対応。',
@@ -1621,7 +1621,7 @@ const I18N = {
         },
         oscbounce: {
           name: 'OSC Bounce',
-          desc: 'ブラウザで遊ぶインタラクティブな音楽トイ',
+          desc: "スマホのブラウザでキャラクターを置くと、跳ねるボールが当たるたびに音が鳴ります。高い位置に置くほど高い音になります",
           platform: 'Web',
           launch: 'アプリを開く',
           intro: 'OSC Bounce はブラウザで動くインタラクティブな音楽トイで、スマホの縦向き操作を主にしています。ボールがフィールド内を跳ね回り、キャラクターに当たると音が鳴り、高い位置ほど高い音になります。四方の枠を内側にドラッグして狭めると、ボールが速くなります。<br><br>キャラクターは SINE、TRI、SAW、PULSE の 4 種類の波形。キャラクターを選んでタップで配置すると調整パネルが開き、ドラッグで移動できます。各キャラクターには LENGTH、SPACE、ECHO のフェーダーと SLIP があります。BALL で 9 種類のボール（スチール、ガラス、ビー玉、ガム、テニスボール、スポンジ、わた、スイカ、いし）に変更でき、それぞれ物理挙動と音色が異なります。大きいと何人も同時に鳴り、小さいと速く、やわらかいとまろやかな音になります。<br><br>RANDOM ボタンはキャラクター、その設定、ボール、枠をランダムに作り直します。CLEAR ボタンは置いたキャラクターをすべて消し、枠をフィールド全体に戻します。手のひらボタンで傾きモードをオンにすると、ボールは自分では跳ねず、スマホを傾けて転がします。SLIP が大きいほど速く転がります。右上のパネルで黒背景／白背景と中国語・日本語・英語を切り替えられます。<br><br>キャラクターのイラスト、手描き文字、ロゴは OSC兄弟、プログラムは MADZINE が制作。キャラクター画像とロゴの著作権は OSC兄弟、プログラムの著作権は MADZINE に帰属します。無断転載を禁じます。',
@@ -1641,7 +1641,7 @@ const I18N = {
         },
         modularfighters: {
           name: 'Modular Fighters',
-          desc: 'ブラウザで遊ぶモジュラーパッチ対戦ゲーム',
+          desc: "配られたモジュールをつないで音を作ります。複雑につなぐほど攻撃が強くなり、CPU やオンラインの相手と対戦できます",
           platform: 'Web',
           launch: 'アプリを開く',
           intro: 'Modular Fighters はブラウザで動く対戦ゲームで、スマホの縦向き操作を主にしています。画面の上半分は二人のキャラクターと HP、下半分は毎回ランダムなモジュールが入るケースです。出力ジャックから入力ジャックへケーブルをドラッグし、OUT につながるとすぐ音が鳴るので、つなぎながら聴けます。<br><br>攻撃力はパッチの複雑さで決まります。モジュール、ケーブル、モジュレーションが多いほどダメージが大きくなります。AUTO はかんたんなパッチをつないでくれます。攻撃するには SEND を押します。SEND で攻撃し、新しいモジュールに入れ替わり、送った音はループして音楽になります。攻撃力が高いほどキャラクターの動きが速くなります。相手の音はあなたの音と一緒に鳴ります。<br><br>ルームを作成して 4 文字のコードを友だちに伝えればオンラインで対戦できます。相手がいないときは CPU と対戦でき、難易度は 3 段階です。キャラクターは 6 人から選べ、背景には端末内の写真や動画を使えます。端末の外には送信されません。試合の音は全部録音され、KO のあとに MP3 でダウンロードできます。ホーム画面の右上で中国語・日本語・英語の切り替えと色相リングによるメインカラーの変更ができ、あそびかたの画面で黒背景／白背景を切り替えられます。<br><br>キャラクターのイラストとロゴは OSC兄弟、プログラムは MADZINE が制作。キャラクター画像とロゴの著作権は OSC兄弟、プログラムの著作権は MADZINE に帰属します。無断転載を禁じます。',
@@ -1662,12 +1662,12 @@ const I18N = {
         },
         oscilloscope: {
           name: 'Oscilloscope',
-          desc: 'オシロスコープとスペクトラム、3D フリップで波形とスペクトラムの対応を表示',
+          desc: "マイクや音声ファイルの波形とスペクトラムを表示します。3D 画面をタップすると両者の間で回転します",
           platform: 'Web'
         },
         vfm: {
           name: 'Visual Feedback Machine',
-          desc: 'ローレンツアトラクター・カメラ輪郭検出・動き検出によるリアルタイムカオス音声処理',
+          desc: "マイクから入った音をブラウザでリアルタイムに変化させます。変化はローレンツ方程式のカオス、またはカメラが捉えた輪郭や動きで決まります",
           intro: 'Visual Feedback Machine は、Liora とのコラボレーションで開発されたブラウザベースのリアルタイム音声処理ツールです。<br><br>信号経路：マイク → ディレイループ（フィードバック付き）→ グラニュラーエンジン（カオス変調）→ バンドパスフィルター → 出力。3つのカオスソースを切り替え可能：ローレンツストレンジアトラクター（x/y/z 3軸）、Webカメラのリアルタイム輪郭検出（X距離・Y距離・転回角度）、またはWebカメラの動き検出（フレーム差分：動きの左右位置・上下位置・動きの量）。<br><br>3つのカオスチャンネルが異なる音声パラメータを独立制御：A → BPF周波数+グレイン位置、B → ディレイタイム揺らぎ、C → グレインサイズ+トリガー密度。カオス量フェーダーで3チャンネルの変調深度を一括制御。<br><br>インストール不要 — ブラウザで開くだけで使用可能。マイク権限が必要、CameraおよびMovementモードではカメラ権限が必要。<br><br>フィードバックが強すぎるとき：まず「フィードバック量」を下げると、ループは数秒で減衰します。スピーカーの音がマイクに戻って増幅し続ける場合は、「音量」を下げる、マイクをスピーカーから離す、またはヘッドフォンを使ってください。「停止」を押すとディレイループが消去され、「開始」で再開できます。',
           features: {
             chaos: '3つのカオスソース：ローレンツアトラクター + カメラ輪郭検出 + カメラ動き検出',
@@ -1694,7 +1694,7 @@ const I18N = {
         },
         artisttalktranslator: {
           name: 'Artist Talk Translator',
-          desc: 'アーティストトークのためのAIリアルタイム音声翻訳',
+          desc: "トークイベント用の同時通訳ウェブアプリ。話し手の言葉を別の言語に訳します。原稿を先に読み込めば、固有名詞も正しく訳せます",
           intro: 'Artist Talk Translator は、アーティストトークや講演イベント向けのリアルタイム音声翻訳ツールです。ElevenLabs Scribe v2 による高精度音声認識（WER 2.3%）と、Claude AI による高品質なリアルタイム翻訳を組み合わせています。<br><br>核となる機能は「プリロードテキスト」です。トーク開始前にアーティストの原稿、作品説明、用語集など複数のテキストファイルを読み込ませることで、翻訳エンジンが固有名詞、作品名、美術用語を正確に翻訳します。通訳者に事前に資料を渡すようなものです。<br><br>16言語の自動検出と双方向翻訳に対応し、言語の切り替えは完全自動（コードスイッチング）です。UIは英語・中国語・日本語の3言語切替が可能。ソフトウェアのインストール不要 — Chromeブラウザで開くだけで使用できます。',
           features: {
             realtime: 'ElevenLabs Scribe v2 音声認識 + Claude AI リアルタイム翻訳',
