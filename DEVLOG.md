@@ -14,6 +14,7 @@
 - 使用者桌面三張截圖（翻譯視窗 388×305、選單 182×171、匯率換算 387×322）存為 `Trans3_1..3.png`，覆蓋原本的圖示圖；hero 背景與 software.html 預覽圖跟著變成翻譯視窗截圖
 - 照 honkiexperiment.html 加 thumb-strip、`switchImage`、`shot-caption`；三語 `apps.trans3.captions`（translate / menu / currency）
 - 驗證：無頭 Chromium 1280 與 390 寬 × 三語，縮圖切換圖說正確、無橫向溢出、零錯誤。原圖解析度低，主圖顯示時被放大
+- 翻譯視窗與匯率換算兩張改為離屏渲染三倍解析度（1161 寬）：真實 TranslatorView＋真實 Claude 翻譯與匯率快取，視窗子類別覆寫 backingScaleFactor=3 後 cacheDisplay，再加 18pt 圓角透明。選單那張是系統選單無法離屏渲染，保留原截圖（使用者螢幕為 1080p 1x）
 
 ## 2026-12-13
 
