@@ -255,7 +255,13 @@
           </div>
 
           <div class="col-right">
-            <img id="main-image" src="assets/images/software/Trans3_1.png" alt="Trans3">
+            <img id="main-image" src="assets/images/software/Trans3_1.png" alt="Trans3 translation">
+            <p class="shot-caption" id="shot-caption" data-i18n="apps.trans3.captions.translate">翻譯視窗</p>
+            <div class="thumb-strip">
+              <img class="thumb-strip__item active" src="assets/images/software/Trans3_1.png" alt="Trans3 translation" data-full="assets/images/software/Trans3_1.png" data-caption="apps.trans3.captions.translate" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/Trans3_2.png" alt="Trans3 menu" data-full="assets/images/software/Trans3_2.png" data-caption="apps.trans3.captions.menu" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/Trans3_3.png" alt="Trans3 currency" data-full="assets/images/software/Trans3_3.png" data-caption="apps.trans3.captions.currency" onclick="switchImage(this)">
+            </div>
 
             <a href="assets/downloads/Trans3_0.1.5.dmg" download class="launch-btn" data-i18n="apps.trans3.download">下載 macOS 版（DMG）</a>
 
@@ -292,6 +298,20 @@
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
+    function switchImage(thumb) {
+      var mainImg = document.getElementById('main-image');
+      mainImg.src = thumb.dataset.full;
+      mainImg.alt = thumb.alt;
+      var caption = document.getElementById('shot-caption');
+      caption.setAttribute('data-i18n', thumb.dataset.caption);
+      caption.textContent = I18N.t(thumb.dataset.caption);
+      var allThumbs = document.querySelectorAll('.thumb-strip__item');
+      for (var i = 0; i < allThumbs.length; i++) {
+        allThumbs[i].classList.remove('active');
+      }
+      thumb.classList.add('active');
+    }
+
     document.getElementById('main-image').addEventListener('click', function() {
       var lb = document.getElementById('lightbox');
       document.getElementById('lightbox-img').src = this.src;
