@@ -224,7 +224,7 @@
       <h1>AnyAni</h1>
       <p style="color: var(--text-secondary); font-size: var(--text-lg); margin-bottom: var(--space-2);">Stop Motion Animation Maker</p>
       <p class="card__tag">macOS, Windows</p>
-      <p data-i18n="apps.anyani.desc">定格動畫製作工具，影片匯入、AI 超解析與補幀</p>
+      <p data-i18n="apps.anyani.desc">把圖片或影片做成定格動畫，可用 AI 放大畫面和補幀</p>
     </div>
   </div>
 
@@ -235,7 +235,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.anyani.intro">AnyAni 是一款定格動畫製作工具。可將圖片序列轉換為影片，也可匯入影片抽幀轉為定格動畫。支援逐幀縮放、位移、旋轉與色鍵去背，內建 Fade/Dissolve 轉場效果。</p>
+            <p class="intro-text" data-i18n-html="apps.anyani.intro">AnyAni 是定格動畫製作工具。可以把一張張圖片排成影片，也可以匯入影片，依設定的 FPS 抽出畫格，再當成定格動畫編輯。</p>
 
             <a href="https://www.patreon.com/posts/anyani-turn-any-154381106" target="_blank" class="buy-btn">Purchase / 購買 / 購入 — €10</a>
           </div>
@@ -277,16 +277,17 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.anyani.features.videoimport">影片匯入 → 定格動畫（支援 mp4/mov/avi/mkv/webm 等）</li>
-                <li data-i18n="apps.anyani.features.upscale">AI 超解析（Real-ESRGAN，2x/4x，Photo/Anime 模型）</li>
-                <li data-i18n="apps.anyani.features.rife">AI 補幀（RIFE，2x/4x/8x/16x）</li>
-                <li data-i18n="apps.anyani.features.speed">播放速度控制（正向 / 反向）</li>
-                <li data-i18n="apps.anyani.features.resolution">SNS 解析度預設（4K / YouTube / Reels / TikTok / Instagram）</li>
-                <li data-i18n="apps.anyani.features.transition">轉場效果（Fade / Dissolve）</li>
-                <li data-i18n="apps.anyani.features.chromakey">色鍵去背（點擊選色 + 容差調整）</li>
-                <li data-i18n="apps.anyani.features.transform">逐幀變形（縮放 / 位移 / 旋轉）</li>
-                <li data-i18n="apps.anyani.features.batch">多選批次操作</li>
-                <li data-i18n="apps.anyani.features.multilang">三語介面（EN / JP / TW）</li>
+                <li data-i18n="apps.anyani.features.videoimport">匯入影片，依 FPS 抽格做成定格動畫（mp4、mov、avi、mkv、webm 等）</li>
+                <li data-i18n="apps.anyani.features.upscale">AI 放大（Real-ESRGAN，2x / 4x，Photo / Anime 模型）</li>
+                <li data-i18n="apps.anyani.features.rife">AI 補幀（RIFE，2x / 4x / 8x / 16x）</li>
+                <li data-i18n="apps.anyani.features.speed">預覽播放速度 -10 到 10 倍，可反向播放（不影響匯出）</li>
+                <li data-i18n="apps.anyani.features.resolution">解析度預設（4K / YouTube / Reels / TikTok / Instagram），可切換直式或橫式</li>
+                <li data-i18n="apps.anyani.features.transition">轉場（Cut / Fade / Dissolve，可設格數）</li>
+                <li data-i18n="apps.anyani.features.chromakey">色鍵去背（點選顏色、調整容差）</li>
+                <li data-i18n="apps.anyani.features.transform">逐格縮放、位移、旋轉</li>
+                <li data-i18n="apps.anyani.features.feedback">FEEDBACK 殘影：用節點設定每一格的殘影量</li>
+                <li data-i18n="apps.anyani.features.batch">多選畫格後一起調整</li>
+                <li data-i18n="apps.anyani.features.multilang">介面語言：英文 / 日文 / 繁體中文</li>
               </ul>
             </div>
 
@@ -294,11 +295,11 @@
               <h2 data-i18n="common.tech">技術資訊</h2>
               <dl class="tech-table">
                 <dt data-i18n="common.language">開發語言</dt>
-                <dd>Rust + egui + wgpu + CoreML (macOS) + ncnn-vulkan (Windows)</dd>
+                <dd>Rust + egui + wgpu + FFmpeg + CoreML + ncnn-vulkan</dd>
                 <dt data-i18n="common.platform">平台</dt>
-                <dd>macOS (Apple Silicon), Windows</dd>
+                <dd>macOS (Apple Silicon), Windows (x64)</dd>
                 <dt data-i18n="common.version">版本</dt>
-                <dd>v3.2.0</dd>
+                <dd>v3.2.2</dd>
               </dl>
             </div>
 
@@ -306,9 +307,9 @@
               <h2>System Requirements</h2>
               <dl class="tech-table">
                 <dt>macOS</dt>
-                <dd>macOS 13.0+<br>Apple Silicon (M1/M2/M3/M4) recommended, Intel Mac supported<br>8 GB RAM minimum, 16 GB recommended for AI Upscale 4x</dd>
+                <dd>macOS 13.0+<br>Apple Silicon only (Intel Macs are not supported)</dd>
                 <dt>Windows</dt>
-                <dd>Windows 10+<br>Vulkan-capable GPU (NVIDIA / AMD / Intel)<br>8 GB RAM minimum</dd>
+                <dd>Windows (x64)<br>Vulkan-capable GPU for AI upscaling and frame interpolation</dd>
               </dl>
             </div>
           </div>

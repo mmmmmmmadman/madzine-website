@@ -206,8 +206,8 @@
         <span data-i18n="common.back">返回</span>
       </a>
       <h1>Artist Talk Translator</h1>
-      <p class="card__tag">Web (Chrome, Safari)</p>
-      <p data-i18n="apps.artisttalktranslator.desc">AI 即時語音翻譯，專為藝術座談設計</p>
+      <p class="card__tag">Web</p>
+      <p data-i18n="apps.artisttalktranslator.desc">座談用的即時口譯網頁，把講者的話翻成另一種語言，可先載入講稿讓專有名詞翻對</p>
     </div>
   </div>
 
@@ -218,9 +218,9 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.artisttalktranslator.intro">Artist Talk Translator 是專為藝術家座談會、演講活動設計的即時語音翻譯工具。透過瀏覽器內建的語音辨識技術自動偵測講者語言，並使用 Claude AI 進行高品質即時翻譯。<br><br>核心特色是「預載文本」功能：在座談開始前匯入藝術家的講稿或作品說明，翻譯引擎會參考這些內容正確翻譯專有名詞、作品名稱和藝術術語。這就像事先給翻譯人員一份參考資料，讓翻譯更精確。<br><br>支援 16 種語言自動偵測與雙向翻譯，介面提供中文、英文、日文三語切換。無需安裝任何軟體，用 Chrome 瀏覽器開啟即可使用。API 費用極低，一場一小時的座談翻譯費用約 $0.50-1.00 美元。</p>
+            <p class="intro-text" data-i18n-html="apps.artisttalktranslator.intro">Artist Talk Translator 是座談和講座用的即時口譯網頁。語音辨識使用 ElevenLabs Scribe v2，翻譯使用 Anthropic 的 Claude。講者每說完一句，也就是停頓約 1.5 秒，或連續說滿 12 秒，就會送出翻譯。<br><br>開始前可以載入講稿、作品說明、術語表等檔案，可一次載入多個，支援 txt、md、pdf、docx、srt 等格式。翻譯時會參考這些內容來處理人名、作品名稱和術語。所有檔案合計只會用到前 4000 字。<br><br>語言選單有 16 種語言。設定語言 A（主講者）和語言 B 後，程式會判斷每一句是哪一種語言，再翻成另一種；講者和提問者輪流用不同語言說話也可以。勾選第三種語言時，會同時翻成另外兩種。介面語言可切換中文、英文、日文。<br><br>不需要安裝，用瀏覽器開啟即可。支援的瀏覽器：macOS 的 Chrome、Safari 14.1 以上、Firefox、Edge；Windows 的 Chrome、Edge、Firefox；Linux 的 Chrome、Firefox；iOS 與 iPadOS 14.5 以上的 Safari；Android 8 以上的 Chrome。需要自己的 ElevenLabs 與 Anthropic API Key，費用由這兩個帳號支付。</p>
             <h2 data-i18n="apps.artisttalktranslator.guideTitle">使用說明</h2>
-            <div class="intro-text" data-i18n-html="apps.artisttalktranslator.guide"></div>
+            <div class="intro-text" data-i18n-html="apps.artisttalktranslator.guide"><h3>步驟一：申請 ElevenLabs API Key</h3><ol><li>前往 <a href="https://elevenlabs.io" target="_blank" style="color:var(--color-primary)">elevenlabs.io</a> 建立帳號</li><li>前往 <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" style="color:var(--color-primary)">Settings &gt; API Keys</a></li><li>建立一組 API Key 並複製</li></ol><h3>步驟二：申請 Anthropic API Key</h3><ol><li>前往 <a href="https://console.anthropic.com" target="_blank" style="color:var(--color-primary)">console.anthropic.com</a> 建立帳號</li><li>前往 <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--color-primary)">Settings &gt; API Keys</a></li><li>點「Create Key」，複製金鑰</li></ol><h3>步驟三：Anthropic 加值</h3><ol><li>API Key 需要預付額度，與 Claude Pro/Max 訂閱分開計費</li><li>在 <a href="https://console.anthropic.com/settings/billing" target="_blank" style="color:var(--color-primary)">Settings &gt; Billing</a> 加值</li></ol><h3>步驟四：設定</h3><ol><li>在網頁中貼上兩組 API Key</li><li>選擇模型：Claude Haiku 4.5（預設，最快、費用最低）、Claude Sonnet 5（平衡）、Claude Opus 5（品質最高）。選擇會被記住</li><li>選擇語言 A（主講者）和語言 B，兩者可用中間的按鈕互換。需要時勾選第三種語言</li><li>需要時載入講稿等檔案</li></ol><h3>步驟五：開始翻譯</h3><ol><li>點「開始翻譯」</li><li>允許使用麥克風</li><li>程式會判斷每一句的語言，翻成另一種</li><li>點「停止」結束</li></ol><h3>注意事項</h3><ul><li>需要網路連線</li><li>API Key 以未加密的方式存在這個瀏覽器裡。Anthropic Key 直接送到 Anthropic；ElevenLabs Key 會經過 MADZINE 的 Cloudflare Worker，用來向 ElevenLabs 取得連線用的臨時憑證</li><li>畫面上只保留最近 500 句，沒有匯出逐字稿的功能。「下載 Log」下載的是除錯紀錄</li></ul></div>
 
           </div>
 
@@ -245,18 +245,18 @@
                    onclick="switchImage(this)">
             </div>
 
-            <a href="artist-talk-translator-app.html" target="_blank" class="launch-btn" data-i18n="apps.artisttalktranslator.launch">Launch App</a>
+            <a href="artist-talk-translator-app.html" target="_blank" class="launch-btn" data-i18n="apps.artisttalktranslator.launch">開啟應用程式</a>
 
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.artisttalktranslator.features.realtime">Real-time speech-to-text translation powered by Claude AI</li>
-                <li data-i18n="apps.artisttalktranslator.features.preloaded">Preloaded text context for accurate terminology translation</li>
-                <li data-i18n="apps.artisttalktranslator.features.languages">16 languages with auto-detection</li>
-                <li data-i18n="apps.artisttalktranslator.features.ui">Trilingual UI (English, Chinese, Japanese)</li>
-                <li data-i18n="apps.artisttalktranslator.features.stability">Long-session stable: auto-reconnect, mic hot-swap, continuous-speech commit</li>
-                <li data-i18n="apps.artisttalktranslator.features.noinstall">No installation required — runs in browser</li>
-                <li data-i18n="apps.artisttalktranslator.features.cost">Low cost (~$0.50-1.00 USD per hour)</li>
+                <li data-i18n="apps.artisttalktranslator.features.realtime">ElevenLabs Scribe v2 語音辨識，Claude 逐句翻譯</li>
+                <li data-i18n="apps.artisttalktranslator.features.preloaded">可預先載入多個檔案，翻譯時參考其中的專有名詞（合計前 4000 字）</li>
+                <li data-i18n="apps.artisttalktranslator.features.languages">16 種語言可選，在選定的兩種語言之間自動判斷並互譯，也可加入第三種語言</li>
+                <li data-i18n="apps.artisttalktranslator.features.ui">介面語言：中文、英文、日文</li>
+                <li data-i18n="apps.artisttalktranslator.features.stability">斷線時自動重連，最多 6 次，之後可按「重連」；麥克風拔插時改用系統預設的麥克風；ElevenLabs 餘額不足時會提示；可下載除錯用的 Log</li>
+                <li data-i18n="apps.artisttalktranslator.features.noinstall">不需安裝，用瀏覽器開啟</li>
+                <li data-i18n="apps.artisttalktranslator.features.cost">需要自己的 ElevenLabs 與 Anthropic API Key，費用依兩個帳號的用量計算</li>
               </ul>
             </div>
 
@@ -266,11 +266,11 @@
                 <dt data-i18n="common.language">開發語言</dt>
                 <dd>HTML / CSS / JavaScript</dd>
                 <dt data-i18n="common.platform">平台</dt>
-                <dd>Web (Chrome, Safari)</dd>
+                <dd>Web</dd>
                 <dt>Translation</dt>
                 <dd>Claude API (Anthropic)</dd>
                 <dt>Speech Recognition</dt>
-                <dd>ElevenLabs Scribe v2 (WER 2.3%)</dd>
+                <dd>ElevenLabs Scribe v2</dd>
                 <dt data-i18n="common.version">版本</dt>
                 <dd>v2.9</dd>
                 <dt data-i18n="common.sourceCode">原始碼</dt>
@@ -289,7 +289,7 @@
 
   <!-- Bottom Bar -->
   <div class="bottom-bar">
-    <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
+    <span class="bottom-bar__copyright" data-i18n="footer.copyright">© {year} MADZINE. 保留所有權利。</span>
   </div>
 
   <script src="js/i18n.js"></script>

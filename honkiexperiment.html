@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — HONKI Experiment</title>
-  <meta name="description" content="HONKI 的實驗聲響版本，iPad 與 macOS 單機 App：在最多 8 軌畫布上畫線，輸出 CV、包絡與 MIDI，含 4 聲道 MIXER 與 VISUAL">
+  <meta name="description" content="HONKI 的實驗聲響版本，iPad 與 macOS 單機 App：在最多 8 軌畫布上畫線，輸出 CV、包絡與 MIDI，含取樣器、Audio Unit、4 聲道 MIXER 與 VISUAL">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -251,7 +251,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.honkiexperiment.intro">HONKI Experiment 是 HONKI 的實驗聲響版本，iPad 與 macOS 上的單機 App。介面分為 MAIN、MIXER、VISUAL 三個分頁。<br><br>MAIN 最多 8 軌，每軌是一條橫向畫布，由上到下排列，軌數少時畫布撐滿整個高度。在畫布上直接畫線，橫向為時間、縱向為電壓；同一軌可有多段不相連的線條，但同一時間點只有一個值，重畫時新線取代舊線，沒畫線的位置輸出 0 V。SPEED 設定畫面從左走到右一趟的時間（0.1 至 60 秒），每軌另有 /8 至 x8 共 15 檔速度倍率，各軌各自循環。OFFSET 對所有軌的線條加減電壓（±10 V）。<br><br>每軌可設定 THRESHOLD，線條由下往上穿越門檻時觸發 Decay 包絡，DECAY（10 至 2000 ms）、SHAPE 與 ATTACK（0.5 至 100 ms）可調，GLOBAL DECAY 一次設定所有軌。每軌可開啟 S&amp;H 分段取樣，電壓範圍可切換 -10 至 +10 V 或 0 至 +10 V。每軌也可從 DRAW 切換為 EUCLID：以 LENGTH、FILL、SHIFT 產生歐幾里得節奏，每個擊點觸發包絡，每個擊點的包絡高度可在畫布上個別設定。<br><br>每軌的線條電壓（CV）與包絡（ENV）是兩路分開的輸出，可在 SETTING 指定到音訊介面的任一聲道。MIDI OUT 每軌可送 CC 與音符，送往虛擬 MIDI 來源或外部裝置。幾乎所有推桿與按鈕都支援 MIDI Learn，專案可存為 .honkiexp 檔。<br><br>MIXER 有 4 個聲道，每聲道有 GAIN、FILTER、旁鏈、PAN、MUTE、LEVEL 與 DIRECT OUT；MASTER 有 LIMITER DRIVE、音量與 RECORD，可將 4 軌 stem 與 master 錄成 32-bit float WAV 檔。另有 LOOPER（1、2、4 或 8 小節、三段 LOOP EQ、LIVE / LOOP CROSSFADE）與 DELAY（TIME L / R、FEEDBACK、MIX、CHAOS、RATE）。每個聲道的來源可選音訊輸入或 Audio Unit（樂器或 MIDI 效果器）：以一軌的 CV 為音高、一軌的觸發為音符，經量化（AMOUNT、OFFSET、SCALE、ROOT）後送往 AU；AU 視窗有 8 支 MACRO FADERS 與 GLIDE、MOD、SUSTAIN。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由 MIXER 4 個聲道的音訊驅動，並可輸出到外接螢幕；Mac 版另可開啟獨立的輸出視窗。</p>
+            <p class="intro-text" data-i18n-html="apps.honkiexperiment.intro">HONKI Experiment 是 HONKI 的實驗聲響版本，iPad 與 macOS 上的單機 App。在畫面上畫線，線會變成 CV、包絡與 MIDI 送給合成器，也可以用內建的取樣器和 Audio Unit 直接發聲。介面分為 MAIN、MIXER、VISUAL 三個分頁。<br><br>MAIN 最多 8 軌，每軌是一條橫向畫布。在畫布上直接畫線，橫向是時間，縱向是電壓。同一軌可以畫好幾段線，但同一時間點只有一個值；重畫會蓋掉舊線，沒畫到的地方輸出 0 V。SPEED 決定畫面從左走到右一趟的時間，以 BPM 顯示，一趟是 4 拍。每軌另有 /8 至 x8 共 15 檔速度倍率，各軌各自循環。OFFSET 讓所有軌的電壓一起上下移動（±10 V）。<br><br>每軌可以設 THRESHOLD，線由下往上穿過門檻時觸發包絡，可調 DECAY（10 至 2000 ms）、ATTACK（0.5 至 100 ms）與 SHAPE，GLOBAL DECAY 一次設定所有軌。每軌可以開 S&amp;H（2 至 64 段），電壓範圍可選 -10 至 +10 V 或 0 至 +10 V。每軌也可以從 DRAW 換成 EUCLID：用 LENGTH、FILL、SHIFT 產生歐幾里得節奏，每個擊點觸發包絡，擊點高度可在畫布上逐一設定。EUCLID 軌只輸出包絡，不輸出 CV。<br><br>畫面上方的 PHRASE 列有 8 格。STORE 把 8 軌的線條與各軌設定存進一格，RECALL 叫回。播放中切換時，會等目前這一趟走完再換。<br><br>每軌的線條電壓（CV）與包絡（ENV）是兩路輸出，可以在 SETTING 指定到音訊介面的任一聲道。MIDI OUT 每軌可以把 CV 與包絡送成 CC，每次穿過門檻時也送出音符（1 V/oct，0 V 是 MIDI 音符 60；EUCLID 軌固定送 60），送往虛擬 MIDI 來源或外部裝置。<br><br>MIXER 有 4 個聲道，每個聲道的來源可選 INPUT（音訊輸入）、AU 或 SAMPLER。選 AU 或 SAMPLER 時，由一軌的 CV 決定音高、一軌的觸發決定何時發聲，音高先經過量化（AMOUNT、OCTAVE、SEMI、SCALE、ROOT；16 種內建音階，也可以自訂）。AU 可以載入 Audio Unit 樂器或能接收 MIDI 的效果器，AU 視窗有 8 支 MACRO 推桿與 GLIDE、MOD、SUSTAIN。SAMPLER 有兩種模式：SINGLE 載入一個取樣，可設起點、終點、LOOP 與 REVERSE；MULTI 載入整個資料夾，最多 32 格，每格可設音量、音高、濾波、觸發方式與 CHOKE 群組。<br><br>每個聲道有 LOOPER、GAIN、MUTE、FILTER（一個旋鈕，往左低通、往右高通）、旁鏈壓縮（選另一軌當觸發）、LEVEL 與 PAN。聲道 LOOPER 可錄 1、2、4 或 8 小節，有 CROSSFADE。<br><br>MASTER 依序是 MASTER LOOPER、DELAY、MASTER FX 與音量。MASTER LOOPER 錄 1、2、4 或 8 小節（一小節是 SPEED 走一趟），按 REC 後從下一小節開始錄，錄完自動循環，有三段 LOOP EQ 與 LIVE / LOOP 交叉推桿；錄下的聲音不會存進專案。DELAY 有 TIME L / R、FEEDBACK、MIX、CHAOS、RATE。MASTER FX 最多串接 8 個 Audio Unit 效果器。RECORD 把 4 個聲道與 master 錄成 32-bit float WAV，要錄哪幾個在 SETTING 選。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由 MIXER 4 個聲道的聲音驅動，可以輸出到外接螢幕；Mac 版另可開獨立的輸出視窗。幾乎所有推桿與按鈕都支援 MIDI Learn。專案存成 .honkiexp 檔，也會自動儲存。</p>
           </div>
 
           <div class="col-right">
@@ -282,9 +282,9 @@
                 <dt data-i18n="common.platform">平台</dt>
                 <dd>iPad / macOS</dd>
                 <dt data-i18n="common.language">開發語言</dt>
-                <dd>Swift / SwiftUI / C / Rust</dd>
+                <dd>Swift / SwiftUI / C / C++ / Objective-C / Rust</dd>
                 <dt>Audio</dt>
-                <dd>Audio Unit host (instrument / MIDI effect)</dd>
+                <dd>Audio Unit host (instrument / effect / music effect)</dd>
                 <dt>Control</dt>
                 <dd>MIDI Learn / CV output / MIDI output</dd>
               </dl>

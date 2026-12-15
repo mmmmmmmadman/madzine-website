@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — ComplexRhythmer</title>
-  <meta name="description" content="8 軌多拍號複合節奏機">
+  <meta name="description" content="最多 8 軌、每軌每拍響的次數可各自設定的複合節奏節拍器">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -191,7 +191,7 @@
       </a>
       <h1>ComplexRhythmer</h1>
       <p class="card__tag">macOS, iOS</p>
-      <p data-i18n="apps.complexrhythmer.desc">8 軌多拍號複合節奏機</p>
+      <p data-i18n="apps.complexrhythmer.desc">最多 8 軌、每軌每拍響的次數可各自設定的複合節奏節拍器</p>
     </div>
   </div>
 
@@ -202,7 +202,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.complexrhythmer.intro">ComplexRhythmer 是一款 8 軌多拍號複合節奏機，從 HTML 版 TriRhythm 移植為原生 macOS/iOS 應用程式。程式的核心是基於最小公倍數（LCM）的多時鐘排程演算法，每軌可設定任意的節拍分割數。當多軌同時運行不同的分割設定（如 3:4:5 的組合）時，系統自動計算所有軌道的最小公倍數，以此作為完整週期的長度，在週期內精確排程每軌的觸發時間點，產生複合節奏 Pattern。<br><br>介面提供 Timeline 截面管理功能，使用者可將不同的節奏配置儲存為獨立的段落（Section），並將多個段落依序排列，組成完整的演奏結構。每個段落可設定不同的軌道分割、音色與音量參數。視覺化播放指標以動畫方式即時顯示各軌的當前節拍位置與觸發狀態，提供直觀的節奏視覺回饋。內建鼓音合成引擎產生音訊輸出，每軌可調整音高、衰減與音量。<br><br>程式同時提供 Standalone 應用程式與 Audio Unit v3 插件兩種形式，作為 AU 插件可載入 Logic Pro 等 DAW 中使用。支援 Ableton Link 協定，可與同一網路內的其他 Link 相容裝置進行節拍與速度同步。C++ DSP 核心搭配 Swift/SwiftUI 前端，支援 macOS 與 iOS 雙平台。</p>
+            <p class="intro-text" data-i18n-html="apps.complexrhythmer.intro">ComplexRhythmer 是複合節奏節拍器，從 HTML 版 TriRhythm 移植而來。最多 8 軌，每軌設定每拍響幾下（0.5 到 16，每格 0.5）。例如三軌設 3、4、5，就是 3:4:5 的複合節奏。程式取各軌數值的最小公倍數當共同格線，每軌依自己的間隔在格線上發聲，各軌從同一拍開始。每軌有音量、靜音（M）、獨奏（S）。每軌的聲音是短促的正弦波點擊，各軌音高固定且不同。速度 30 到 300 BPM。<br><br>下方的時間軸是另一條獨立的節拍器軌。最多可加 32 個段落，每段設定拍號（每小節 1 到 15 拍）和小節數（1 到 32），並可點選哪幾拍加重音。段落依序播放，可循環；也可加 Repeat 讓指定段落重複幾次，加 Coda 指定結尾段落。播放時，時間軸上的播放線標示目前位置，各軌左側的圓點在發聲時亮起。<br><br>每一軌和時間軸可各自送到音訊介面的不同輸出聲道（單聲道或立體聲對）。Mac 版可選輸出裝置，也可存檔與開檔。支援 Ableton Link，可和同一網路內的 Link 裝置同步速度與開始、停止。</p>
 
           </div>
 
@@ -230,12 +230,12 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.complexrhythmer.features.tracks">8 tracks with independent division settings (arbitrary time signatures, e.g. 3:4:5)</li>
-                <li data-i18n="apps.complexrhythmer.features.lcm">LCM-based synchronization grid</li>
-                <li data-i18n="apps.complexrhythmer.features.section">Timeline section management</li>
-                <li data-i18n="apps.complexrhythmer.features.playhead">Visual playhead</li>
-                <li data-i18n="apps.complexrhythmer.features.au">Audio Unit v3 plugin support</li>
-                <li data-i18n="apps.complexrhythmer.features.link">Ableton Link synchronization</li>
+                <li data-i18n="apps.complexrhythmer.features.tracks">最多 8 軌，每軌每拍 0.5 到 16 下（如 3:4:5）</li>
+                <li data-i18n="apps.complexrhythmer.features.lcm">以各軌數值的最小公倍數為共同格線</li>
+                <li data-i18n="apps.complexrhythmer.features.section">時間軸最多 32 段，可設拍號、小節數、重音、Repeat 與 Coda</li>
+                <li data-i18n="apps.complexrhythmer.features.playhead">時間軸播放線與各軌發聲指示燈</li>
+                <li data-i18n="apps.complexrhythmer.features.au">每軌可指定輸出聲道</li>
+                <li data-i18n="apps.complexrhythmer.features.link">Ableton Link 速度與開始、停止同步</li>
               </ul>
             </div>
 
@@ -245,9 +245,9 @@
                 <dt data-i18n="common.language">開發語言</dt>
                 <dd>C++ (DSP) + Swift / SwiftUI</dd>
                 <dt data-i18n="common.platform">平台</dt>
-                <dd>macOS, iOS (Standalone + Audio Unit v3)</dd>
+                <dd>macOS, iOS</dd>
                 <dt data-i18n="common.version">版本</dt>
-                <dd>v1.2</dd>
+                <dd>v1.5</dd>
               </dl>
             </div>
           </div>

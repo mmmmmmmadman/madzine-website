@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — Vision MOD</title>
-  <meta name="description" content="用影像調變聲音，承襲 Complex Oscillator 精神，不接複雜配線就能產生豐富動態">
+  <meta name="description" content="即時影像合成器，用一個畫面或聲音去改變另一個畫面">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -239,7 +239,7 @@
       </a>
       <h1>Vision MOD</h1>
       <p class="card__tag">macOS, Windows</p>
-      <p data-i18n="apps.visionmod.desc">用影像調變聲音，承襲 Complex Oscillator 精神，不接複雜配線就能產生豐富動態</p>
+      <p data-i18n="apps.visionmod.desc">即時影像合成器，用一個畫面或聲音去改變另一個畫面</p>
     </div>
   </div>
 
@@ -250,7 +250,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.visionmod.intro">Vision MOD 是一款即時視覺合成器，把模組合成器 Complex Oscillator 的概念帶進視覺領域：Modifier 素材提供動態，Carrier 素材是被這動態承載的影像，以一段素材去調變另一段素材，產生新的影音現象。<br><br>訊號流由主視窗右側的模組面板定義，Fundamental Vision 鎖在第一站作為素材源頭，其後可自由加入、排序、bypass、刪除 Diffusion、Chromascope、Minimalize、3D Object、Particle、Flow Warp、Feedback 等模組，同一種模組可加入多份 instance 並各自獨立串接。<br><br>程式分析畫面輪廓與顏色、加上 4 軌音訊輸入的 RMS，產生 modulation signal 驅動內部參數，並可同時透過 CV Output 送出音訊介面與 MIDI 裝置（每路指定 CC#、14-bit），控制外部硬體。macOS 使用 Stable Diffusion 1.5 + ControlNet + Hyper-SD15 1-step LoRA，Windows 使用 Stream Diffusion + CUDA／TensorRT。核心以 Rust + wgpu + cpal 開發，macOS 走 Metal、Windows 走 DirectX 12，同源碼跨平台。</p>
+            <p class="intro-text" data-i18n-html="apps.visionmod.intro">Vision MOD 是即時影像合成器，借用模組合成器 Complex Oscillator 的做法：Modifier 素材提供動態，Carrier 素材是承載這些動態的影像。兩者都可以是攝影機、影片或照片。第一站可開啟去背，之後每一站都保留去背結果。<br><br>主視窗左側的訊號流列表決定處理順序。Fundamental Vision 固定在第一站，後面的模組可以自由加入、排序、bypass、刪除：Stable Diffusion、Chromascope（8 層，每層對應一路音訊輸入）、Minimalize、3D Object、3D Model（載入 OBJ 檔或使用內建形狀）、Particle、Flow Warp、Feedback、Slow Motion，以及執行 WGSL 外掛的 Plugin 模組（內建 12 個外掛）。除了 Stable Diffusion，同一種模組可以加入多份，各自串接。每個模組有自己的筆刷遮罩。<br><br>程式分析畫面的輪廓與顏色，加上 8 路音訊輸入與 4 個 LFO，產生調變訊號來控制參數。同一組訊號可經 CV Output 從音訊介面送出，也可送成 MIDI CC，控制外部硬體。支援 MIDI 的推桿可用 MIDI Learn 對應硬體控制器。專案檔會存下全部參數、MIDI 對應、筆刷遮罩與視窗位置。<br><br>macOS 版使用 Stable Diffusion 1.5、ControlNet 與 Hyper-SD15 1-step LoRA。Windows 版使用 Stream Diffusion，在 CUDA 上執行，可用時使用 TensorRT。Mac App Store 版與 Windows 版用同一份原始碼。</p>
           </div>
 
           <div class="col-right">
@@ -311,13 +311,13 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.visionmod.features.pipeline">模組化訊號流，自由排序、bypass，同種模組可加入多份</li>
-                <li data-i18n="apps.visionmod.features.modulation">畫面、八軌音訊與內建 LFO 驅動的調變系統，MIDI Learn 對應硬體控制器</li>
+                <li data-i18n="apps.visionmod.features.pipeline">模組化訊號流，可自由排序、bypass，多數模組可加入多份</li>
+                <li data-i18n="apps.visionmod.features.modulation">畫面分析、8 路音訊輸入與 4 個 LFO 產生調變訊號，推桿可用 MIDI Learn 對應硬體控制器</li>
                 <li data-i18n="apps.visionmod.features.ai">macOS Stable Diffusion 1.5 / Windows Stream Diffusion</li>
                 <li data-i18n="apps.visionmod.features.effects">Chromascope、Minimalize、3D Object、3D Model、Particle、Flow Warp、Feedback、Slow Motion</li>
-                <li data-i18n="apps.visionmod.features.plugin">WGSL 外掛模組，內建 12 個外掛，可自行撰寫</li>
-                <li data-i18n="apps.visionmod.features.cvmidi">CV／MIDI 輸出控制外部設備</li>
-                <li data-i18n="apps.visionmod.features.crossplatform">Mac App Store 上架，macOS 與 Windows 共用 Rust + wgpu 同一份程式碼</li>
+                <li data-i18n="apps.visionmod.features.plugin">WGSL 外掛模組，內建 12 個外掛，也可載入自己寫的外掛</li>
+                <li data-i18n="apps.visionmod.features.cvmidi">從音訊介面送出 CV，也可送出 MIDI CC，控制外部設備</li>
+                <li data-i18n="apps.visionmod.features.crossplatform">macOS 版在 Mac App Store 上架，macOS 與 Windows 版用同一份 Rust + wgpu 程式碼</li>
               </ul>
             </div>
 
@@ -334,11 +334,11 @@
               <h2 data-i18n="common.tech">技術資訊</h2>
               <dl class="tech-table">
                 <dt data-i18n="common.language">開發語言</dt>
-                <dd>Rust</dd>
+                <dd>Rust, Python</dd>
                 <dt data-i18n="common.platform">平台</dt>
                 <dd>macOS, Windows</dd>
                 <dt data-i18n="common.version">版本</dt>
-                <dd>v0.9.6</dd>
+                <dd>v0.9.7</dd>
               </dl>
             </div>
           </div>

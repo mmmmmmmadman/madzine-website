@@ -2,6 +2,15 @@
 
 ## 2026-12-15
 
+### 各程式介紹頁長文三語查核與改寫
+
+- 8 個 agent 平行對照原始碼查核 intro / features / guide / 技術資訊表，改為白話短句、三語各自重寫。agent 不直接改 i18n.js，交出 old/new JSON（共 252 筆），由主流程檢查無重疊後一次套用，`node --check` 通過；各介紹頁 HTML 由 agent 直接改中文備用文字與技術表
+- 主要改正：AU Bundle 六外掛；Edgy 用 Apple Vision、Grid 最多 10×10、刪 iCloud、版本 1.3.0；Vision MOD 0.9.7、LFO 4 個；VAV 刪 Glitch；AnyAni 只有 Apple Silicon、3.2.2、補 FEEDBACK；DECA PYRAMID 改為依距離分配（非 VBAP 三角定位，支援頁 FAQ 2 同步）；Modular Fighters 補隨機對戰與排行榜；WatchNext 收藏只存本機、1.5.2、介面英文；Session Guide 改為四格組句；OSC Bounce SLIP 是 BALL 面板推桿；HONKI 6–8 軌是鼓合成器、MOD 鈕操作；HONKI Experiment MASTER FX、SAMPLER、LOOPER、PHRASE；VCV 40 個模組、UR 9 種風格、Portal 補三語；ComplexRhythmer / JazzArchitect 刪 AU 發聲與和聲分析等不存在功能；ATT 改正 Key 會經 MADZINE Worker、刪 WER 與費用數字；Trans3 匯率取得規則；VFM 混沌量預設 0
+- software.html：Edgy、WatchNext 平台補 iPadOS
+- artist-talk-translator / visual-feedback-machine / decapyramid-support 三頁中文備用文字以腳本同步為 i18n zh-TW
+- 驗證：無頭 Chromium 22 頁 × 1280/390 × 三語，無缺 key、無橫向溢出、零 JS 錯誤；modules.html 自有翻譯系統另測，39 張模組說明全開無錯（`common.back` 缺 key 為既有狀況）
+- 待使用者決定：MADO 是否有 Windows 版；Vision MOD 平台標 Windows 但未上架、說明書連結仍指 0.9.6；Session Guide 授權標示
+
 ### 程式列表三語短介紹校正與改寫（338ff49）
 
 - 18 個 `desc` 三語對照各程式原始碼查核（四個 agent 平行查，Vision MOD 另自行複核 App Store 文案）

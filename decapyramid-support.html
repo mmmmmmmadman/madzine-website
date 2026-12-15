@@ -109,31 +109,31 @@
         <h2 data-i18n="apps.decapyramid.support.faqTitle">常見問題</h2>
 
         <h3 data-i18n="apps.decapyramid.support.q1">如何連接音訊介面？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a1"></p>
+        <p data-i18n-html="apps.decapyramid.support.a1">macOS：按標題列的齒輪開啟設定，把每個輸出點、SEND A、SEND B、各軌輸入與 RETURN A / B 指定到任一裝置與聲道，可同時使用多台裝置；新接上的裝置按 Refresh Devices 重新列出。<br><br>iPad：接上一台 USB 音訊介面，聲道對應固定如下。輸入 1 至 8 為軌道 1 至 8，9 至 10 為 RETURN A，11 至 12 為 RETURN B，13 以後為軌道 9 至 64。輸出 1 至 8 為輸出點 1 至 8，9 為 SEND A，10 為 SEND B，11 以後為輸出點 9 至 64。</p>
 
-        <h3 data-i18n="apps.decapyramid.support.q2">什麼是 VBAP？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a2"></p>
+        <h3 data-i18n="apps.decapyramid.support.q2">聲音怎麼分配到各個輸出點？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a2">依聲源和每個輸出點的距離決定音量，離得越近越大聲。聲源接近空間邊緣時，另一側的輸出點音量會逐漸降到零。只有該軌 USE 勾選的輸出點參與分配。預設 8 個輸出點位於立方體頂點，可在 OUTPUT EDITOR 移動、新增或刪除，最多 64 點。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q3">如何增加或刪除軌道？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a3"></p>
+        <p data-i18n-html="apps.decapyramid.support.a3">按標題列的 ADD TRACK 新增軌道，最多 64 軌，標題列顯示目前軌數。每軌的 DELETE 在確認後刪除該軌，後面的軌道依序往前遞補；至少保留 1 軌。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q4">如何編輯輸出點？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a4"></p>
+        <p data-i18n-html="apps.decapyramid.support.a4">在 3D 總覽按 EDIT 開啟 OUTPUT EDITOR：拖曳移動輸出點、ADD OUTPUT 新增、DELETE OUTPUT 刪除（至少保留 1 點），每點有 OUTPUT LEVEL 旋鈕。按 RESET 把 1 至 8 點放回立方體位置。每軌的 OUTPUT 清單以 USE 勾選框選擇送往哪些輸出點。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q5">每軸 LFO 如何運作？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a5"></p>
+        <p data-i18n-html="apps.decapyramid.support.a5">點軌道上的 LFO 摘要區開啟設定視窗。X、Y、Z 三軸各自選擇 MANUAL、SEQUENCER、RANDOM 或 ROTATE，並分別調整 SPEED、SMOOTH、AMOUNT 等參數；ALL 列可一次設定三軸。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q6">如何錄製空間移動路徑？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a6"></p>
+        <p data-i18n-html="apps.decapyramid.support.a6">按軌道上的 PAN RECORD 開始錄製，按鈕變為 STOP。在 3D 視圖拖曳移動聲源，完成後按 STOP。錄到路徑時，三軸自動切換為 SEQUENCER 循環播放。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q7">如何調整軌道音量？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a7"></p>
+        <p data-i18n-html="apps.decapyramid.support.a7">拖曳每軌的 LEVEL 推桿。macOS 版推桿在軌道內，iPad 版在軌道兩側。雙擊推桿回到預設值 0.7。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q8">如何改變介面顏色？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a8"></p>
+        <p data-i18n-html="apps.decapyramid.support.a8">點標題列齒輪旁的色塊開啟 ACCENT HUE 色相環。拖曳外環改變主色，各軌顏色跟著變動；在中央圓上下拖曳調整飽和度。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q9">系統需求</h3>
-        <div data-i18n-html="apps.decapyramid.support.a9"></div>
+        <div data-i18n-html="apps.decapyramid.support.a9"><ul><li>macOS 14 以上</li><li>iPadOS 17 以上（只支援 iPad，不含 iPhone）</li><li>使用多個輸出點時需要多聲道音訊介面</li></ul></div>
 
         <ul class="doc-links">
           <li><a href="decapyramid.html">DECA PYRAMID</a></li>
@@ -145,7 +145,7 @@
 
   <!-- Bottom Bar -->
   <div class="bottom-bar">
-    <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
+    <span class="bottom-bar__copyright" data-i18n="footer.copyright">© {year} MADZINE. 保留所有權利。</span>
   </div>
 
   <script src="js/i18n.js"></script>

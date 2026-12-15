@@ -251,7 +251,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.honki.intro">HONKI 是 iPad 與 macOS 上的 8 軌 sequencer 與音源工作站。每個 pattern 有 8 軌，1 至 4 軌為旋律軌、5 至 8 軌為鼓軌，每軌 8 個段落，可依序或隨機串接。每個段落可記住自己的音源設定，切換段落時音色一起切換。旋律軌有 TRACK DELAY，可將整軌的觸發延後 0 至 500 ms，開啟 SYNC 則改以 1/64 至 1 BAR 的拍值延後，MIDI OUT 與 CV OUT 一併延後。介面分為 MAIN、VOICE、MIXER、UTILITY、PERFORM、VISUAL 六個分頁。<br><br>每軌音源四選一：SYNTH 為 wavetable 振盪器；SAMPLE 支援切片、多取樣鼓組、即時錄音與粒子合成，SYNC LOOP 模式讓取樣循環跟隨 BPM 而不改變音高，每軌另有 8 格 MAGAZINE 可在演出中切換取樣；PHYSICAL 為共振器模型；AU 可載入 Audio Unit 樂器，並以 8 個 MACRO 旋鈕控制。鼓軌的 MULTI 鼓墊可選 LOOP 或 GATE 觸發模式，鼓組內建 Acoustic 套組，鼓編輯器每條 lane 可獨立靜音。<br><br>MIXER 有 8 個聲道條，每軌具三段 EQ、壓縮器與旁鏈、濾波器，以及 DELAY、REVERB、FX CHAIN 三組 send。FX CHAIN 為三段串聯的 send 效果，可放入粒子合成、KARPLUS 等效果；DELAY 的 TIME 旋鈕轉動時以磁帶式滑音改變音高，不會跳變。MASTER FX 可串接 Audio Unit 效果器。<br><br>UTILITY 有 8 段包絡 SEQUENCER、6 個 LFO 與 4 個 OUTPUT，OUTPUT 可經音訊介面輸出 CV。PERFORM 可自訂旋鈕、按鈕、推桿與 XY PAD 作為表演控件，長按控件可開啟 MOD ROUTE，將 SEQUENCER、LFO 與包絡即時疊加到參數上。同一個控件可同時送出 MIDI OUT，設定頻道與 CC 或 NOTE 後，操作內部參數的同時也驅動外部裝置。<br><br>PERFORM 右側固定欄有 GRID、TRACK、VOICE、SEND、EFFECT、LOOPER 六個分頁：GRID 為格狀觸發面；TRACK 為 8 軌的 LOCK、DENSITY、DECAY 推桿；VOICE 以推桿編輯所選軌的音源參數；SEND 為 8 軌的 send 與 aux bus 推桿；EFFECT 為效果器與 FX CHAIN 參數；LOOPER 可錄下 1、2、4 或 8 小節的 master 輸出，對 loop 做三段 EQ，並以 LIVE / LOOP 交叉推桿切換。側欄所有控件都可由 PERFORM 與 MIDI 指派。SETUP 可將實體鍵盤的任一按鍵指派到與 PERFORM MAPPING 相同的功能清單，含上一頁 / 下一頁切換，每個指派可選 MOMENTARY 或 LATCH。<br><br>UTILITY 的 SEQUENCER 曲線與 LFO 波形可直接徒手繪製，手繪 LFO 可加上 S&H / T&H 分段取樣。每軌 DECAY 包絡可作為 MOD ROUTE 調變來源。MIXER 每軌可送往 MASTER 或 A1 至 A3 三組 aux bus，各自對應音訊介面的實體輸出。SYNTH 振盪器直接以 wavetable 發聲，POSITION 最左為純正弦。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由音訊驅動，並可輸出到外接螢幕。控件支援 MIDI Learn 對應外部控制器；錄音可將 8 軌 stem 與 master 輸出為 WAV 檔。外部音訊可送進各軌，INPUT COMP 用來對齊外部輸入的回送延遲；CV 可輸出 CLOCK OUT 與 RESET OUT 脈衝，也可跟隨外部 CV clock 與 RESET IN。</p>
+            <p class="intro-text" data-i18n-html="apps.honki.intro">HONKI 是 iPad 與 macOS 上的 8 軌 sequencer，1 至 4 軌是旋律軌，5 至 8 軌是鼓軌。每軌有 8 個段落，一個段落最長 64 小節，可以只播一段、在指定範圍內依序播放，或在選定的段落中隨機挑選。音符由 Turing machine 產生，LOCK 決定重複或變化，也可以鎖住單一格。MAIN 的 KEYS 鍵盤可以即時彈奏、錄進段落或逐格輸入，也可以匯入 MIDI 檔。介面分為 MAIN、VOICE、MIXER、UTILITY、PERFORM、VISUAL 六個分頁。<br><br>旋律軌有 TRACK DELAY，把整軌延後 0 至 500 ms；開啟 SYNC 時改用拍值延後，最長 1 BAR。MIDI、CV、取樣與 AU 都一起延後。在 VOICE 頁按 SAVE，可以把目前的音源設定存進段落，之後切到這個段落時音色跟著換；AU 外掛本身、OCT / TUNE 與 PHYSICAL 的模型選擇不在儲存範圍內。<br><br>每軌音源四選一。SYNTH 在 1 至 5 軌是 wavetable 振盪器，POSITION 轉到最左是正弦波；在 6 至 8 軌是內建的鼓合成器。SAMPLE 可以切片（2 至 36 片）、做多取樣鼓墊（最多 36 個）、即時錄音與粒子合成，SYNC LOOP 模式讓循環跟著 BPM，每軌另有 8 格 MAGAZINE，演出中可以換取樣。MULTI 每個鼓墊的觸發方式可選 TRIGGER、GATE、LOOP、REVERSE。PHYSICAL 移植自 Mutable Instruments Rings 共振器。AU 可以載入 Audio Unit 樂器，用 8 個 MACRO 旋鈕控制。鼓軌內建 Acoustic 鼓組，鼓編輯器每條 lane 可以單獨靜音。<br><br>MIXER 有 8 個聲道條，每軌有三段 EQ、壓縮器（可接旁鏈）、單一旋鈕的 LPF / HPF，以及 DELAY、REVERB、FX CHAIN 三組 send。FX CHAIN 有 3 格，每格可放 GRANULAR、KARPLUS 或 GLITCH。轉動 DELAY 的 TIME 時，音高像磁帶一樣滑動。MASTER FX 可以串接 Audio Unit 效果器。每軌送往 A1、A2、A3 三條 aux bus 的音量各自獨立，每條 bus 是單聲道，對應音訊介面的一個實體輸出。<br><br>UTILITY 有 8 段 SEQUENCER、6 個 LFO 與 4 個 OUTPUT。SEQUENCER 的曲線與 LFO 的波形可以手繪，手繪 LFO 可以加 S&H 或 T&H。OUTPUT 可以經音訊介面輸出 CV。<br><br>PERFORM 可以自己排旋鈕、按鈕、推桿、XY PAD 與四向鍵，每個控件也能同時送出 MIDI（設定頻道與 CC 或 NOTE）。按底部列的 MOD 鈕進入 MOD 模式，再點任何可調變的控件，就會打開 MOD ROUTE，把 6 個 LFO、SEQUENCER 與 8 軌的 DECAY 包絡疊加到這個參數上。<br><br>PERFORM 右側固定欄有 GRID、TRACK、VOICE、SEND、EFFECT、LOOPER 六個分頁：GRID 是觸發格；TRACK 是 8 軌的 LOCK、DENSITY、DECAY 推桿；VOICE 用推桿調所選軌的音源；SEND 是 8 軌的 send 與 aux bus 推桿；EFFECT 是效果器與 FX CHAIN 的參數；LOOPER 錄下 1、2、4 或 8 小節的 master 輸出（也可以改錄 A1 至 A3），有三段 EQ 與 LIVE / LOOP 交叉推桿。SETUP 可以把實體鍵盤的按鍵指派到 PERFORM 的功能，包括上一頁與下一頁，每個按鍵可選 MOMENTARY 或 LATCH。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由聲音驅動，可以輸出到外接螢幕；Mac 版另有獨立的輸出視窗。控件支援 MIDI Learn，MIDI clock 可以收也可以送。外部音訊可以送進各軌，INPUT COMP 用來對齊外部輸入的延遲。CV 可以輸出 CLOCK 與 RESET 脈衝，也可以跟隨外部 CV clock 與 RESET。錄音輸出 32-bit float WAV：8 軌、master、各軌的外部輸入與 A1 至 A3，每個檔案可在 SETUP 關掉。專案存成 .honki 檔，另有 A-00 至 Z-09 的專案格。</p>
           </div>
 
           <div class="col-right">
@@ -302,11 +302,11 @@
                 <dt data-i18n="common.platform">平台</dt>
                 <dd>iPad / macOS</dd>
                 <dt data-i18n="common.language">開發語言</dt>
-                <dd>Swift / SwiftUI</dd>
+                <dd>Swift / SwiftUI / C / C++ / Rust</dd>
                 <dt>Audio</dt>
                 <dd>Audio Unit host (instrument / effect)</dd>
                 <dt>Control</dt>
-                <dd>MIDI Learn / CV output</dd>
+                <dd>MIDI Learn / MIDI clock / CV output</dd>
               </dl>
             </div>
           </div>

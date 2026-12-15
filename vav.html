@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — VAV</title>
-  <meta name="description" content="Vision-Audio-Visual System for Eurorack — camera/audio input with CV output">
+  <meta name="description" content="給 Eurorack 用的即時影像與聲音程式，從攝影機畫面產生 CV">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -206,7 +206,7 @@
       </a>
       <h1>VAV</h1>
       <p class="card__tag">macOS 12+</p>
-      <p data-i18n="apps.vav.desc">Eurorack 視覺音訊系統，攝影機/音訊輸入與 CV 輸出</p>
+      <p data-i18n="apps.vav.desc">給 Eurorack 用的即時影像與聲音程式，從攝影機畫面產生 CV</p>
     </div>
   </div>
 
@@ -217,7 +217,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.vav.intro">VAV（Vision-Audio-Visual System for Eurorack）是為模組化合成器設計的即時視覺/音訊整合系統。透過 DC-coupled 音訊介面，將攝影機輪廓偵測與音訊分析的結果輸出為 CV/Gate，回饋至 Eurorack 模組進行控制。<br><br>音訊端包含 4 軌混音器、立體聲 Delay、Granular 採樣、Reverb、Glitch 與 Chaos 調變。視覺端使用 OpenGL 即時渲染，可載入 4 張影像填入攝影機畫面四象限，並透過 Stable Diffusion Img2Img 進行即時 AI 生圖；Glitch Shader 提供 Region Tear / Scanline Jitter / Block Shuffle 三種破壞效果。<br><br>CV 輸出包含輪廓偵測驅動的 2 軌 CV 與 3 軌 Decay Envelope，所有控制項皆可透過右鍵 MIDI Learn 對應外部 MIDI CC / Note。</p>
+            <p class="intro-text" data-i18n-html="apps.vav.intro">VAV（Vision-Audio-Visual System for Eurorack）是給模組合成器用的即時影像與聲音程式，在 macOS 上以 Python 執行，原始碼公開在 GitHub。程式沿著畫面中的輪廓掃描，產生 2 路 CV（SEQ1、SEQ2）與 4 路 Decay Envelope，從 DC-coupled 音訊介面的第 3 到第 8 個輸出聲道送回 Eurorack。畫面來源可以是攝影機或影片檔。<br><br>聲音：4 路音訊輸入各有音量，混合後送進移植自 VCV Rack Alien4 模組的處理器，包含循環錄音、切片、多聲部播放、三段 EQ、立體聲 Delay、Reverb 與粒子合成。Lorenz chaos 可調變 Delay 與粒子合成。<br><br>畫面：以 OpenGL 把 4 路音訊輸入畫成波形，與攝影機畫面混合。畫面依亮度分成 4 個區域；V2 版選一個資料夾後，會從中隨機挑 4 個圖片或影片填入這些區域。Stable Diffusion img2img 依設定的間隔重繪畫面。Glitch Shader 有 Region Tear、Block Shuffle、Scanline Jitter 三種效果，強度跟著 ENV1 到 ENV3 變化。<br><br>推桿按右鍵可做 MIDI Learn，對應 MIDI CC。循環錄音的 REC 按鈕可對應 CC 或 Note。</p>
           </div>
 
           <div class="col-right">
@@ -259,12 +259,12 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.vav.features.io">攝影機與音訊雙輸入，DC-coupled 介面送 CV/Gate 至 Eurorack</li>
-                <li data-i18n="apps.vav.features.audio">4 軌混音 + Stereo Delay / Granular / Reverb / Glitch / Chaos</li>
-                <li data-i18n="apps.vav.features.visual">OpenGL 即時渲染 + 4 通道音訊反應視覺 + Glitch Shader</li>
-                <li data-i18n="apps.vav.features.ai">Stable Diffusion Img2Img 即時 AI 生圖</li>
-                <li data-i18n="apps.vav.features.cv">輪廓驅動 2 軌 CV + 3 軌 Decay Envelope</li>
-                <li data-i18n="apps.vav.features.midi">右鍵 MIDI Learn 任意控制項（CC / Note Toggle）</li>
+                <li data-i18n="apps.vav.features.io">攝影機或影片輸入，經 DC-coupled 音訊介面送出 CV 至 Eurorack</li>
+                <li data-i18n="apps.vav.features.audio">4 路輸入混音，Alien4 循環錄音與切片、Delay、Reverb、粒子合成、Chaos 調變</li>
+                <li data-i18n="apps.vav.features.visual">OpenGL 音訊波形畫面、依亮度分區、Glitch Shader</li>
+                <li data-i18n="apps.vav.features.ai">Stable Diffusion img2img 依設定間隔重繪畫面</li>
+                <li data-i18n="apps.vav.features.cv">輪廓掃描產生 2 路 CV 與 4 路 Decay Envelope</li>
+                <li data-i18n="apps.vav.features.midi">右鍵 MIDI Learn（CC / Note）</li>
               </ul>
             </div>
 
@@ -278,7 +278,7 @@
                 <dt>Visual</dt>
                 <dd>OpenGL + Stable Diffusion Img2Img</dd>
                 <dt>Audio / CV</dt>
-                <dd>DC-coupled audio interface (CV / Gate)</dd>
+                <dd>DC-coupled audio interface (CV)</dd>
                 <dt>Source</dt>
                 <dd><a href="https://github.com/mmmmmmmadman/vision-audio-visual" target="_blank" style="color:var(--color-primary)">GitHub</a></dd>
               </dl>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — Edgy</title>
-  <meta name="description" content="手勢偵測影像處理，MIDI/OSC 輸出">
+  <meta name="description" content="拍下器材，在照片上放推桿和按鈕，送出 MIDI 和 OSC，也能用手勢操作">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -191,7 +191,7 @@
       </a>
       <h1>Edgy</h1>
       <p class="card__tag">macOS, iOS</p>
-      <p data-i18n="apps.edgy.desc">手勢偵測影像處理，MIDI/OSC 輸出</p>
+      <p data-i18n="apps.edgy.desc">拍下器材，在照片上放推桿和按鈕，送出 MIDI 和 OSC，也能用手勢操作</p>
     </div>
   </div>
 
@@ -202,7 +202,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.edgy.intro">Edgy 是一款 MIDI/OSC 控制器應用程式，支援 macOS 與 iOS。程式的主要功能是將實體設備的照片轉換為可操作的控制面板。使用者透過相機拍攝合成器、混音器或其他音訊設備，將照片設為背景後，在影像上方自由放置滑桿、旋鈕、按鈕等觸控控制元件，每個元件可獨立設定對應的 MIDI CC 編號或 OSC 位址。<br><br>程式整合 MediaPipe 手勢偵測引擎，支援即時的手部地標追蹤與手勢辨識，可將偵測到的手勢動作映射為 MIDI 訊號輸出。多點觸控功能允許同時操作多個控制元件。Grid 模式提供最多 200 個訊號的網格控制介面，每格可獨立設定為 Continuous（連續值）、Trigger（單次觸發）或 Gate（持續觸發）模式。Grid 的 X 軸與 Y 軸可分別設定不同的控制行為，實現二維控制映射。<br><br>所有控制訊號透過 MIDI 或 OSC 協定輸出至外部軟體與硬體裝置。預設檔管理系統支援儲存與載入不同的控制配置，透過 iCloud Drive 在裝置間同步預設檔。程式提供 10 種色彩主題供切換。支援 macOS 與 iOS 雙平台，使用 Swift/SwiftUI 開發。</p>
+            <p class="intro-text" data-i18n-html="apps.edgy.intro">Edgy 可以在 macOS 和 iOS 上使用。用相機拍下合成器、混音台或其他器材，也可以匯入現有的照片。Edgy 會找出照片裡的輪廓，沿著輪廓自動放上控制元件。元件的數量和分散程度可以調整，也可以自己拖曳新增、移動或刪除。<br><br>控制元件有三種。推桿送出連續的數值。Trigger 按一下送出一次。Gate 按住時音符持續，放開才結束。每個元件可以各自設定送出 MIDI、OSC 或 CV，也可以同時送出。MIDI 可以選 CC、Note 或 Pitch Bend，並設定頻道和數值範圍。OSC 可以設定位址和數值範圍。CV 要接能輸出直流的音訊介面，例如 Expert Sleepers ES-8，最多 16 個聲道。觸控螢幕上可以多指同時操作。<br><br>手勢操作用 Apple Vision 偵測手部，可以同時追蹤兩隻手。把拇指尖移到元件上。推桿的數值由拇指和食指的距離決定。捏合手指會觸發 Trigger；Gate 在捏住的期間保持開啟。推桿要等手指距離和目前數值一致後才開始跟著動，所以數值不會突然跳動。<br><br>Grid 模式是方格控制器，最多 10 × 10 格。每格可以設成 XY Pad、Trigger 或 Gate。XY Pad 的 X 軸和 Y 軸各自設定輸出。<br><br>Theremin 模式用雙手演奏。右手靠近鏡頭時音高變高。左手的位置控制音量，手指張開的程度控制音色。內建合成器會直接發出聲音，同時也可以送出 MIDI（Note、Pitch Bend、CC）和 CV。也可以從 16 種音階中選一種並指定根音，讓音高對齊音階。<br><br>控制元件的配置可以存成預設檔，並匯出或匯入。介面有 10 種色彩主題。</p>
           </div>
 
           <div class="col-right">
@@ -234,14 +234,14 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.edgy.features.gesture">Real-time gesture analysis</li>
-                <li data-i18n="apps.edgy.features.canvas">Multi-touch canvas</li>
-                <li data-i18n="apps.edgy.features.grid">Customizable grid controller (sliders, circular fill)</li>
-                <li data-i18n="apps.edgy.features.midi">MIDI / OSC output mapping</li>
-                <li data-i18n="apps.edgy.features.preset">Preset management</li>
-                <li data-i18n="apps.edgy.features.gridxy">Grid X/Y independent mode</li>
-                <li data-i18n="apps.edgy.features.icloud">iCloud Drive preset sync</li>
-                <li data-i18n="apps.edgy.features.themes">10 color themes</li>
+                <li data-i18n="apps.edgy.features.capture">拍照或匯入照片，沿輪廓自動放上控制元件</li>
+                <li data-i18n="apps.edgy.features.canvas">推桿、Trigger、Gate 三種元件，可多指同時操作</li>
+                <li data-i18n="apps.edgy.features.gesture">用 Apple Vision 追蹤雙手來操作元件</li>
+                <li data-i18n="apps.edgy.features.grid">Grid 模式：最多 10 × 10 格，每格可設為 XY Pad、Trigger 或 Gate</li>
+                <li data-i18n="apps.edgy.features.output">每個元件可送出 MIDI、OSC、CV</li>
+                <li data-i18n="apps.edgy.features.theremin">Theremin 模式：用雙手控制音高、音量和音色</li>
+                <li data-i18n="apps.edgy.features.preset">預設檔可儲存、匯出、匯入</li>
+                <li data-i18n="apps.edgy.features.themes">10 種色彩主題</li>
               </ul>
             </div>
 
@@ -253,7 +253,7 @@
                 <dt data-i18n="common.platform">平台</dt>
                 <dd>macOS, iOS</dd>
                 <dt data-i18n="common.version">版本</dt>
-                <dd>v1.2.4</dd>
+                <dd>v1.3.0</dd>
               </dl>
             </div>
           </div>

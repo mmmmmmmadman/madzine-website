@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — Session Guide</title>
-  <meta name="description" content="樂團即興指揮工具，多人手機同步顯示指令與小節倒數">
+  <meta name="description" content="樂團即興用的指揮工具，指令和剩下幾小節會同時顯示在每位團員的手機上">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -220,7 +220,7 @@
       </a>
       <h1>Session Guide</h1>
       <p class="card__tag">Web</p>
-      <p data-i18n="apps.sessionguide.desc">樂團即興指揮工具，多人手機同步顯示指令與小節倒數</p>
+      <p data-i18n="apps.sessionguide.desc">樂團即興用的指揮工具，指令和剩下幾小節會同時顯示在每位團員的手機上</p>
     </div>
   </div>
 
@@ -230,7 +230,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.sessionguide.intro">Session Guide 是為樂團即興與現場演出設計的瀏覽器工具。團長在手機上發出指令，所有團員的手機同步顯示，取代排練與演出中不易傳達的手勢與眼神。<br><br>團長建立房間後會得到一組四字元房號，團員輸入房號即可加入。連線透過 WebRTC 點對點建立，不需要伺服器轉送資料。另有本地模式，不連線也能單機當視覺節拍器使用。<br><br>速度以 Tap Tempo 敲擊設定，取最近四次間隔平均計算 BPM，並支援 4/4、3/4、6/8、7/8、5/4 五種拍號。節拍器為純視覺圓點，拍數對應拍號分子，第一拍以強調色標示，另可選擇開啟提示音。<br><br>指令由格子組成，分為可自訂文字的動作格、力度與速度三組；文字格可自行改字、新增與刪除，設定保存於瀏覽器。指令分兩種：即時指令按下後立刻在所有人畫面全螢幕閃示；小節數指令則進入倒數，剩餘小節以超大字顯示，最後一小節轉為紅色警示，歸零時閃示指令內容。<br><br>各裝置的節拍與倒數皆在本地依時間戳推算，不逐拍依賴網路，並以定期校時修正裝置間的時鐘差。介面為深色極簡設計，支援繁體中文、英文、日文，並在演出期間透過 Wake Lock 保持螢幕常亮。</p>
+            <p class="intro-text" data-i18n-html="apps.sessionguide.intro">Session Guide 是在瀏覽器上使用的樂團即興指揮工具。負責下指令的人在手機上組好一句指令送出，每位團員的手機會同時顯示這句指令，並倒數還剩幾小節。<br><br>一人建立房間後會得到四個字元的房號，其他人輸入房號加入，不需要帳號。手機之間用 WebRTC 直接連線。加入時可選「可下指令」或「只跟隨」，演出中可以切換。速度和拍號只有建立房間的人能改，改速度的指令也只有他能送。不連線時可用本地模式，在一台裝置上使用全部功能。<br><br>速度用 Tap 鍵設定：敲四下以上，程式取最近四個間隔的平均值。拍號有 4/4、3/4、6/8、7/8、5/4。節拍器用圓點顯示每一拍，第一拍用強調色，提示音可開可關。每台裝置用自己的時鐘推算節拍，並定期和建立房間的裝置對時。<br><br>一句指令有四格：經過多久、馬上或逐漸、做什麼、然後做什麼。只有「做什麼」必選，選好後按「開始」送出。不選時間時，所有人的畫面立刻全螢幕顯示指令。選了「N 小節後」，畫面會全螢幕倒數剩下的小節，最後一小節變紅並閃爍，數到零時顯示指令。選了「N 小節內逐漸」，畫面顯示進度條；如果指令是改速度，速度會在這幾小節內漸漸改變。「然後做什麼」只能接在「逐漸」後面，在進度條走完時執行。<br><br>「做什麼」分三組。第一組是動作格，預設有 SOLO、回主題、結尾、停止、自由，可以改名、新增、刪除。第二組是力度，數字 1 到 9 和 100。第三組是速度，先選快或慢，再選 10%、20%、30%、2 倍、3 倍或 4 倍。<br><br>另有以秒計算的段落時間軸，由建立房間的人開始和停止，所有人看到同一個進度，可以全螢幕顯示。段落、格子、速度、拍號、音效與顏色可以存檔，也可以匯出成檔案。介面可切換繁體中文、英文、日文。瀏覽器支援時，演出中螢幕會保持常亮。整個程式就是一個 HTML 檔，首頁可以下載原始碼。</p>
           </div>
 
           <div class="col-right">
@@ -259,17 +259,19 @@
             <div>
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
-                <li data-i18n="apps.sessionguide.features.sync">WebRTC 點對點連線，四字元房號加入，無需帳號</li>
-                <li data-i18n="apps.sessionguide.features.tap">Tap Tempo 設定速度，全員同步</li>
+                <li data-i18n="apps.sessionguide.features.sync">輸入四個字元的房號加入，不需要帳號，手機之間用 WebRTC 直接連線</li>
+                <li data-i18n="apps.sessionguide.features.tap">敲 Tap 鍵設定速度，所有人的節拍跟著改</li>
                 <li data-i18n="apps.sessionguide.features.meter">五種拍號：4/4、3/4、6/8、7/8、5/4</li>
-                <li data-i18n="apps.sessionguide.features.metronome">圖像式節拍器，第一拍強調，提示音可選</li>
-                <li data-i18n="apps.sessionguide.features.cues">指令以四個格子組句：經過多久、馬上或逐漸、做什麼、然後做什麼，按 START 送出</li>
-                <li data-i18n="apps.sessionguide.features.ramp">漸變指令：橫跨數小節的漸強、漸弱、漸快、漸慢，全螢幕進度顯示</li>
-                <li data-i18n="apps.sessionguide.features.roles">每人加入時可選可下指令或只跟隨，演出中可交棒</li>
-                <li data-i18n="apps.sessionguide.features.countdown">小節倒數全螢幕顯示，最後一小節紅色警示</li>
-                <li data-i18n="apps.sessionguide.features.local">本地模式，離線可當單機視覺節拍器</li>
-                <li data-i18n="apps.sessionguide.features.wakelock">Wake Lock 螢幕常亮，適合現場演出</li>
-                <li data-i18n="apps.sessionguide.features.multilang">三語介面（繁中 / EN / JP）</li>
+                <li data-i18n="apps.sessionguide.features.metronome">圓點節拍器，第一拍用強調色，提示音可開關</li>
+                <li data-i18n="apps.sessionguide.features.cues">一句指令四格：經過多久、馬上或逐漸、做什麼、然後做什麼，按「開始」送出</li>
+                <li data-i18n="apps.sessionguide.features.ramp">逐漸：在指定小節內顯示進度條，改速度的指令會讓速度漸漸改變</li>
+                <li data-i18n="apps.sessionguide.features.roles">加入時選「可下指令」或「只跟隨」，演出中可切換</li>
+                <li data-i18n="apps.sessionguide.features.countdown">全螢幕倒數剩下的小節，最後一小節變紅</li>
+                <li data-i18n="apps.sessionguide.features.local">本地模式：不連線，在一台裝置上使用全部功能</li>
+                <li data-i18n="apps.sessionguide.features.timeline">以秒計算的段落時間軸，所有人看到同一個進度</li>
+                <li data-i18n="apps.sessionguide.features.saves">設定可存檔，也可匯出、匯入檔案</li>
+                <li data-i18n="apps.sessionguide.features.wakelock">瀏覽器支援時，演出中螢幕保持常亮</li>
+                <li data-i18n="apps.sessionguide.features.multilang">介面可切換繁體中文、英文、日文</li>
               </ul>
             </div>
 
@@ -284,8 +286,8 @@
                 <dd>WebRTC (PeerJS)</dd>
                 <dt>Audio</dt>
                 <dd>Web Audio API</dd>
-                <dt>License</dt>
-                <dd>Open source</dd>
+                <dt>Source</dt>
+                <dd>Single HTML file, downloadable from the app home screen</dd>
               </dl>
             </div>
           </div>
