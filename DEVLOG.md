@@ -1,5 +1,20 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-15
+
+### 程式列表三語短介紹校正與改寫（338ff49）
+
+- 18 個 `desc` 三語對照各程式原始碼查核（四個 agent 平行查，Vision MOD 另自行複核 App Store 文案）
+- 改正：Vision MOD 原寫「用影像調變聲音」，實為即時影像合成器；AU Bundle 四個外掛改六個（加 theKICK、weiii Documenta Instrument）；Edgy 補主要用法（拍器材照片放控制元件、送 MIDI/OSC）；MADO 中文「影像」改相機畫面（無載入圖片功能）；software.html VFM 中文備用文字補動作偵測
+- 其餘改寫為白話、去掉空泛形容；句中不寫平台（列尾已有平台欄）；`section.software.desc` 中文備用文字改與 i18n 一致
+- 未改、查到過時：AU Bundle 頁 intro / features 仍是四外掛；Edgy intro 寫 MediaPipe（程式用 Apple Vision）；WatchNext intro 寫 iCloud 同步（專案記載 v1.5.1 起停用）；Artist Talk Translator intro 寫限用 Chrome；HONKI Experiment intro 未含 SAMPLER、MASTER FX、LOOPER；Modular Fighters intro 未提隨機配對與排行榜；VCV 頁寫 39 個模組，plugin.json 為 40。MADO 原始碼本機找不到，依已安裝 0.2.1 版查核
+
+### Trans3 頁換成三張截圖（80eece4）
+
+- 使用者桌面三張截圖（翻譯視窗 388×305、選單 182×171、匯率換算 387×322）存為 `Trans3_1..3.png`，覆蓋原本的圖示圖；hero 背景與 software.html 預覽圖跟著變成翻譯視窗截圖
+- 照 honkiexperiment.html 加 thumb-strip、`switchImage`、`shot-caption`；三語 `apps.trans3.captions`（translate / menu / currency）
+- 驗證：無頭 Chromium 1280 與 390 寬 × 三語，縮圖切換圖說正確、無橫向溢出、零錯誤。原圖解析度低，主圖顯示時被放大
+
 ## 2026-12-13
 
 ### Trans3 0.1.5：DMG 換新
