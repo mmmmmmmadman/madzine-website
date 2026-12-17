@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — HONKI Experiment</title>
-  <meta name="description" content="HONKI 的實驗聲響版本，iPad 與 macOS 單機 App：在最多 8 軌畫布上畫線，輸出 CV、包絡與 MIDI，含取樣器、Audio Unit、4 聲道 MIXER 與 VISUAL">
+  <meta name="description" content="聽輸入的節奏、追蹤速度，生成鼓、大鼓、和弦與取樣組成的 8 小節伴奏，在八軌混音器上播放">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -233,7 +233,7 @@
 
   <!-- Hero background -->
   <div class="bg-hero">
-    <img class="bg-hero__img" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment">
+    <img class="bg-hero__img" src="assets/images/software/HONKIExperiment_01_main.jpg" alt="HONKI Experiment">
     <div class="bg-hero__gradient"></div>
     <div class="bg-hero__content">
       <a href="software.html" class="section__back" style="color: var(--text-primary);">
@@ -241,7 +241,7 @@
       </a>
       <h1>HONKI Experiment</h1>
       <p class="card__tag">iPad / macOS</p>
-      <p data-i18n="apps.honkiexperiment.subtitle">HONKI 的實驗聲響版本：手繪線條 CV 與包絡音序器</p>
+      <p data-i18n="apps.honkiexperiment.subtitle">跟隨輸入節奏生成伴奏</p>
     </div>
   </div>
 
@@ -251,18 +251,23 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.honkiexperiment.intro">HONKI Experiment 是 HONKI 的實驗聲響版本，iPad 與 macOS 上的單機 App。在畫面上畫線，線會變成 CV、包絡與 MIDI 送給合成器，也可以用內建的取樣器和 Audio Unit 直接發聲。介面分為 MAIN、MIXER、VISUAL 三個分頁。<br><br>MAIN 最多 8 軌，每軌是一條橫向畫布。在畫布上直接畫線，橫向是時間，縱向是電壓。同一軌可以畫好幾段線，但同一時間點只有一個值；重畫會蓋掉舊線，沒畫到的地方輸出 0 V。SPEED 決定畫面從左走到右一趟的時間，以 BPM 顯示，一趟是 4 拍。每軌另有 /8 至 x8 共 15 檔速度倍率，各軌各自循環。OFFSET 讓所有軌的電壓一起上下移動（±10 V）。<br><br>每軌可以設 THRESHOLD，線由下往上穿過門檻時觸發包絡，可調 DECAY（10 至 2000 ms）、ATTACK（0.5 至 100 ms）與 SHAPE，GLOBAL DECAY 一次設定所有軌。每軌可以開 S&amp;H（2 至 64 段），電壓範圍可選 -10 至 +10 V 或 0 至 +10 V。每軌也可以從 DRAW 換成 EUCLID：用 LENGTH、FILL、SHIFT 產生歐幾里得節奏，每個擊點觸發包絡，擊點高度可在畫布上逐一設定。EUCLID 軌只輸出包絡，不輸出 CV。<br><br>畫面上方的 PHRASE 列有 8 格。STORE 把 8 軌的線條與各軌設定存進一格，RECALL 叫回。播放中切換時，會等目前這一趟走完再換。<br><br>每軌的線條電壓（CV）與包絡（ENV）是兩路輸出，可以在 SETTING 指定到音訊介面的任一聲道。MIDI OUT 每軌可以把 CV 與包絡送成 CC，每次穿過門檻時也送出音符（1 V/oct，0 V 是 MIDI 音符 60；EUCLID 軌固定送 60），送往虛擬 MIDI 來源或外部裝置。<br><br>MIXER 有 4 個聲道，每個聲道的來源可選 INPUT（音訊輸入）、AU 或 SAMPLER。選 AU 或 SAMPLER 時，由一軌的 CV 決定音高、一軌的觸發決定何時發聲，音高先經過量化（AMOUNT、OCTAVE、SEMI、SCALE、ROOT；16 種內建音階，也可以自訂）。AU 可以載入 Audio Unit 樂器或能接收 MIDI 的效果器，AU 視窗有 8 支 MACRO 推桿與 GLIDE、MOD、SUSTAIN。SAMPLER 有兩種模式：SINGLE 載入一個取樣，可設起點、終點、LOOP 與 REVERSE；MULTI 載入整個資料夾，最多 32 格，每格可設音量、音高、濾波、觸發方式與 CHOKE 群組。<br><br>每個聲道有 LOOPER、GAIN、MUTE、FILTER（一個旋鈕，往左低通、往右高通）、旁鏈壓縮（選另一軌當觸發）、LEVEL 與 PAN。聲道 LOOPER 可錄 1、2、4 或 8 小節，有 CROSSFADE。<br><br>MASTER 依序是 MASTER LOOPER、DELAY、MASTER FX 與音量。MASTER LOOPER 錄 1、2、4 或 8 小節（一小節是 SPEED 走一趟），按 REC 後從下一小節開始錄，錄完自動循環，有三段 LOOP EQ 與 LIVE / LOOP 交叉推桿；錄下的聲音不會存進專案。DELAY 有 TIME L / R、FEEDBACK、MIX、CHAOS、RATE。MASTER FX 最多串接 8 個 Audio Unit 效果器。RECORD 把 4 個聲道與 master 錄成 32-bit float WAV，要錄哪幾個在 SETTING 選。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由 MIXER 4 個聲道的聲音驅動，可以輸出到外接螢幕；Mac 版另可開獨立的輸出視窗。幾乎所有推桿與按鈕都支援 MIDI Learn。專案存成 .honkiexp 檔，也會自動儲存。</p>
+            <p class="intro-text" data-i18n-html="apps.honkiexperiment.intro">HONKI Experiment 聆聽音訊輸入的節奏，追蹤速度、拍點與小節第一拍，並依此生成伴奏：鼓、大鼓、和弦與取樣，在八軌混音器上播放。iPad 與 Mac 上的單機 App。<br><br>把節奏送進輸入，例如模組合成器或鼓機。速度約 4 到 8 秒後鎖定。按 GENERATE：速度固定，並以輸入的最後 4 小節產生 8 小節的節奏型，循環播放到下一次 GENERATE；新的節奏型從下一小節第一拍開始。分析與生成都在裝置上進行，不連網，不使用 AI 模型。<br><br>SESSION：STYLE 有 West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno。FILL、SWING、GHOST、ACCENT，以及 FOUNDATION、GROOVE、TIMELINE、LEAD 各自的密度，密度在播放中即時生效。HARMONY 有 Bebop、Cool、Modal、Hard Bop、Post-Bop、Swing、Fusion、Contemporary、Blues，12 個調，4 到 32 個和弦，含 TRITONE、II-V、MODAL、EXTENSION。INPUT 補償 0 到 250 ms，讓輸出與輸入對齊。速度 20 到 300 BPM。段落 1–8 存入與叫回整組設定；叫回的段落在目前循環結束時開始。<br><br>MIXER 八軌：FOUNDATION 是大鼓，由內建的 theKICK 發聲，不需另外安裝 App。GROOVE、TIMELINE 用內建鼓合成或自選取樣。LEAD 由 Audio Unit 樂器演奏和弦（附八顆 MACRO 旋鈕），取樣器演奏第二聲部。IN 1–4 是外部輸入。每軌有三段 EQ、旁鏈（來源與深度）、增益、聲像、靜音、獨奏、音量，以及各自的循環錄音。SAMPLER 可在波形上設 START 與 END，有 PITCH、RANDOM（每次觸發隨機音高與起點）、LOOP、REVERSE。<br><br>MASTER：MASTER FX 是 Audio Unit 效果器串接。主輸出循環錄音附 EQ，延遲含 CHAOS 與 S&amp;H，主濾波器附頻譜顯示。<br><br>DRAW CV：兩條畫線軌。畫一條線，播放線把它輸出成 CV（0 到 +10 V）。超過門檻時送出觸發，並啟動含 ATTACK、DECAY 的包絡。速度倍率 /8 到 x8、取樣保持、EUCLID 模式（FILL、SHIFT）。CV 輸出需要 DC 耦合的音訊介面。<br><br>錄音：RECORD 依 SETTING 的勾選，為八軌與主輸出各寫一個 WAV 檔。也可同時錄下 App 畫面與 VISUAL 輸出的影片。<br><br>VISUAL：來自 HONKI 的即時影像頁。相機、照片或影片經過 CHROMASCOPE、PARTICLE、MESH、FEEDBACK，隨混音器各軌反應，可輸出到外接螢幕。<br><br>控制：MIDI Learn。專案可存檔、讀檔，並自動存檔。HONKI Experiment 1.x 的專案無法開啟。<br><br>Mac 版：所有控制都可用滑鼠或觸控板操作。視窗維持版面比例，可放大。每次按 RECORD 都會開啟資料夾選擇視窗，起點為上次使用的資料夾。影片錄製只錄 VISUAL 輸出。輸入與輸出在不同音訊介面時，SETTING 會標示拍點可能偏移。<br><br>需要 iPadOS 17 以上，或搭載 Apple 晶片的 Mac 與 macOS 14 以上。無 App 內購買，無訂閱。</p>
           </div>
 
           <div class="col-right">
-            <img id="main-image" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment MAIN">
-            <p class="shot-caption" id="shot-caption" data-i18n="apps.honkiexperiment.captions.main">MAIN：多軌手繪線條畫布</p>
+            <img id="main-image" src="assets/images/software/HONKIExperiment_01_main.jpg" alt="HONKI Experiment MAIN">
+            <p class="shot-caption" id="shot-caption" data-i18n="apps.honkiexperiment.captions.main">MAIN：8 軌播放中</p>
             <div class="thumb-strip">
-              <img class="thumb-strip__item active" src="assets/images/software/HONKIExperiment_1.png" alt="HONKI Experiment MAIN" data-full="assets/images/software/HONKIExperiment_1.png" data-caption="apps.honkiexperiment.captions.main" onclick="switchImage(this)">
-              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_2.png" alt="HONKI Experiment EUCLID" data-full="assets/images/software/HONKIExperiment_2.png" data-caption="apps.honkiexperiment.captions.euclid" onclick="switchImage(this)">
-              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_3.png" alt="HONKI Experiment MIXER" data-full="assets/images/software/HONKIExperiment_3.png" data-caption="apps.honkiexperiment.captions.mixer" onclick="switchImage(this)">
-              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_4.png" alt="HONKI Experiment AU" data-full="assets/images/software/HONKIExperiment_4.png" data-caption="apps.honkiexperiment.captions.au" onclick="switchImage(this)">
-              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_5.png" alt="HONKI Experiment VISUAL" data-full="assets/images/software/HONKIExperiment_5.png" data-caption="apps.honkiexperiment.captions.visual" onclick="switchImage(this)">
+              <img class="thumb-strip__item active" src="assets/images/software/HONKIExperiment_01_main.jpg" alt="HONKI Experiment MAIN" data-full="assets/images/software/HONKIExperiment_01_main.jpg" data-caption="apps.honkiexperiment.captions.main" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_02_voice_lead.jpg" alt="HONKI Experiment LEAD VOICE" data-full="assets/images/software/HONKIExperiment_02_voice_lead.jpg" data-caption="apps.honkiexperiment.captions.voiceLead" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_03_voice_groove.jpg" alt="HONKI Experiment GROOVE VOICE" data-full="assets/images/software/HONKIExperiment_03_voice_groove.jpg" data-caption="apps.honkiexperiment.captions.voiceGroove" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_04_channel_euclid.jpg" alt="HONKI Experiment EUCLID / CHANNEL" data-full="assets/images/software/HONKIExperiment_04_channel_euclid.jpg" data-caption="apps.honkiexperiment.captions.channel" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_05_master_fx.jpg" alt="HONKI Experiment MASTER FX" data-full="assets/images/software/HONKIExperiment_05_master_fx.jpg" data-caption="apps.honkiexperiment.captions.masterfx" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_06_midi_learn.jpg" alt="HONKI Experiment MIDI Learn" data-full="assets/images/software/HONKIExperiment_06_midi_learn.jpg" data-caption="apps.honkiexperiment.captions.midilearn" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_07_setting_cvout.jpg" alt="HONKI Experiment SETTING CV OUTPUT" data-full="assets/images/software/HONKIExperiment_07_setting_cvout.jpg" data-caption="apps.honkiexperiment.captions.cvout" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_08_setting_mixer.jpg" alt="HONKI Experiment SETTING MIXER" data-full="assets/images/software/HONKIExperiment_08_setting_mixer.jpg" data-caption="apps.honkiexperiment.captions.setmixer" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_09_visual.jpg" alt="HONKI Experiment VISUAL" data-full="assets/images/software/HONKIExperiment_09_visual.jpg" data-caption="apps.honkiexperiment.captions.visual" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/HONKIExperiment_10_mac_main.jpg" alt="HONKI Experiment Mac MAIN" data-full="assets/images/software/HONKIExperiment_10_mac_main.jpg" data-caption="apps.honkiexperiment.captions.mac" onclick="switchImage(this)">
             </div>
 
             <a href="https://apps.apple.com/app/id6844572095" target="_blank" rel="noopener" class="launch-btn" data-i18n="apps.honkiexperiment.appstore">前往 App Store</a>
@@ -286,7 +291,7 @@
                 <dt>Audio</dt>
                 <dd>Audio Unit host (instrument / effect / music effect)</dd>
                 <dt>Control</dt>
-                <dd>MIDI Learn / CV output / MIDI output</dd>
+                <dd>MIDI Learn / CV output</dd>
               </dl>
             </div>
           </div>

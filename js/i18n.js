@@ -225,18 +225,23 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: "在畫面上畫線，轉成 CV 和 MIDI 送給合成器，最多 8 軌",
-          subtitle: 'HONKI 的實驗聲響版本：手繪線條 CV 與包絡音序器',
+          desc: "聽輸入的節奏、追蹤速度，生成鼓、大鼓、和弦與取樣組成的 8 小節伴奏，在八軌混音器上播放",
+          subtitle: "跟隨輸入節奏生成伴奏",
           platform: 'iPad / macOS',
-          appstore: '前往 App Store',
-          manual: '使用手冊',
-          intro: 'HONKI Experiment 是 HONKI 的實驗聲響版本，iPad 與 macOS 上的單機 App。在畫面上畫線，線會變成 CV、包絡與 MIDI 送給合成器，也可以用內建的取樣器和 Audio Unit 直接發聲。介面分為 MAIN、MIXER、VISUAL 三個分頁。<br><br>MAIN 最多 8 軌，每軌是一條橫向畫布。在畫布上直接畫線，橫向是時間，縱向是電壓。同一軌可以畫好幾段線，但同一時間點只有一個值；重畫會蓋掉舊線，沒畫到的地方輸出 0 V。SPEED 決定畫面從左走到右一趟的時間，以 BPM 顯示，一趟是 4 拍。每軌另有 /8 至 x8 共 15 檔速度倍率，各軌各自循環。OFFSET 讓所有軌的電壓一起上下移動（±10 V）。<br><br>每軌可以設 THRESHOLD，線由下往上穿過門檻時觸發包絡，可調 DECAY（10 至 2000 ms）、ATTACK（0.5 至 100 ms）與 SHAPE，GLOBAL DECAY 一次設定所有軌。每軌可以開 S&H（2 至 64 段），電壓範圍可選 -10 至 +10 V 或 0 至 +10 V。每軌也可以從 DRAW 換成 EUCLID：用 LENGTH、FILL、SHIFT 產生歐幾里得節奏，每個擊點觸發包絡，擊點高度可在畫布上逐一設定。EUCLID 軌只輸出包絡，不輸出 CV。<br><br>畫面上方的 PHRASE 列有 8 格。STORE 把 8 軌的線條與各軌設定存進一格，RECALL 叫回。播放中切換時，會等目前這一趟走完再換。<br><br>每軌的線條電壓（CV）與包絡（ENV）是兩路輸出，可以在 SETTING 指定到音訊介面的任一聲道。MIDI OUT 每軌可以把 CV 與包絡送成 CC，每次穿過門檻時也送出音符（1 V/oct，0 V 是 MIDI 音符 60；EUCLID 軌固定送 60），送往虛擬 MIDI 來源或外部裝置。<br><br>MIXER 有 4 個聲道，每個聲道的來源可選 INPUT（音訊輸入）、AU 或 SAMPLER。選 AU 或 SAMPLER 時，由一軌的 CV 決定音高、一軌的觸發決定何時發聲，音高先經過量化（AMOUNT、OCTAVE、SEMI、SCALE、ROOT；16 種內建音階，也可以自訂）。AU 可以載入 Audio Unit 樂器或能接收 MIDI 的效果器，AU 視窗有 8 支 MACRO 推桿與 GLIDE、MOD、SUSTAIN。SAMPLER 有兩種模式：SINGLE 載入一個取樣，可設起點、終點、LOOP 與 REVERSE；MULTI 載入整個資料夾，最多 32 格，每格可設音量、音高、濾波、觸發方式與 CHOKE 群組。<br><br>每個聲道有 LOOPER、GAIN、MUTE、FILTER（一個旋鈕，往左低通、往右高通）、旁鏈壓縮（選另一軌當觸發）、LEVEL 與 PAN。聲道 LOOPER 可錄 1、2、4 或 8 小節，有 CROSSFADE。<br><br>MASTER 依序是 MASTER LOOPER、DELAY、MASTER FX 與音量。MASTER LOOPER 錄 1、2、4 或 8 小節（一小節是 SPEED 走一趟），按 REC 後從下一小節開始錄，錄完自動循環，有三段 LOOP EQ 與 LIVE / LOOP 交叉推桿；錄下的聲音不會存進專案。DELAY 有 TIME L / R、FEEDBACK、MIX、CHAOS、RATE。MASTER FX 最多串接 8 個 Audio Unit 效果器。RECORD 把 4 個聲道與 master 錄成 32-bit float WAV，要錄哪幾個在 SETTING 選。<br><br>VISUAL 以攝影機、照片或影片為來源，經 CHROMASCOPE、PARTICLE、MESH、FEEDBACK 四個效果站處理，由 MIXER 4 個聲道的聲音驅動，可以輸出到外接螢幕；Mac 版另可開獨立的輸出視窗。幾乎所有推桿與按鈕都支援 MIDI Learn。專案存成 .honkiexp 檔，也會自動儲存。',
+          appstore: "前往 App Store",
+          manual: "使用手冊",
+          intro: "HONKI Experiment 聆聽音訊輸入的節奏，追蹤速度、拍點與小節第一拍，並依此生成伴奏：鼓、大鼓、和弦與取樣，在八軌混音器上播放。iPad 與 Mac 上的單機 App。<br><br>把節奏送進輸入，例如模組合成器或鼓機。速度約 4 到 8 秒後鎖定。按 GENERATE：速度固定，並以輸入的最後 4 小節產生 8 小節的節奏型，循環播放到下一次 GENERATE；新的節奏型從下一小節第一拍開始。分析與生成都在裝置上進行，不連網，不使用 AI 模型。<br><br>SESSION：STYLE 有 West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno。FILL、SWING、GHOST、ACCENT，以及 FOUNDATION、GROOVE、TIMELINE、LEAD 各自的密度，密度在播放中即時生效。HARMONY 有 Bebop、Cool、Modal、Hard Bop、Post-Bop、Swing、Fusion、Contemporary、Blues，12 個調，4 到 32 個和弦，含 TRITONE、II-V、MODAL、EXTENSION。INPUT 補償 0 到 250 ms，讓輸出與輸入對齊。速度 20 到 300 BPM。段落 1–8 存入與叫回整組設定；叫回的段落在目前循環結束時開始。<br><br>MIXER 八軌：FOUNDATION 是大鼓，由內建的 theKICK 發聲，不需另外安裝 App。GROOVE、TIMELINE 用內建鼓合成或自選取樣。LEAD 由 Audio Unit 樂器演奏和弦（附八顆 MACRO 旋鈕），取樣器演奏第二聲部。IN 1–4 是外部輸入。每軌有三段 EQ、旁鏈（來源與深度）、增益、聲像、靜音、獨奏、音量，以及各自的循環錄音。SAMPLER 可在波形上設 START 與 END，有 PITCH、RANDOM（每次觸發隨機音高與起點）、LOOP、REVERSE。<br><br>MASTER：MASTER FX 是 Audio Unit 效果器串接。主輸出循環錄音附 EQ，延遲含 CHAOS 與 S&amp;H，主濾波器附頻譜顯示。<br><br>DRAW CV：兩條畫線軌。畫一條線，播放線把它輸出成 CV（0 到 +10 V）。超過門檻時送出觸發，並啟動含 ATTACK、DECAY 的包絡。速度倍率 /8 到 x8、取樣保持、EUCLID 模式（FILL、SHIFT）。CV 輸出需要 DC 耦合的音訊介面。<br><br>錄音：RECORD 依 SETTING 的勾選，為八軌與主輸出各寫一個 WAV 檔。也可同時錄下 App 畫面與 VISUAL 輸出的影片。<br><br>VISUAL：來自 HONKI 的即時影像頁。相機、照片或影片經過 CHROMASCOPE、PARTICLE、MESH、FEEDBACK，隨混音器各軌反應，可輸出到外接螢幕。<br><br>控制：MIDI Learn。專案可存檔、讀檔，並自動存檔。HONKI Experiment 1.x 的專案無法開啟。<br><br>Mac 版：所有控制都可用滑鼠或觸控板操作。視窗維持版面比例，可放大。每次按 RECORD 都會開啟資料夾選擇視窗，起點為上次使用的資料夾。影片錄製只錄 VISUAL 輸出。輸入與輸出在不同音訊介面時，SETTING 會標示拍點可能偏移。<br><br>需要 iPadOS 17 以上，或搭載 Apple 晶片的 Mac 與 macOS 14 以上。無 App 內購買，無訂閱。",
           captions: {
-            main: 'MAIN：多軌手繪線條畫布',
-            euclid: 'MAIN：EUCLID 軌與擊點高度',
-            mixer: 'MIXER：4 聲道、LOOPER 與 DELAY',
-            au: 'AU 視窗：樂器、量化與 MACRO FADERS',
-            visual: 'VISUAL：音訊驅動影像'
+            main: "MAIN：8 軌播放中",
+            voiceLead: "LEAD 軌 VOICE：Audio Unit 樂器、8 顆 MACRO 與取樣器",
+            voiceGroove: "GROOVE 軌 VOICE：鼓組取樣",
+            channel: "DRAW CV 的 EUCLID 模式與 CHANNEL 面板",
+            masterfx: "MASTER FX：Audio Unit 效果器串接",
+            midilearn: "MIDI Learn：可指定的控件以虛線框標示",
+            cvout: "SETTING：CV OUTPUT 聲道",
+            setmixer: "SETTING：MIXER 輸入、主輸出與分軌錄音",
+            visual: "VISUAL：CHROMASCOPE、PARTICLE、MESH、FEEDBACK",
+            mac: "Mac 版主畫面"
           }
         },
         trans3: {
@@ -880,18 +885,23 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: "Draw lines on screen and send them to your synths as CV and MIDI, up to 8 tracks",
-          subtitle: 'Experimental-sound version of HONKI: a hand-drawn CV and envelope sequencer',
+          desc: "Listens to a rhythm on the input, follows its tempo and generates an 8-bar accompaniment of drums, kick, chords and samples on an eight-track mixer",
+          subtitle: "Accompaniment from your rhythm",
           platform: 'iPad / macOS',
-          appstore: 'View on the App Store',
-          manual: 'User Manual',
-          intro: 'HONKI Experiment is the experimental-sound version of HONKI, a standalone app for iPad and macOS. You draw lines on the screen, and they become CV, envelopes and MIDI for your synths. You can also play sound directly with the built-in sampler and Audio Units. The interface has three pages: MAIN, MIXER and VISUAL.<br><br>MAIN has up to 8 tracks, each a horizontal canvas. You draw straight onto the canvas: time runs left to right and voltage goes up and down. A track can hold several separate lines, but only one value at any point in time. Drawing over a line replaces it, and anywhere without a line outputs 0 V. SPEED sets how long one pass from left to right takes; it is shown in BPM, with one pass equal to 4 beats. Each track also has a speed ratio with 15 steps from /8 to x8, so every track loops on its own. OFFSET shifts the voltage of all tracks up or down together (±10 V).<br><br>Each track has a THRESHOLD. When the line crosses it going up, an envelope fires, with adjustable DECAY (10 to 2000 ms), ATTACK (0.5 to 100 ms) and SHAPE. GLOBAL DECAY sets all tracks at once. Each track can use S&H (2 to 64 steps), and its voltage range can be -10 to +10 V or 0 to +10 V. A track can also switch from DRAW to EUCLID: LENGTH, FILL and SHIFT make a Euclidean rhythm, every hit fires the envelope, and you set the height of each hit on the canvas. EUCLID tracks output only the envelope, not CV.<br><br>The PHRASE row at the top has 8 slots. STORE saves the lines and settings of all 8 tracks into a slot, and RECALL brings them back. During playback, the change happens when the current pass finishes.<br><br>Each track has two outputs, the line voltage (CV) and the envelope (ENV), and SETTING routes each one to any channel of your audio interface. MIDI OUT can send the CV and envelope of each track as CCs, and sends a note every time the line crosses the threshold (1 V/oct, with 0 V as MIDI note 60; EUCLID tracks always send 60). MIDI goes to a virtual MIDI source or to an external device.<br><br>MIXER has 4 channels, and each channel’s source can be INPUT (audio input), AU or SAMPLER. With AU or SAMPLER, one track’s CV sets the pitch and another track’s triggers decide when notes play. The pitch is quantized first, with AMOUNT, OCTAVE, SEMI, SCALE and ROOT (16 built-in scales, plus your own). AU loads Audio Unit instruments or effects that accept MIDI, and the AU window has 8 MACRO faders plus GLIDE, MOD and SUSTAIN. SAMPLER has two modes. SINGLE loads one sample, with start, end, LOOP and REVERSE. MULTI loads a whole folder into up to 32 slots, and each slot has its own level, pitch, filter, trigger mode and CHOKE group.<br><br>Each channel has a LOOPER, GAIN, MUTE, FILTER (one knob: left for low-pass, right for high-pass), sidechain compression (keyed by another track), LEVEL and PAN. The channel LOOPER records 1, 2, 4 or 8 bars and has a CROSSFADE.<br><br>The MASTER section runs MASTER LOOPER, DELAY, MASTER FX and volume, in that order. MASTER LOOPER records 1, 2, 4 or 8 bars (one bar is one SPEED pass). After you press REC it starts at the next bar and loops as soon as it is done. It has a 3-band LOOP EQ and a LIVE / LOOP crossfader, and the recorded audio is not saved with the project. DELAY has TIME L / R, FEEDBACK, MIX, CHAOS and RATE. MASTER FX chains up to 8 Audio Unit effects. RECORD writes the 4 channels and the master as 32-bit float WAV files, and you choose which ones in SETTING.<br><br>VISUAL takes the camera, a photo or a video and runs it through four stations, CHROMASCOPE, PARTICLE, MESH and FEEDBACK, driven by the audio of the 4 MIXER channels. It can output to an external display, and on Mac it can also open in its own window. Almost every fader and button supports MIDI Learn. Projects are saved as .honkiexp files and are also saved automatically.',
+          appstore: "View on the App Store",
+          manual: "User Manual",
+          intro: "HONKI Experiment listens to a rhythm on the audio input, follows its tempo, beats and the first beat of the bar, and plays an accompaniment generated from it: drums, kick, chords and samples, on an eight-track mixer. A standalone app for iPad and Mac.<br><br>Send a rhythm into the input, for example from a modular synth or a drum machine. The tempo locks after about 4 to 8 seconds. Press GENERATE: the tempo is frozen and an 8-bar pattern is built from the last 4 bars of the input. The pattern loops until the next GENERATE, and each new pattern starts on the first beat of the next bar. Analysis and generation run on the device. No network connection, no AI model.<br><br>SESSION: STYLE offers West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat and Techno. FILL, SWING, GHOST and ACCENT, and a density for FOUNDATION, GROOVE, TIMELINE and LEAD. Density changes apply while playing. HARMONY offers Bebop, Cool, Modal, Hard Bop, Post-Bop, Swing, Fusion, Contemporary and Blues, in 12 keys, 4 to 32 chords, with TRITONE, II-V, MODAL and EXTENSION. INPUT compensation from 0 to 250 ms lines the output up with the input. Tempo from 20 to 300 BPM. Phrases 1-8 store and recall the full setup; a recalled phrase starts when the current loop ends.<br><br>MIXER, eight tracks: FOUNDATION is the kick, played by theKICK, which is built in. No separate app is needed. GROOVE and TIMELINE use built-in drum synthesis or your own samples. On LEAD, an Audio Unit instrument plays the chords, with eight macro knobs, and a sampler plays a second voice. IN 1-4 are external inputs. Each track has a three-band EQ, sidechain with source and depth, gain, pan, mute, solo, level and its own loop recorder. The SAMPLER has START and END on the waveform, PITCH, RANDOM (random pitch and start point on each hit), LOOP and REVERSE.<br><br>MASTER: MASTER FX is a chain of Audio Unit effects. Master looper with its own EQ, delay with CHAOS and S&amp;H, master filter with a spectrum display.<br><br>DRAW CV: two lanes. Draw a line and the playhead outputs it as CV (0 to +10 V). A threshold fires a trigger, which starts an envelope with ATTACK and DECAY. Speed ratio /8 to x8, sample and hold, and EUCLID mode with FILL and SHIFT. CV output requires a DC-coupled audio interface.<br><br>RECORD writes one WAV file for each of the eight tracks and the master selected in SETTING. Video of the app screen and the VISUAL output can be recorded as well.<br><br>VISUAL: the real-time visual page from HONKI. Camera, photo or video goes through CHROMASCOPE, PARTICLE, MESH and FEEDBACK, reacting to the mixer tracks, with output to an external display.<br><br>CONTROL: MIDI Learn. Projects save and load as files, with autosave. Projects from HONKI Experiment 1.x cannot be opened.<br><br>On the Mac: all controls work with the mouse or trackpad. The window keeps the layout's proportions and can be enlarged. Each time you press RECORD, a folder picker opens at the last folder you used. Video recording covers the VISUAL output. When input and output are on different audio interfaces, SETTING shows that beat timing may drift.<br><br>Requires iPadOS 17 or later, or a Mac with Apple silicon and macOS 14 or later. No in-app purchase, no subscription.",
           captions: {
-            main: 'MAIN: multi-track hand-drawn line canvas',
-            euclid: 'MAIN: EUCLID track and hit heights',
-            mixer: 'MIXER: 4 channels, LOOPER and DELAY',
-            au: 'AU window: instrument, quantizer and MACRO FADERS',
-            visual: 'VISUAL: audio-driven visuals'
+            main: "MAIN: eight tracks playing",
+            voiceLead: "LEAD VOICE: Audio Unit instrument, 8 macros and sampler",
+            voiceGroove: "GROOVE VOICE: drum kit samples",
+            channel: "DRAW CV in EUCLID mode and the CHANNEL panel",
+            masterfx: "MASTER FX: chain of Audio Unit effects",
+            midilearn: "MIDI Learn: assignable controls shown with dashed frames",
+            cvout: "SETTING: CV OUTPUT channels",
+            setmixer: "SETTING: MIXER input, main output and track recording",
+            visual: "VISUAL: CHROMASCOPE, PARTICLE, MESH, FEEDBACK",
+            mac: "Main screen on the Mac"
           }
         },
         trans3: {
@@ -1535,18 +1545,23 @@ const I18N = {
         },
         honkiexperiment: {
           name: 'HONKI Experiment',
-          desc: "画面に描いた線を CV や MIDI にしてシンセに送ります。最大 8 トラック",
-          subtitle: 'HONKI の実験音響版：手描きラインの CV／エンベロープシーケンサー',
+          desc: "入力のリズムを聴いてテンポを追いかけ、ドラム、キック、コード、サンプルによる 8 小節の伴奏を 8 トラックのミキサーで生成します",
+          subtitle: "入力リズムから伴奏を生成",
           platform: 'iPad / macOS',
-          appstore: 'App Store で見る',
-          manual: 'ユーザーマニュアル',
-          intro: 'HONKI Experiment は HONKI の実験音響版で、iPad と macOS 用のスタンドアロンアプリです。画面に描いた線が CV、エンベロープ、MIDI になってシンセに送られます。内蔵のサンプラーや Audio Unit で直接音を出すこともできます。画面は MAIN、MIXER、VISUAL の 3 ページです。<br><br>MAIN は最大 8 トラックで、各トラックは横長のキャンバスです。キャンバスに直接線を描き、横が時間、縦が電圧です。1 トラックに離れた線をいくつも描けますが、同じ時点の値は 1 つだけです。描き直すと古い線は置き換わり、線のない位置は 0 V を出力します。SPEED は画面を左から右へ 1 回進む時間で、BPM で表示され、1 回が 4 拍です。各トラックには /8〜x8 の 15 段階の速度倍率があり、トラックごとに別々にループします。OFFSET は全トラックの電圧をまとめて上下させます（±10 V）。<br><br>各トラックに THRESHOLD を設定でき、線が下から上へ越えるとエンベロープが鳴ります。DECAY（10〜2000 ms）、ATTACK（0.5〜100 ms）、SHAPE を調整でき、GLOBAL DECAY で全トラックをまとめて設定します。各トラックで S&H（2〜64 ステップ）を使え、電圧範囲は -10〜+10 V か 0〜+10 V を選べます。トラックを DRAW から EUCLID に切り替えると、LENGTH、FILL、SHIFT でユークリッドリズムを作り、各ヒットでエンベロープが鳴ります。ヒットごとの高さはキャンバス上で設定します。EUCLID トラックはエンベロープだけを出力し、CV は出力しません。<br><br>画面上部の PHRASE 列には 8 つのスロットがあります。STORE で 8 トラックの線と各トラックの設定をスロットに保存し、RECALL で呼び出します。再生中に切り替えると、今の 1 回が終わったところで切り替わります。<br><br>各トラックの線の電圧（CV）とエンベロープ（ENV）は別々の出力で、SETTING でオーディオインターフェースの任意のチャンネルに割り当てます。MIDI OUT は各トラックの CV とエンベロープを CC として送り、線が閾値を越えるたびにノートも送ります（1 V/oct、0 V が MIDI ノート 60。EUCLID トラックは常に 60）。送り先は仮想 MIDI ソースか外部機器です。<br><br>MIXER は 4 チャンネルで、各チャンネルのソースは INPUT（オーディオ入力）、AU、SAMPLER から選びます。AU か SAMPLER のときは、あるトラックの CV で音高を、別のトラックのトリガーで発音タイミングを決めます。音高はまず量子化されます（AMOUNT、OCTAVE、SEMI、SCALE、ROOT。内蔵スケール 16 種類に加えて自作も可能）。AU は Audio Unit の音源か MIDI を受けるエフェクトを読み込み、AU ウィンドウには 8 本の MACRO フェーダーと GLIDE、MOD、SUSTAIN があります。SAMPLER は 2 モードです。SINGLE は 1 つのサンプルを読み込み、開始点、終了点、LOOP、REVERSE を設定します。MULTI はフォルダごと読み込んで最大 32 スロットに割り当て、スロットごとに音量、音高、フィルター、発音方法、CHOKE グループを設定できます。<br><br>各チャンネルには LOOPER、GAIN、MUTE、FILTER（1 つのノブで、左がローパス、右がハイパス）、サイドチェインコンプ（別のトラックをトリガーに選ぶ）、LEVEL、PAN があります。チャンネルの LOOPER は 1・2・4・8 小節を録音でき、CROSSFADE があります。<br><br>MASTER は MASTER LOOPER、DELAY、MASTER FX、音量の順です。MASTER LOOPER は 1・2・4・8 小節を録音します（1 小節は SPEED の 1 回分）。REC を押すと次の小節の頭から録音し、録り終わるとそのままループします。3 バンドの LOOP EQ と LIVE / LOOP のクロスフェーダーがあり、録音した音はプロジェクトに保存されません。DELAY には TIME L / R、FEEDBACK、MIX、CHAOS、RATE があります。MASTER FX には Audio Unit エフェクトを最大 8 つ直列につなげます。RECORD は 4 チャンネルとマスターを 32-bit float の WAV で録音し、どれを録るかは SETTING で選びます。<br><br>VISUAL はカメラ、写真、動画を CHROMASCOPE、PARTICLE、MESH、FEEDBACK の 4 ステーションで加工し、MIXER 4 チャンネルの音で動かします。外部ディスプレイに出力でき、Mac 版では専用の出力ウインドウも開けます。ほぼすべてのフェーダーとボタンが MIDI Learn に対応します。プロジェクトは .honkiexp ファイルで保存され、自動保存もされます。',
+          appstore: "App Store で見る",
+          manual: "ユーザーマニュアル",
+          intro: "HONKI Experiment はオーディオ入力のリズムを聴き取り、テンポ、拍、小節の頭を追いかけて、そこから伴奏を生成します。ドラム、キック、コード、サンプルを 8 トラックのミキサーで再生します。iPad と Mac 用のスタンドアロンアプリです。<br><br>モジュラーシンセやドラムマシンなどのリズムを入力に送ります。テンポは約 4〜8 秒でロックします。GENERATE を押すとテンポが固定され、入力の直前 4 小節から 8 小節のパターンを作ります。パターンは次の GENERATE までループし、新しいパターンは次の小節の 1 拍目から始まります。解析と生成はすべて端末内で行います。ネットワーク接続なし、AI モデルなし。<br><br>SESSION：STYLE は West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno。FILL、SWING、GHOST、ACCENT と、FOUNDATION、GROOVE、TIMELINE、LEAD それぞれの密度。密度は再生中にすぐ反映されます。HARMONY は Bebop、Cool、Modal、Hard Bop、Post-Bop、Swing、Fusion、Contemporary、Blues、12 キー、4〜32 コード、TRITONE、II-V、MODAL、EXTENSION。INPUT 補正 0〜250 ms で出力を入力に合わせます。テンポ 20〜300 BPM。フレーズ 1〜8 に設定全体を保存して呼び出せます。呼び出したフレーズは現在のループが終わると始まります。<br><br>MIXER は 8 トラック：FOUNDATION はキックで、内蔵の theKICK で鳴らします。別アプリのインストールは不要です。GROOVE、TIMELINE は内蔵ドラム合成または任意のサンプル。LEAD は Audio Unit インストゥルメントがコードを演奏（MACRO ノブ 8 個）、サンプラーが 2 つ目のボイスを演奏します。IN 1〜4 は外部入力。各トラックに 3 バンド EQ、サイドチェイン（ソースと深さ）、ゲイン、パン、ミュート、ソロ、レベル、個別のループ録音があります。SAMPLER は波形上の START と END、PITCH、RANDOM（トリガーごとにピッチと開始位置をランダム化）、LOOP、REVERSE。<br><br>MASTER：MASTER FX は Audio Unit エフェクトのチェーン。EQ 付きマスタールーパー、CHAOS と S&amp;H 付きディレイ、スペクトラム表示付きマスターフィルター。<br><br>DRAW CV：2 レーン。線を描くと、再生ヘッドがそれを CV（0〜+10 V）として出力します。しきい値を超えるとトリガーが出て、ATTACK と DECAY のエンベロープが始まります。速度比 /8〜x8、サンプル＆ホールド、EUCLID モード（FILL、SHIFT）。CV 出力には DC カップリング対応のオーディオインターフェースが必要です。<br><br>録音：RECORD は SETTING で選んだ 8 トラックとマスターを、それぞれ 1 つの WAV ファイルに書き出します。アプリ画面と VISUAL 出力の動画も録画できます。<br><br>VISUAL：HONKI のリアルタイム映像ページ。カメラ、写真、動画を CHROMASCOPE、PARTICLE、MESH、FEEDBACK に通し、ミキサーの各トラックに反応させます。外部ディスプレイに出力できます。<br><br>コントロール：MIDI ラーン。プロジェクトはファイルとして保存・読み込みでき、自動保存もあります。HONKI Experiment 1.x のプロジェクトは開けません。<br><br>Mac 版：すべての操作をマウスまたはトラックパッドで行えます。ウインドウはレイアウトの縦横比を保ったまま拡大できます。RECORD を押すたびにフォルダ選択が開き、前回のフォルダから始まります。動画録画は VISUAL 出力のみです。入力と出力が別のオーディオインターフェースの場合、SETTING に拍のタイミングがずれる可能性があると表示されます。<br><br>iPadOS 17 以降、または Apple シリコン搭載の Mac と macOS 14 以降が必要です。App 内課金なし、サブスクリプションなし。",
           captions: {
-            main: 'MAIN：マルチトラックの手描きラインキャンバス',
-            euclid: 'MAIN：EUCLID トラックとヒットの高さ',
-            mixer: 'MIXER：4 チャンネル、LOOPER と DELAY',
-            au: 'AU ウィンドウ：音源、量子化、MACRO FADERS',
-            visual: 'VISUAL：オーディオ駆動の映像'
+            main: "MAIN：8 トラック再生中",
+            voiceLead: "LEAD の VOICE：Audio Unit インストゥルメント、MACRO 8 個、サンプラー",
+            voiceGroove: "GROOVE の VOICE：ドラムキットのサンプル",
+            channel: "DRAW CV の EUCLID モードと CHANNEL パネル",
+            masterfx: "MASTER FX：Audio Unit エフェクトのチェーン",
+            midilearn: "MIDI ラーン：割り当てできる操作子を点線枠で表示",
+            cvout: "SETTING：CV OUTPUT のチャンネル",
+            setmixer: "SETTING：MIXER の入力、メイン出力、トラック録音",
+            visual: "VISUAL：CHROMASCOPE、PARTICLE、MESH、FEEDBACK",
+            mac: "Mac 版のメイン画面"
           }
         },
         trans3: {

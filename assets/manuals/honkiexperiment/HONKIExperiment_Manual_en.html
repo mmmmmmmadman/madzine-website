@@ -113,24 +113,26 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">User Manual — v1.0.0 — English</div>
+  <div class="sub">User Manual — v2.1 — English</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html" class="cur">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
 <nav class="toc">
 <ul>
 <li><a href="#overview">1. Overview</a></li>
-<li><a href="#topbar">2. Top Bar</a></li>
-<li><a href="#main">3. MAIN</a></li>
-<li><a href="#draw">4. DRAW Mode</a></li>
-<li><a href="#euclid">5. EUCLID Mode</a></li>
-<li><a href="#mixer">6. MIXER</a></li>
-<li><a href="#mixerau">7. MIXER AU</a></li>
-<li><a href="#visual">8. VISUAL</a></li>
-<li><a href="#setting">9. SETTING</a></li>
-<li><a href="#midilearn">10. MIDI Learn</a></li>
-<li><a href="#recording">11. Recording</a></li>
-<li><a href="#mac">12. Mac</a></li>
+<li><a href="#setup">2. Setup</a></li>
+<li><a href="#topbar">3. Top Bar</a></li>
+<li><a href="#generate">4. GENERATE, Phrases and Files</a></li>
+<li><a href="#session">5. SESSION Column</a></li>
+<li><a href="#mixer">6. MIXER Tracks</a></li>
+<li><a href="#voice">7. VOICE Window</a></li>
+<li><a href="#draw">8. DRAW 1 / DRAW 2</a></li>
+<li><a href="#master">9. MASTER Column</a></li>
+<li><a href="#visual">10. VISUAL</a></li>
+<li><a href="#setting">11. SETTING</a></li>
+<li><a href="#midilearn">12. MIDI Learn</a></li>
+<li><a href="#recording">13. Recording</a></li>
+<li><a href="#mac">14. Mac</a></li>
 </ul>
 </nav>
 
@@ -138,278 +140,423 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 
 <!-- ============================================================ -->
 <h2 id="overview">1. Overview</h2>
-<p>HONKI Experiment is a line-drawing sequencer for iPad and Mac. You draw a line on each track's canvas; the line is played back as a control voltage (CV), and every time the line rises across the track's threshold a decay envelope (ENV) is triggered. Each track can also run as a Euclidean rhythm (EUCLID) instead of a drawn line.</p>
-<p>The app has three pages:</p>
+<p>HONKI Experiment listens to an instrument on the audio input, detects its tempo and rhythm, and generates an 8-bar accompaniment from it: a rhythm in four roles and a jazz chord progression. The accompaniment plays on an 8-track mixer together with the live inputs.</p>
 <table>
-<tr><td class="k">MAIN</td><td>Up to 8 tracks. Draw lines or set Euclidean rhythms, and shape each track's envelope.</td></tr>
-<tr><td class="k">MIXER</td><td>A 4-channel mixer for audio inputs or Audio Units (instruments or MIDI effects), with LOOPER, DELAY, LIMITER and recording.</td></tr>
-<tr><td class="k">VISUAL</td><td>Video effects driven by the MIXER tracks, with external display output.</td></tr>
+<tr><td class="k">MAIN</td><td>SESSION column (rhythm and harmony settings), two hand-drawn CV lanes (DRAW 1 / DRAW 2), 8 mixer tracks and the MASTER column.</td></tr>
+<tr><td class="k">VISUAL</td><td>Video effects driven by the mixer tracks, with external display output.</td></tr>
 </table>
-<p>Outputs:</p>
-<ul>
-<li>CV and ENV of each track to the output channels of an audio interface (for DC-coupled interfaces and modular systems).</li>
-<li>MIDI notes and CC for each track.</li>
-<li>MIDI notes to Audio Unit instruments loaded on MIXER channels 1-4.</li>
-</ul>
+<p>The 8 tracks:</p>
+<table>
+<tr><td class="k">1 FOUNDATION</td><td>theKICK (built in). Plays MIDI note 36.</td></tr>
+<tr><td class="k">2 GROOVE</td><td>3 samplers.</td></tr>
+<tr><td class="k">3 TIMELINE</td><td>2 samplers.</td></tr>
+<tr><td class="k">4 LEAD</td><td>A chord instrument (Audio Unit) and 1 sampler.</td></tr>
+<tr><td class="k">5-8 IN 1-IN 4</td><td>Audio inputs. By default input channels 1-4.</td></tr>
+</table>
+<p>The accompaniment does not follow the input after GENERATE. Tempo and grid are fixed, and every control takes effect on the generated material immediately.</p>
 <div class="fig"><img src="img/main_full.png" alt="MAIN page"></div><div class="cap">MAIN page</div>
 
 <!-- ============================================================ -->
-<h2 id="topbar">2. Top Bar</h2>
+<h2 id="setup">2. Setup</h2>
+<h3>System requirements</h3>
+<ul>
+<li>iPad with iPadOS 17.0 or later. Landscape only, full screen (no Split View).</li>
+<li>Mac with Apple silicon and macOS 14.0 or later.</li>
+</ul>
+<h3>Permissions</h3>
+<ul>
+<li>Microphone: asked only when you press ALLOW INPUT in SETTING &gt; MIXER. It is not asked at launch.</li>
+<li>Camera: used as the image source of the VISUAL page.</li>
+<li>Screen recording (iPad, RECORD APP SCREEN): the system asks the first time.</li>
+</ul>
+<h3>Audio input and output</h3>
+<ol>
+<li>Open SETTING (gear at the right of the top bar) &gt; MIXER.</li>
+<li>Press ALLOW INPUT if shown. On Mac, choose the input DEVICE.</li>
+<li>ANALYSIS INPUT: choose the input channel used to detect tempo and beats. Default CHANNEL 1.</li>
+<li>MASTER OUTPUT: choose OUT L and OUT R. Default 1 and 2.</li>
+</ol>
+<h3>Input latency compensation</h3>
+<p>INPUT COMP sets the round trip of your audio interface, 0-250 ms, default 0. The accompaniment is sent this much early to line up with the input. The value belongs to this device and is not saved in projects. The INPUT knob in the SESSION column and SETTING &gt; AUDIO &gt; INPUT COMP change the same value. See SETTING for automatic measurement.</p>
+
+<!-- ============================================================ -->
+<h2 id="topbar">3. Top Bar</h2>
 <div class="fig"><img src="img/topbar.png" alt="Top bar"></div><div class="cap">Top bar on the MAIN page</div>
-<p>From left to right: the HONKI EXPERIMENT wordmark, the page tabs, the playback and global controls (MAIN only), then MIDI, HUE and SETTING at the right end. On MIXER and VISUAL the playback and global controls are hidden.</p>
+<p>From left to right: the wordmark, MAIN / VISUAL tabs, the tempo field, PLAY/STOP, RESET, GENERATE, phrases 1-8, FILE, then MIDI and the SETTING gear. On the VISUAL page only the tabs, MIDI and SETTING are shown.</p>
 <table>
-<tr><td class="k">MAIN / MIXER / VISUAL</td><td>Page tabs.</td></tr>
-<tr><td class="k">PLAY / STOP</td><td>Starts and stops playback.</td></tr>
-<tr><td class="k">SPEED</td><td>Length of one loop, 0.1-60 s, default 4 s. Logarithmic; moving right makes the loop shorter (faster).</td></tr>
-<tr><td class="k">OFFSET</td><td>Adds -10 to +10 V to the line voltage of every track. Default 0 V.</td></tr>
-<tr><td class="k">GLOBAL DECAY</td><td>Sets DECAY of all tracks at once, 10-2000 ms. It shows the average of all tracks.</td></tr>
-<tr><td class="k">RT</td><td>Retrigger. On by default. When on, a new trigger restarts the attack from the current envelope level, and the whole attack takes the ATTACK time.</td></tr>
-<tr><td class="k">+CH</td><td>Adds a track and selects it. Up to 8 tracks; at 8 the button is greyed out.</td></tr>
-<tr><td class="k">-CH</td><td>Deletes the selected track. The first press shows SURE?; press again to delete. The confirmation is cancelled when you select another track, change a parameter, start drawing, or wait about 3 seconds. Disabled when only one track remains. Tracks after the deleted one move up together with their lines, parameters and MIDI mappings.</td></tr>
-<tr><td class="k">MIDI</td><td>Turns MIDI Learn mode on and off. See MIDI Learn.</td></tr>
-<tr><td class="k">HUE</td><td>Opens the color wheel that sets the interface accent color.</td></tr>
-<tr><td class="k">SETTING</td><td>Opens the SETTING panel (output channels, MIDI, MIXER audio, SAVE / LOAD).</td></tr>
+<tr><td class="k">MAIN / VISUAL</td><td>Page tabs.</td></tr>
+<tr><td class="k">Tempo (BPM)</td><td>Shows the BPM of the current rhythm; before any rhythm exists, the locked input tempo; otherwise 0. Range 20-300. Tap to type a value; drag up or down, 1 BPM per 2.5 pt. Changing it applies to the current rhythm and the looper bar length; playback position stays continuous. The next GENERATE still uses the tempo detected from the input.</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>PLAY starts from beat 1. It works only when a rhythm exists. STOP stops playback and releases all notes; the rhythm is kept and the next PLAY starts from beat 1. If a phrase is waiting, STOP applies it immediately.</td></tr>
+<tr><td class="k">RESET</td><td>Returns to beat 1 without cutting the sound. No effect while stopped.</td></tr>
+<tr><td class="k">GENERATE</td><td>Creates a new 8-bar accompaniment from the input. See section 4.</td></tr>
+<tr><td class="k">1-8</td><td>Phrase slots. See section 4.</td></tr>
+<tr><td class="k">FILE</td><td>SAVE, LOAD and the version number. See section 4.</td></tr>
+<tr><td class="k">MIDI</td><td>Turns MIDI Learn mode on and off. See section 12.</td></tr>
+<tr><td class="k">Gear</td><td>Opens SETTING. Tap outside the panel to close it.</td></tr>
 </table>
-<p>The app starts with one track. In a wide window the global controls fit in one row; in a narrow window GLOBAL DECAY, RT, +CH and -CH move to a second row. The page is scaled to fit the window.</p>
+<p>The playback state is not saved. After launch or LOAD, playback is stopped.</p>
 
 <!-- ============================================================ -->
-<h2 id="main">3. MAIN</h2>
-<p>Each track is one row: the track number button (with an envelope level meter), a voltage scale and the canvas. The controls of the selected track are shown at the bottom of the page.</p>
-<h3>Selecting and enlarging tracks</h3>
+<h2 id="generate">4. GENERATE, Phrases and Files</h2>
+<h3>Tempo detection</h3>
 <ul>
-<li>Tap a track number to select that track and enlarge it. Tap the same number again to return all tracks to equal height. Tapping another number enlarges that track instead.</li>
-<li>Drawing on a canvas selects that track without enlarging it.</li>
+<li>The ANALYSIS INPUT channel is analyzed continuously. Detection range 60-200 BPM, 4 beats per bar.</li>
+<li>The tempo locks when 3 consecutive estimates stay within 3%. The tempo field shows the locked value.</li>
+<li>If GENERATE is pressed before the tempo locks, the alert "Tempo Not Locked" appears: "Keep playing until the tempo locks, then press GENERATE again."</li>
 </ul>
-<h3>Track controls</h3>
-<div class="fig"><img src="img/main_trackrow_draw.png" alt="Track controls in DRAW mode"></div><div class="cap">Track controls (DRAW)</div>
-<table>
-<tr><td class="k">SPEED</td><td>Speed ratio of this track against the global SPEED: /8, /6, /4, /3, /2.5, /2, /1.5, 1x, x1.5, x2, x2.5, x3, x4, x6, x8. Default 1x. x2 plays the loop twice as fast.</td></tr>
-<tr><td class="k">EUCLID</td><td>Switches the track between DRAW (default) and EUCLID mode.</td></tr>
-<tr><td class="k">THRESHOLD</td><td>DRAW only. -10 to +10 V, default 1 V. While you hold the slider, a dashed line shows the threshold on the canvas.</td></tr>
-<tr><td class="k">LENGTH / FILL / SHIFT</td><td>EUCLID only. See EUCLID Mode.</td></tr>
-<tr><td class="k">DECAY</td><td>Envelope decay time, 10-2000 ms, default 100 ms. Logarithmic.</td></tr>
-<tr><td class="k">SHAPE</td><td>Decay curve, 0-0.99, default 0.50.</td></tr>
-<tr><td class="k">ATTACK</td><td>Envelope attack time, 0.5-100 ms, default 1 ms. Logarithmic.</td></tr>
-<tr><td class="k">S&amp;H</td><td>DRAW only. Divides one loop into 2-64 equal steps and holds the line voltage of each step. OFF (default) outputs the line continuously. When on, a staircase is drawn over the line.</td></tr>
-<tr><td class="k">-10..+10 V / 0..+10 V</td><td>DRAW only. Voltage range of the canvas. Default 0..+10 V.</td></tr>
-<tr><td class="k">CLEAR</td><td>DRAW: erases the line. EUCLID: returns all hit heights to the top.</td></tr>
-</table>
-<p>In a narrow window the track controls use two rows. Switching modes does not change the number of rows.</p>
-<h3>Envelope preview</h3>
-<p>The canvas shows the envelope calculated from the current settings. It updates when you change the line or any parameter, during playback and when stopped, up to 30 times per second.</p>
-
-<!-- ============================================================ -->
-<h2 id="draw">4. DRAW Mode</h2>
+<h3>GENERATE</h3>
 <ul>
-<li>Draw on the canvas with a finger, Apple Pencil or mouse. The horizontal axis is one loop; the vertical axis is the voltage range of the track.</li>
-<li>Where nothing is drawn the line is 0 V.</li>
-<li>CV output = line voltage + OFFSET, limited to the voltage range (after S&amp;H when S&amp;H is on).</li>
-<li>When the CV rises from below the threshold to the threshold or above, the envelope is triggered once.</li>
+<li>Takes the last 4 complete bars of the input and folds them into one bar of 16 steps. A step counts as a hit when it occurs in at least half of these bars. Velocity is normalized to 0.3-1.0.</li>
+<li>The hits of the input become the target positions of the TIMELINE role. FOUNDATION, GROOVE and LEAD are then generated around TIMELINE in the selected style, together with a chord progression from the HARMONY settings.</li>
+<li>The result is 8 bars at the locked tempo. It takes over at the next bar start (counted from now plus the INPUT COMP time).</li>
+<li>Pressing GENERATE while stopped also starts playback.</li>
+<li>A waiting phrase is cancelled, and the current phrase marker is cleared.</li>
 </ul>
-
-<!-- ============================================================ -->
-<h2 id="euclid">5. EUCLID Mode</h2>
-<div class="fig"><img src="img/main_trackrow_euclid.png" alt="Track in EUCLID mode"></div><div class="cap">Track in EUCLID mode</div>
-<p>The loop is divided into LENGTH steps, and hits are placed by the Euclidean algorithm (from the MADZINE VCV module EuclideanRhythm). Each hit triggers the envelope directly, without the threshold.</p>
+<h3>Phrases 1-8</h3>
 <table>
-<tr><td class="k">LENGTH</td><td>Number of steps, 1-32, default 16.</td></tr>
-<tr><td class="k">FILL</td><td>Ratio of hits, 0-100 %, default 100 %. Number of hits = FILL x LENGTH, rounded.</td></tr>
-<tr><td class="k">SHIFT</td><td>Rotates the pattern, 0 to LENGTH-1, default 0.</td></tr>
+<tr><td class="k">Tap</td><td>Recalls the phrase. An empty slot does nothing. While stopped, it switches immediately. While playing, the slot waits (dashed frame) and switches at the end of the current 8-bar cycle. Settings that only change chords switch at the next bar start.</td></tr>
+<tr><td class="k">Long press (0.6 s)</td><td>Opens STORE and, if the slot has content, CLEAR. STORE saves the current state and marks the slot as current. CLEAR deletes without confirmation and cancels the wait of that slot; the settings on screen do not change.</td></tr>
 </table>
+<p>A phrase stores: all SESSION settings, both DRAW lines and their parameters, the rhythm, LOOP EQ LOW / HIGH, and the sampler RANDOM switches. It does not store LEAD SWAP, the INPUT value, sampler files or other sampler settings, Audio Unit states or mixer settings.</p>
+<p>Slot appearance: empty = dim; stored = accent frame; current = filled; waiting = light fill with dashed frame. Changing anything that a phrase stores clears the current marker. STORE and CLEAR cannot be assigned to MIDI; tapping a slot can.</p>
+<h3>FILE</h3>
+<table>
+<tr><td class="k">SAVE</td><td>Saves a project file (.honkiexp). Default name "HONKI Experiment".</td></tr>
+<tr><td class="k">LOAD</td><td>Opens a project file. If the current project has content, "Replace current project?" asks for confirmation. After loading, playback is stopped and the next PLAY starts from beat 1.</td></tr>
+<tr><td class="k">v2.1</td><td>Version number (not selectable).</td></tr>
+</table>
+<p>A project file contains: all SESSION settings including SWAP, DRAW lines and parameters, the rhythm, the 8 phrases, mixer track settings, MASTER DELAY / FILTER / VOLUME, MASTER FX, sampler and Audio Unit states, RECORD TRACKS and all VISUAL settings.</p>
+<p>Not in the project file: recorded loop audio, the master LOOP EQ and master LIVE/LOOP (kept in app settings), INPUT COMP (device setting) and MIDI mappings (LOAD does not replace them).</p>
+<p>Files saved by HONKI Experiment 1.x cannot be opened: "Failed to load project: this file was saved by HONKI Experiment 1.x and cannot be opened in this version."</p>
+<h3>Autosave</h3>
 <ul>
-<li>Drag up and down on a hit step to set the height of that hit. A one-finger sweep sets several hits; steps skipped during the sweep are filled in by linear interpolation. Non-hit steps are not changed.</li>
-<li>A hit that has not been set is full height (10 V) and is shown at the top. CLEAR returns all hits to the top.</li>
-<li>The hit height is the envelope peak. OFFSET is added, and the result is limited to 0-10 V.</li>
-<li>Only the envelope is output; CV is 0 V. No threshold line is shown, and the voltage range and S&amp;H are hidden.</li>
-<li>The line drawn in DRAW mode is kept and returns when you switch back.</li>
-<li>Switching to EUCLID during playback does not trigger the current step; playback continues from the next hit.</li>
+<li>Every change is saved automatically, and again when the app goes to the background or loses focus. The previous file is kept as a backup.</li>
+<li>If the save file cannot be read at launch, the backup or default state is used and "Load Warning" appears. The unreadable file is kept on disk.</li>
+<li>The app does not start playback at launch.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="mixer">6. MIXER</h2>
-<div class="fig"><img src="img/mixer_full.png" alt="MIXER page"></div><div class="cap">MIXER page</div>
-<p>A 4-channel mixer, independent of the sequencer. Each channel takes an audio input (assigned in SETTING &gt; MIXER) or an Audio Unit instrument or MIDI effect (see MIXER AU). Signal path: sum of tracks 1-4, LOOPER, DELAY, LIMITER, MASTER VOLUME. Tracks set to DIRECT OUT skip the LOOPER and the sum. MIXER settings are kept when the app is closed.</p>
-<h3>TRACK 1-4</h3>
+<h2 id="session">5. SESSION Column</h2>
+<div class="fig"><img src="img/session.png" alt="SESSION column"></div><div class="cap">SESSION column</div>
+<p>Knobs: drag up or down (0.006 per pt), shown as %, double-tap returns to the default. All controls in this column can be assigned to MIDI.</p>
+<h3>STYLE (rhythm)</h3>
 <table>
-<tr><td class="k">AU</td><td>Next to the track title. Opens the AU window of this channel. Filled when the channel source is AU.</td></tr>
-<tr><td class="k">GAIN</td><td>-60 to +12 dB, default 0 dB.</td></tr>
-<tr><td class="k">FILTER</td><td>Center is OFF; left is LOW PASS, right is HIGH PASS.</td></tr>
-<tr><td class="k">SC</td><td>Sidechain source: OFF or one of the other three tracks.</td></tr>
-<tr><td class="k">DEPTH</td><td>Sidechain depth, 0-1.</td></tr>
-<tr><td class="k">PAN</td><td>Left to right; center shows CENTER.</td></tr>
-<tr><td class="k">MUTE</td><td>Mutes the channel. Red fill when on.</td></tr>
-<tr><td class="k">LEVEL</td><td>Channel fader, 0-2, default 1, with a level meter. Drag across the four faders with one finger to set them in one motion.</td></tr>
+<tr><td class="k">Style menu</td><td>West African (default), Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno. Sets the rhythm style and the default of the four density knobs.</td></tr>
+<tr><td class="k">FILL</td><td>Amount of fills in the 8-bar phrase. Default 50%. Fill probability grows toward the end of the phrase.</td></tr>
+<tr><td class="k">SWING</td><td>Delays odd steps by SWING × 40 ms, at most 0.95 of a step. Default 50%.</td></tr>
+<tr><td class="k">GHOST</td><td>Adds quiet notes on empty steps with probability GHOST × 0.7, chosen again every loop. Default 0%.</td></tr>
+<tr><td class="k">ACCENT</td><td>Scales weak-beat velocity by (1 − ACCENT × 0.5). Default 0%.</td></tr>
+<tr><td class="k">FOUNDATION / GROOVE / TIMELINE / LEAD</td><td>Density of each role. The default follows the style; double-tap returns to the style default. While playing, the rhythm is regenerated once the knob has been still for 50 ms, and only for roles whose value changed by more than 0.04 or reached 0.</td></tr>
 </table>
-<h3>MASTER</h3>
+<p>FILL, GHOST and ACCENT reshape the phrase without regenerating the rhythm. SWING applies immediately.</p>
+<p>Default densities (TIMELINE / FOUNDATION / GROOVE / LEAD):</p>
 <table>
-<tr><td class="k">LIMITER DRIVE</td><td>0-24 dB, default 0 dB.</td></tr>
-<tr><td class="k">RECORD</td><td>Starts and stops recording. Shows RECORD mm:ss while recording. See Recording.</td></tr>
-<tr><td class="k">MASTER VOLUME</td><td>0-1, default 1, with left and right meters.</td></tr>
+<tr><td class="k">West African</td><td>45 / 7.5 / 40 / 27.5 %</td></tr>
+<tr><td class="k">Afro-Cuban</td><td>32.5 / 25 / 42.5 / 25 %</td></tr>
+<tr><td class="k">Brazilian</td><td>30 / 12.5 / 50 / 27.5 %</td></tr>
+<tr><td class="k">Balkan</td><td>20 / 17.5 / 45 / 32.5 %</td></tr>
+<tr><td class="k">Indian</td><td>55 / 17.5 / 40 / 32.5 %</td></tr>
+<tr><td class="k">Gamelan</td><td>25 / 7.5 / 47.5 / 47.5 %</td></tr>
+<tr><td class="k">Electronic</td><td>57.5 / 27.5 / 12.5 / 30 %</td></tr>
+<tr><td class="k">Breakbeat</td><td>57.5 / 17.5 / 12.5 / 32.5 %</td></tr>
+<tr><td class="k">Techno</td><td>67.5 / 25 / 12.5 / 20 %</td></tr>
 </table>
-<h3>LOOPER</h3>
-<div class="fig"><img src="img/mixer_looper.png" alt="LOOPER and DELAY"></div><div class="cap">LOOPER and DELAY</div>
+<h3>HARMONY</h3>
 <table>
-<tr><td class="k">REC</td><td>Starts recording at the next bar (4 beats; tempo = 240 / SPEED, limited to 20-300 BPM). Shows REC WAIT while waiting. When playback is stopped, recording starts immediately. Pressing again while waiting or recording cancels. When the recording is full it plays back automatically.</td></tr>
-<tr><td class="k">1 BAR / 2 BARS / 4 BARS / 8 BARS</td><td>Loop length, default 4 BARS. If the length exceeds 48 seconds, the number of bars is halved.</td></tr>
-<tr><td class="k">Progress</td><td>WAIT FOR BAR / REC n BARS / PLAY n BARS / STOPPED n BARS / EMPTY.</td></tr>
-<tr><td class="k">EQ LOW / MID / HIGH</td><td>3-band EQ on the loop (crossovers 300 Hz and 3000 Hz). Bottom cuts the band, middle is 0 dB, top is +6 dB. Double-tap returns to 0 dB. One-finger sweep across the three faders.</td></tr>
-<tr><td class="k">CROSSFADE</td><td>Balance between LIVE (left, default) and LOOP (right).</td></tr>
+<tr><td class="k">Harmony menu</td><td>Bebop (default), Cool, Modal, Hard Bop, Post-Bop, Swing, Fusion, Contemporary, Blues.</td></tr>
+<tr><td class="k">KEY</td><td>C (default), C#, D, Eb, E, F, F#, G, Ab, A, Bb, B.</td></tr>
+<tr><td class="k">LENGTH</td><td>Number of chords in the progression, 4-32, default 8. The progression loops at its own length, independent of the 8-bar rhythm.</td></tr>
+<tr><td class="k">TRITONE</td><td>Probability of tritone substitution. Default 30%.</td></tr>
+<tr><td class="k">II-V</td><td>Preference for ii-V and turnarounds. Default 70%.</td></tr>
+<tr><td class="k">MODAL</td><td>Modal interchange and minor iv. Default 20%.</td></tr>
+<tr><td class="k">EXTENSION</td><td>Extension level and alterations. Default 50%.</td></tr>
 </table>
-<p>The loop recording is not saved with the project.</p>
-<h3>DELAY</h3>
+<p>Harmony controls regenerate only the chords. While playing, new chords start at the next bar; while stopped, they replace the old ones immediately. Before the first GENERATE they create a chord-only loop, which is silent because LEAD has no notes yet. The harmony is not taken from the input.</p>
+<p>Chords are sent to the LEAD instrument with velocity 100. Each chord is released after half of a LEAD step.</p>
+<h3>INPUT, BAR, BEAT</h3>
 <table>
-<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>0.001-2 s, default 0.25 s.</td></tr>
-<tr><td class="k">FEEDBACK</td><td>0-0.95, default 0.3.</td></tr>
-<tr><td class="k">MIX</td><td>0-1, default 0.5.</td></tr>
-<tr><td class="k">CHAOS</td><td>0-1, default 0.</td></tr>
-<tr><td class="k">RATE</td><td>0.01-2, default 0.5.</td></tr>
+<tr><td class="k">INPUT</td><td>Input latency compensation, 0-250 ms in 0.1 ms steps, default 0. Same value as SETTING &gt; AUDIO &gt; INPUT COMP. Saved on this device, not in projects or phrases. Via MIDI it is set in whole ms.</td></tr>
+<tr><td class="k">BAR</td><td>Bar of the 8-bar loop, n/8. Shows –/8 when stopped.</td></tr>
+<tr><td class="k">BEAT</td><td>Beat in the bar. Shows – when stopped.</td></tr>
 </table>
 
 <!-- ============================================================ -->
-<h2 id="mixerau">7. MIXER AU</h2>
-<div class="fig"><img src="img/mixer_au.png" alt="AU window"></div><div class="cap">AU window of a MIXER channel</div>
-<p>Each of MIXER channels 1-4 can play an Audio Unit instrument. The pitch comes from one MAIN track and the trigger from another; the pitch is quantized to a scale and sent to the instrument as MIDI notes. The instrument output replaces the channel input and goes through the MIXER chain.</p>
-<p>Press AU next to TRACK 1-4 to open the TRACK n AU window. CLOSE at the top right closes it.</p>
-<h3>Status bar</h3>
-<ul>
-<li>No instrument: NO INSTRUMENT LOADED and LOAD.</li>
-<li>Loading: LOADING with the name, and CANCEL.</li>
-<li>Loaded: the instrument name (tap to choose another), OPEN EDITOR and UNLOAD.</li>
-</ul>
-<h3>Instrument list</h3>
-<div class="fig"><img src="img/au_list.png" alt="Audio Unit list"></div><div class="cap">INSTALLED AUDIO UNITS</div>
-<p>Lists the installed instruments and MIDI effects, grouped by manufacturer, each tagged INSTRUMENT or MIDI FX. FILTER BY NAME narrows the list; CLEAR resets the filter.</p>
-<h3>Channel settings</h3>
+<h2 id="mixer">6. MIXER Tracks</h2>
+<div class="fig"><img src="img/mixer_strip.png" alt="Mixer strips"></div><div class="cap">Mixer strips</div>
+<p>Signal path of each track: source, track LOOPER, GAIN, 3-band EQ, MUTE/SOLO, sidechain compressor, LEVEL, PAN, master bus.</p>
+<h3>Strip, top to bottom</h3>
 <table>
-<tr><td class="k">SOURCE</td><td>INPUT or AU. Loading an instrument sets AU. UNLOAD does not change SOURCE, so an AU channel without an instrument is silent.</td></tr>
-<tr><td class="k">PITCH</td><td>Track 1-8 whose CV sets the pitch (0 V = MIDI note 60, 1 V/oct).</td></tr>
-<tr><td class="k">TRIG</td><td>Track 1-8 whose envelope triggers notes. A note starts when the envelope starts and ends when the envelope ends. A retrigger sends note off before the new note on.</td></tr>
-<tr><td class="k">SCALE</td><td>16 built-in scales (the same as HONKI), your user scales, and USER SCALE EDITOR.</td></tr>
-<tr><td class="k">ROOT</td><td>Root note of the scale.</td></tr>
-<tr><td class="k">AMOUNT</td><td>Scales the pitch CV, 0-200 %, default 100 %.</td></tr>
-<tr><td class="k">OFFSET</td><td>Transposes, -12 to +12 semitones.</td></tr>
+<tr><td class="k">VOICE</td><td>Tracks 1-4. Opens the VOICE window of the track (section 7).</td></tr>
+<tr><td class="k">INPUT</td><td>Tracks 5-8. Input channel: OFF or 1-N. The current choice is marked (CURRENT). Each IN track reads one channel (mono) and PAN places it in stereo. Cannot be assigned to MIDI.</td></tr>
+<tr><td class="k">CHANNEL</td><td>Opens the CHANNEL panel of the track.</td></tr>
+<tr><td class="k">REC</td><td>Records the track LOOPER (8 bars). Shows PLAY while the loop plays. See LOOPER rules in section 9.</td></tr>
+<tr><td class="k">LIVE / LOOP</td><td>Crossfade between the live signal and the loop, 0-100%, default LIVE. Equal-power. Shown as LOOP n%.</td></tr>
+<tr><td class="k">Display</td><td>Tracks 1-4: rhythm grid of the current bar, one block per voice, 16 steps in 8 × 2. Brighter = louder; accents have a frame; the current step is outlined. Tracks 5-8: oscilloscope of the input.</td></tr>
+<tr><td class="k">PAN</td><td>-1 to +1, default CENTER. Shown as CENTER / LEFT n% / RIGHT n%. Equal-power.</td></tr>
+<tr><td class="k">MUTE</td><td>Red when on. MUTE wins over SOLO. A muted track still triggers sidechains on other tracks.</td></tr>
+<tr><td class="k">SOLO</td><td>Yellow when on. When any track is soloed, all other tracks are silent. Hold 0.4 s for exclusive solo (only this track); moving the finger more than 12 pt cancels the hold.</td></tr>
+<tr><td class="k">LEVEL</td><td>Vertical fader, 0-2×, default 1. Shown as MUTE or "1.00x +0.0 dB". The finger position sets the value. Sliding one finger sideways moves across all 8 faders. Double-tap returns to 1.</td></tr>
+<tr><td class="k">Meter</td><td>-60 to 0 dB, peak hold 0.8 s. Measures the input after GAIN. Gain reduction of the sidechain compressor is drawn from the top, 24 dB full scale.</td></tr>
 </table>
-<p>Quantizing follows the VCV Quantizer method: the pitch is rounded to the nearest semitone, then moved to the nearest note of the scale. The pitch is fixed at note on. Velocity is the hit height for EUCLID tracks and 127 for DRAW tracks.</p>
-<h3>USER SCALE EDITOR</h3>
-<div class="fig"><img src="img/au_scale_editor.png" alt="USER SCALE EDITOR"></div><div class="cap">USER SCALE EDITOR</div>
-<ul>
-<li>Enter SCALE NAME and select at least one pitch class. The pitch classes are relative to the channel ROOT.</li>
-<li>SAVE NEW SCALE saves a new scale; when editing, SAVE CHANGES saves and CANCEL EDIT discards.</li>
-<li>SAVED USER SCALES lists your scales with SELECT, EDIT and DELETE.</li>
-</ul>
-<h3>MACRO FADERS, GLIDE, MOD, SUSTAIN</h3>
+<p>Sliders: double-tap (two taps within 0.4 s) returns to the default.</p>
+<h3>CHANNEL panel</h3>
+<div class="fig"><img src="img/channel_panel.png" alt="CHANNEL panel"></div><div class="cap">CHANNEL panel</div>
+<p>Opens beside the strip. Tap outside to close. It cannot be open at the same time as a VOICE window or the MASTER FX panel.</p>
 <table>
-<tr><td class="k">MACRO FADERS</td><td>8 faders, each bound to one parameter of the instrument. Tap ASSIGN PARAMETER to bind; CLEAR BINDING removes it. One-finger sweep across the faders. If the instrument has no automatable parameters, a message says so.</td></tr>
-<tr><td class="k">GLIDE</td><td>Sends portamento (CC65 and CC5).</td></tr>
-<tr><td class="k">MOD</td><td>Sends modulation wheel (CC1).</td></tr>
-<tr><td class="k">SUSTAIN</td><td>Sends sustain (CC64) while held.</td></tr>
+<tr><td class="k">RESET</td><td>Returns the three EQ bands to their defaults.</td></tr>
+<tr><td class="k">EQ curve</td><td>Drag to move the nearest band: left/right = frequency, up/down = gain 0-2× (default 1 = 0 dB). On iPad up to 3 fingers at once. LOW 40-500 Hz (default 200 Hz), MID 200-5000 Hz (default 1000 Hz), HIGH 1000-16000 Hz (default 4000 Hz).</td></tr>
+<tr><td class="k">APPLY TO ALL</td><td>Copies this track's sidechain SOURCE and DEPTH to all other tracks, except this track and the source track. Disabled when SOURCE is OFF.</td></tr>
+<tr><td class="k">SOURCE</td><td>Sidechain source: OFF (default) or one of the other 7 tracks. The source track's sound compresses this track.</td></tr>
+<tr><td class="k">DEPTH</td><td>0-100%, default 0. Threshold −30 dB × DEPTH, ratio 1 + 5 × DEPTH (6:1 at full), knee 6 dB. Disabled when SOURCE is OFF.</td></tr>
+<tr><td class="k">GAIN</td><td>Input gain before the EQ, −60 to +12 dB, default 0 dB.</td></tr>
 </table>
+<p>Track settings are saved in the project file and in app settings.</p>
+
+<!-- ============================================================ -->
+<h2 id="voice">7. VOICE Window</h2>
+<p>Opened with VOICE on tracks 1-4. The title shows "&lt;TRACK&gt; VOICE". CLOSE closes it.</p>
+<h3>Sampler (GROOVE, TIMELINE, LEAD)</h3>
+<div class="fig"><img src="img/voice_sampler.png" alt="Sampler"></div><div class="cap">GROOVE VOICE window</div>
+<p>GROOVE has VOICE 1-3, TIMELINE VOICE 1-2, LEAD one sampler. Each voice is triggered by its own rhythm voice.</p>
+<table>
+<tr><td class="k">LOAD SAMPLE</td><td>Opens the file picker. Audio files the system can read; files longer than 10 minutes are rejected. The file name is shown, or NO SAMPLE LOADED.</td></tr>
+<tr><td class="k">LOOP</td><td>Loops between START and END with a crossfade at the loop point.</td></tr>
+<tr><td class="k">REVERSE</td><td>Plays backward.</td></tr>
+<tr><td class="k">CLEAR</td><td>Unloads the sample.</td></tr>
+<tr><td class="k">RANDOM</td><td>Yellow when on. On every trigger adds a random −48 to +48 semitones on top of PITCH and moves the start point randomly. The panel values do not change.</td></tr>
+<tr><td class="k">PITCH</td><td>−48 to +48 semitones, default 0. Changes speed and pitch together. PITCH plus RANDOM is limited to ±48.</td></tr>
+<tr><td class="k">GAIN</td><td>0-8×, default 1.00×.</td></tr>
+<tr><td class="k">ATTACK</td><td>0.5-100 ms, logarithmic, default 1 ms.</td></tr>
+<tr><td class="k">DECAY</td><td>10-2000 ms, logarithmic, default 100 ms. The envelope sets the length of each hit.</td></tr>
+<tr><td class="k">SHAPE</td><td>Envelope curve, 0-0.99, default 0.50.</td></tr>
+<tr><td class="k">Waveform</td><td>START (top marker) and END (bottom marker), 0-100%, default 0% and 100%. Dragging moves the nearest marker. On iPad both markers can be moved with two fingers. In MIDI Learn mode, tap the left half for START and the right half for END.</td></tr>
+</table>
+<p>A GROOVE or TIMELINE voice without a sample plays a built-in drum sound that follows the rhythm style. The built-in sounds have no controls. A LEAD sampler without a sample is silent.</p>
+<p>Sampler settings and file locations are saved in the project file. Phrases store only RANDOM.</p>
+<h3>FOUNDATION: theKICK</h3>
+<div class="fig"><img src="img/voice_kick.png" alt="theKICK panel"></div><div class="cap">FOUNDATION VOICE window</div>
+<p>FOUNDATION plays theKICK, which is built in. No separate app is needed. The panel shows its parameters:</p>
+<table>
+<tr><td class="k">MAIN</td><td>PITCH 20-200 Hz, default 47 Hz (double-tap to type a value). FREQUENCY AMOUNT −100 to 100, default 27.075 (double-tap returns to 0). FREQUENCY DECAY 3.75-500 ms, default about 17.05 ms.</td></tr>
+<tr><td class="k">MODULATION</td><td>RATIO 0.25-16×, default 1. MODULATION AMOUNT 0-10, default 0. MODULATION DECAY 5-500 ms, default 136 ms.</td></tr>
+<tr><td class="k">OUTPUT</td><td>DRIVE 0-10, default 0.3. FEEDBACK 0-1, default 0. LOW PASS FILTER 0-10, default 10. DECAY 10-1000 ms, default 136 ms.</td></tr>
+<tr><td class="k">MODE</td><td>PHASE MODULATION (default), RING MODULATION, EXPONENTIAL FM, HARD SYNC.</td></tr>
+<tr><td class="k">LOAD MODULATION OSCILLATOR</td><td>Loads a WAV file as the modulation oscillator waveform. Without one, the status reads "NO MODULATION OSCILLATOR, MODULATION HAS NO EFFECT".</td></tr>
+<tr><td class="k">CLEAR MODULATION OSCILLATOR</td><td>Removes the waveform.</td></tr>
+</table>
+<p>2X oversampling is always on. theKICK settings are saved in the project file, not in phrases.</p>
+<h3>LEAD: chord instrument and SWAP</h3>
+<div class="fig"><img src="img/voice_lead.png" alt="LEAD VOICE window"></div><div class="cap">LEAD VOICE window</div>
+<p>The upper block is the chord instrument (VOICE 1), the lower block the sampler (VOICE 2).</p>
+<table>
+<tr><td class="k">Name / CHANGE</td><td>Opens INSTALLED AUDIO UNITS: instruments and MIDI effects installed on the system, grouped by manufacturer, with FILTER BY NAME. Tap one to load it. With nothing loaded the block reads "NO INSTRUMENT LOADED" and the track is silent.</td></tr>
+<tr><td class="k">OPEN EDITOR</td><td>Opens the plug-in's own editor (Mac: separate window; iPad: full screen with CLOSE). Closing the editor does not unload the plug-in.</td></tr>
+<tr><td class="k">UNLOAD</td><td>Unloads the plug-in.</td></tr>
+<tr><td class="k">MACRO KNOBS</td><td>8 knobs. Tap an unassigned knob, tap its name, or long press 0.6 s to choose a parameter ("MACRO n PARAMETER"; CLEAR BINDING removes it). The knob writes the parameter's normalized 0-1 value. No double-tap reset. Bindings are cleared when a different plug-in is loaded.</td></tr>
+<tr><td class="k">SWAP</td><td>In the LEAD title bar. LEAD has two rhythm voices: normally the first triggers chords and the second triggers the sampler. SWAP exchanges them; the blocks change places. Saved in the project file, not in phrases.</td></tr>
+</table>
+<p>Plug-ins load out of process. Plug-in state and macro bindings are saved in the project file, not in phrases.</p>
+
+<!-- ============================================================ -->
+<h2 id="draw">8. DRAW 1 / DRAW 2</h2>
+<div class="fig"><img src="img/draw.png" alt="DRAW lanes"></div><div class="cap">DRAW 1 and DRAW 2</div>
+<p>Two hand-drawn lanes above the mixer. Each outputs a control voltage (CV) and an envelope (ENV) on audio interface channels. Draw on the canvas with a finger or the mouse. The canvas is 0 to +10 V; undrawn parts output 0 V.</p>
+<p>One loop = 4 beats ÷ SPEED and follows the tempo. While stopped, CV and ENV are 0. PLAY starts the lane from its beginning.</p>
+<table>
+<tr><td class="k">SPEED</td><td>/8, /6, /4, /3, /2.5, /2, /1.5, 1x (default), x1.5, x2, x2.5, x3, x4, x6, x8. Changing it while playing keeps the position continuous.</td></tr>
+<tr><td class="k">THRESHOLD</td><td>Vertical slider, 0-8 V, default +1.00 V. When the line rises to the threshold, ENV is triggered. While you hold the slider, a dashed line shows the threshold.</td></tr>
+<tr><td class="k">CLEAR</td><td>Erases the line.</td></tr>
+<tr><td class="k">EUCLID</td><td>Switches to Euclidean mode (see below). Default off.</td></tr>
+<tr><td class="k">DECAY</td><td>ENV decay, 10-2000 ms, logarithmic, default 100 ms.</td></tr>
+<tr><td class="k">ATTACK</td><td>ENV attack, 0.5-100 ms, logarithmic, default 1 ms. A new trigger restarts the attack from the current level.</td></tr>
+<tr><td class="k">S&amp;H</td><td>OFF (default), 2-16, 24, 32, 48, 64 steps. Divides the loop into steps and holds the value at the start of each step.</td></tr>
+</table>
+<p>The decay curve of ENV is set by ENV SHAPE in SETTING &gt; CV OUTPUT (0-0.99, default 0.10).</p>
+<h3>EUCLID mode</h3>
+<div class="fig"><img src="img/draw_euclid.png" alt="EUCLID mode"></div><div class="cap">EUCLID mode</div>
 <ul>
-<li>OPEN EDITOR shows the instrument's own interface: a separate window on Mac, full screen on iPad.</li>
-<li>Stereo instrument output is mixed to mono for the channel.</li>
-<li>The loaded instruments and their states are restored when the app starts.</li>
+<li>16 steps. THRESHOLD becomes FILL (0-100%, default 100%; hits = FILL × 16) and S&amp;H becomes SHIFT (0-15, default 0; rotates the pattern).</li>
+<li>Each hit triggers ENV. Its height is the height drawn on that step (full height if nothing is drawn). Draw on a hit step to set its height.</li>
+<li>CV output is 0 in EUCLID mode.</li>
+</ul>
+<p>Sliders: double-tap returns to the default. Lines and parameters are saved in the project file and in phrases. Recalling a phrase restarts the lanes from their beginning without cutting running envelopes.</p>
+<p>Default output channels (SETTING &gt; CV OUTPUT): DRAW 1 CV 3, ENV 4; DRAW 2 CV 5, ENV 6. CV is sent only when CV OUT is bound to the current output device.</p>
+
+<!-- ============================================================ -->
+<h2 id="master">9. MASTER Column</h2>
+<div class="fig"><img src="img/master.png" alt="MASTER column"></div><div class="cap">MASTER column</div>
+<p>Master path: master bus, master LOOPER, DELAY, MASTER FX, MASTER FILTER, MASTER VOLUME, soft clip, output.</p>
+<table>
+<tr><td class="k">MASTER FX</td><td>Opens the MASTER FX panel. Lit when the chain contains effects.</td></tr>
+<tr><td class="k">RECORD</td><td>Starts and stops recording. Shows RECORD mm:ss while recording. See section 13.</td></tr>
+<tr><td class="k">LOOP REC</td><td>Records the master LOOPER from the master bus (before DELAY). Shows PLAY while the loop plays.</td></tr>
+<tr><td class="k">EQ LOW / EQ HIGH</td><td>Affect only the loop playback, not the live signal. 0-1, default 0.5 (0 dB). 0 = KILL; 0.5-1 = 0 to +6 dB. LOW below 300 Hz, HIGH above 3000 Hz. Double-tap returns to 0.5. Not saved in the project file; kept in app settings and in phrases.</td></tr>
+<tr><td class="k">LIVE / LOOP</td><td>Master crossfade, default LIVE. Not saved in the project file; kept in app settings.</td></tr>
+<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>Delay time of each channel, 0.001-2 s, default 0.250 s.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0-95%, default 30%.</td></tr>
+<tr><td class="k">MIX</td><td>0 = dry, 100% = wet. Default 50%.</td></tr>
+<tr><td class="k">CHAOS / S&amp;H</td><td>0-1, default 0. Up to 50% the knob is CHAOS: a Lorenz attractor smoothly modulates time (up to ±0.1 s) and feedback (up to ±0.1); the amount is knob × 2. Above 50% it is S&amp;H: random stepped values modulate time only; the amount is (1 − knob) × 2, so the far right has no modulation. Crossing 50% glides within 10 ms.</td></tr>
+<tr><td class="k">RATE</td><td>0.01-2×, default 0.50x. Speed of CHAOS and S&amp;H. Free-running, not synced to the tempo.</td></tr>
+<tr><td class="k">MASTER FILTER</td><td>−1 to +1, default OFF. Left = low-pass (20 kHz down to 80 Hz), right = high-pass (20 Hz up to 8 kHz). Shown as OFF, LPF n% or HPF n%. The spectrum after the filter (20 Hz-20 kHz, −84 to 0 dB) is drawn behind the fader.</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>0-1, default 1. Followed by a soft clip.</td></tr>
+<tr><td class="k">Output meters</td><td>Left and right after the soft clip.</td></tr>
+</table>
+<p>Knobs: drag up or down, the parameter name is shown inside the knob, double-tap returns to the default.</p>
+<h3>LOOPER rules (track and master)</h3>
+<ul>
+<li>REC records 8 bars of 4 beats. While playing, recording starts at the next bar; while stopped, it starts immediately using the last tempo (120 BPM if none).</li>
+<li>The buffer is 48 s. If 8 bars do not fit, the length is halved (4, 2, 1 bar) until it fits.</li>
+<li>When recording ends, the loop plays. The seam is crossfaded over about 5 ms.</li>
+<li>Pressing REC while armed or recording cancels. Cancelling during recording discards the old loop.</li>
+<li>Pressing REC while the loop plays records a new take from the next bar.</li>
+<li>There is no stop or clear button. To stop hearing a loop, move LIVE / LOOP to LIVE.</li>
+<li>Loop audio is not saved. Changing the sample rate clears it.</li>
+</ul>
+<h3>MASTER FX panel</h3>
+<div class="fig"><img src="img/masterfx.png" alt="MASTER FX panel"></div><div class="cap">MASTER FX panel</div>
+<ul>
+<li>ADD EFFECT adds an installed Audio Unit effect (Effect or Music Effect) to the end of the chain. Up to 8.</li>
+<li>Each row: checkbox (off = bypass), name and manufacturer, OPEN (plug-in editor), up / down (order), X (remove).</li>
+<li>Effects process from top to bottom.</li>
+<li>Failure messages: "AUDIO UNIT FAILED TO LOAD: &lt;name&gt;"; a plug-in missing at launch stays in place marked NOT AVAILABLE.</li>
+<li>Saved in the project file. Only the MASTER FX button can be assigned to MIDI.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="visual">8. VISUAL</h2>
-<div class="fig"><img src="img/visual_full.png" alt="VISUAL page"></div><div class="cap">VISUAL page</div>
-<p>The VISUAL page of HONKI, ported to this app.</p>
+<h2 id="visual">10. VISUAL</h2>
+<div class="fig"><img src="img/visual.png" alt="VISUAL page"></div><div class="cap">VISUAL page</div>
+<p>Video effects driven by the mixer tracks. A chain of four modules processes the image source.</p>
+<h3>SOURCE</h3>
+<div class="fig"><img src="img/visual_source.png" alt="SOURCE menu open"></div><div class="cap">SOURCE menu: CAMERA, PHOTO, VIDEO</div>
 <ul>
-<li>SOURCE: camera, photo or video. The camera is the default source, so camera access is asked the first time the VISUAL page is shown (on Mac also when the VISUAL output window opens). Camera images are not saved.</li>
-<li>Four modules: CHROMASCOPE, PARTICLE, MESH and FEEDBACK. Drag to change the order of the chain.</li>
-<li>RANDOM, RANGE, GLIDE TIME and WARP SPEED work as in HONKI.</li>
-<li>Audio drive comes from MIXER tracks 1-4 (after FILTER, multiplied by LEVEL). ALL is the average of the four tracks. CHROMASCOPE has up to 4 color layers (LEVEL 1-4).</li>
-<li>OUTPUT switches the external display between the app screen and the VISUAL output.</li>
-<li>MOD ROUTE, PERFORM and MOTION of HONKI are not included.</li>
+<li>CAMERA, PHOTO or VIDEO. PHOTO and VIDEO are chosen with PHOTOS (iPad) or FILES. Videos loop without sound.</li>
+<li>FLIP H, FLIP V, rotate left and right 90°.</li>
+<li>Photo and video files are not saved; after restarting, the source returns to CAMERA.</li>
 </ul>
-<h3>VISUAL output window (Mac)</h3>
+<h3>Preview</h3>
 <ul>
-<li>The OUTPUT WINDOW checkbox at the top right of the preview opens a window named HONKI EXPERIMENT VISUAL OUTPUT. With an external display connected it fills that display; otherwise it opens as a normal window on the screen of the main window. Unchecking closes it.</li>
-<li>When an external display is connected, the output opens on it full screen automatically.</li>
-<li>Double-click the output to switch between full screen and window. Esc leaves full screen. The Window menu item Visual Output Full Screen does the same.</li>
-<li>Closing the window (close button or Cmd-W) turns the VISUAL output off and unchecks OUTPUT WINDOW.</li>
-<li>When the external display is disconnected, a full-screen output closes; a windowed output moves to the remaining screen.</li>
+<li>VISUAL: ON / OFF. OFF stops the camera, rendering and VISUAL output; parameters are kept. Default ON.</li>
+<li>iPad: OUTPUT: APP / VISUAL selects what the external display shows (available only with an external display; default VISUAL).</li>
+<li>Mac: OUTPUT WINDOW opens the output window (section 14).</li>
+<li>The status line shows FPS and messages such as CAMERA NO FRAMES (tap to reconnect).</li>
 </ul>
+<h3>Module chain</h3>
+<p>CHROMASCOPE, PARTICLE, MESH, FEEDBACK. Each row has a handle (drag to reorder), ON / OFF and MIX (0-1, default 1). Only CHROMASCOPE is on by default. Off modules are skipped. Sliding one finger down across the MIX sliders sets each one it passes.</p>
+<table>
+<tr><td class="k">CHROMASCOPE</td><td>BRIGHTNESS 0-4 (1.5), WARP DEPTH 0-2 (0), AUDIO 0-5 (1.0), BASE HUE 0-333 (166.5), HUE SPREAD 0-100 (50), CURVE 0-100 (50) and SPREAD −100-100 (0), ANGLE 0-360 (0) and SPREAD 0-360 (45). LEVEL 1-8: vertical faders 0-1 (1.0), one finger sweep, double-tap returns to 1.</td></tr>
+<tr><td class="k">PARTICLE</td><td>BRIGHTNESS 0-4 (1.0), WARP DEPTH 0-2 (0), AUDIO DEPTH 0-4 (0), SIZE 0.001-1 (0.002), SHAPE 0-1 (0; circle to star, random per particle at the top), DENSITY 0.01-2 (1.0), JITTER 0-0.05 (0), DEPTH MIX 0-1 (0), DISPLACE 0-5 (0), ZOOM −1-1 (0), SCALE X / Y / Z −3-3 (1.0), AUDIO TRACK (ALL).</td></tr>
+<tr><td class="k">MESH</td><td>BRIGHTNESS 0-4 (1.0), WARP DEPTH 0-2 (0), AUDIO DEPTH 0-4 (0), SHAPE (100 built-in shapes), LOAD MODEL (.obj), DISPLACE 0-5 (0), WIREFRAME 0-1 (0), ROTATE X / Y / Z 0-360 (0), SCALE 0.1-5 (1.0), AUDIO TRACK (ALL).</td></tr>
+<tr><td class="k">FEEDBACK</td><td>BRIGHTNESS 0-4 (1.0), WARP DEPTH 0-2 (0), AUDIO DEPTH 0-4 (0; modulates BRIGHT and CHROMA), SMOOTH 0-0.5 (0), BRIGHT 0-0.5 (0), CHROMA 0-0.005 (0), DIFFUSE 0-1 (0), TRACK (ALL).</td></tr>
+</table>
+<p>Defaults in parentheses. WARP SPEED (0-1, default 0) is shared by all modules; at 0 the warp is off and WARP DEPTH has no effect.</p>
+<h3>Audio tracks</h3>
+<p>Modules follow the level of the mixer tracks after the fader. All 8 tracks in the lists drive the image (FOUNDATION, GROOVE, TIMELINE, LEAD, IN 1-IN 4):</p>
+<ul>
+<li>ALL is the average of tracks 1-8.</li>
+<li>CHROMASCOPE LEVEL 1-8 set the strength of each track.</li>
+</ul>
+<h3>RANDOM, GLIDE TIME, RANGE</h3>
+<ul>
+<li>RANDOM sets new values for the parameters of all modules that are on. It does not change MIX, modules that are off, WARP SPEED or GLIDE TIME. MESH also changes shape when no .obj is loaded.</li>
+<li>GLIDE TIME (minutes : seconds, up to 999:59, default 0) sets how long the parameters take to move to the new values. During the glide the fields count down. Type values directly or drag up / down.</li>
+<li>RANGE turns the sliders into range bars that set the lower and upper limit for RANDOM. Double-tap returns to the default range. In MESH, RANGE shows shape checkboxes (ALL / NONE). RANGE turns off when you leave the page.</li>
+</ul>
+<p>VISUAL settings are saved in app settings and in the project file.</p>
+<h3>External display (iPad)</h3>
+<p>With an external display connected (USB-C or AirPlay) in mirror mode, the display shows the VISUAL output. OUTPUT: APP mirrors the iPad screen (up to 30 fps) instead. The external display is not touch-enabled.</p>
 
 <!-- ============================================================ -->
-<h2 id="setting">9. SETTING</h2>
-<p>Press the gear at the right end of the top bar. The panel has four tabs and SAVE / LOAD.</p>
+<h2 id="setting">11. SETTING</h2>
+<div class="fig"><img src="img/setting_audio.png" alt="SETTING panel"></div><div class="cap">SETTING &gt; AUDIO</div>
+<p>Tabs: CV OUTPUT, MIDI INPUT, MIXER, AUDIO. The last tab is remembered. The HUE wheel on the right of every tab sets the interface color: drag the outer ring for hue, drag the center up or down for saturation (0-2). Default hue is coral. The interface is always dark. SETTING cannot be assigned to MIDI.</p>
 <h3>CV OUTPUT</h3>
-<div class="fig"><img src="img/setting_cvout.png" alt="CV OUTPUT"></div><div class="cap">CV OUTPUT</div>
 <ul>
-<li>iPad: the CV OUT checkbox binds the current output device. Voltages are sent only to the bound device. When it is not connected, NOT CONNECTED. CV OUT IS 0 V. is shown.</li>
-<li>Mac: choose the output device from the dropdown.</li>
-<li>Each track has a CV row and an ENV row. Tap OFF or a channel number.</li>
-<li>One channel carries one signal. Choosing a channel that is in use swaps the two signals, or sets the other signal to OFF.</li>
-<li>Default: track n CV to channel 2n-1, ENV to channel 2n.</li>
-<li>These settings belong to this device and are not saved in the project file.</li>
-</ul>
-<h3>MIDI OUTPUT</h3>
-<div class="fig"><img src="img/setting_midiout.png" alt="MIDI OUTPUT"></div><div class="cap">MIDI OUTPUT</div>
-<ul>
-<li>MIDI OUT turns MIDI output on (default on). Choose the destination; the first item is the virtual source HONKI Experiment.</li>
-<li>Per track: CHANNEL (1-16, default 1), CV CC (default 20 + track number - 1), ENV CC (default 28 + track number - 1), CV CC RANGE (default 0..+10 V). CC can be set to OFF.</li>
-<li>Notes: when the envelope is triggered a note on is sent (0 V = note 60, 1 V/oct, velocity 100); when the envelope ends a note off is sent. EUCLID tracks send note 60.</li>
-<li>CC is sent only when the value changes.</li>
+<li>CV OUT: binds CV output to an audio device (iPad: checkbox for the current output device; Mac: menu NONE or a device). If the bound device is absent: "&lt;NAME&gt; NOT CONNECTED. CV OUT IS 0 V."</li>
+<li>DRAW 1 and DRAW 2: output channel for CV and ENV (OFF or 1-N), and ENV SHAPE.</li>
+<li>One output channel carries one signal. Choosing a channel already in use swaps the two assignments.</li>
+<li>Saved on this device.</li>
 </ul>
 <h3>MIDI INPUT</h3>
-<p>Turn on the MIDI input devices used for MIDI Learn.</p>
-<div class="fig"><img src="img/setting_midiin.png" alt="MIDI INPUT"></div><div class="cap">MIDI INPUT</div>
+<ul>
+<li>One checkbox per MIDI device, with ONLINE / OFFLINE. Checked devices are received. A checked device that goes offline is received again when reconnected. No device is checked by default.</li>
+</ul>
 <h3>MIXER</h3>
-<div class="fig"><img src="img/setting_mixer.png" alt="MIXER settings"></div><div class="cap">MIXER settings</div>
-<ul>
-<li>INPUT: input device (Mac; default follows the system) and ALLOW INPUT. Microphone access is asked the first time the MIXER page is opened; ALLOW INPUT asks for it from here.</li>
-<li>TRACK 1-4 INPUT: input channel of each MIXER channel.</li>
-<li>DIRECT OUT: sends a MIXER channel to its own output channel, skipping the LOOPER and the master.</li>
-<li>MASTER OUT L / OUT R: output channels of the master. They share channels with CV / ENV; default OFF.</li>
-</ul>
-<h3>SAVE / LOAD</h3>
-<ul>
-<li>SAVE writes a .honkiexp file with the lines, all parameters, the number of tracks and the per-track MIDI settings.</li>
-<li>LOAD opens .honkiexp files (files from Draw Sequencer, .drawseq, can also be opened). If the current project has content, Replace current project? is asked first.</li>
-<li>The current state is saved automatically and restored at the next launch.</li>
-</ul>
+<table>
+<tr><td class="k">INPUT</td><td>iPad: shows the input device. Mac: DEVICE menu (SYSTEM DEFAULT or a device). ALLOW INPUT asks for microphone permission.</td></tr>
+<tr><td class="k">ANALYSIS INPUT</td><td>Input channel used to detect tempo and beats. Default CHANNEL 1. Saved in the project.</td></tr>
+<tr><td class="k">MASTER OUTPUT</td><td>OUT L and OUT R, OFF or 1-N. Default 1 / 2. If the chosen channels exceed the device and neither is OFF, channels 1 / 2 are used.</td></tr>
+<tr><td class="k">VIDEO RECORDING</td><td>RECORD APP SCREEN (iPad only) and RECORD VISUAL OUTPUT. Default off. Video starts and stops with audio recording. Locked while recording.</td></tr>
+<tr><td class="k">RECORD TRACKS</td><td>ALL ON, ALL OFF and nine checkboxes: FOUNDATION, GROOVE, TIMELINE, LEAD, IN 1-IN 4, MASTER. Default all on. Shows the estimated write rate in MB per minute. Locked while recording.</td></tr>
+</table>
+<h3>AUDIO</h3>
+<p>Each section has an INFO button that shows its notes.</p>
+<table>
+<tr><td class="k">SAMPLE RATE (iPad)</td><td>44.1 kHz (default) or 48 kHz. Applies to audio output and stem recording; takes effect the next time the audio session is configured.</td></tr>
+<tr><td class="k">BUFFER (iPad)</td><td>AUTO (default), 256, 512, 1024, 2048 frames. A larger buffer reduces crackles at the cost of latency (1024 frames at 44.1 kHz is about 23 ms). This is a request; iOS or another audio app may set a different value. ACTUAL shows the value in use. Switching back to AUTO takes effect after restarting the app.</td></tr>
+<tr><td class="k">INPUT COMP</td><td>DELAY 0-250 ms, default 0. − / + change 0.1 ms (hold to repeat); drag the number; tap it to type. Saved on this device.</td></tr>
+<tr><td class="k">MEASURE</td><td>Choose PULSE OUT (an output channel) and RETURN IN (an input channel). Patch PULSE OUT to your external gear so its sound returns on RETURN IN, or patch PULSE OUT straight into RETURN IN, then press MEASURE. 8 short 1 V pulses are sent; the median return time fills DELAY. CANCEL stops. Channels used by CV OUTPUT or MASTER OUTPUT cannot be used for the pulse.</td></tr>
+</table>
+<p>Measurement messages: MEASURING k/8; "x.x ms, JITTER x.x ms" on success; NO SIGNAL: CHECK CABLE AND RETURN IN; TOO NOISY: RETURN IN IS NOT QUIET; CLIPPING: LOWER THE INPUT LEVEL; UNSTABLE: AUDIO DROPOUTS WHILE MEASURING; RETURN IN IS NOT AVAILABLE; OVER 250 MS: OUT OF RANGE. On failure DELAY keeps its old value.</p>
+<p>Mac: when input and output are on different audio interfaces, "BEAT TIMING MAY DRIFT: INPUT AND OUTPUT ARE ON DIFFERENT AUDIO INTERFACES" is shown.</p>
 
 <!-- ============================================================ -->
-<h2 id="midilearn">10. MIDI Learn</h2>
-<div class="fig"><img src="img/midilearn_on.png" alt="MIDI Learn mode"></div><div class="cap">MIDI Learn mode</div>
-<ol style="padding-left:22px">
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Turn on your controller in SETTING &gt; MIDI INPUT.</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Press MIDI in the top bar.</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Tap a control, then move a knob or press a key on the controller.</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">Press MIDI again to leave learn mode.</li>
+<h2 id="midilearn">12. MIDI Learn</h2>
+<ol>
+<li>Enable the controller in SETTING &gt; MIDI INPUT.</li>
+<li>Press MIDI in the top bar. Assignable controls get a dashed frame and show their binding (-, CC74, N60, PB).</li>
+<li>Tap a control. It shows WAITING. Move a knob or press a key on the controller.</li>
+<li>Press MIDI again to leave.</li>
 </ol>
 <ul>
-<li>CC, notes and pitch bend can be used. Continuous controls use pickup: the control follows after the controller passes the current value.</li>
-<li>The X at the corner of a mapped control removes its mapping.</li>
-<li>Mappable: page tabs, SPEED, OFFSET, GLOBAL DECAY, RT, PLAY / STOP, +CH, -CH; per track SPEED ratio, EUCLID, THRESHOLD, LENGTH, FILL, SHIFT, DECAY, SHAPE, ATTACK, S&amp;H, voltage range, CLEAR and the MIDI output settings; all MIXER controls including RECORD; the AU window controls; VISUAL sliders, RANDOM, module ON and OUTPUT WINDOW (Mac).</li>
-<li>Not mappable: MIDI, HUE, SETTING, SAVE / LOAD, the track number buttons, the instrument name button, VISUAL RANGE.</li>
-<li>When a track is deleted its mappings are deleted, and the mappings of later tracks move up with them.</li>
-<li>Mappings are kept when the app is closed.</li>
+<li>Learnable messages: Control Change, Note, Pitch Bend. A binding is tied to the device and MIDI channel.</li>
+<li>Waiting is cancelled after 10 seconds without a message.</li>
+<li>One control has one binding; learning again replaces it. One MIDI source can drive several controls.</li>
+<li>Buttons fire when the value goes from 0 to above 0. Sliders and knobs map the full MIDI range to the full control range.</li>
+<li>Sliders and knobs use pickup: the value changes only after the controller reaches the current value.</li>
+<li>To delete a binding, press × at the top right of the control in MIDI Learn mode.</li>
+<li>Not assignable: the MIDI button, SETTING (including HUE), FILE, phrase STORE / CLEAR, the INPUT channel menus of tracks 5-8, buttons inside the MASTER FX panel, VISUAL RANGE.</li>
+<li>Bindings belong to the app, not to projects. LOAD does not change them.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="recording">11. Recording</h2>
+<h2 id="recording">13. Recording</h2>
 <ul>
-<li>RECORD in the MIXER MASTER column records five files at the same time: TRACK 1-4 (after the fader) and MASTER.</li>
-<li>Format: WAV, 32-bit float, stereo, at the device sample rate.</li>
-<li>File names: HONKI Experiment_date_time_track1.wav to _track4.wav and _master.wav. Existing files are not overwritten; _2, _3 are added.</li>
-<li>iPad: saved in the Recordings folder of the app (visible in the Files app).</li>
-<li>Mac: each time RECORD is pressed, a folder dialog opens, starting at the last folder. When recording is started by MIDI, the last folder is used.</li>
-<li>Recording stops when the sample rate changes, writing fails (for example the disk is full), a file reaches the 4 GB WAV limit, the disk is too slow and audio is dropped, the app quits (Mac), or the app goes to the background or audio is interrupted (iPad). The audio recorded until then is kept.</li>
+<li>Press RECORD in the MASTER column; press again to stop. RECORD does not start playback.</li>
+<li>Files: up to 9 stereo 32-bit float WAV files: tracks 1-8 after the fader (_track1 to _track8 = FOUNDATION, GROOVE, TIMELINE, LEAD, IN 1-IN 4) and _master. Which files are written is set in RECORD TRACKS. Sample rate = current engine rate.</li>
+<li>File name: "HONKI Experiment_&lt;yyyy-MM-dd_HHmmss&gt;_track1.wav" and so on, in a folder Sessions/&lt;yyyyMMdd-HHmmss&gt;/ for each recording.</li>
+<li>iPad: Documents/Recordings, visible in the Files app under On My iPad &gt; HONKI Experiment &gt; Recordings.</li>
+<li>Mac: a folder dialog appears each time RECORD is pressed. When started by MIDI, the last folder is used.</li>
+<li>Before starting (screen button only): less than 10 minutes of space shows "Low Storage" (RECORD ANYWAY / CANCEL); less than 1 minute shows "Not Enough Storage" and does not start.</li>
+<li>During recording: under 2 minutes left shows "LOW STORAGE: ABOUT … OF RECORDING LEFT"; under 30 seconds stops recording. Recorded parts are kept when recording stops on an error.</li>
+<li>If audio stops and resumes, or the sample rate changes, a new recording segment starts in a new folder.</li>
+</ul>
+<h3>Video</h3>
+<ul>
+<li>RECORD VISUAL OUTPUT: VisualOutput.mp4, 1280×720, 30 fps, H.264, with the master audio (AAC). Aligned to the first audio sample. Not recorded while VISUAL is OFF.</li>
+<li>RECORD APP SCREEN (iPad): AppScreen.mp4 through system screen recording, app audio only. With an external display, the iPad screen is recorded. Not aligned to the audio.</li>
+<li>Video files are written into the same session folder. A video error drops only that video; audio recording continues.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="mac">12. Mac</h2>
+<h2 id="mac">14. Mac</h2>
 <ul>
-<li>CV output device: SETTING &gt; CV OUTPUT dropdown.</li>
-<li>MIXER input device: SETTING &gt; MIXER.</li>
-<li>After closing the main window, click the Dock icon or choose Window &gt; HONKI Experiment Main Window (Cmd-0) to open it again.</li>
-<li>Help &gt; HONKI Experiment Manual opens this manual (English) in the browser.</li>
-<li>VISUAL output window: see VISUAL.</li>
+<li>The window keeps the 1133:744 proportion and scales up from 1133 × 744. In macOS full screen the proportion is not kept and black bars appear.</li>
+<li>Window menu: "HONKI Experiment Main Window" (⌘0) and "Visual Output Full Screen".</li>
+<li>Help menu: "HONKI Experiment Manual" opens this manual in the browser.</li>
+<li>No SAMPLE RATE or BUFFER settings. The input device is chosen in SETTING &gt; MIXER.</li>
+<li>When the app is hidden or in the background, audio pauses and the current recording segment is closed; a new segment starts when the app returns. On iPad audio continues in the background.</li>
+<li>On quit, a video being written is finished first (up to 5 seconds).</li>
+</ul>
+<h3>Visual output window</h3>
+<ul>
+<li>The OUTPUT WINDOW checkbox on the VISUAL page opens it. With an external display, it fills that display; without one, it opens as a normal window.</li>
+<li>When an external display is connected, the window fills it automatically without taking focus.</li>
+<li>Switch between filling the display and a normal window by double-clicking the output, Esc (when filled), Window &gt; Visual Output Full Screen, or MIDI.</li>
+<li>Closing the window turns the output off and unchecks OUTPUT WINDOW.</li>
+<li>The image keeps its proportion with black bars.</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v1.0.0</footer>
+<footer>MADZINE — HONKI Experiment v2.1</footer>
 </main>
 </div>
 <script>

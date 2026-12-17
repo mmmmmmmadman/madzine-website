@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HONKI Experiment 使用手冊 v1.0.0</title>
+<title>HONKI Experiment 使用手冊 v2.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root { --accent: #F27455; }
@@ -113,24 +113,26 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">使用手冊 — v1.0.0 — 繁體中文</div>
+  <div class="sub">使用手冊 — v2.1 — 繁體中文</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html" class="cur">繁體中文</a></div>
 </header>
 
 <nav class="toc">
 <ul>
 <li><a href="#overview">1. 概要</a></li>
-<li><a href="#topbar">2. 頂列</a></li>
-<li><a href="#main">3. MAIN</a></li>
-<li><a href="#draw">4. DRAW 模式</a></li>
-<li><a href="#euclid">5. EUCLID 模式</a></li>
-<li><a href="#mixer">6. MIXER</a></li>
-<li><a href="#mixerau">7. MIXER AU</a></li>
-<li><a href="#visual">8. VISUAL</a></li>
-<li><a href="#setting">9. SETTING</a></li>
-<li><a href="#midilearn">10. MIDI Learn</a></li>
-<li><a href="#recording">11. 錄音</a></li>
-<li><a href="#mac">12. Mac</a></li>
+<li><a href="#setup">2. 開始前的設定</a></li>
+<li><a href="#topbar">3. 上方列</a></li>
+<li><a href="#generate">4. GENERATE、段落與檔案</a></li>
+<li><a href="#session">5. SESSION 欄</a></li>
+<li><a href="#mixer">6. MIXER 軌道</a></li>
+<li><a href="#voice">7. VOICE 視窗</a></li>
+<li><a href="#draw">8. DRAW 1 / DRAW 2</a></li>
+<li><a href="#master">9. MASTER 欄</a></li>
+<li><a href="#visual">10. VISUAL</a></li>
+<li><a href="#setting">11. SETTING</a></li>
+<li><a href="#midilearn">12. MIDI Learn</a></li>
+<li><a href="#recording">13. 錄音</a></li>
+<li><a href="#mac">14. Mac</a></li>
 </ul>
 </nav>
 
@@ -138,278 +140,423 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 
 <!-- ============================================================ -->
 <h2 id="overview">1. 概要</h2>
-<p>HONKI Experiment 是 iPad 與 Mac 上的手繪線條音序器。在每一軌的畫布上畫線，線條以控制電壓（CV）播放；線條每次由下往上越過該軌門檻，就觸發一次衰減包絡（ENV）。每一軌也可以改用歐幾里得節奏（EUCLID）取代手繪線條。</p>
-<p>程式有三個頁面：</p>
+<p>HONKI Experiment 接收音訊輸入上的樂器聲，偵測速度與節奏，並據此產生 8 小節的伴奏：分成四個角色的節奏，以及一組爵士和弦進行。伴奏與即時輸入一起在 8 軌 mixer 上播放。</p>
 <table>
-<tr><td class="k">MAIN</td><td>最多 8 軌。畫線或設定歐幾里得節奏，調整每軌的包絡。</td></tr>
-<tr><td class="k">MIXER</td><td>4 聲道混音器，來源為音訊輸入或 Audio Unit（樂器或 MIDI 效果器），含 LOOPER、DELAY、LIMITER 與錄音。</td></tr>
-<tr><td class="k">VISUAL</td><td>由 MIXER 各軌驅動的影像效果，可輸出到外接螢幕。</td></tr>
+<tr><td class="k">MAIN</td><td>SESSION 欄（節奏與和聲設定）、兩條手繪 CV 線（DRAW 1 / DRAW 2）、8 條 mixer 軌與 MASTER 欄。</td></tr>
+<tr><td class="k">VISUAL</td><td>由 mixer 軌道驅動的影像效果，可輸出到外接螢幕。</td></tr>
 </table>
-<p>輸出：</p>
-<ul>
-<li>每軌的 CV 與 ENV 送到音訊介面的輸出聲道（用於 DC 耦合介面與模組合成器）。</li>
-<li>每軌的 MIDI 音符與 CC。</li>
-<li>送 MIDI 音符給 MIXER 聲道 1-4 載入的 Audio Unit 樂器。</li>
-</ul>
+<p>8 條軌道：</p>
+<table>
+<tr><td class="k">1 FOUNDATION</td><td>theKICK（內建），彈 MIDI 音符 36。</td></tr>
+<tr><td class="k">2 GROOVE</td><td>3 個 sampler。</td></tr>
+<tr><td class="k">3 TIMELINE</td><td>2 個 sampler。</td></tr>
+<tr><td class="k">4 LEAD</td><td>和弦樂器（Audio Unit）與 1 個 sampler。</td></tr>
+<tr><td class="k">5-8 IN 1-IN 4</td><td>音訊輸入，預設為輸入聲道 1-4。</td></tr>
+</table>
+<p>GENERATE 之後伴奏不再跟隨輸入。速度與格線固定，所有控制即時作用在已產生的內容上。</p>
 <div class="fig"><img src="img/main_full.png" alt="MAIN 頁"></div><div class="cap">MAIN 頁</div>
 
 <!-- ============================================================ -->
-<h2 id="topbar">2. 頂列</h2>
-<div class="fig"><img src="img/topbar.png" alt="頂列"></div><div class="cap">MAIN 頁的頂列</div>
-<p>由左到右：HONKI EXPERIMENT 字標、頁籤、播放與全域控件（只在 MAIN），最右端是 MIDI、HUE、SETTING。在 MIXER 與 VISUAL 頁，播放與全域控件隱藏。</p>
-<table>
-<tr><td class="k">MAIN / MIXER / VISUAL</td><td>頁籤。</td></tr>
-<tr><td class="k">PLAY / STOP</td><td>開始與停止播放。</td></tr>
-<tr><td class="k">SPEED</td><td>一圈的長度，0.1-60 秒，預設 4 秒。對數刻度，往右一圈變短（變快）。</td></tr>
-<tr><td class="k">OFFSET</td><td>所有軌的線條電壓加上 -10 至 +10 V。預設 0 V。</td></tr>
-<tr><td class="k">GLOBAL DECAY</td><td>一次設定所有軌的 DECAY，10-2000 ms。顯示值為所有軌的平均。</td></tr>
-<tr><td class="k">RT</td><td>重觸發，預設開。開啟時，新的觸發從目前包絡高度重新開始 attack，整段 attack 所需時間等於 ATTACK 設定。</td></tr>
-<tr><td class="k">+CH</td><td>新增一軌並選取。最多 8 軌，8 軌時變灰不可按。</td></tr>
-<tr><td class="k">-CH</td><td>刪除選取的軌。第一次按顯示 SURE?，再按一次才刪。換選取軌、改參數、開始畫線或約 3 秒沒按就取消。只剩一軌時不可按。被刪軌之後的軌連同線條、參數與 MIDI 對應往上補。</td></tr>
-<tr><td class="k">MIDI</td><td>開關 MIDI Learn 模式，見 MIDI Learn。</td></tr>
-<tr><td class="k">HUE</td><td>開啟色相圈，設定介面主色。</td></tr>
-<tr><td class="k">SETTING</td><td>開啟 SETTING 面板（輸出聲道、MIDI、MIXER 音訊、SAVE / LOAD）。</td></tr>
-</table>
-<p>啟動時為 1 軌。視窗夠寬時全域控件排成一列；視窗較窄時 GLOBAL DECAY、RT、+CH、-CH 移到第二列。整頁依視窗等比縮放。</p>
+<h2 id="setup">2. 開始前的設定</h2>
+<h3>系統需求</h3>
+<ul>
+<li>iPad，iPadOS 17.0 以上。只支援橫向、全螢幕（不支援分割畫面）。</li>
+<li>Mac，Apple silicon，macOS 14.0 以上。</li>
+</ul>
+<h3>權限</h3>
+<ul>
+<li>麥克風：只在 SETTING &gt; MIXER 按 ALLOW INPUT 時詢問，啟動時不詢問。</li>
+<li>相機：作為 VISUAL 頁的影像來源。</li>
+<li>螢幕錄影（iPad，RECORD APP SCREEN）：第一次使用時由系統詢問。</li>
+</ul>
+<h3>音訊輸入與輸出</h3>
+<ol>
+<li>開啟 SETTING（上方列右側的齒輪）&gt; MIXER。</li>
+<li>出現 ALLOW INPUT 時按下。Mac 上選擇輸入 DEVICE。</li>
+<li>ANALYSIS INPUT：選擇用來偵測速度與拍點的輸入聲道。預設 CHANNEL 1。</li>
+<li>MASTER OUTPUT：選擇 OUT L 與 OUT R。預設 1 與 2。</li>
+</ol>
+<h3>輸入延遲補償</h3>
+<p>INPUT COMP 設定音訊介面的來回延遲，0-250 ms，預設 0。伴奏會提早這段時間送出，與輸入對齊。這個值屬於這台裝置，不存進專案。SESSION 欄的 INPUT 旋鈕與 SETTING &gt; AUDIO &gt; INPUT COMP 改的是同一個值。自動量測見 SETTING 一章。</p>
 
 <!-- ============================================================ -->
-<h2 id="main">3. MAIN</h2>
-<p>每軌一列：軌號鈕（含包絡電平）、電壓刻度、畫布。選取軌的控件顯示在頁面下方。</p>
-<h3>選取與放大</h3>
-<ul>
-<li>點軌號選取該軌並放大。再點同一軌號回到各軌等高；點另一軌號則改放大那一軌。</li>
-<li>在畫布上畫線會選取該軌，不會放大。</li>
-</ul>
-<h3>單軌控件</h3>
-<div class="fig"><img src="img/main_trackrow_draw.png" alt="DRAW 模式的單軌控件"></div><div class="cap">單軌控件（DRAW）</div>
+<h2 id="topbar">3. 上方列</h2>
+<div class="fig"><img src="img/topbar.png" alt="上方列"></div><div class="cap">MAIN 頁的上方列</div>
+<p>由左到右：字標、MAIN / VISUAL 頁籤、速度欄、PLAY/STOP、RESET、GENERATE、段落 1-8、FILE，最右是 MIDI 與 SETTING 齒輪。VISUAL 頁只顯示頁籤、MIDI 與 SETTING。</p>
 <table>
-<tr><td class="k">SPEED</td><td>此軌相對全域 SPEED 的速度倍率：/8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8。預設 1x。x2 為一圈快一倍。</td></tr>
-<tr><td class="k">EUCLID</td><td>切換此軌為 DRAW（預設）或 EUCLID 模式。</td></tr>
-<tr><td class="k">THRESHOLD</td><td>只在 DRAW。-10 至 +10 V，預設 1 V。按住推桿時畫布上以虛線顯示門檻。</td></tr>
-<tr><td class="k">LENGTH / FILL / SHIFT</td><td>只在 EUCLID，見 EUCLID 模式。</td></tr>
-<tr><td class="k">DECAY</td><td>包絡衰減時間，10-2000 ms，預設 100 ms，對數刻度。</td></tr>
-<tr><td class="k">SHAPE</td><td>衰減曲線，0-0.99，預設 0.50。</td></tr>
-<tr><td class="k">ATTACK</td><td>包絡上升時間，0.5-100 ms，預設 1 ms，對數刻度。</td></tr>
-<tr><td class="k">S&amp;H</td><td>只在 DRAW。把一圈平分成 2-64 格，每格保持該格的線條電壓。OFF（預設）為連續輸出。開啟時畫布上疊畫階梯。</td></tr>
-<tr><td class="k">-10..+10 V / 0..+10 V</td><td>只在 DRAW。畫布的電壓範圍，預設 0..+10 V。</td></tr>
-<tr><td class="k">CLEAR</td><td>DRAW：清除線條。EUCLID：所有擊點高度回到最上方。</td></tr>
+<tr><td class="k">MAIN / VISUAL</td><td>切換頁面。</td></tr>
+<tr><td class="k">速度（BPM）</td><td>顯示目前節奏的 BPM；還沒有節奏時顯示鎖定的輸入速度；兩者都沒有時顯示 0。範圍 20-300。點一下輸入數值；上下拖曳，每 2.5 pt 為 1 BPM。修改會套用到目前節奏與 LOOPER 的小節長度，播放位置連續不跳。下一次 GENERATE 仍使用從輸入偵測到的速度。</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>PLAY 從第 1 拍開始，只在已有節奏時有效。STOP 停止播放並放開所有音符；節奏保留，下次 PLAY 從第 1 拍開始。有段落在等待時，STOP 會立即套用它。</td></tr>
+<tr><td class="k">RESET</td><td>回到第 1 拍，不切斷聲音。停止中無作用。</td></tr>
+<tr><td class="k">GENERATE</td><td>依輸入產生新的 8 小節伴奏。見第 4 章。</td></tr>
+<tr><td class="k">1-8</td><td>段落格。見第 4 章。</td></tr>
+<tr><td class="k">FILE</td><td>SAVE、LOAD 與版本號。見第 4 章。</td></tr>
+<tr><td class="k">MIDI</td><td>開關 MIDI Learn 模式。見第 12 章。</td></tr>
+<tr><td class="k">齒輪</td><td>開啟 SETTING。點面板外側關閉。</td></tr>
 </table>
-<p>視窗較窄時單軌控件排成兩列。切換模式不改變列數。</p>
-<h3>包絡預覽</h3>
-<p>畫布顯示依目前設定算出的包絡。改線條或任何參數時更新，播放與停止中皆同，每秒最多 30 次。</p>
+<p>播放狀態不會保存。啟動或 LOAD 之後為停止狀態。</p>
 
 <!-- ============================================================ -->
-<h2 id="draw">4. DRAW 模式</h2>
+<h2 id="generate">4. GENERATE、段落與檔案</h2>
+<h3>速度偵測</h3>
 <ul>
-<li>用手指、Apple Pencil 或滑鼠在畫布上畫線。橫軸為一圈，縱軸為此軌的電壓範圍。</li>
-<li>沒有畫線的位置為 0 V。</li>
-<li>CV 輸出 = 線條電壓 + OFFSET，限制在電壓範圍內（S&amp;H 開啟時為保持後的值）。</li>
-<li>CV 由低於門檻變成等於或高於門檻時，觸發一次包絡。</li>
+<li>持續分析 ANALYSIS INPUT 聲道。偵測範圍 60-200 BPM，每小節 4 拍。</li>
+<li>連續 3 次估計值相差在 3% 以內時鎖定速度，速度欄顯示鎖定值。</li>
+<li>速度鎖定前按 GENERATE，會出現「Tempo Not Locked」：「Keep playing until the tempo locks, then press GENERATE again.」</li>
 </ul>
-
-<!-- ============================================================ -->
-<h2 id="euclid">5. EUCLID 模式</h2>
-<div class="fig"><img src="img/main_trackrow_euclid.png" alt="EUCLID 模式的軌"></div><div class="cap">EUCLID 模式的軌</div>
-<p>一圈平分成 LENGTH 步，擊點由歐幾里得演算法配置（取自 MADZINE VCV 模組 EuclideanRhythm）。擊點直接觸發包絡，不經門檻。</p>
-<table>
-<tr><td class="k">LENGTH</td><td>步數，1-32，預設 16。</td></tr>
-<tr><td class="k">FILL</td><td>擊點比例，0-100 %，預設 100 %。擊點數 = FILL × LENGTH 四捨五入。</td></tr>
-<tr><td class="k">SHIFT</td><td>旋轉節奏型，0 至 LENGTH-1，預設 0。</td></tr>
-</table>
+<h3>GENERATE</h3>
 <ul>
-<li>在擊點步上下拖曳，設定該擊點的高度。一指橫掃可一次設定多個擊點，掃過時跳過的步以線性內插補上。非擊點步不受影響。</li>
-<li>未設定的擊點為滿高（10 V），顯示在最上方。CLEAR 讓所有擊點回到最上方。</li>
-<li>擊點高度即包絡最高點，加上 OFFSET 後限制在 0-10 V。</li>
-<li>只輸出包絡，CV 為 0 V。不顯示門檻線，電壓範圍與 S&amp;H 隱藏。</li>
-<li>DRAW 模式畫的線條保留，切回 DRAW 時還在。</li>
-<li>播放中切到 EUCLID 不會觸發當下這一步，從下一個擊點開始。</li>
+<li>取輸入最近 4 個完整小節，疊成 16 格的一小節。某一格在至少一半的小節中出現，就算一個打點。力度正規化到 0.3-1.0。</li>
+<li>輸入的打點成為 TIMELINE 角色的目標位置。FOUNDATION、GROOVE、LEAD 再依所選風格圍繞 TIMELINE 產生，同時依 HARMONY 設定產生和弦進行。</li>
+<li>結果是鎖定速度下的 8 小節，在下一個小節起點接手（從現在加上 INPUT COMP 時間起算）。</li>
+<li>停止中按 GENERATE 會同時開始播放。</li>
+<li>等待中的段落會取消，目前段落標記清除。</li>
 </ul>
-
-<!-- ============================================================ -->
-<h2 id="mixer">6. MIXER</h2>
-<div class="fig"><img src="img/mixer_full.png" alt="MIXER 頁"></div><div class="cap">MIXER 頁</div>
-<p>4 聲道混音器，與音序器各自獨立。每聲道的來源是音訊輸入（在 SETTING 的 MIXER 分頁指定）或 Audio Unit 樂器或 MIDI 效果器（見 MIXER AU）。訊號路徑：TRACK 1-4 加總、LOOPER、DELAY、LIMITER、MASTER VOLUME。設為 DIRECT OUT 的軌不經 LOOPER 與加總。MIXER 設定在關閉程式後保留。</p>
-<h3>TRACK 1-4</h3>
+<h3>段落 1-8</h3>
 <table>
-<tr><td class="k">AU</td><td>在軌名右側。開啟此聲道的 AU 視窗。聲道來源為 AU 時填滿顯示。</td></tr>
-<tr><td class="k">GAIN</td><td>-60 至 +12 dB，預設 0 dB。</td></tr>
-<tr><td class="k">FILTER</td><td>中間為 OFF，往左 LOW PASS，往右 HIGH PASS。</td></tr>
-<tr><td class="k">SC</td><td>旁鏈來源：OFF 或另外三軌之一。</td></tr>
-<tr><td class="k">DEPTH</td><td>旁鏈深度，0-1。</td></tr>
-<tr><td class="k">PAN</td><td>左右定位，中間顯示 CENTER。</td></tr>
-<tr><td class="k">MUTE</td><td>靜音。開啟時紅色填滿。</td></tr>
-<tr><td class="k">LEVEL</td><td>聲道推桿，0-2，預設 1，附電平表。一指橫掃可一次設定四支推桿。</td></tr>
+<tr><td class="k">點一下</td><td>叫出段落。空格不作用。停止中立即切換。播放中該格進入等待（虛線框），在目前這一輪 8 小節結束時切換。只改和弦的部分在下一個小節起點切換。</td></tr>
+<tr><td class="k">長按（0.6 秒）</td><td>出現 STORE，該格有內容時另有 CLEAR。STORE 存入目前狀態，並把該格設為目前段落。CLEAR 不經確認直接刪除，並取消該格的等待；畫面上的設定不變。</td></tr>
 </table>
-<h3>MASTER</h3>
+<p>段落儲存：SESSION 的全部設定、兩條 DRAW 線與參數、節奏、LOOP EQ LOW / HIGH，以及 sampler 的 RANDOM 開關。不儲存 LEAD SWAP、INPUT 值、sampler 檔案與其他 sampler 設定、Audio Unit 狀態、mixer 設定。</p>
+<p>段落格外觀：空格為淡色；已存為強調色框；目前段落為填滿；等待中為淡色填滿加虛線框。修改任何段落會儲存的內容時，目前段落標記清除。STORE 與 CLEAR 無法指定給 MIDI；點選段落格可以。</p>
+<h3>FILE</h3>
 <table>
-<tr><td class="k">LIMITER DRIVE</td><td>0-24 dB，預設 0 dB。</td></tr>
-<tr><td class="k">RECORD</td><td>開始與停止錄音，錄音中顯示 RECORD mm:ss。見錄音。</td></tr>
-<tr><td class="k">MASTER VOLUME</td><td>0-1，預設 1，附左右電平表。</td></tr>
+<tr><td class="k">SAVE</td><td>儲存專案檔（.honkiexp）。預設檔名「HONKI Experiment」。</td></tr>
+<tr><td class="k">LOAD</td><td>開啟專案檔。目前專案有內容時，以「Replace current project?」確認。載入後為停止狀態，下次 PLAY 從第 1 拍開始。</td></tr>
+<tr><td class="k">v2.1</td><td>版本號（不可選）。</td></tr>
 </table>
-<h3>LOOPER</h3>
-<div class="fig"><img src="img/mixer_looper.png" alt="LOOPER 與 DELAY"></div><div class="cap">LOOPER 與 DELAY</div>
-<table>
-<tr><td class="k">REC</td><td>在下一小節開始錄（4 拍；速度 = 240 / SPEED，限制在 20-300 BPM）。等待中顯示 REC WAIT。停止播放時立即開始錄。等待或錄音中再按一次取消。錄滿自動播放。</td></tr>
-<tr><td class="k">1 BAR / 2 BARS / 4 BARS / 8 BARS</td><td>循環長度，預設 4 BARS。超過 48 秒時小節數減半。</td></tr>
-<tr><td class="k">進度</td><td>WAIT FOR BAR / REC n BARS / PLAY n BARS / STOPPED n BARS / EMPTY。</td></tr>
-<tr><td class="k">EQ LOW / MID / HIGH</td><td>循環的三段 EQ（分頻點 300 Hz 與 3000 Hz）。最下為切除、中間 0 dB、最上 +6 dB。點兩下回到 0 dB。三支推桿可一指橫掃。</td></tr>
-<tr><td class="k">CROSSFADE</td><td>LIVE（左，預設）與 LOOP（右）的比例。</td></tr>
-</table>
-<p>循環錄音不會存進專案。</p>
-<h3>DELAY</h3>
-<table>
-<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>0.001-2 秒，預設 0.25 秒。</td></tr>
-<tr><td class="k">FEEDBACK</td><td>0-0.95，預設 0.3。</td></tr>
-<tr><td class="k">MIX</td><td>0-1，預設 0.5。</td></tr>
-<tr><td class="k">CHAOS</td><td>0-1，預設 0。</td></tr>
-<tr><td class="k">RATE</td><td>0.01-2，預設 0.5。</td></tr>
-</table>
-
-<!-- ============================================================ -->
-<h2 id="mixerau">7. MIXER AU</h2>
-<div class="fig"><img src="img/mixer_au.png" alt="AU 視窗"></div><div class="cap">MIXER 聲道的 AU 視窗</div>
-<p>MIXER 聲道 1-4 各可用一個 Audio Unit 樂器發聲。音高取自 MAIN 的某一軌、觸發取自另一軌，音高量化到音階後以 MIDI 音符送給樂器。樂器輸出取代該聲道的輸入，經過 MIXER 訊號鏈。</p>
-<p>按 TRACK 1-4 旁的 AU 開啟 TRACK n AU 視窗，右上角 CLOSE 關閉。</p>
-<h3>狀態列</h3>
+<p>專案檔內容：SESSION 的全部設定（含 SWAP）、DRAW 線與參數、節奏、8 個段落、mixer 軌道設定、MASTER DELAY / FILTER / VOLUME、MASTER FX、sampler 與 Audio Unit 狀態、RECORD TRACKS，以及 VISUAL 的全部設定。</p>
+<p>不在專案檔內：錄下的 loop 音訊、master LOOP EQ 與 master LIVE/LOOP（存在 app 設定）、INPUT COMP（裝置設定）、MIDI 對應（LOAD 不會取代）。</p>
+<p>HONKI Experiment 1.x 存的檔案無法開啟：「Failed to load project: this file was saved by HONKI Experiment 1.x and cannot be opened in this version.」</p>
+<h3>自動儲存</h3>
 <ul>
-<li>未載入：NO INSTRUMENT LOADED 與 LOAD。</li>
-<li>載入中：LOADING 與名稱、CANCEL。</li>
-<li>已載入：樂器名稱（點一下可換）、OPEN EDITOR、UNLOAD。</li>
-</ul>
-<h3>樂器清單</h3>
-<div class="fig"><img src="img/au_list.png" alt="Audio Unit 清單"></div><div class="cap">INSTALLED AUDIO UNITS</div>
-<p>列出已安裝的樂器與 MIDI 效果，依製造商分組，每列標示 INSTRUMENT 或 MIDI FX。FILTER BY NAME 篩選，CLEAR 清除篩選。</p>
-<h3>聲道設定</h3>
-<table>
-<tr><td class="k">SOURCE</td><td>INPUT 或 AU。載入樂器時設為 AU。UNLOAD 不改 SOURCE，所以沒有樂器的 AU 聲道沒有聲音。</td></tr>
-<tr><td class="k">PITCH</td><td>以第 1-8 軌的 CV 決定音高（0 V = MIDI 音符 60，1 V/oct）。</td></tr>
-<tr><td class="k">TRIG</td><td>以第 1-8 軌的包絡觸發音符。包絡開始時發音，包絡結束時放開。重觸發時先送 note off 再送新的 note on。</td></tr>
-<tr><td class="k">SCALE</td><td>16 種內建音階（與 HONKI 相同）、自訂音階、USER SCALE EDITOR。</td></tr>
-<tr><td class="k">ROOT</td><td>音階主音。</td></tr>
-<tr><td class="k">AMOUNT</td><td>音高 CV 的縮放，0-200 %，預設 100 %。</td></tr>
-<tr><td class="k">OFFSET</td><td>移調，-12 至 +12 半音。</td></tr>
-</table>
-<p>量化照 VCV Quantizer 的做法：音高先取最接近的半音，再移到音階中最接近的音。音高在 note on 時固定。力度：EUCLID 軌為擊點高度，DRAW 軌為 127。</p>
-<h3>USER SCALE EDITOR</h3>
-<div class="fig"><img src="img/au_scale_editor.png" alt="USER SCALE EDITOR"></div><div class="cap">USER SCALE EDITOR</div>
-<ul>
-<li>輸入 SCALE NAME，至少選一個音級。音級以聲道的 ROOT 為準。</li>
-<li>SAVE NEW SCALE 存成新音階；編輯中 SAVE CHANGES 儲存、CANCEL EDIT 放棄。</li>
-<li>SAVED USER SCALES 列出自訂音階，各有 SELECT、EDIT、DELETE。</li>
-</ul>
-<h3>MACRO FADERS、GLIDE、MOD、SUSTAIN</h3>
-<table>
-<tr><td class="k">MACRO FADERS</td><td>8 支推桿，各綁定樂器的一個參數。點 ASSIGN PARAMETER 綁定，CLEAR BINDING 解除。可一指橫掃。樂器沒有可自動化參數時顯示提示。</td></tr>
-<tr><td class="k">GLIDE</td><td>送滑音（CC65 與 CC5）。</td></tr>
-<tr><td class="k">MOD</td><td>送調變輪（CC1）。</td></tr>
-<tr><td class="k">SUSTAIN</td><td>按住時送延音（CC64）。</td></tr>
-</table>
-<ul>
-<li>OPEN EDITOR 顯示樂器本身的介面：Mac 為獨立視窗，iPad 為全螢幕。</li>
-<li>立體聲樂器輸出混成單聲道進入聲道。</li>
-<li>載入的樂器與其狀態在程式啟動時恢復。</li>
+<li>每次修改都會自動儲存，app 進入背景或失去焦點時也會儲存。前一份檔案保留為備份。</li>
+<li>啟動時存檔無法讀取，會改用備份或預設狀態，並出現「Load Warning」。無法讀取的檔案保留在磁碟上。</li>
+<li>啟動時不會自動播放。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="visual">8. VISUAL</h2>
-<div class="fig"><img src="img/visual_full.png" alt="VISUAL 頁"></div><div class="cap">VISUAL 頁</div>
-<p>由 HONKI 的 VISUAL 頁移植。</p>
+<h2 id="session">5. SESSION 欄</h2>
+<div class="fig"><img src="img/session.png" alt="SESSION 欄"></div><div class="cap">SESSION 欄</div>
+<p>旋鈕：上下拖曳（每 pt 0.006），以 % 顯示，雙擊回到預設值。本欄所有控制都可指定給 MIDI。</p>
+<h3>STYLE（節奏）</h3>
+<table>
+<tr><td class="k">風格選單</td><td>West African（預設）、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno。設定節奏風格與四個密度旋鈕的預設值。</td></tr>
+<tr><td class="k">FILL</td><td>8 小節樂句中過門的量。預設 50%。越接近樂句結尾，過門機率越高。</td></tr>
+<tr><td class="k">SWING</td><td>奇數格延後 SWING × 40 ms，最多一格的 0.95。預設 50%。</td></tr>
+<tr><td class="k">GHOST</td><td>在空格以 GHOST × 0.7 的機率加入輕音，每一輪重新選。預設 0%。</td></tr>
+<tr><td class="k">ACCENT</td><td>弱拍力度乘以（1 − ACCENT × 0.5）。預設 0%。</td></tr>
+<tr><td class="k">FOUNDATION / GROOVE / TIMELINE / LEAD</td><td>各角色的密度。預設值依風格；雙擊回到風格預設值。播放中旋鈕靜止 50 ms 後重新產生節奏，只重產變化超過 0.04 或降到 0 的角色。</td></tr>
+</table>
+<p>FILL、GHOST、ACCENT 改變樂句的表現，不重新產生節奏。SWING 立即生效。</p>
+<p>各風格的預設密度（TIMELINE / FOUNDATION / GROOVE / LEAD）：</p>
+<table>
+<tr><td class="k">West African</td><td>45 / 7.5 / 40 / 27.5 %</td></tr>
+<tr><td class="k">Afro-Cuban</td><td>32.5 / 25 / 42.5 / 25 %</td></tr>
+<tr><td class="k">Brazilian</td><td>30 / 12.5 / 50 / 27.5 %</td></tr>
+<tr><td class="k">Balkan</td><td>20 / 17.5 / 45 / 32.5 %</td></tr>
+<tr><td class="k">Indian</td><td>55 / 17.5 / 40 / 32.5 %</td></tr>
+<tr><td class="k">Gamelan</td><td>25 / 7.5 / 47.5 / 47.5 %</td></tr>
+<tr><td class="k">Electronic</td><td>57.5 / 27.5 / 12.5 / 30 %</td></tr>
+<tr><td class="k">Breakbeat</td><td>57.5 / 17.5 / 12.5 / 32.5 %</td></tr>
+<tr><td class="k">Techno</td><td>67.5 / 25 / 12.5 / 20 %</td></tr>
+</table>
+<h3>HARMONY</h3>
+<table>
+<tr><td class="k">和聲選單</td><td>Bebop（預設）、Cool、Modal、Hard Bop、Post-Bop、Swing、Fusion、Contemporary、Blues。</td></tr>
+<tr><td class="k">KEY</td><td>C（預設）、C#、D、Eb、E、F、F#、G、Ab、A、Bb、B。</td></tr>
+<tr><td class="k">LENGTH</td><td>和弦進行的和弦數，4-32，預設 8。和弦進行依自己的長度循環，與 8 小節節奏無關。</td></tr>
+<tr><td class="k">TRITONE</td><td>三全音替代的機率。預設 30%。</td></tr>
+<tr><td class="k">II-V</td><td>偏好 ii-V 與 turnaround 的程度。預設 70%。</td></tr>
+<tr><td class="k">MODAL</td><td>調式互換與小調 iv。預設 20%。</td></tr>
+<tr><td class="k">EXTENSION</td><td>延伸音程度與變化音。預設 50%。</td></tr>
+</table>
+<p>和聲控制只重新產生和弦。播放中新和弦從下一個小節開始；停止中立即取代。第一次 GENERATE 前，它們會產生只有和弦的循環，因為 LEAD 還沒有音符，所以沒有聲音。和聲不取自輸入。</p>
+<p>和弦以力度 100 送到 LEAD 樂器，每個和弦在 LEAD 一格的一半後放開。</p>
+<h3>INPUT、BAR、BEAT</h3>
+<table>
+<tr><td class="k">INPUT</td><td>輸入延遲補償，0-250 ms，0.1 ms 一級，預設 0。與 SETTING &gt; AUDIO &gt; INPUT COMP 是同一個值。存在這台裝置，不存進專案或段落。用 MIDI 控制時以整數 ms 設定。</td></tr>
+<tr><td class="k">BAR</td><td>8 小節循環中的小節，n/8。停止中顯示 –/8。</td></tr>
+<tr><td class="k">BEAT</td><td>小節中的拍。停止中顯示 –。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mixer">6. MIXER 軌道</h2>
+<div class="fig"><img src="img/mixer_strip.png" alt="Mixer 軌道"></div><div class="cap">Mixer 軌道</div>
+<p>每軌訊號路徑：音源、軌道 LOOPER、GAIN、3 段 EQ、MUTE/SOLO、旁鏈壓縮、LEVEL、PAN、master bus。</p>
+<h3>軌道由上到下</h3>
+<table>
+<tr><td class="k">VOICE</td><td>軌道 1-4。開啟該軌的 VOICE 視窗（第 7 章）。</td></tr>
+<tr><td class="k">INPUT</td><td>軌道 5-8。輸入聲道：OFF 或 1-N，目前選擇標示 (CURRENT)。每條 IN 軌讀一個聲道（單聲道），由 PAN 放到立體聲中。無法指定給 MIDI。</td></tr>
+<tr><td class="k">CHANNEL</td><td>開啟該軌的 CHANNEL 面板。</td></tr>
+<tr><td class="k">REC</td><td>錄製軌道 LOOPER（8 小節）。loop 播放中顯示 PLAY。LOOPER 規則見第 9 章。</td></tr>
+<tr><td class="k">LIVE / LOOP</td><td>即時訊號與 loop 之間的交叉淡化，0-100%，預設 LIVE。等功率。顯示為 LOOP n%。</td></tr>
+<tr><td class="k">顯示區</td><td>軌道 1-4：目前小節的節奏格，每個 voice 一塊，16 格排成 8 × 2。越亮越大聲；重音有框；目前這一格有外框。軌道 5-8：輸入的示波器。</td></tr>
+<tr><td class="k">PAN</td><td>-1 到 +1，預設 CENTER。顯示為 CENTER / LEFT n% / RIGHT n%。等功率。</td></tr>
+<tr><td class="k">MUTE</td><td>開啟時為紅色。MUTE 優先於 SOLO。被 MUTE 的軌道仍會觸發其他軌的旁鏈。</td></tr>
+<tr><td class="k">SOLO</td><td>開啟時為黃色。任一軌 SOLO 時，其他軌全部靜音。按住 0.4 秒為獨佔 SOLO（只留這一軌）；手指移動超過 12 pt 取消按住。</td></tr>
+<tr><td class="k">LEVEL</td><td>直向推桿，0-2×，預設 1。顯示為 MUTE 或「1.00x +0.0 dB」。手指位置直接決定數值。一指橫向滑過可連續調整 8 支推桿。雙擊回到 1。</td></tr>
+<tr><td class="k">電平表</td><td>-60 到 0 dB，峰值保持 0.8 秒。量測 GAIN 之後的輸入。旁鏈壓縮的增益衰減從上方往下畫，滿格 24 dB。</td></tr>
+</table>
+<p>推桿：雙擊（0.4 秒內點兩下）回到預設值。</p>
+<h3>CHANNEL 面板</h3>
+<div class="fig"><img src="img/channel_panel.png" alt="CHANNEL 面板"></div><div class="cap">CHANNEL 面板</div>
+<p>在軌道旁開啟。點外側關閉。不能與 VOICE 視窗或 MASTER FX 面板同時開啟。</p>
+<table>
+<tr><td class="k">RESET</td><td>三段 EQ 回到預設值。</td></tr>
+<tr><td class="k">EQ 曲線</td><td>拖曳移動最近的頻段：左右為頻率，上下為增益 0-2×（預設 1 = 0 dB）。iPad 最多 3 指同時操作。LOW 40-500 Hz（預設 200 Hz）、MID 200-5000 Hz（預設 1000 Hz）、HIGH 1000-16000 Hz（預設 4000 Hz）。</td></tr>
+<tr><td class="k">APPLY TO ALL</td><td>把這一軌的旁鏈 SOURCE 與 DEPTH 複製到其他所有軌道，本軌與來源軌除外。SOURCE 為 OFF 時無法使用。</td></tr>
+<tr><td class="k">SOURCE</td><td>旁鏈來源：OFF（預設）或其他 7 軌之一。來源軌的聲音會壓縮這一軌。</td></tr>
+<tr><td class="k">DEPTH</td><td>0-100%，預設 0。threshold −30 dB × DEPTH，ratio 1 + 5 × DEPTH（全開為 6:1），knee 6 dB。SOURCE 為 OFF 時無法使用。</td></tr>
+<tr><td class="k">GAIN</td><td>EQ 前的輸入增益，−60 到 +12 dB，預設 0 dB。</td></tr>
+</table>
+<p>軌道設定存在專案檔與 app 設定中。</p>
+
+<!-- ============================================================ -->
+<h2 id="voice">7. VOICE 視窗</h2>
+<p>在軌道 1-4 按 VOICE 開啟。標題顯示「&lt;TRACK&gt; VOICE」。按 CLOSE 關閉。</p>
+<h3>Sampler（GROOVE、TIMELINE、LEAD）</h3>
+<div class="fig"><img src="img/voice_sampler.png" alt="Sampler"></div><div class="cap">GROOVE 的 VOICE 視窗</div>
+<p>GROOVE 有 VOICE 1-3，TIMELINE 有 VOICE 1-2，LEAD 有一個 sampler。每個 voice 由各自的節奏聲部觸發。</p>
+<table>
+<tr><td class="k">LOAD SAMPLE</td><td>開啟檔案選擇器。可讀系統支援的音訊檔；超過 10 分鐘的檔案不接受。顯示檔名，或 NO SAMPLE LOADED。</td></tr>
+<tr><td class="k">LOOP</td><td>在 START 與 END 之間循環，循環點做交叉淡化。</td></tr>
+<tr><td class="k">REVERSE</td><td>反向播放。</td></tr>
+<tr><td class="k">CLEAR</td><td>卸載取樣。</td></tr>
+<tr><td class="k">RANDOM</td><td>開啟時為黃色。每次觸發時在 PITCH 之上加入 −48 到 +48 半音的隨機值，並隨機移動起點。面板上的數值不變。</td></tr>
+<tr><td class="k">PITCH</td><td>−48 到 +48 半音，預設 0。速度與音高一起改變。PITCH 加上 RANDOM 限制在 ±48 以內。</td></tr>
+<tr><td class="k">GAIN</td><td>0-8×，預設 1.00×。</td></tr>
+<tr><td class="k">ATTACK</td><td>0.5-100 ms，對數，預設 1 ms。</td></tr>
+<tr><td class="k">DECAY</td><td>10-2000 ms，對數，預設 100 ms。包絡決定每一擊的長度。</td></tr>
+<tr><td class="k">SHAPE</td><td>包絡曲線，0-0.99，預設 0.50。</td></tr>
+<tr><td class="k">波形</td><td>START（上方標記）與 END（下方標記），0-100%，預設 0% 與 100%。拖曳移動最近的標記。iPad 可用兩指同時移動兩個標記。MIDI Learn 模式中，點左半邊為 START，右半邊為 END。</td></tr>
+</table>
+<p>沒有載入取樣的 GROOVE 或 TIMELINE voice 會播放跟隨節奏風格的內建鼓聲。內建鼓聲沒有可調參數。沒有取樣的 LEAD sampler 不發聲。</p>
+<p>Sampler 設定與檔案位置存在專案檔。段落只存 RANDOM。</p>
+<h3>FOUNDATION：theKICK</h3>
+<div class="fig"><img src="img/voice_kick.png" alt="theKICK 面板"></div><div class="cap">FOUNDATION 的 VOICE 視窗</div>
+<p>FOUNDATION 使用內建的 theKICK，不需另外安裝 App。面板顯示其參數：</p>
+<table>
+<tr><td class="k">MAIN</td><td>PITCH 20-200 Hz，預設 47 Hz（雙擊可輸入數值）。FREQUENCY AMOUNT −100 到 100，預設 27.075（雙擊回到 0）。FREQUENCY DECAY 3.75-500 ms，預設約 17.05 ms。</td></tr>
+<tr><td class="k">MODULATION</td><td>RATIO 0.25-16×，預設 1。MODULATION AMOUNT 0-10，預設 0。MODULATION DECAY 5-500 ms，預設 136 ms。</td></tr>
+<tr><td class="k">OUTPUT</td><td>DRIVE 0-10，預設 0.3。FEEDBACK 0-1，預設 0。LOW PASS FILTER 0-10，預設 10。DECAY 10-1000 ms，預設 136 ms。</td></tr>
+<tr><td class="k">MODE</td><td>PHASE MODULATION（預設）、RING MODULATION、EXPONENTIAL FM、HARD SYNC。</td></tr>
+<tr><td class="k">LOAD MODULATION OSCILLATOR</td><td>載入 WAV 檔作為調變振盪器波形。沒有載入時狀態顯示「NO MODULATION OSCILLATOR, MODULATION HAS NO EFFECT」。</td></tr>
+<tr><td class="k">CLEAR MODULATION OSCILLATOR</td><td>移除波形。</td></tr>
+</table>
+<p>2X 超取樣固定開啟。theKICK 設定存在專案檔，不存在段落。</p>
+<h3>LEAD：和弦樂器與 SWAP</h3>
+<div class="fig"><img src="img/voice_lead.png" alt="LEAD 的 VOICE 視窗"></div><div class="cap">LEAD 的 VOICE 視窗</div>
+<p>上方區塊是和弦樂器（VOICE 1），下方是 sampler（VOICE 2）。</p>
+<table>
+<tr><td class="k">名稱 / CHANGE</td><td>開啟 INSTALLED AUDIO UNITS：系統上安裝的樂器與 MIDI 效果，依廠商分組，可用 FILTER BY NAME 篩選。點一下載入。沒有載入時顯示「NO INSTRUMENT LOADED」，該軌不發聲。</td></tr>
+<tr><td class="k">OPEN EDITOR</td><td>開啟外掛本身的編輯畫面（Mac：獨立視窗；iPad：全螢幕，按 CLOSE 關閉）。關閉編輯畫面不會卸載外掛。</td></tr>
+<tr><td class="k">UNLOAD</td><td>卸載外掛。</td></tr>
+<tr><td class="k">MACRO KNOBS</td><td>8 顆旋鈕。點未指定的旋鈕、點它的名稱，或長按 0.6 秒，選擇參數（「MACRO n PARAMETER」；CLEAR BINDING 解除）。旋鈕寫入該參數的 0-1 正規化值。不支援雙擊回到預設。載入不同的外掛時指定會清除。</td></tr>
+<tr><td class="k">SWAP</td><td>在 LEAD 的標題列。LEAD 有兩個節奏聲部：一般由第一個觸發和弦、第二個觸發 sampler。SWAP 交換兩者，區塊位置也對調。存在專案檔，不存在段落。</td></tr>
+</table>
+<p>外掛以獨立程序載入。外掛狀態與 macro 指定存在專案檔，不存在段落。</p>
+
+<!-- ============================================================ -->
+<h2 id="draw">8. DRAW 1 / DRAW 2</h2>
+<div class="fig"><img src="img/draw.png" alt="DRAW 線"></div><div class="cap">DRAW 1 與 DRAW 2</div>
+<p>mixer 上方的兩條手繪線。各自在音訊介面的聲道上輸出控制電壓（CV）與包絡（ENV）。用手指或滑鼠在畫布上畫線。畫布範圍 0 到 +10 V；沒畫的部分輸出 0 V。</p>
+<p>一圈 = 4 拍 ÷ SPEED，跟隨速度。停止中 CV 與 ENV 為 0。PLAY 時從頭開始。</p>
+<table>
+<tr><td class="k">SPEED</td><td>/8、/6、/4、/3、/2.5、/2、/1.5、1x（預設）、x1.5、x2、x2.5、x3、x4、x6、x8。播放中修改時位置連續。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>直向推桿，0-8 V，預設 +1.00 V。線往上越過門檻時觸發 ENV。按住推桿時以虛線顯示門檻。</td></tr>
+<tr><td class="k">CLEAR</td><td>清除線。</td></tr>
+<tr><td class="k">EUCLID</td><td>切換到 Euclidean 模式（見下）。預設關。</td></tr>
+<tr><td class="k">DECAY</td><td>ENV 的 decay，10-2000 ms，對數，預設 100 ms。</td></tr>
+<tr><td class="k">ATTACK</td><td>ENV 的 attack，0.5-100 ms，對數，預設 1 ms。新的觸發從目前電平重新起音。</td></tr>
+<tr><td class="k">S&amp;H</td><td>OFF（預設）、2-16、24、32、48、64 格。把一圈分成數格，每格保持起點的值。</td></tr>
+</table>
+<p>ENV 的 decay 曲線由 SETTING &gt; CV OUTPUT 的 ENV SHAPE 設定（0-0.99，預設 0.10）。</p>
+<h3>EUCLID 模式</h3>
+<div class="fig"><img src="img/draw_euclid.png" alt="EUCLID 模式"></div><div class="cap">EUCLID 模式</div>
 <ul>
-<li>SOURCE：相機、照片或影片。相機是預設來源，因此第一次顯示 VISUAL 頁時會詢問相機權限（Mac 開啟 VISUAL 輸出視窗時也會）。相機畫面不會被儲存。</li>
-<li>四個模組：CHROMASCOPE、PARTICLE、MESH、FEEDBACK，拖曳改變串接順序。</li>
-<li>RANDOM、RANGE、GLIDE TIME、WARP SPEED 與 HONKI 相同。</li>
-<li>音訊驅動取自 MIXER TRACK 1-4（FILTER 之後、乘上 LEVEL）。ALL 為四軌平均。CHROMASCOPE 最多 4 層顏色（LEVEL 1-4）。</li>
-<li>OUTPUT 切換外接螢幕顯示程式畫面或 VISUAL 輸出。</li>
-<li>不含 HONKI 的 MOD ROUTE、PERFORM、MOTION。</li>
+<li>16 格。THRESHOLD 變成 FILL（0-100%，預設 100%；打點數 = FILL × 16），S&amp;H 變成 SHIFT（0-15，預設 0；旋轉節奏型）。</li>
+<li>每個打點觸發 ENV，高度為該格畫的高度（沒畫則為滿高）。在打點格上畫線即設定其高度。</li>
+<li>EUCLID 模式下 CV 輸出為 0。</li>
 </ul>
-<h3>VISUAL 輸出視窗（Mac）</h3>
+<p>推桿：雙擊回到預設值。線與參數存在專案檔與段落。叫出段落時兩條線從頭開始，不切斷正在跑的包絡。</p>
+<p>預設輸出聲道（SETTING &gt; CV OUTPUT）：DRAW 1 CV 3、ENV 4；DRAW 2 CV 5、ENV 6。只有 CV OUT 指定給目前的輸出裝置時才送出電壓。</p>
+
+<!-- ============================================================ -->
+<h2 id="master">9. MASTER 欄</h2>
+<div class="fig"><img src="img/master.png" alt="MASTER 欄"></div><div class="cap">MASTER 欄</div>
+<p>Master 路徑：master bus、master LOOPER、DELAY、MASTER FX、MASTER FILTER、MASTER VOLUME、soft clip、輸出。</p>
+<table>
+<tr><td class="k">MASTER FX</td><td>開啟 MASTER FX 面板。鏈中有效果時亮起。</td></tr>
+<tr><td class="k">RECORD</td><td>開始與停止錄音。錄音中顯示 RECORD mm:ss。見第 13 章。</td></tr>
+<tr><td class="k">LOOP REC</td><td>從 master bus（DELAY 之前）錄製 master LOOPER。loop 播放中顯示 PLAY。</td></tr>
+<tr><td class="k">EQ LOW / EQ HIGH</td><td>只作用在 loop 播放，不影響即時訊號。0-1，預設 0.5（0 dB）。0 = KILL；0.5-1 = 0 到 +6 dB。LOW 為 300 Hz 以下，HIGH 為 3000 Hz 以上。雙擊回到 0.5。不存進專案檔；存在 app 設定與段落。</td></tr>
+<tr><td class="k">LIVE / LOOP</td><td>Master 交叉淡化，預設 LIVE。不存進專案檔；存在 app 設定。</td></tr>
+<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>左右聲道的延遲時間，0.001-2 秒，預設 0.250 秒。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0-95%，預設 30%。</td></tr>
+<tr><td class="k">MIX</td><td>0 = 原音，100% = 效果音。預設 50%。</td></tr>
+<tr><td class="k">CHAOS / S&amp;H</td><td>0-1，預設 0。50% 以下為 CHAOS：Lorenz 吸子平滑調變時間（最多 ±0.1 秒）與 feedback（最多 ±0.1），量為旋鈕值 × 2。50% 以上為 S&amp;H：隨機階梯值只調變時間，量為（1 − 旋鈕值）× 2，因此最右邊沒有調變。越過 50% 時在 10 ms 內滑順過渡。</td></tr>
+<tr><td class="k">RATE</td><td>0.01-2×，預設 0.50x。CHAOS 與 S&amp;H 的速度。自由運行，不與速度同步。</td></tr>
+<tr><td class="k">MASTER FILTER</td><td>−1 到 +1，預設 OFF。左為低通（20 kHz 降到 80 Hz），右為高通（20 Hz 升到 8 kHz）。顯示為 OFF、LPF n% 或 HPF n%。推桿背後顯示濾波後的頻譜（20 Hz-20 kHz，−84 到 0 dB）。</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>0-1，預設 1。之後接 soft clip。</td></tr>
+<tr><td class="k">輸出電平表</td><td>soft clip 之後的左右聲道。</td></tr>
+</table>
+<p>旋鈕：上下拖曳，參數名稱顯示在旋鈕內，雙擊回到預設值。</p>
+<h3>LOOPER 規則（軌道與 master）</h3>
 <ul>
-<li>預覽右上角的 OUTPUT WINDOW 勾選框開啟名為 HONKI EXPERIMENT VISUAL OUTPUT 的視窗。接著外接螢幕時填滿該螢幕，沒有時在主視窗所在螢幕開一般視窗。取消勾選即關閉。</li>
-<li>接上外接螢幕時，輸出自動在該螢幕全螢幕開啟。</li>
-<li>雙擊輸出畫面切換全螢幕與視窗。Esc 離開全螢幕。Window 選單的 Visual Output Full Screen 作用相同。</li>
-<li>關閉視窗（關閉鈕或 Cmd-W）會關掉 VISUAL 輸出並取消勾選 OUTPUT WINDOW。</li>
-<li>拔掉外接螢幕時，全螢幕輸出關閉；視窗狀態的輸出移到剩下的螢幕。</li>
+<li>REC 錄 8 小節（每小節 4 拍）。播放中從下一個小節開始錄；停止中立即開始，使用最後的速度（沒有則為 120 BPM）。</li>
+<li>緩衝為 48 秒。8 小節放不下時長度減半（4、2、1 小節）直到放得下。</li>
+<li>錄完後 loop 開始播放。接縫以約 5 ms 交叉淡化。</li>
+<li>在準備中或錄音中按 REC 為取消。錄音中取消會捨棄舊的 loop。</li>
+<li>loop 播放中按 REC，從下一個小節錄新的一段。</li>
+<li>沒有停止或清除按鈕。不想聽到 loop 時，把 LIVE / LOOP 推到 LIVE。</li>
+<li>loop 音訊不保存。更改取樣率時會清除。</li>
+</ul>
+<h3>MASTER FX 面板</h3>
+<div class="fig"><img src="img/masterfx.png" alt="MASTER FX 面板"></div><div class="cap">MASTER FX 面板</div>
+<ul>
+<li>ADD EFFECT 把已安裝的 Audio Unit 效果（Effect 或 Music Effect）加到鏈的最後。最多 8 個。</li>
+<li>每一列：勾選框（取消 = bypass）、名稱與廠商、OPEN（外掛編輯畫面）、上 / 下（順序）、X（移除）。</li>
+<li>效果由上到下處理。</li>
+<li>失敗訊息：「AUDIO UNIT FAILED TO LOAD: &lt;name&gt;」；啟動時找不到的外掛會留在原位並標示 NOT AVAILABLE。</li>
+<li>存在專案檔。只有 MASTER FX 按鈕可以指定給 MIDI。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="setting">9. SETTING</h2>
-<p>按頂列最右端的齒輪。面板有四個分頁與 SAVE / LOAD。</p>
+<h2 id="visual">10. VISUAL</h2>
+<div class="fig"><img src="img/visual.png" alt="VISUAL 頁"></div><div class="cap">VISUAL 頁</div>
+<p>由 mixer 軌道驅動的影像效果。四個模組串成一條鏈處理影像來源。</p>
+<h3>SOURCE</h3>
+<div class="fig"><img src="img/visual_source.png" alt="SOURCE 選單"></div><div class="cap">SOURCE 選單：CAMERA、PHOTO、VIDEO</div>
+<ul>
+<li>CAMERA、PHOTO 或 VIDEO。PHOTO 與 VIDEO 以 PHOTOS（iPad）或 FILES 選擇。影片無聲循環播放。</li>
+<li>FLIP H、FLIP V、向左與向右旋轉 90°。</li>
+<li>照片與影片檔不保存；重新啟動後來源回到 CAMERA。</li>
+</ul>
+<h3>預覽</h3>
+<ul>
+<li>VISUAL：ON / OFF。OFF 停止相機、繪製與 VISUAL 輸出；參數保留。預設 ON。</li>
+<li>iPad：OUTPUT: APP / VISUAL 選擇外接螢幕顯示的內容（只在接上外接螢幕時可用；預設 VISUAL）。</li>
+<li>Mac：OUTPUT WINDOW 開啟輸出視窗（第 14 章）。</li>
+<li>狀態列顯示 FPS 與訊息，例如 CAMERA NO FRAMES（點一下重新連線）。</li>
+</ul>
+<h3>模組鏈</h3>
+<p>CHROMASCOPE、PARTICLE、MESH、FEEDBACK。每一列有把手（拖曳調整順序）、ON / OFF 與 MIX（0-1，預設 1）。預設只有 CHROMASCOPE 開啟。關閉的模組會跳過。一指往下滑過多個 MIX 推桿，可依序設定經過的每一支。</p>
+<table>
+<tr><td class="k">CHROMASCOPE</td><td>BRIGHTNESS 0-4（1.5）、WARP DEPTH 0-2（0）、AUDIO 0-5（1.0）、BASE HUE 0-333（166.5）、HUE SPREAD 0-100（50）、CURVE 0-100（50）與 SPREAD −100-100（0）、ANGLE 0-360（0）與 SPREAD 0-360（45）。LEVEL 1-8：直向推桿 0-1（1.0），一指橫掃，雙擊回到 1。</td></tr>
+<tr><td class="k">PARTICLE</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0）、SIZE 0.001-1（0.002）、SHAPE 0-1（0；圓形到星形，最上方為每個粒子隨機）、DENSITY 0.01-2（1.0）、JITTER 0-0.05（0）、DEPTH MIX 0-1（0）、DISPLACE 0-5（0）、ZOOM −1-1（0）、SCALE X / Y / Z −3-3（1.0）、AUDIO TRACK（ALL）。</td></tr>
+<tr><td class="k">MESH</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0）、SHAPE（100 種內建形狀）、LOAD MODEL（.obj）、DISPLACE 0-5（0）、WIREFRAME 0-1（0）、ROTATE X / Y / Z 0-360（0）、SCALE 0.1-5（1.0）、AUDIO TRACK（ALL）。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0；調變 BRIGHT 與 CHROMA）、SMOOTH 0-0.5（0）、BRIGHT 0-0.5（0）、CHROMA 0-0.005（0）、DIFFUSE 0-1（0）、TRACK（ALL）。</td></tr>
+</table>
+<p>括號內為預設值。WARP SPEED（0-1，預設 0）由所有模組共用；為 0 時扭曲關閉，WARP DEPTH 無作用。</p>
+<h3>音訊軌道</h3>
+<p>模組跟隨 mixer 軌道推桿之後的電平。清單上的 8 軌都會驅動影像（FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4）：</p>
+<ul>
+<li>ALL 為軌道 1-8 的平均。</li>
+<li>CHROMASCOPE 的 LEVEL 1-8 設定各軌的強度。</li>
+</ul>
+<h3>RANDOM、GLIDE TIME、RANGE</h3>
+<ul>
+<li>RANDOM 為所有開啟中模組的參數設定新值。不改變 MIX、關閉的模組、WARP SPEED 與 GLIDE TIME。沒有載入 .obj 時，MESH 也會換形狀。</li>
+<li>GLIDE TIME（分：秒，最多 999:59，預設 0）設定參數移動到新值所需的時間。滑行中欄位倒數。可直接輸入或上下拖曳。</li>
+<li>RANGE 把推桿變成範圍條，設定 RANDOM 的下限與上限。雙擊回到預設範圍。MESH 在 RANGE 中顯示形狀勾選框（ALL / NONE）。離開頁面時 RANGE 關閉。</li>
+</ul>
+<p>VISUAL 設定存在 app 設定與專案檔。</p>
+<h3>外接螢幕（iPad）</h3>
+<p>以鏡像模式接上外接螢幕（USB-C 或 AirPlay）時，螢幕顯示 VISUAL 輸出。OUTPUT: APP 改為鏡像 iPad 畫面（最高 30 fps）。外接螢幕不能觸控。</p>
+
+<!-- ============================================================ -->
+<h2 id="setting">11. SETTING</h2>
+<div class="fig"><img src="img/setting_audio.png" alt="SETTING 面板"></div><div class="cap">SETTING &gt; AUDIO</div>
+<p>分頁：CV OUTPUT、MIDI INPUT、MIXER、AUDIO。會記住最後開啟的分頁。每個分頁右側的 HUE 色環設定介面顏色：拖曳外環調色相，上下拖曳中心調飽和度（0-2）。預設色相為珊瑚粉。介面固定為深色。SETTING 無法指定給 MIDI。</p>
 <h3>CV OUTPUT</h3>
-<div class="fig"><img src="img/setting_cvout.png" alt="CV OUTPUT"></div><div class="cap">CV OUTPUT</div>
 <ul>
-<li>iPad：CV OUT 勾選框綁定目前的輸出裝置，只對綁定的裝置送電壓。裝置不在時顯示 NOT CONNECTED. CV OUT IS 0 V.。</li>
-<li>Mac：從下拉選單選輸出裝置。</li>
-<li>每軌有 CV 與 ENV 兩列，點 OFF 或聲道編號。</li>
-<li>一個聲道只送一個訊號。選到已被使用的聲道時，兩個訊號互換，或把原本的訊號改為 OFF。</li>
-<li>預設：第 n 軌 CV 送第 2n-1 聲道，ENV 送第 2n 聲道。</li>
-<li>這些設定屬於這台裝置，不存進專案檔。</li>
-</ul>
-<h3>MIDI OUTPUT</h3>
-<div class="fig"><img src="img/setting_midiout.png" alt="MIDI OUTPUT"></div><div class="cap">MIDI OUTPUT</div>
-<ul>
-<li>MIDI OUT 開關 MIDI 輸出（預設開）。選擇目的地，第一項是虛擬來源 HONKI Experiment。</li>
-<li>每軌：CHANNEL（1-16，預設 1）、CV CC（預設 20 + 軌號 - 1）、ENV CC（預設 28 + 軌號 - 1）、CV CC RANGE（預設 0..+10 V）。CC 可設為 OFF。</li>
-<li>音符：包絡觸發時送 note on（0 V = 音符 60，1 V/oct，力度 100），包絡結束時送 note off。EUCLID 軌送音符 60。</li>
-<li>CC 只在數值改變時送出。</li>
+<li>CV OUT：把 CV 輸出綁定到一台音訊裝置（iPad：目前輸出裝置的勾選框；Mac：選單 NONE 或裝置）。綁定的裝置不在時顯示「&lt;NAME&gt; NOT CONNECTED. CV OUT IS 0 V.」</li>
+<li>DRAW 1 與 DRAW 2：CV 與 ENV 的輸出聲道（OFF 或 1-N），以及 ENV SHAPE。</li>
+<li>一個輸出聲道只送一個訊號。選擇已被使用的聲道時，兩個指定互換。</li>
+<li>存在這台裝置。</li>
 </ul>
 <h3>MIDI INPUT</h3>
-<p>勾選要用於 MIDI Learn 的 MIDI 輸入裝置。</p>
-<div class="fig"><img src="img/setting_midiin.png" alt="MIDI INPUT"></div><div class="cap">MIDI INPUT</div>
+<ul>
+<li>每台 MIDI 裝置一個勾選框，附 ONLINE / OFFLINE。勾選的裝置會被接收。勾選的裝置離線後重新連接時會再次接收。預設不勾選任何裝置。</li>
+</ul>
 <h3>MIXER</h3>
-<div class="fig"><img src="img/setting_mixer.png" alt="MIXER 設定"></div><div class="cap">MIXER 設定</div>
-<ul>
-<li>INPUT：輸入裝置（Mac；預設跟隨系統）與 ALLOW INPUT。第一次開啟 MIXER 頁時會詢問麥克風權限；ALLOW INPUT 可在此提出詢問。</li>
-<li>TRACK 1-4 INPUT：每個 MIXER 聲道的輸入聲道。</li>
-<li>DIRECT OUT：MIXER 聲道直接送到自己的輸出聲道，不經 LOOPER 與 MASTER。</li>
-<li>MASTER OUT L / OUT R：MASTER 的輸出聲道，與 CV / ENV 共用聲道，預設 OFF。</li>
-</ul>
-<h3>SAVE / LOAD</h3>
-<ul>
-<li>SAVE 寫出 .honkiexp 檔，內容為線條、所有參數、軌數與每軌 MIDI 設定。</li>
-<li>LOAD 開啟 .honkiexp 檔（也能開啟 Draw Sequencer 的 .drawseq 檔）。目前專案有內容時先詢問 Replace current project?。</li>
-<li>目前狀態會自動存檔，下次啟動時恢復。</li>
-</ul>
+<table>
+<tr><td class="k">INPUT</td><td>iPad：顯示輸入裝置。Mac：DEVICE 選單（SYSTEM DEFAULT 或裝置）。ALLOW INPUT 詢問麥克風權限。</td></tr>
+<tr><td class="k">ANALYSIS INPUT</td><td>用來偵測速度與拍點的輸入聲道。預設 CHANNEL 1。存在專案。</td></tr>
+<tr><td class="k">MASTER OUTPUT</td><td>OUT L 與 OUT R，OFF 或 1-N。預設 1 / 2。所選聲道超出裝置範圍且兩者都不是 OFF 時，改用聲道 1 / 2。</td></tr>
+<tr><td class="k">VIDEO RECORDING</td><td>RECORD APP SCREEN（只有 iPad）與 RECORD VISUAL OUTPUT。預設關閉。影片與錄音同時開始與停止。錄音中鎖定。</td></tr>
+<tr><td class="k">RECORD TRACKS</td><td>ALL ON、ALL OFF 與 9 個勾選框：FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4、MASTER。預設全開。顯示預估寫入量（MB / 分鐘）。錄音中鎖定。</td></tr>
+</table>
+<h3>AUDIO</h3>
+<p>每個區塊有 INFO 按鈕顯示說明。</p>
+<table>
+<tr><td class="k">SAMPLE RATE（iPad）</td><td>44.1 kHz（預設）或 48 kHz。套用到音訊輸出與分軌錄音；在下一次設定音訊工作階段時生效。</td></tr>
+<tr><td class="k">BUFFER（iPad）</td><td>AUTO（預設）、256、512、1024、2048 frames。較大的緩衝可減少爆音，代價是延遲增加（44.1 kHz 下 1024 frames 約 23 ms）。這是請求值；iOS 或其他音訊 app 可能設定不同的值。ACTUAL 顯示實際使用的值。改回 AUTO 要重新啟動 app 才生效。</td></tr>
+<tr><td class="k">INPUT COMP</td><td>DELAY 0-250 ms，預設 0。− / + 每次 0.1 ms（按住連續）；拖曳數字；點數字輸入。存在這台裝置。</td></tr>
+<tr><td class="k">MEASURE</td><td>選擇 PULSE OUT（輸出聲道）與 RETURN IN（輸入聲道）。把 PULSE OUT 接到外部器材，讓聲音從 RETURN IN 回來，或把 PULSE OUT 直接接到 RETURN IN，然後按 MEASURE。送出 8 個 1 V 短脈衝；回來時間的中位數填入 DELAY。CANCEL 停止。CV OUTPUT 或 MASTER OUTPUT 使用中的聲道不能用來送脈衝。</td></tr>
+</table>
+<p>量測訊息：MEASURING k/8；成功時「x.x ms, JITTER x.x ms」；NO SIGNAL: CHECK CABLE AND RETURN IN；TOO NOISY: RETURN IN IS NOT QUIET；CLIPPING: LOWER THE INPUT LEVEL；UNSTABLE: AUDIO DROPOUTS WHILE MEASURING；RETURN IN IS NOT AVAILABLE；OVER 250 MS: OUT OF RANGE。失敗時 DELAY 保持原值。</p>
+<p>Mac：輸入與輸出在不同的音訊介面時，顯示「BEAT TIMING MAY DRIFT: INPUT AND OUTPUT ARE ON DIFFERENT AUDIO INTERFACES」。</p>
 
 <!-- ============================================================ -->
-<h2 id="midilearn">10. MIDI Learn</h2>
-<div class="fig"><img src="img/midilearn_on.png" alt="MIDI Learn 模式"></div><div class="cap">MIDI Learn 模式</div>
-<ol style="padding-left:22px">
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">在 SETTING 的 MIDI INPUT 勾選控制器。</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">按頂列的 MIDI。</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">點一個控件，然後轉控制器的旋鈕或按鍵。</li>
-<li style="font-size:18px;color:#C9C9C9;margin:6px 0">再按一次 MIDI 離開 learn 模式。</li>
+<h2 id="midilearn">12. MIDI Learn</h2>
+<ol>
+<li>在 SETTING &gt; MIDI INPUT 勾選控制器。</li>
+<li>按上方列的 MIDI。可指定的控制出現虛線框，並顯示目前指定（-、CC74、N60、PB）。</li>
+<li>點一個控制，顯示 WAITING。轉動控制器的旋鈕或按鍵。</li>
+<li>再按一次 MIDI 離開。</li>
 </ol>
 <ul>
-<li>可用 CC、音符與 pitch bend。連續控件使用接住（pickup）：控制器越過目前數值後才開始跟隨。</li>
-<li>已對應控件角落的叉叉清除對應。</li>
-<li>可對應：頁籤、SPEED、OFFSET、GLOBAL DECAY、RT、PLAY / STOP、+CH、-CH；每軌 SPEED 倍率、EUCLID、THRESHOLD、LENGTH、FILL、SHIFT、DECAY、SHAPE、ATTACK、S&amp;H、電壓範圍、CLEAR 與 MIDI 輸出設定；MIXER 全部控件（含 RECORD）；AU 視窗控件；VISUAL 推桿、RANDOM、各模組 ON 與 OUTPUT WINDOW（Mac）。</li>
-<li>不可對應：MIDI、HUE、SETTING、SAVE / LOAD、軌號鈕、樂器名稱鈕、VISUAL RANGE。</li>
-<li>刪軌時該軌的對應一併刪除，之後各軌的對應跟著往上移。</li>
-<li>對應在關閉程式後保留。</li>
+<li>可學習的訊息：Control Change、Note、Pitch Bend。指定綁定裝置與 MIDI 聲道。</li>
+<li>10 秒內沒有收到訊息時，等待取消。</li>
+<li>一個控制只有一個指定，重新學習會取代。一個 MIDI 來源可以控制多個控制。</li>
+<li>按鈕在數值從 0 變成大於 0 時作用。推桿與旋鈕把 MIDI 全範圍對應到控制全範圍。</li>
+<li>推桿與旋鈕使用 pickup：控制器到達目前值之後數值才開始改變。</li>
+<li>刪除指定：在 MIDI Learn 模式中按控制右上角的 ×。</li>
+<li>無法指定：MIDI 按鈕、SETTING（含 HUE）、FILE、段落的 STORE / CLEAR、軌道 5-8 的 INPUT 聲道選單、MASTER FX 面板內的按鈕、VISUAL 的 RANGE。</li>
+<li>指定屬於 app，不屬於專案。LOAD 不會改變它們。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="recording">11. 錄音</h2>
+<h2 id="recording">13. 錄音</h2>
 <ul>
-<li>MIXER MASTER 欄的 RECORD 同時錄五個檔：TRACK 1-4（推桿之後）與 MASTER。</li>
-<li>格式：WAV、32-bit float、立體聲、裝置取樣率。</li>
-<li>檔名：HONKI Experiment_日期_時間_track1.wav 至 _track4.wav 與 _master.wav。不覆寫既有檔案，同名時加 _2、_3。</li>
-<li>iPad：存在程式的 Recordings 資料夾（檔案 App 可見）。</li>
-<li>Mac：每次按 RECORD 開啟資料夾選擇視窗，起點為上次的資料夾。由 MIDI 開始錄音時使用上次的資料夾。</li>
-<li>取樣率改變、寫檔失敗（例如磁碟已滿）、檔案達到 WAV 4 GB 上限、磁碟太慢而掉音訊、程式結束（Mac），或程式進入背景、音訊被中斷（iPad）時停止錄音。停止前已錄的部分會保留。</li>
+<li>按 MASTER 欄的 RECORD，再按一次停止。RECORD 不會開始播放。</li>
+<li>檔案：最多 9 個立體聲 32-bit float WAV：推桿之後的軌道 1-8（_track1 到 _track8 = FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4）與 _master。寫出哪些檔案由 RECORD TRACKS 設定。取樣率 = 目前引擎的取樣率。</li>
+<li>檔名：「HONKI Experiment_&lt;yyyy-MM-dd_HHmmss&gt;_track1.wav」等，每次錄音放在 Sessions/&lt;yyyyMMdd-HHmmss&gt;/ 資料夾。</li>
+<li>iPad：Documents/Recordings，在「檔案」app 的「我的 iPad &gt; HONKI Experiment &gt; Recordings」。</li>
+<li>Mac：每次按 RECORD 都會出現資料夾選擇對話框。由 MIDI 開始時使用上一次的資料夾。</li>
+<li>開始前（只限畫面按鈕）：空間少於 10 分鐘時顯示「Low Storage」（RECORD ANYWAY / CANCEL）；少於 1 分鐘時顯示「Not Enough Storage」，不開始錄音。</li>
+<li>錄音中：剩餘不到 2 分鐘顯示「LOW STORAGE: ABOUT … OF RECORDING LEFT」；不到 30 秒時停止錄音。因錯誤停止時，已錄的部分保留。</li>
+<li>音訊停止後恢復，或取樣率改變時，會在新資料夾開始新的錄音段。</li>
+</ul>
+<h3>影片</h3>
+<ul>
+<li>RECORD VISUAL OUTPUT：VisualOutput.mp4，1280×720，30 fps，H.264，附 master 音訊（AAC）。與第一個音訊樣本對齊。VISUAL 為 OFF 時不錄。</li>
+<li>RECORD APP SCREEN（iPad）：AppScreen.mp4，透過系統螢幕錄影，只錄 app 的聲音。接外接螢幕時錄的是 iPad 畫面。不與音訊對齊。</li>
+<li>影片檔寫在同一個錄音資料夾。影片出錯只會放棄該影片，錄音繼續。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="mac">12. Mac</h2>
+<h2 id="mac">14. Mac</h2>
 <ul>
-<li>CV 輸出裝置：SETTING 的 CV OUTPUT 下拉選單。</li>
-<li>MIXER 輸入裝置：SETTING 的 MIXER 分頁。</li>
-<li>關閉主視窗後，點 Dock 圖示或選 Window 選單的 HONKI Experiment Main Window（Cmd-0）會重新開啟。</li>
-<li>Help 選單的 HONKI Experiment Manual 會在瀏覽器開啟本說明書（英文版）。</li>
-<li>VISUAL 輸出視窗：見 VISUAL。</li>
+<li>視窗保持 1133:744 比例，從 1133 × 744 起放大。macOS 全螢幕時不保持比例，出現黑邊。</li>
+<li>Window 選單：「HONKI Experiment Main Window」（⌘0）與「Visual Output Full Screen」。</li>
+<li>Help 選單：「HONKI Experiment Manual」在瀏覽器開啟本說明書。</li>
+<li>沒有 SAMPLE RATE 與 BUFFER 設定。輸入裝置在 SETTING &gt; MIXER 選擇。</li>
+<li>app 被隱藏或在背景時，音訊暫停並結束目前的錄音段；回到 app 時開始新的錄音段。iPad 在背景時音訊持續。</li>
+<li>結束 app 時，先完成正在寫入的影片（最多 5 秒）。</li>
+</ul>
+<h3>視覺輸出視窗</h3>
+<ul>
+<li>以 VISUAL 頁的 OUTPUT WINDOW 勾選框開啟。有外接螢幕時填滿該螢幕；沒有時以一般視窗開啟。</li>
+<li>接上外接螢幕時，視窗自動填滿該螢幕，不搶走焦點。</li>
+<li>在填滿與一般視窗之間切換：雙擊輸出畫面、Esc（填滿時）、Window &gt; Visual Output Full Screen，或 MIDI。</li>
+<li>關閉視窗會關閉輸出，並取消勾選 OUTPUT WINDOW。</li>
+<li>影像保持比例，加黑邊。</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v1.0.0</footer>
+<footer>MADZINE — HONKI Experiment v2.1</footer>
 </main>
 </div>
 <script>

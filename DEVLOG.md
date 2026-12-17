@@ -1,5 +1,17 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-17
+
+### HONKI Experiment 頁與說明書換成 2.1
+
+- 來源：`Commercial/HONKIExperiment` 的 `docs/manual_2.1/`、`appstore/2.1/metadata.json`、`appstore/2.1/screenshots/`
+- 說明書：三語 `assets/manuals/honkiexperiment/HONKIExperiment_Manual_{en,ja,zh-Hant}.html` 換成 2.1 版，圖片路徑 `manual_img/` 改 `img/`；`img/` 舊 15 張刪除，換成 2.1 的 15 張（寬超過 1600 縮到 1600、256 色 PNG，3.2 MB → 1.5 MB）。Mac 版 Help 選單開的英文說明書網址不變，檔案存在
+- 產品頁：舊 5 張 PNG 刪除，換成 10 張 JPEG（App Store iPad 9 張＋Mac 主畫面 1 張，寬 2000、q84，各 185–442 KB），命名 `HONKIExperiment_01_main.jpg`…`_10_mac_main.jpg`；hero 背景與 software.html 預覽圖用 `_01_main`
+- `js/i18n.js` 三語 `apps.honkiexperiment` 的 desc / subtitle / intro / captions 改寫，內容取自 metadata.json 的 iOS 與 Mac 描述（不另加說法）；captions 鍵改為 main / voiceLead / voiceGroove / channel / masterfx / midilearn / cvout / setmixer / visual / mac。honkiexperiment.html 中文備用文字、meta description、software.html 中文備用描述同步；技術資訊 Control 拿掉 MIDI output（2.1 不送 MIDI）
+- 隱私權頁在另一個 repo（mmmmmmmadman/honkiexperiment-privacy，App Store 隱私權網址），本站沒有 HE 隱私或支援頁；支援網址就是 honkiexperiment.html。隱私權頁改：生效日 12/17；麥克風改為用來聽輸入追蹤速度與節奏、並送進 MIXER 軌（原寫「第一次開 MIXER 頁時詢問」不成立）；本機檔案補 iPad 與 Mac、影片錄製；新增 iPad 畫面錄製一段
+- 查到不一致（未改）：2.1 說明書「Setup > Permissions」寫麥克風只在 SETTING > MIXER 按 ALLOW INPUT 時才詢問、啟動時不問；程式 AppModel.startAudio 啟動時就呼叫 mixer.onRequestInput（註解寫「SB 的速度分析一定要輸入 → 啟動即詢問」）。隱私權頁只寫用途、不寫詢問時機
+- 驗證：腳本逐一檢查五個頁面的 href / src / data-full 對應檔案存在、錨點存在、全站無舊圖檔名與 `manual_img/` 殘留、10 個圖說鍵三語都有；`node --check js/i18n.js` 通過。未在瀏覽器開頁
+
 ## 2026-12-15
 
 ### 各程式介紹頁長文三語查核與改寫
