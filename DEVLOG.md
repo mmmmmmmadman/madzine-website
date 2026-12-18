@@ -2,6 +2,24 @@
 
 ## 2026-12-18
 
+### 新增 WatchNext 隱私權頁與支援頁
+
+- 新增 `watchnext-privacy.html`、`watchnext-support.html`：head、行內 CSS、頁首導覽與語言切換、頁尾、`js/i18n.js?v=20261218d` 整頁照 decapyramid-privacy / decapyramid-support 複製（decapyramid 兩頁未改）；返回與底部連結指 watchnext.html；未加入 software.html 與導覽
+- `js/i18n.js` 三語 `apps.watchnext` 新增 subtitle / supportLink / privacyLink / support（聯絡＋FAQ 7 題）/ privacy（s1–s7＋updated）。聯絡 mmmmmmmadman@yahoo.com.tw
+- 隱私權內容來源 OpenSource/WatchNext/docs/privacy-policy.md，依 docs/LEGAL_TRADEMARK_LICENSE.md 第 0、4 節改法修正，逐句對照 WatchNext 1.5.2 原始碼：
+  - 本機資料：API key、平台、地區、最近用過的地區（UserDefaults）；收藏（SwiftData，cloudKitDatabase .none，同步程式未被呼叫，設定頁 iCloud 顯示 Not available）。頁面不寫框架名
+  - 不寫快取：CacheService 有建立但快取方法從未被呼叫
+  - TMDB 收到：API key、地區、平台、電影／影集、類型、排序；選 Favorites 時送收藏的 TMDB 編號取推薦；有 OMDb key 時送 TMDB 編號查 IMDb 編號；海報從 image.tmdb.org 載入
+  - OMDb：只在有 key 時，送 key 與 IMDb 編號；詳細頁顯示 IMDb 與 RT 評分
+  - Google：「Watch on」以瀏覽器開 google.com/search?q=片名+site:平台網域
+  - 刪除：iPhone / iPad 刪 App；Mac 刪 ~/Library/Containers/com.madzine.WatchNext；TMDB key 只能更換不能清空（欄位空時 Save 停用），OMDb key 可清空
+- 法務文件改法中的「你輸入的搜尋字詞」未寫入：App 沒有文字搜尋欄（TMDBService 的 search 函式沒有任何呼叫處）
+- 原 privacy-policy.md 的 GitHub issue 聯絡方式、開源與 MIT 字樣全部未帶入
+- 支援頁申請步驟取自 App 內 TMDB / OMDb 申請說明，刪去其中的 GitHub 網址與 open-source 範本文字
+- 驗證：`node --check js/i18n.js` 通過；腳本確認兩頁 52 個 data-i18n 鍵三語皆有字串、標籤開關數一致、無 GitHub / 開源字樣。未在瀏覽器開頁
+- 待處理（App 端，需新版本）：App 內申請說明仍含 GitHub 網址與 open-source 範本文字；App 內 GitHub 與 Privacy 連結目前 404
+- 待處理（App Store Connect）：隱私權網址改 https://madzine.work/watchnext-privacy.html，支援網址改 https://madzine.work/watchnext-support.html
+
 ### EZ Tuber 0.2.2：DMG 換新
 
 - 程式 0.2.2（build 6）：新增最多三台攝影機錄影（每台獨立 .mov、與畫面同起點）、攝影機左右／上下反向；移除混音推桿與靜音，只留電平表，兩個 WAV 為原始音量。EZTuber repo commit `4ec935c`（未 push）
