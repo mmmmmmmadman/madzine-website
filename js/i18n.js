@@ -2074,28 +2074,32 @@ const I18N = {
     var els = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < els.length; i++) {
       var key = els[i].getAttribute('data-i18n');
-      els[i].textContent = this.t(key);
+      var v = this.t(key);
+      if (v !== key) els[i].textContent = v;
     }
 
     // data-i18n-html → innerHTML
     els = document.querySelectorAll('[data-i18n-html]');
     for (var i = 0; i < els.length; i++) {
       var key = els[i].getAttribute('data-i18n-html');
-      els[i].innerHTML = this.t(key);
+      var v = this.t(key);
+      if (v !== key) els[i].innerHTML = v;
     }
 
     // data-i18n-placeholder → placeholder
     els = document.querySelectorAll('[data-i18n-placeholder]');
     for (var i = 0; i < els.length; i++) {
       var key = els[i].getAttribute('data-i18n-placeholder');
-      els[i].placeholder = this.t(key);
+      var v = this.t(key);
+      if (v !== key) els[i].placeholder = v;
     }
 
     // data-i18n-alt → alt
     els = document.querySelectorAll('[data-i18n-alt]');
     for (var i = 0; i < els.length; i++) {
       var key = els[i].getAttribute('data-i18n-alt');
-      els[i].alt = this.t(key);
+      var v = this.t(key);
+      if (v !== key) els[i].alt = v;
     }
 
     // data-i18n-title → title
