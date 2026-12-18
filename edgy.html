@@ -158,6 +158,22 @@
       font-size: var(--text-sm);
     }
     .bottom-bar__copyright { color: var(--text-tertiary); }
+    .launch-btn {
+      display: inline-block;
+      margin-top: var(--space-6);
+      padding: var(--space-3) var(--space-8);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: white;
+      background: var(--color-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: opacity var(--duration-normal) var(--ease-default);
+    }
+    .launch-btn:hover {
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -203,6 +219,8 @@
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
             <p class="intro-text" data-i18n-html="apps.edgy.intro">Edgy 可以在 macOS 和 iOS 上使用。用相機拍下合成器、混音台或其他器材，也可以匯入現有的照片。Edgy 會找出照片裡的輪廓，沿著輪廓自動放上控制元件。元件的數量和分散程度可以調整，也可以自己拖曳新增、移動或刪除。<br><br>控制元件有三種。推桿送出連續的數值。Trigger 按一下送出一次。Gate 按住時音符持續，放開才結束。每個元件可以各自設定送出 MIDI、OSC 或 CV，也可以同時送出。MIDI 可以選 CC、Note 或 Pitch Bend，並設定頻道和數值範圍。OSC 可以設定位址和數值範圍。CV 要接能輸出直流的音訊介面，例如 Expert Sleepers ES-8，最多 16 個聲道。觸控螢幕上可以多指同時操作。<br><br>手勢操作用 Apple Vision 偵測手部，可以同時追蹤兩隻手。把拇指尖移到元件上。推桿的數值由拇指和食指的距離決定。捏合手指會觸發 Trigger；Gate 在捏住的期間保持開啟。推桿要等手指距離和目前數值一致後才開始跟著動，所以數值不會突然跳動。<br><br>Grid 模式是方格控制器，最多 10 × 10 格。每格可以設成 XY Pad、Trigger 或 Gate。XY Pad 的 X 軸和 Y 軸各自設定輸出。<br><br>Theremin 模式用雙手演奏。右手靠近鏡頭時音高變高。左手的位置控制音量，手指張開的程度控制音色。內建合成器會直接發出聲音，同時也可以送出 MIDI（Note、Pitch Bend、CC）和 CV。也可以從 16 種音階中選一種並指定根音，讓音高對齊音階。<br><br>控制元件的配置可以存成預設檔，並匯出或匯入。介面有 10 種色彩主題。</p>
+
+            <a href="https://apps.apple.com/app/id6758527718" target="_blank" rel="noopener" class="launch-btn" data-i18n="apps.edgy.appstore">前往 App Store</a>
           </div>
 
           <div class="col-right">
@@ -271,7 +289,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261218b"></script>
+  <script src="js/i18n.js?v=20261218c"></script>
   <script src="js/main.js"></script>
   <script>
     function switchImage(thumb) {

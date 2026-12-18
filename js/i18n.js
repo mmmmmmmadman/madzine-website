@@ -191,6 +191,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
+          appstore: '前往 App Store',
           desc: "拍下器材，在照片上放推桿和按鈕，送出 MIDI 和 OSC，也能用手勢操作",
           platform: 'macOS, iOS',
           intro: 'Edgy 可以在 macOS 和 iOS 上使用。用相機拍下合成器、混音台或其他器材，也可以匯入現有的照片。Edgy 會找出照片裡的輪廓，沿著輪廓自動放上控制元件。元件的數量和分散程度可以調整，也可以自己拖曳新增、移動或刪除。<br><br>控制元件有三種。推桿送出連續的數值。Trigger 按一下送出一次。Gate 按住時音符持續，放開才結束。每個元件可以各自設定送出 MIDI、OSC 或 CV，也可以同時送出。MIDI 可以選 CC、Note 或 Pitch Bend，並設定頻道和數值範圍。OSC 可以設定位址和數值範圍。CV 要接能輸出直流的音訊介面，例如 Expert Sleepers ES-8，最多 16 個聲道。觸控螢幕上可以多指同時操作。<br><br>手勢操作用 Apple Vision 偵測手部，可以同時追蹤兩隻手。把拇指尖移到元件上。推桿的數值由拇指和食指的距離決定。捏合手指會觸發 Trigger；Gate 在捏住的期間保持開啟。推桿要等手指距離和目前數值一致後才開始跟著動，所以數值不會突然跳動。<br><br>Grid 模式是方格控制器，最多 10 × 10 格。每格可以設成 XY Pad、Trigger 或 Gate。XY Pad 的 X 軸和 Y 軸各自設定輸出。<br><br>Theremin 模式用雙手演奏。右手靠近鏡頭時音高變高。左手的位置控制音量，手指張開的程度控制音色。內建合成器會直接發出聲音，同時也可以送出 MIDI（Note、Pitch Bend、CC）和 CV。也可以從 16 種音階中選一種並指定根音，讓音高對齊音階。<br><br>控制元件的配置可以存成預設檔，並匯出或匯入。介面有 10 種色彩主題。',
@@ -855,6 +856,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
+          appstore: 'View on the App Store',
           desc: "Photograph your gear, put faders and buttons on the photo, and send MIDI and OSC. Hand gestures work too",
           platform: 'macOS, iOS',
           intro: 'Edgy runs on macOS and iOS. Take a photo of a synth, a mixer or any other gear with the camera, or import a photo you already have. Edgy finds the outlines in the photo and places controls along them. You can change how many controls it places and how widely they are spread, and you can add, move or delete controls by hand.<br><br>There are three kinds of control. A fader sends a continuous value. A trigger sends once each time you tap it. A gate holds the note while you press it and ends it when you let go. Each control can send MIDI, OSC or CV, or several of them at once. For MIDI you choose CC, Note or Pitch Bend, and set the channel and value range. For OSC you set the address and value range. CV needs a DC-coupled audio interface such as the Expert Sleepers ES-8, and supports up to 16 channels. On a touch screen you can use several fingers at once.<br><br>Hand tracking uses Apple Vision and can follow both hands at the same time. Move your thumb tip over a control. On a fader, the distance between your thumb and index finger sets the value. A pinch fires a trigger, and a gate stays on while you hold the pinch. A fader only starts following your fingers once their distance matches its current value, so the value never jumps.<br><br>Grid mode gives you a grid of up to 10 × 10 cells. Each cell can be an XY pad, a trigger or a gate. The X and Y axes of an XY pad have their own output settings.<br><br>Theremin mode is played with both hands. Bring your right hand closer to the camera to raise the pitch. The position of your left hand sets the volume, and how far you spread its fingers sets the tone. A built-in synth makes the sound, and Edgy can send MIDI (notes, pitch bend, CC) and CV at the same time. You can also choose one of 16 scales and a root note to keep the pitch in key.<br><br>Layouts can be saved as presets, and presets can be exported and imported. There are 10 color themes.',
@@ -1519,6 +1521,7 @@ const I18N = {
         },
         edgy: {
           name: 'Edgy',
+          appstore: 'App Store で見る',
           desc: "機材を撮影し、写真の上にフェーダーやボタンを置いて MIDI と OSC を送ります。手の動きでも操作できます",
           platform: 'macOS, iOS',
           intro: 'Edgy は macOS と iOS で使えます。シンセやミキサーなどの機材をカメラで撮影するか、手持ちの写真を読み込みます。Edgy が写真の輪郭を見つけ、輪郭に沿ってコントロールを配置します。配置する数や散らばり具合は調整でき、手で追加、移動、削除もできます。<br><br>コントロールは 3 種類です。フェーダーは連続した値を送ります。Trigger はタップするたびに 1 回送ります。Gate は押している間ノートが続き、離すと止まります。各コントロールは MIDI、OSC、CV のどれでも送れ、同時に送ることもできます。MIDI は CC、Note、Pitch Bend から選び、チャンネルと値の範囲を設定します。OSC はアドレスと値の範囲を設定します。CV には Expert Sleepers ES-8 などの DC カップリング対応オーディオインターフェースが必要で、最大 16 チャンネルまで使えます。タッチスクリーンでは複数の指で同時に操作できます。<br><br>ハンドトラッキングには Apple Vision を使い、両手を同時に追跡できます。親指の先をコントロールの上に移動します。フェーダーの値は親指と人差し指の間隔で決まります。指をつまむと Trigger が送られ、Gate はつまんでいる間オンになります。フェーダーは指の間隔が現在の値と一致してから動き始めるので、値が急に飛ぶことはありません。<br><br>Grid モードは最大 10 × 10 マスのグリッドです。各マスを XY Pad、Trigger、Gate のいずれかにできます。XY Pad は X 軸と Y 軸の出力を別々に設定します。<br><br>Theremin モードは両手で演奏します。右手をカメラに近づけると音が高くなります。左手の位置で音量が、指の開き具合で音色が変わります。内蔵シンセが音を鳴らし、同時に MIDI（ノート、ピッチベンド、CC）と CV も送れます。16 種類のスケールとルート音を選んで、音程をスケールに合わせることもできます。<br><br>コントロールの配置はプリセットとして保存でき、書き出しと読み込みもできます。カラーテーマは 10 種類です。',
