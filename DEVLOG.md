@@ -7,7 +7,13 @@
 - 程式 0.2.2（build 6）：新增最多三台攝影機錄影（每台獨立 .mov、與畫面同起點）、攝影機左右／上下反向；移除混音推桿與靜音，只留電平表，兩個 WAV 為原始音量。EZTuber repo commit `4ec935c`（未 push）
 - `assets/downloads/EZ_Tuber_0.1.2.dmg` 刪除，換成 `EZ_Tuber_0.2.2.dmg`（1,334,714 bytes，Developer ID 簽署並通過 Apple 公證）；`eztuber.html` 下載連結與技術資訊表版本改 0.2.2
 - `js/i18n.js` 三語 intro 刪除已不存在的推桿與靜音敘述（改為各有一個音量表）
-- 未改：介紹文字未加攝影機功能；截圖與 caption 仍是舊版有推桿的畫面
+- 未改：介紹文字未加攝影機功能
+
+### EZ Tuber 截圖換新版
+
+- `assets/images/software/EZTuber_1.png` 換成 0.2.2 視窗截圖（943×752，只截程式視窗、不含陰影；英文介面、攝影機 1 勾選並開左右反向、逐字稿為空）。hero 背景、主圖、software.html 預覽共用同一檔
+- 三語 caption 由「錄影設定、混音推桿與逐字稿」改為「錄影設定、攝影機、音量表與逐字稿」
+- Windows 版安裝檔（EZTuber-v0.1.0-Windows-Setup.exe）使用者說仍在修正，暫不上官網
 
 ## 2026-12-17
 
