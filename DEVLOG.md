@@ -15,6 +15,14 @@
 - 三語 caption 由「錄影設定、混音推桿與逐字稿」改為「錄影設定、攝影機、音量表與逐字稿」
 - Windows 版安裝檔（EZTuber-v0.1.0-Windows-Setup.exe）使用者說仍在修正，暫不上官網
 
+### EZ Tuber Windows 版下載
+
+- 使用者指示上傳 PC 版：`assets/downloads/EZTuber-v0.1.0-Windows-Setup.exe`（73,761,766 bytes，Inno Setup 安裝程式，來源 Dropbox MADZINE_APPs，2026-12-18 17:46）
+- `eztuber.html` 第二顆 `.launch-btn`（三語 `apps.eztuber.downloadWin`）；技術資訊表平台 macOS, Windows、開發語言 Swift, C#、版本分列 macOS 0.2.2 / Windows 0.1.0；系統需求改 `data-i18n-html`，加 Windows 10（2004）以上 64 位元（取自 EZTuber repo `claude/windows-port` 分支 windows/README.md）
+- 三語 `apps.eztuber.platform` 改 macOS, Windows；`software.html` 該列 data-platform="macos windows"、平台文字 macOS, Windows；data-lang 維持 swift
+- HTML fallback 內文與 caption 同步 i18n（推桿敘述、caption）
+- 未改：desc、subtitle、intro 仍只寫 Mac 版（Windows 版功能是否含逐字稿與翻譯未確認；分支 README 寫第二階段未完成）
+
 ## 2026-12-17
 
 ### HONKI Experiment 頁與說明書換成 2.1
