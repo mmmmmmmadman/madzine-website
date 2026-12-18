@@ -291,6 +291,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
+          appstore: '前往 App Store',
           desc: "選一個串流平台和地區，列出在那裡能看的電影和影集",
           platform: 'macOS, iOS',
           intro: 'WatchNext 是 macOS 與 iOS 上的找片工具。選一個串流平台和地區，程式會列出這個平台在該地區能看的電影或影集。平台有 Apple TV、Netflix、Prime Video、Disney+ 四個。地區共 120 個，選單只列出所選平台有提供服務的地區；預設是台灣，最近用過的地區排在最前面。<br><br>可以切換電影或影集、依類型篩選，並依片名、上映日期或 TMDB 評分排序。每部片都顯示 TMDB 評分，有 IMDb 和 Rotten Tomatoes 評分時也會一起顯示。詳細頁有劇情簡介；按「Watch on」會用 Google 在該平台的網站上搜尋這部片。<br><br>想看的片可以加入收藏。收藏只存在這台裝置上，不會同步到其他裝置。在類型選單選 Favorites，會先列出收藏，接著列出依收藏推薦的片。<br><br>使用前要到 themoviedb.org 申請免費的 TMDB API key，填進設定。IMDb 和 Rotten Tomatoes 評分另外需要 OMDb API key（在 omdbapi.com 申請），不填也能使用。申請步驟的說明有中文、英文、日文，程式其他畫面是英文。<br><br>以 Swift / SwiftUI 開發，收藏用 SwiftData 存在本機。原始碼以 MIT 授權公開在 GitHub。',
@@ -954,6 +955,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
+          appstore: 'View on the App Store',
           desc: "Pick a streaming service and a region to see which movies and shows you can watch there",
           platform: 'macOS, iOS',
           intro: 'WatchNext is a movie and TV finder for macOS and iOS. Choose a streaming service and a region, and it lists the movies or shows that service offers there. It covers four services: Apple TV, Netflix, Prime Video and Disney+. There are 120 regions, and the menu only offers the ones where the chosen service is available. The default is Taiwan, and regions you have used recently appear at the top.<br><br>You can switch between movies and TV shows, filter by genre, and sort by title, release date or TMDB rating. Every title shows its TMDB rating, and IMDb and Rotten Tomatoes scores appear when they exist. The detail page has a plot summary. The Watch on button runs a Google search for the title on that service\'s website.<br><br>Add titles to Favorites to keep track of them. Favorites are stored on this device only and do not sync to other devices. Choosing Favorites in the genre menu lists your favorites first, followed by recommendations based on them.<br><br>Before you start, get a free TMDB API key at themoviedb.org and enter it in Settings. IMDb and Rotten Tomatoes scores also need an OMDb API key from omdbapi.com; this one is optional. The instructions for getting the keys are available in English, Chinese and Japanese. The rest of the app is in English.<br><br>Built with Swift and SwiftUI. Favorites are stored locally with SwiftData. The source code is on GitHub under the MIT License.',
@@ -1617,6 +1619,7 @@ const I18N = {
         },
         watchnext: {
           name: 'WatchNext',
+          appstore: 'App Store で見る',
           desc: "配信サービスと地域を選ぶと、そこで見られる映画やドラマが一覧で出ます",
           platform: 'macOS, iOS',
           intro: 'WatchNext は macOS と iOS で使える、映画とドラマを探すアプリです。配信サービスと地域を選ぶと、そのサービスがその地域で配信している映画またはドラマが一覧で表示されます。対応サービスは Apple TV、Netflix、Prime Video、Disney+ の4つです。地域は120あり、メニューには選んだサービスが提供されている地域だけが出ます。初期設定は台湾で、最近使った地域が上に並びます。<br><br>映画とドラマの切り替え、ジャンルでの絞り込み、タイトル・公開日・TMDB 評価での並べ替えができます。各作品には TMDB の評価が表示され、IMDb と Rotten Tomatoes の評価がある作品はそれも表示されます。詳細画面ではあらすじを読めます。「Watch on」ボタンを押すと、そのサービスのサイト内でこの作品を Google 検索します。<br><br>気になる作品はお気に入りに追加できます。お気に入りはこの端末だけに保存され、ほかの端末とは同期しません。ジャンルメニューで Favorites を選ぶと、お気に入りが先に並び、その後にお気に入りをもとにしたおすすめ作品が並びます。<br><br>使う前に themoviedb.org で無料の TMDB API キーを取得し、設定画面に入力してください。IMDb と Rotten Tomatoes の評価には omdbapi.com の OMDb API キーも必要ですが、こちらは入力しなくても使えます。キーの取得手順の説明は日本語・英語・中国語で読めます。それ以外の画面は英語です。<br><br>Swift と SwiftUI で開発し、お気に入りは SwiftData で端末内に保存しています。ソースコードは MIT ライセンスで GitHub に公開しています。',
