@@ -892,3 +892,8 @@ assets/                 圖片、Logo
 ### 現場演出排序
 
 - works-performance.html 依時間倒序重新排列（最新在前）
+
+## 2026-12-18 MADO 下載改由官網提供
+
+- MADO 0.2.1 的 DMG、Windows 安裝程式、三語說明書放進 assets/downloads/，下載按鈕不再連 Dropbox。
+- 按鈕拆成三顆：macOS、Windows、說明書；三語新增 downloadWin、manual。

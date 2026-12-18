@@ -327,7 +327,9 @@ const I18N = {
           name: 'MADO',
           desc: "沒有邊框的視窗，顯示相機畫面或播放影片清單，可以選聲音輸出裝置",
           platform: 'macOS, Windows',
-          download: '下載（macOS / Windows）',
+          download: '下載 macOS 版（DMG）',
+          downloadWin: '下載 Windows 版（安裝程式）',
+          manual: '說明書（英日中）',
           intro: 'MADO 是 macOS 上沒有邊框的視窗。視窗沒有標題列，只顯示畫面。可以顯示相機的即時畫面，也可以播放影片。<br><br>相機可以從清單中選擇。影片用拖曳載入：把影片檔拖進視窗，就會加到播放清單的最後，不會取代原有的項目。播放清單可以排序和移除，每支影片可以各自設定左右或上下翻轉。循環有三種：播完清單就停止、重複目前這支、重複整個清單。<br><br>拖曳畫面或工具列可以移動視窗。雙擊畫面切換全螢幕，拖曳右下角調整大小。也可以讓視窗一直留在最上層。鍵盤上，向下鍵讓畫面變全黑，相機和影片會繼續執行；向上鍵恢復畫面。空白鍵暫停或繼續播放，向左鍵回到開頭。<br><br>影片的聲音可以選擇從哪個輸出裝置播出，也可以調整音量。介面的強調色用色相環調整，有 Coral、Mint、Sky、Violet 四個預設色。選好的顏色下次開啟時會保留。<br><br>說明書有英文、日文、繁體中文三種語言。',
           features: {
             borderless: '無邊框視窗：拖曳移動、雙擊全螢幕、拖曳右下角調整大小、可保持在最上層',
@@ -988,7 +990,9 @@ const I18N = {
           name: 'MADO',
           desc: "A borderless window that shows a live camera feed or plays a video playlist, with a choice of audio output device",
           platform: 'macOS, Windows',
-          download: 'Download (macOS / Windows)',
+          download: 'Download for macOS (DMG)',
+          downloadWin: 'Download for Windows (installer)',
+          manual: 'Manual (EN / JA / ZH)',
           intro: 'MADO is a borderless window for macOS. It has no title bar and shows only the picture: a live camera feed or a video.<br><br>You pick the camera from a list. To load videos, drag the files onto the window. They are added to the end of the playlist and do not replace anything already there. In the playlist you can reorder and remove clips, and flip each clip horizontally or vertically. There are three loop modes: stop at the end of the list, repeat the current clip, or repeat the whole list.<br><br>Drag the picture or the toolbar to move the window. Double-click the picture to toggle fullscreen, and drag the bottom-right corner to resize it. The window can also stay on top of other windows. The down arrow key blacks out the window while the camera or video keeps running, and the up arrow key brings the picture back. Space pauses and resumes playback, and the left arrow key jumps back to the start.<br><br>You can choose which output device plays the video sound, and set the volume. The accent color is set with a hue wheel that has four presets: Coral, Mint, Sky and Violet. Your choice is kept for the next launch.<br><br>The manual is available in English, Japanese and Traditional Chinese.',
           features: {
             borderless: 'Borderless window: drag to move, double-click for fullscreen, resize from the corner, stay on top',
@@ -1649,7 +1653,9 @@ const I18N = {
           name: 'MADO',
           desc: "枠のないウィンドウでカメラ映像や動画のプレイリストを表示します。音声の出力先を選べます",
           platform: 'macOS, Windows',
-          download: 'ダウンロード（macOS / Windows）',
+          download: 'macOS 版をダウンロード（DMG）',
+          downloadWin: 'Windows 版をダウンロード（インストーラー）',
+          manual: '説明書（英・日・中）',
           intro: 'MADO は macOS 用の枠のないウィンドウです。タイトルバーはなく、映像だけが表示されます。カメラのライブ映像か、動画を映します。<br><br>カメラは一覧から選べます。動画はファイルをウィンドウにドラッグして読み込みます。読み込んだ動画はプレイリストの最後に追加され、すでにある項目は置き換えられません。プレイリストでは並び替えと削除ができ、動画ごとに左右反転と上下反転を設定できます。ループは「リストの最後で止まる」「今の動画を繰り返す」「リスト全体を繰り返す」の 3 種類です。<br><br>映像かツールバーをドラッグするとウィンドウが動きます。映像をダブルクリックするとフルスクリーンになり、右下の角をドラッグするとサイズが変わります。ウィンドウを常に最前面に表示することもできます。下矢印キーで画面が黒くなり（カメラや動画は動いたままです）、上矢印キーで元に戻ります。スペースキーで一時停止と再開、左矢印キーで先頭に戻ります。<br><br>動画の音声をどの出力デバイスから鳴らすかを選べ、音量も調整できます。アクセントカラーは色相環で設定でき、Coral、Mint、Sky、Violet の 4 つのプリセットがあります。選んだ色は次に起動したときも残ります。<br><br>説明書は英語、日本語、繁体字中国語の 3 言語です。',
           features: {
             borderless: '枠のないウィンドウ：ドラッグで移動、ダブルクリックでフルスクリーン、角でサイズ変更、常に最前面',
