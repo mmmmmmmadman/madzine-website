@@ -932,3 +932,6 @@ assets/                 圖片、Logo
 
 - MADO 0.2.1 的 DMG、Windows 安裝程式、三語說明書放進 assets/downloads/，下載按鈕不再連 Dropbox。
 - 按鈕拆成三顆：macOS、Windows、說明書；三語新增 downloadWin、manual。
+
+## 2026-12-19 EZ Tuber Windows 0.2.0
+- 官網 Windows 下載換成 `assets/downloads/EZTuber-v0.2.0-Windows-Setup.exe`（68,577,171 bytes，來源 Dropbox MADZINE_APPs，2026-12-19 01:30），刪除 0.1.0；版本欄改 Windows 0.2.0。內容依 EZTuber repo claude/windows-port fc123fe 的 windows/README.md：逐字稿、英日翻譯、字幕檔、錄完修改字幕。
