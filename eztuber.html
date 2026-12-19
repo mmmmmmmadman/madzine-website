@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — EZ Tuber</title>
-  <meta name="description" content="MADZINE 自用的 Mac 螢幕錄影程式，畫面、麥克風、電腦聲音分檔輸出，錄影時即時產生逐字稿">
+  <meta name="description" content="MADZINE 自用的 Mac 與 Windows 螢幕錄影程式，畫面、麥克風、電腦聲音分檔輸出，錄影時即時產生逐字稿">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -240,8 +240,8 @@
         <span data-i18n="common.back">返回</span>
       </a>
       <h1>EZ Tuber</h1>
-      <p class="card__tag">macOS</p>
-      <p data-i18n="apps.eztuber.subtitle">MADZINE 自用的 Mac 螢幕錄影程式，免費下載</p>
+      <p class="card__tag">macOS, Windows</p>
+      <p data-i18n="apps.eztuber.subtitle">MADZINE 自用的 Mac 與 Windows 螢幕錄影程式，免費下載</p>
     </div>
   </div>
 
@@ -251,7 +251,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.eztuber.intro">EZ Tuber 是 MADZINE 自用的 Mac 螢幕錄影程式，免費下載。<br><br>可錄整個螢幕或單一視窗；接了多個螢幕時，可以選要錄哪一個。畫面以螢幕原本的解析度、每秒 60 格錄製，包含滑鼠游標。麥克風與電腦聲音各有一個音量表，沒有錄影時也會動。電腦聲音不包含 EZ Tuber 自己發出的聲音。<br><br>按「開始錄影」或 ⌘⇧R 開始，再按一次停止。每次錄影會在輸出資料夾裡建立一個以日期時間命名的資料夾。輸出資料夾預設是桌面，可以用「選擇資料夾」更改。資料夾裡有只有畫面、沒有聲音的影片（.mov），麥克風聲音（mic.wav），電腦聲音（system.wav），原語言、英文、日文三個字幕檔（.srt），以及逐字稿（.txt）。沒有選麥克風時不會有 mic.wav。影片與兩個 WAV 起點相同，放進剪輯或編曲軟體時對齊開頭即可。<br><br>錄影時用 macOS 內建的語音辨識在電腦上產生逐字稿。辨識的語言在「說話語言」選單設定，預設為繁體中文。可選的語言依 Mac 而定，第一次使用某個語言時可能需要先下載。點一下逐字稿的任一句就能修改，原文、英文、日文都可以改。錄完後修改，會更新最近一次錄影資料夾裡的字幕檔和逐字稿。<br><br>英文和日文翻譯透過電腦上的 Claude Code 進行，需要已安裝並以自己的 Claude 帳號登入，使用的是該帳號的額度。錄影時每說完一句就送出翻譯；按停止後，程式最多等 60 秒讓翻譯完成再存檔。沒有翻譯到的句子，英文和日文字幕會放原文。沒有安裝 Claude Code 時，錄影和原語言逐字稿照常運作。<br><br>介面語言可切換 EN / JP / TW。<br><br>系統需求為 macOS 26 以上。程式開啟時會要求「螢幕與系統錄音」和「麥克風」權限；開啟螢幕錄製權限後，要重新開啟程式。本程式已通過 Apple 公證（Developer ID）。</p>
+            <p class="intro-text" data-i18n-html="apps.eztuber.intro">EZ Tuber 是 MADZINE 自用的螢幕錄影程式，有 Mac 版與 Windows 版，免費下載。<br><br>可錄整個螢幕或單一視窗；接了多個螢幕時，可以選要錄哪一個。畫面以螢幕原本的解析度錄製，最高每秒 60 格，包含滑鼠游標。麥克風與電腦聲音各有一個音量表，沒有錄影時也會動。Mac 版的電腦聲音不包含 EZ Tuber 自己發出的聲音。<br><br>可同時錄最多 3 台攝影機，每台各存成一個影片檔，起點與畫面相同。每台可左右或上下翻轉。<br><br>按「開始錄影」開始，再按一次停止。快捷鍵 Mac 版是 ⌘⇧R；Windows 版是 Ctrl+Shift+R，在 EZ Tuber 視窗位於最前面時有效。每次錄影會在輸出資料夾裡建立一個以日期時間命名的資料夾。輸出資料夾預設是桌面，可以用「選擇資料夾」更改。資料夾裡有只有畫面、沒有聲音的影片，麥克風聲音（mic.wav），電腦聲音（system.wav），勾選的每台攝影機各一個影片，原語言、英文、日文三個字幕檔（.srt），以及逐字稿（.txt）。沒有選麥克風時不會有 mic.wav。影片與兩個 WAV 起點相同，放進剪輯或編曲軟體時對齊開頭即可。<br><br>錄影時在電腦上產生逐字稿，Mac 版與 Windows 版使用的語音辨識不同（見下方）。辨識的語言在「說話語言」選單設定，預設為繁體中文。點一下逐字稿的任一句就能修改，原文、英文、日文都可以改。錄完後修改，會更新最近一次錄影資料夾裡的字幕檔和逐字稿。<br><br>英文和日文翻譯透過電腦上的 Claude Code 進行，需要已安裝並以自己的 Claude 帳號登入，使用的是該帳號的額度。錄影時每說完一句就送出翻譯；按停止後，程式最多等 60 秒讓翻譯完成再存檔。沒有翻譯到的句子，英文和日文字幕會放原文。沒有安裝 Claude Code 時，錄影和原語言逐字稿照常運作。<br><br>介面語言可切換 EN / JP / TW。<br><br>Mac 版：用 macOS 內建的語音辨識產生逐字稿。可選的說話語言依 Mac 而定，第一次使用某個語言時可能需要先下載。畫面與攝影機影片為 .mov。系統需求為 macOS 26 以上。程式開啟時會要求「螢幕與系統錄音」和「麥克風」權限；開啟螢幕錄製權限後，要重新開啟程式。Mac 版已通過 Apple 公證（Developer ID）。<br><br>Windows 版：畫面與攝影機影片為 .mp4（H.264；畫面超過 4096×2304 時用 HEVC）。逐字稿用在電腦上執行的 Whisper 產生；第一次按「開始錄影」時會下載語音模型（574 MB），下載時狀態列顯示「準備中」與百分比。逐字稿無法使用時（例如模型下載失敗），程式顯示錯誤後照常錄影，這次不產生字幕檔和逐字稿。電腦聲音錄的是預設輸出裝置；錄影中切換輸出裝置時，會繼續從原本的裝置錄。在 Windows 10 上錄影時，被錄的畫面周圍會有黃框。系統需求為 Windows 10（2004）以上、64 位元，顯示卡需支援硬體影片編碼。麥克風或攝影機無法使用時，請到 Windows「設定 &gt; 隱私權與安全性」的「麥克風」或「相機」，開啟讓桌面應用程式存取。安裝程式沒有數位簽章，安裝時 Windows 會顯示 SmartScreen 警告。</p>
           </div>
 
           <div class="col-right">
@@ -271,7 +271,7 @@
                 <dt data-i18n="common.version">版本</dt>
                 <dd>macOS 0.2.2<br>Windows 0.2.0</dd>
                 <dt data-i18n="apps.eztuber.requirements">系統需求</dt>
-                <dd data-i18n-html="apps.eztuber.requirementsValue">macOS 26 以上<br>Windows 10（2004）以上，64 位元</dd>
+                <dd data-i18n-html="apps.eztuber.requirementsValue">macOS 26 以上<br>Windows 10（2004）以上，64 位元，顯示卡需支援硬體影片編碼</dd>
               </dl>
             </div>
           </div>
@@ -289,7 +289,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261219a"></script>
+  <script src="js/i18n.js?v=20261219b"></script>
   <script src="js/main.js"></script>
   <script>
     document.getElementById('main-image').addEventListener('click', function() {

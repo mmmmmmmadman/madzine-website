@@ -2,6 +2,25 @@
 
 ## 2026-12-19
 
+### EZ Tuber 介紹文字改為 Mac 與 Windows 兩版
+
+- 使用者確認：介紹改寫為 Mac 與 Windows 兩版，三語與 HTML 中文備用文字同步
+- 來源：EZTuber repo `claude/windows-port` 分支 `fc123fe` 的 windows/README.md，並對照 windows/EZTuber 原始碼：
+  - 快捷鍵 Ctrl+Shift+R：MainWindow.xaml.cs 的視窗 KeyBinding（不是全域熱鍵），所以寫「EZ Tuber 視窗位於最前面時有效」
+  - 語音模型 574 MB：WhisperModelStore.cs 預設 ggml-large-v3-turbo-q5_0（574,041,195 bytes），第一次按開始錄影時下載
+  - 狀態列「準備中 NN%」：AppModel.cs Phase.Preparing；英文介面為「Starting」，日文「準備中」
+  - 說話語言預設 zh-TW（TranscriptSegment.cs DefaultId）；介面 EN / JP / TW（MRText.cs）
+  - 沒選麥克風不產生 mic.wav（RecordingEngine.cs MicrophoneId 為 null 時不建檔）
+  - 系統聲音為預設輸出裝置 loopback（WasapiSource.cs），沒有排除自身聲音，因此「電腦聲音不包含 EZ Tuber 自己的聲音」改標為 Mac 版
+  - 麥克風／相機權限訊息：CaptureError.cs、CameraSource.cs 指向 Windows 設定 > 隱私權與安全性
+  - .mp4、H.264、超過 4096×2304 用 HEVC、攝影機檔 .mp4、黃框、SmartScreen、逐字稿無法使用時照常錄影不產生字幕：README「每次錄影的輸出」「已知差異」「需求」
+- Mac 版攝影機（最多 3 台、各存 .mov、同起點、左右／上下翻轉）：GitHub master 仍是 0.1.2（`344c0aa`），沒有攝影機程式；0.2.2 commit `4ec935c` 未 push，本機也找不到 EZTuber 專案資料夾。依 2026-12-18「EZ Tuber 0.2.2：DMG 換新」紀錄撰寫
+- `js/i18n.js` 三語 `apps.eztuber`：desc、subtitle 改 Mac 與 Windows；intro 改九段（共通功能、攝影機、操作與輸出、逐字稿共通、翻譯、介面語言、Mac 版、Windows 版）；requirementsValue Windows 行補「顯示卡需支援硬體影片編碼」
+- `eztuber.html`：meta description、hero 平台標籤 macOS → macOS, Windows、subtitle / intro / 系統需求中文備用文字同步；`software.html` 該列中文備用描述同步
+- 全站 HTML 的 `js/i18n.js?v=` 改為 `20261219b`
+- 驗證：`node --check js/i18n.js` 通過；腳本確認三語 `apps.eztuber` 鍵相同、intro 九段、eztuber.html 備用 intro 與 zh-TW 一致。未在瀏覽器開頁
+- 未寫入：README 待辦中的辨識標點與同音字問題、無 Vulkan 改用 CPU 未驗證
+
 ### WatchNext 頁、隱私權頁、支援頁改為 1.5.3 內容
 
 - 依據：OpenSource/WatchNext docs/CHANGES_1.5.3.md，並對照 1.5.3 原始碼（SettingsView、SearchViewModel、TMDBService、Constants、APIConfig、DetailViews）
