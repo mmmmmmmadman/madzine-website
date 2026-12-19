@@ -1,5 +1,20 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-20
+
+### WatchNext 頁、支援頁、隱私權頁改為 1.5.5 內容
+
+- 依據：OpenSource/WatchNext docs/CHANGES_1.5.5.md 與 1.5.5 原始碼 DetailViews.swift（PrimaryWatchLabel、ExternalLinkButtons）
+- `js/i18n.js` 三語 `apps.watchnext`：
+  - intro：「Watch on」改為詳細頁三顆按鈕：Search on（平台名稱）＝ Google 限定平台網域搜尋；IMDb ＝ 開 IMDb 作品頁，查不到 IMDb 編號時不顯示；Search Rotten Tomatoes ＝ Google 搜尋原文片名＋年份＋rotten tomatoes。加「App 本身不顯示任何評分」
+  - support q5 / a5：改為三顆按鈕各自開啟什麼（a5 改條列）
+  - privacy s3Body：TMDB 送出資料加「開啟詳細頁時送出 TMDB 編號取得 IMDb 編號」；Google 段按鈕名改 Search on，新增 Search Rotten Tomatoes 一條；新增 IMDb 段（瀏覽器開 imdb.com 作品頁、App 不向 IMDb 送請求）。IMDb 隱私權政策網址未查證，未放連結
+  - privacy updated 改 2026-12-20
+- `watchnext.html` 中文備用 intro 同步、版本 v1.5.5；支援頁與隱私權頁中文備用文字同步
+- 全站 HTML 的 `js/i18n.js?v=` 改為 `20261220a`
+- 1.5.5 當日為 App Store 審核中（WAITING_FOR_REVIEW），上架版本為 1.5.4；頁面已先寫 1.5.5
+- 驗證：`node --check js/i18n.js` 通過；四個檔案除 YouTube 字串外無「Watch on」殘留。未在瀏覽器開頁
+
 ## 2026-12-19
 
 ### EZ Tuber 介紹文字改為 Mac 與 Windows 兩版
