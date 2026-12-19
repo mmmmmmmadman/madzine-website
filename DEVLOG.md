@@ -1,5 +1,22 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-19
+
+### WatchNext 頁、隱私權頁、支援頁改為 1.5.3 內容
+
+- 依據：OpenSource/WatchNext docs/CHANGES_1.5.3.md，並對照 1.5.3 原始碼（SettingsView、SearchViewModel、TMDBService、Constants、APIConfig、DetailViews）
+- `js/i18n.js` 三語 `apps.watchnext`：
+  - intro：刪評分、OMDb、申請 key 段落；排序改為片名或上映日期、預設最新上映優先（SortOption.releaseDateDesc）；加「不需要申請或輸入任何金鑰」、「資料來自 TMDB」；保留 120 地區、預設台灣、收藏只存本機、SwiftData
+  - features：刪 `rating`；`genre` 改排序說明；`multilang` 改為「程式畫面為英文」（申請說明已從 App 刪除，App 已無三語內容）；`apikey` 改名 `setup`（打開即可使用）
+  - support：a1 改為不需金鑰；q2/a2 改為「設定裡有什麼」（iCloud Sync 顯示 Not available、TMDB 資料來源聲明、About 的版本號與 Support / Privacy 連結、Done）；q3/a3（OMDb）刪除；a4 排序列出 Title (A-Z) / Title (Z-A) / Oldest First / Newest First，重設回 All Genres + Newest First，詳細頁只寫劇情簡介；a7 刪「需要自己的 TMDB API key」
+  - privacy：s2 刪 API key 項（UserDefaults 只剩 SELECTED_REGION / SELECTED_PLATFORM / RECENT_REGIONS）；s3 TMDB 段改為 App 使用開發者提供、內建的 TMDB API key 送出請求，刪 IMDb 編號查詢，OMDb 整段刪除；s4 刪 API key 項；updated 改 2026-12-19
+- `watchnext.html`：中文備用文字同步；features 刪評分一條；版本 v1.5.3；Frameworks 刪 OMDb API
+- `watchnext-privacy.html`、`watchnext-support.html`：中文備用文字同步；支援頁 q3 的 h3 與 p 移除
+- `software.html` WatchNext 列描述與平台無不符，未改
+- 全站 45 個 HTML 的 `js/i18n.js?v=` 改為 `20261219a`
+- 驗證：`node --check js/i18n.js` 通過；腳本確認三頁、i18n 三個 watchnext 區塊、software.html 該列無 OMDb / IMDb / Rotten / 評分 / rating / 評価 / GitHub / 開源 / open source / MIT（唯一命中為英文 limited 字中的 mit）；三頁 44 個 data-i18n 鍵三語皆有。未在瀏覽器開頁
+- 未改（App 端）：fastlane metadata 與 App Store 文案仍有評分、GitHub、開源字樣（見 CHANGES_1.5.3.md 第 4 節）
+
 ## 2026-12-18
 
 ### 新增 WatchNext 隱私權頁與支援頁

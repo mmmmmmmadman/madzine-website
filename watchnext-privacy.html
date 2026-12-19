@@ -111,13 +111,13 @@
         <p data-i18n-html="apps.watchnext.privacy.s1Body">WatchNext 是 MADZINE 開發的電影與影集找片工具，可在 macOS、iPhone 與 iPad 上使用。本政策說明 WatchNext 如何處理你的資料。開發者沒有營運任何伺服器，WatchNext 不會把任何資料傳送給開發者。</p>
 
         <h2 data-i18n="apps.watchnext.privacy.s2Title">儲存在你裝置上的資料</h2>
-        <div data-i18n-html="apps.watchnext.privacy.s2Body"><p>以下資料只儲存在你的裝置上：</p><ul><li>API key：你自己申請的 TMDB API key，以及選用的 OMDb API key。</li><li>設定：選擇的串流平台、地區，以及最近用過的地區。</li><li>收藏：你加入收藏的電影與影集（TMDB 編號、片名、海報路徑、年份、加入時間）。收藏不會同步到 iCloud 或其他裝置。</li></ul><p>WatchNext 不收集個人身分資料、位置資料或使用分析資料，也沒有帳號系統。</p></div>
+        <div data-i18n-html="apps.watchnext.privacy.s2Body"><p>以下資料只儲存在你的裝置上：</p><ul><li>設定：選擇的串流平台、地區，以及最近用過的地區。</li><li>收藏：你加入收藏的電影與影集（TMDB 編號、片名、海報路徑、年份、加入時間）。收藏不會同步到 iCloud 或其他裝置。</li></ul><p>WatchNext 不收集個人身分資料、位置資料或使用分析資料，也沒有帳號系統。</p></div>
 
         <h2 data-i18n="apps.watchnext.privacy.s3Title">第三方服務</h2>
-        <div data-i18n-html="apps.watchnext.privacy.s3Body"><p>WatchNext 不使用任何第三方分析、廣告或追蹤 SDK。App 直接連線到以下服務取得資料，這些服務收到的資料依各自的隱私權政策處理。</p><h3>TMDB（The Movie Database）</h3><ul><li>用途：電影與影集資訊、類型清單、海報、各地區的串流平台資料、推薦作品。</li><li>送出的資料：你的 TMDB API key、選擇的地區、串流平台、電影或影集、類型篩選與排序方式。在類型選單選 Favorites 時，會送出收藏作品的 TMDB 編號以取得推薦作品。填入 OMDb API key 後，會送出作品的 TMDB 編號以查詢該作品的 IMDb 編號，用於取得評分。</li><li>隱私權政策：<a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener">https://www.themoviedb.org/privacy-policy</a></li></ul><h3>OMDb API</h3><ul><li>只在你填入 OMDb API key 時使用。</li><li>用途：IMDb 與 Rotten Tomatoes 評分。</li><li>送出的資料：你的 OMDb API key 與作品的 IMDb 編號。</li><li>隱私權政策：<a href="https://www.omdbapi.com/legal.htm" target="_blank" rel="noopener">https://www.omdbapi.com/legal.htm</a></li></ul><h3>Google</h3><ul><li>在詳細頁按「Watch on」按鈕時，WatchNext 會在你的預設瀏覽器開啟 Google 搜尋，搜尋內容是片名加上所選串流平台的網站網域，因此 Google 會收到這部片的片名。</li><li>這次搜尋由瀏覽器進行，適用 Google 隱私權政策：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li></ul></div>
+        <div data-i18n-html="apps.watchnext.privacy.s3Body"><p>WatchNext 不使用任何第三方分析、廣告或追蹤 SDK。App 直接連線到以下服務取得資料，這些服務收到的資料依各自的隱私權政策處理。</p><h3>TMDB（The Movie Database）</h3><ul><li>用途：電影與影集資訊、類型清單、海報、各地區的串流平台資料、推薦作品。</li><li>App 使用開發者提供、內建在 App 中的 TMDB API key 向 TMDB 送出請求，你不需要提供自己的 key。</li><li>送出的資料：開發者的 TMDB API key、選擇的地區、串流平台、電影或影集、類型篩選與排序方式。在類型選單選 Favorites 時，會送出收藏作品的 TMDB 編號以取得推薦作品。</li><li>隱私權政策：<a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener">https://www.themoviedb.org/privacy-policy</a></li></ul><h3>Google</h3><ul><li>在詳細頁按「Watch on」按鈕時，WatchNext 會在你的預設瀏覽器開啟 Google 搜尋，搜尋內容是片名加上所選串流平台的網站網域，因此 Google 會收到這部片的片名。</li><li>這次搜尋由瀏覽器進行，適用 Google 隱私權政策：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li></ul></div>
 
         <h2 data-i18n="apps.watchnext.privacy.s4Title">使用者控制</h2>
-        <div data-i18n-html="apps.watchnext.privacy.s4Body"><ul><li>收藏：在詳細頁按愛心按鈕取消收藏，或在收藏清單的作品上開啟選單（Mac 按右鍵，iPhone 與 iPad 長按）選 Remove。</li><li>API key：可在設定中更換 TMDB API key；清空 OMDb API key 欄位後按 Save 即可移除 OMDb API key。</li><li>在 iPhone 或 iPad 上刪除 App，會一併移除上述所有資料。</li><li>在 Mac 上，上述資料保存在 App 的容器資料夾（~/Library/Containers/com.madzine.WatchNext），刪除此資料夾即可移除。</li><li>使用 WatchNext 不需要建立帳號。</li></ul></div>
+        <div data-i18n-html="apps.watchnext.privacy.s4Body"><ul><li>收藏：在詳細頁按愛心按鈕取消收藏，或在收藏清單的作品上開啟選單（Mac 按右鍵，iPhone 與 iPad 長按）選 Remove。</li><li>在 iPhone 或 iPad 上刪除 App，會一併移除上述所有資料。</li><li>在 Mac 上，上述資料保存在 App 的容器資料夾（~/Library/Containers/com.madzine.WatchNext），刪除此資料夾即可移除。</li><li>使用 WatchNext 不需要建立帳號。</li></ul></div>
 
         <h2 data-i18n="apps.watchnext.privacy.s5Title">兒童隱私</h2>
         <p data-i18n-html="apps.watchnext.privacy.s5Body">WatchNext 不收集任何使用者的資料，包括兒童。App 顯示的電影與影集資訊來自 TMDB，可能包含成人主題。</p>
@@ -128,7 +128,7 @@
         <h2 data-i18n="apps.watchnext.privacy.s7Title">聯絡方式</h2>
         <p data-i18n-html="apps.watchnext.privacy.s7Body">對本隱私權政策有任何疑問，請寄信至 <a href="mailto:mmmmmmmadman@yahoo.com.tw">mmmmmmmadman@yahoo.com.tw</a>。</p>
 
-        <p class="doc-updated" data-i18n="apps.watchnext.privacy.updated">最後更新：2026 年 12 月 18 日</p>
+        <p class="doc-updated" data-i18n="apps.watchnext.privacy.updated">最後更新：2026 年 12 月 19 日</p>
 
         <ul class="doc-links">
           <li><a href="watchnext.html">WatchNext</a></li>
@@ -143,7 +143,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261218d"></script>
+  <script src="js/i18n.js?v=20261219a"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
