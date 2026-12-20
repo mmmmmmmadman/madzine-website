@@ -978,3 +978,7 @@ assets/                 圖片、Logo
 - Windows 0.2.2 安裝程式：PC 上由 MADO `d9fc347` 重新 `cargo build --release`，Inno Setup 編譯，74,397,472 bytes；`MADO-v0.2.1-Windows-Setup.exe` 已移除，`mado.html` Windows 下載連結改 0.2.2 檔名。
 - PC 安裝驗證：登錄版本 0.2.2、exe 圖示圓環外透明、可開啟、相機畫面持續更新、影片解碼元件齊全；影片未實際拖檔播放。
 - 部署：GitHub Actions「Deploy to GitHub Pages」成功；madzine.work 上的 0.2.2 安裝檔回應 200、大小與本機檔一致，mado.html 連結為 0.2.2。
+
+## 2026-12-20 MADO 0.2.3
+
+- macOS DMG（已公證）與 Windows 安裝程式換成 0.2.3（滑鼠靜止 1 秒隱藏工具列與游標），說明書換 0.2.3 版，版本欄改 v0.2.3。
