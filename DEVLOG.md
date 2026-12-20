@@ -969,3 +969,8 @@ assets/                 圖片、Logo
 
 ## 2026-12-19 EZ Tuber Windows 0.2.0
 - 官網 Windows 下載換成 `assets/downloads/EZTuber-v0.2.0-Windows-Setup.exe`（68,577,171 bytes，來源 Dropbox MADZINE_APPs，2026-12-19 01:30），刪除 0.1.0；版本欄改 Windows 0.2.0。內容依 EZTuber repo claude/windows-port fc123fe 的 windows/README.md：逐字稿、英日翻譯、字幕檔、錄完修改字幕。
+
+## 2026-12-20 MADO 0.2.2
+
+- macOS DMG 換成 0.2.2（已公證），說明書換成 0.2.2 版，頁面版本欄改 v0.2.2。
+- Windows 安裝程式仍是 0.2.1：0.2.2 的變更只在 Windows 圖示，需在 Windows 上重打包。
