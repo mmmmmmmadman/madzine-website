@@ -113,7 +113,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>HONKI Experiment</h1>
-  <div class="sub">取扱説明書 — v2.1 — 日本語</div>
+  <div class="sub">取扱説明書 — v3.2 — 日本語</div>
   <div class="langs"><a href="HONKIExperiment_Manual_en.html">English</a> <a href="HONKIExperiment_Manual_ja.html" class="cur">日本語</a> <a href="HONKIExperiment_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
@@ -122,441 +122,463 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li><a href="#overview">1. 概要</a></li>
 <li><a href="#setup">2. 準備</a></li>
 <li><a href="#topbar">3. トップバー</a></li>
-<li><a href="#generate">4. GENERATE、フレーズ、ファイル</a></li>
-<li><a href="#session">5. SESSION 列</a></li>
+<li><a href="#phrase">4. フレーズとファイル</a></li>
+<li><a href="#draw">5. DRAW 1-4</a></li>
 <li><a href="#mixer">6. MIXER トラック</a></li>
-<li><a href="#voice">7. VOICE ウィンドウ</a></li>
-<li><a href="#draw">8. DRAW 1 / DRAW 2</a></li>
-<li><a href="#master">9. MASTER 列</a></li>
-<li><a href="#visual">10. VISUAL</a></li>
-<li><a href="#setting">11. SETTING</a></li>
-<li><a href="#midilearn">12. MIDI Learn</a></li>
-<li><a href="#recording">13. 録音</a></li>
-<li><a href="#mac">14. Mac</a></li>
+<li><a href="#sampler">7. SAMPLER</a></li>
+<li><a href="#master">8. MASTER</a></li>
+<li><a href="#visual">9. VISUAL</a></li>
+<li><a href="#setting">10. SETTING</a></li>
+<li><a href="#midilearn">11. MIDI Learn</a></li>
+<li><a href="#recording">12. 録音</a></li>
+<li><a href="#mac">13. Mac</a></li>
 </ul>
 </nav>
 
 <main class="wrap">
 
-<!-- ============================================================ -->
 <h2 id="overview">1. 概要</h2>
-<p>HONKI Experiment はオーディオ入力の楽器音を受け取り、テンポとリズムを検出し、それをもとに 8 小節の伴奏を生成します。伴奏は 4 つの役割に分かれたリズムと、ジャズのコード進行です。伴奏はライブ入力とともに 8 トラックのミキサーで再生されます。</p>
-<table>
-<tr><td class="k">MAIN</td><td>SESSION 列（リズムとハーモニーの設定）、手描き CV レーン 2 本（DRAW 1 / DRAW 2）、ミキサー 8 トラック、MASTER 列。</td></tr>
-<tr><td class="k">VISUAL</td><td>ミキサーのトラックで駆動する映像エフェクト。外部ディスプレイに出力できます。</td></tr>
-</table>
-<p>8 トラック：</p>
-<table>
-<tr><td class="k">1 FOUNDATION</td><td>theKICK（内蔵）。MIDI ノート 36 を演奏。</td></tr>
-<tr><td class="k">2 GROOVE</td><td>サンプラー 3 基。</td></tr>
-<tr><td class="k">3 TIMELINE</td><td>サンプラー 2 基。</td></tr>
-<tr><td class="k">4 LEAD</td><td>コード楽器（Audio Unit）とサンプラー 1 基。</td></tr>
-<tr><td class="k">5-8 IN 1-IN 4</td><td>オーディオ入力。初期値は入力チャンネル 1-4。</td></tr>
-</table>
-<p>GENERATE の後、伴奏は入力に追従しません。テンポとグリッドは固定され、すべての操作は生成済みの素材に即時に反映されます。</p>
+<p>HONKI Experiment は、手描き CV レーン 4 本を備えた 8 トラックのミキサーです。各トラックはオーディオ入力またはサンプラーです。レーンはアプリ内のクロックで再生され、サンプラーのトリガーとモジュレーションに使われます。</p>
 <div class="fig"><img src="img/main_full.png" alt="MAIN ページ"></div><div class="cap">MAIN ページ</div>
+<table>
+<tr><td class="k">MAIN</td><td>上段：DRAW 1-4。下段：一度に 4 トラック、RECORD／ループ録音／ADD TRACK の列、MASTER。</td></tr>
+<tr><td class="k">VISUAL</td><td>ミキサーのトラックで駆動する映像エフェクト。9 章を参照。</td></tr>
+</table>
+<ul>
+<li>トラック数は 1-8。初期値は 5 トラックで、トラック 1 は SAMPLER、その他は INPUT。追加したトラックは INPUT です。</li>
+<li>どのトラックも CHANNEL パネルで INPUT と SAMPLER を切り替えられます。6 章を参照。</li>
+<li>BPM は手動で設定します。入力のテンポには追従しません。</li>
+</ul>
 
-<!-- ============================================================ -->
 <h2 id="setup">2. 準備</h2>
 <h3>動作環境</h3>
 <ul>
-<li>iPad、iPadOS 17.0 以降。横向き・フルスクリーンのみ（Split View 非対応）。</li>
+<li>iPad、iPadOS 17.0 以降。横向き・フルスクリーンのみ。</li>
 <li>Mac、Apple シリコン、macOS 14.0 以降。</li>
 </ul>
 <h3>アクセス許可</h3>
 <ul>
-<li>マイク：起動時に確認されます。テンポの追跡にオーディオ入力が必要なためです。許可していない場合は、SETTING &gt; MIXER で ALLOW INPUT を押すと再度確認されます。</li>
+<li>マイク：起動時に確認されます。オーディオ入力を INPUT トラックに送るために使います。まだ回答していない場合は、SETTING &gt; MIXER の ALLOW INPUT で再度確認されます。</li>
+<li>マイクを拒否した場合、SETTING &gt; MIXER に「INPUT ACCESS DENIED IN SYSTEM SETTINGS」と表示されます。システムの設定で許可してください。</li>
 <li>カメラ：VISUAL ページの映像ソースとして使用します。</li>
-<li>画面収録（iPad、RECORD APP SCREEN）：初回にシステムが確認します。</li>
 </ul>
 <h3>オーディオ入出力</h3>
 <ol>
 <li>SETTING（トップバー右の歯車）&gt; MIXER を開きます。</li>
 <li>ALLOW INPUT が表示されていれば押します。Mac では入力 DEVICE を選びます。</li>
-<li>ANALYSIS INPUT：テンポと拍の検出に使う入力チャンネルを選びます。初期値 CHANNEL 1。</li>
 <li>MASTER OUTPUT：OUT L と OUT R を選びます。初期値 1 と 2。</li>
+<li>MAIN ページで各 INPUT トラックの入力チャンネルを選びます。6 章を参照。</li>
 </ol>
-<h3>入力レイテンシー補正</h3>
-<p>INPUT COMP はオーディオインターフェースの往復レイテンシーを設定します。0-250 ms、初期値 0。伴奏はこの時間だけ早く送られ、入力と揃います。値はこのデバイスに保存され、プロジェクトには保存されません。SESSION 列の INPUT ノブと SETTING &gt; AUDIO &gt; INPUT COMP は同じ値を変更します。自動測定は SETTING の章を参照してください。</p>
 
-<!-- ============================================================ -->
 <h2 id="topbar">3. トップバー</h2>
-<div class="fig"><img src="img/topbar.png" alt="トップバー"></div><div class="cap">MAIN ページのトップバー</div>
-<p>左から：ワードマーク、MAIN / VISUAL タブ、テンポ欄、PLAY/STOP、RESET、GENERATE、フレーズ 1-8、FILE、右端に MIDI と SETTING の歯車。VISUAL ページではタブ、MIDI、SETTING のみ表示されます。</p>
+<div class="fig"><img src="img/topbar.png" alt="MAIN ページのトップバー"></div><div class="cap">MAIN ページのトップバー</div>
+<p>左から：ワードマーク、MAIN / VISUAL タブ、テンポ欄、PLAY/STOP、RESET、フレーズ 1-8、FILE、右端に MIDI、SETTING の歯車、HUE。VISUAL ページではワードマーク、タブ、MIDI、SETTING、HUE のみ表示されます。</p>
 <table>
-<tr><td class="k">MAIN / VISUAL</td><td>ページの切り替え。</td></tr>
-<tr><td class="k">テンポ（BPM）</td><td>現在のリズムの BPM を表示します。リズムがまだないときはロックされた入力テンポ、どちらもないときは 0。範囲 20-300。タップで数値入力、上下ドラッグで 2.5 pt ごとに 1 BPM。変更は現在のリズムと LOOPER の小節長に反映され、再生位置は連続します。次の GENERATE は入力から検出したテンポを使います。</td></tr>
-<tr><td class="k">PLAY / STOP</td><td>PLAY は 1 拍目から開始します。リズムがあるときのみ有効です。STOP は再生を止め、すべてのノートを解放します。リズムは保持され、次の PLAY は 1 拍目から始まります。待機中のフレーズがあれば STOP で即時に適用されます。</td></tr>
-<tr><td class="k">RESET</td><td>音を切らずに 1 拍目に戻ります。停止中は動作しません。</td></tr>
-<tr><td class="k">GENERATE</td><td>入力から新しい 8 小節の伴奏を生成します。4 章を参照。</td></tr>
+<tr><td class="k">MAIN / VISUAL</td><td>ページの切り替え。最後に開いたページを記憶します。</td></tr>
+<tr><td class="k">テンポ（BPM）</td><td>範囲 20-300、整数、初期値 120。タップで数値入力、右ドラッグで上げ、左ドラッグで下げます（2.5 pt ごとに 1 BPM）。変更しても再生位置は連続します。MASTER のルーパーの小節長にも使われます。プロジェクトに保存され、フレーズには保存されません。</td></tr>
+<tr><td class="k">PLAY / STOP</td><td>PLAY は 1 拍目から開始します。STOP は再生を止め、サンプラーのノートを解放します。待機中のフレーズがあれば STOP で即時に適用されます。</td></tr>
+<tr><td class="k">RESET</td><td>再生を止めずに 1 拍目に戻ります。</td></tr>
 <tr><td class="k">1-8</td><td>フレーズスロット。4 章を参照。</td></tr>
 <tr><td class="k">FILE</td><td>SAVE、LOAD、バージョン番号。4 章を参照。</td></tr>
-<tr><td class="k">MIDI</td><td>MIDI Learn モードのオン／オフ。12 章を参照。</td></tr>
-<tr><td class="k">歯車</td><td>SETTING を開きます。パネルの外をタップすると閉じます。</td></tr>
+<tr><td class="k">MIDI</td><td>MIDI Learn モードのオン／オフ。11 章を参照。</td></tr>
+<tr><td class="k">歯車</td><td>SETTING を開きます。パネルの外をタップすると閉じます。10 章を参照。</td></tr>
+<tr><td class="k">HUE</td><td>HUE パネルを開きます。パネルの外をタップすると閉じます。</td></tr>
 </table>
-<p>再生状態は保存されません。起動後と LOAD 後は停止状態です。</p>
+<p>再生状態は保存されません。起動時に自動で再生は始まりません。</p>
+<h3>HUE パネル</h3>
+<div class="fig"><img src="img/hue.png" alt="HUE パネル"></div><div class="cap">HUE パネル</div>
+<table>
+<tr><td class="k">色相</td><td>外側のリングを押すかドラッグします。初期値はコーラルピンク。</td></tr>
+<tr><td class="k">彩度</td><td>中央を上にドラッグで上げ、下にドラッグで下げます。0-2、初期値 1。</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>テーマカラーと塗りの明るさ。-100 から +100 %、初期値 0 %。背景と灰色の文字は変わりません。</td></tr>
+<tr><td class="k">ANALYZER OPACITY</td><td>MASTER の背後にあるスペクトラム線と相関線の不透明度。0-100 %、初期値 45 %。0 % では表示されません。</td></tr>
+<tr><td class="k">ANALYZER THICKNESS</td><td>同じ 2 本の線の太さ。0.5-4.0、初期値 1.4。</td></tr>
+</table>
+<ul>
+<li>3 本のフェーダーはダブルタップで初期値に戻ります。</li>
+<li>これらの設定はこのデバイスに保存され、プロジェクトやフレーズには保存されません。MIDI には割り当てられません。</li>
+</ul>
 
-<!-- ============================================================ -->
-<h2 id="generate">4. GENERATE、フレーズ、ファイル</h2>
-<h3>テンポ検出</h3>
-<ul>
-<li>ANALYSIS INPUT のチャンネルを常時解析します。検出範囲 60-200 BPM、1 小節 4 拍。</li>
-<li>3 回続けて推定値の差が 3% 以内に収まるとテンポがロックされ、テンポ欄にロック値が表示されます。</li>
-<li>ロック前に GENERATE を押すと「Tempo Not Locked」が表示されます：「Keep playing until the tempo locks, then press GENERATE again.」</li>
-</ul>
-<h3>GENERATE</h3>
-<ul>
-<li>入力の直近 4 つの完全な小節を、16 ステップの 1 小節に重ねます。半数以上の小節に現れたステップを打点とします。ベロシティは 0.3-1.0 に正規化されます。</li>
-<li>入力の打点が TIMELINE の目標位置になります。FOUNDATION、GROOVE、LEAD は選んだスタイルで TIMELINE を中心に生成され、同時に HARMONY の設定からコード進行が生成されます。</li>
-<li>結果はロックされたテンポの 8 小節で、次の小節頭（現在時刻に INPUT COMP の時間を加えた時点から数えて）で切り替わります。</li>
-<li>停止中に GENERATE を押すと再生も始まります。</li>
-<li>待機中のフレーズは取り消され、現在のフレーズ表示は解除されます。</li>
-</ul>
+<h2 id="phrase">4. フレーズとファイル</h2>
 <h3>フレーズ 1-8</h3>
 <table>
-<tr><td class="k">タップ</td><td>フレーズを呼び出します。空のスロットは何もしません。停止中は即時に切り替わります。再生中はスロットが待機状態（破線枠）になり、現在の 8 小節サイクルの終わりで切り替わります。コードだけを変える部分は次の小節頭で切り替わります。</td></tr>
+<tr><td class="k">タップ</td><td>フレーズを呼び出します。空のスロットは何もしません。停止中は即時に切り替わります。再生中はスロットが待機状態になり、次の小節線で切り替わって、DRAW のラインは先頭から始まります。別のスロットをタップすると待機が置き換わります。</td></tr>
 <tr><td class="k">長押し（0.6 秒）</td><td>STORE と、スロットに内容があれば CLEAR を表示します。STORE は現在の状態を保存し、そのスロットを現在のフレーズにします。CLEAR は確認なしで削除し、そのスロットの待機も取り消します。画面上の設定は変わりません。</td></tr>
 </table>
-<p>フレーズに保存される内容：SESSION のすべての設定、2 本の DRAW ラインとパラメーター、リズム、LOOP EQ LOW / HIGH、サンプラーの RANDOM スイッチ。LEAD の SWAP、INPUT の値、サンプラーのファイルとその他のサンプラー設定、Audio Unit の状態、ミキサー設定は保存されません。</p>
-<p>スロットの表示：空 = 淡色、保存済み = アクセント色の枠、現在 = 塗りつぶし、待機中 = 淡い塗りと破線枠。フレーズが保存する内容を変更すると、現在のフレーズ表示は解除されます。STORE と CLEAR は MIDI に割り当てられません。スロットのタップは割り当てられます。</p>
+<ul>
+<li>フレーズに保存される内容：4 本の DRAW ラインとパラメーター、LOOP EQ LOW / HIGH、サンプラーの MOD ソースと量。</li>
+<li>保存されないもの：BPM、サンプラーのファイル、その他のミキサー設定。</li>
+<li>STORE の後に追加したトラックは、フレーズを呼び出しても現在の設定のままです。</li>
+<li>スロットの表示：空 = 淡色、保存済み = アクセント色の枠、現在 = 塗りつぶし、待機中 = 淡い塗りと破線枠。</li>
+<li>フレーズが保存する内容を変更すると、現在のフレーズ表示は解除されます。</li>
+<li>スロットのタップは MIDI に割り当てられます。STORE と CLEAR は割り当てられません。</li>
+</ul>
 <h3>FILE</h3>
 <table>
 <tr><td class="k">SAVE</td><td>プロジェクトファイル（.honkiexp）を保存します。初期ファイル名「HONKI Experiment」。</td></tr>
-<tr><td class="k">LOAD</td><td>プロジェクトファイルを開きます。現在のプロジェクトに内容があるときは「Replace current project?」で確認します。読み込み後は停止状態で、次の PLAY は 1 拍目から始まります。</td></tr>
-<tr><td class="k">v2.1</td><td>バージョン番号（選択不可）。</td></tr>
+<tr><td class="k">LOAD</td><td>プロジェクトファイルを開きます。現在のプロジェクトに内容があるときは「Replace current project?」で Cancel か Replace を確認します。待機中のフレーズは取り消されます。</td></tr>
+<tr><td class="k">v3.2</td><td>バージョン番号（選択不可）。</td></tr>
 </table>
-<p>プロジェクトファイルの内容：SESSION のすべての設定（SWAP を含む）、DRAW のラインとパラメーター、リズム、8 つのフレーズ、ミキサーのトラック設定、MASTER DELAY / FILTER / VOLUME、MASTER FX、サンプラーと Audio Unit の状態、RECORD TRACKS、VISUAL のすべての設定。</p>
-<p>プロジェクトファイルに含まれないもの：録音したループのオーディオ、マスターの LOOP EQ とマスター LIVE/LOOP（アプリ設定に保存）、INPUT COMP（デバイス設定）、MIDI の割り当て（LOAD では置き換わりません）。</p>
-<p>HONKI Experiment 1.x で保存したファイルは開けません：「Failed to load project: this file was saved by HONKI Experiment 1.x and cannot be opened in this version.」</p>
+<p>プロジェクトファイルの内容：BPM、DRAW のラインとパラメーター、8 つのフレーズ、トラック数、各トラックのソース・入力チャンネル・設定、サンプラーの設定、MASTER のディレイ／フィルター／音量、MASTER FX、MASTER OUTPUT、RECORD TRACKS、VISUAL の設定。</p>
+<ul>
+<li>サンプルファイルは参照のみで、プロジェクトファイルにはコピーされません。</li>
+<li>LOAD は MASTER のルーパーを変更しません。ループ、設定、LOOP EQ はそのままです。</li>
+<li>LOAD は MIDI の割り当て、MIDI 入力デバイス、CV OUT の設定、SAMPLE RATE、BUFFER、HUE パネルの設定を変更しません。</li>
+<li>録音中の LOAD は RECORD TRACKS を変更しません。</li>
+<li>ファイルを開けないときは「Project File Error」が表示され、何も変わりません。HONKI Experiment 1.x で保存したファイルは開けません：「Failed to load project: this file was saved by HONKI Experiment 1.x and cannot be opened in this version.」</li>
+</ul>
 <h3>自動保存</h3>
 <ul>
-<li>変更のたびに自動保存され、アプリがバックグラウンドに移ったときやフォーカスを失ったときにも保存されます。直前のファイルはバックアップとして残ります。</li>
+<li>変更は自動保存され、アプリがバックグラウンドに移ったときやフォーカスを失ったときにも保存されます。直前のファイルはバックアップとして残ります。</li>
 <li>起動時に保存ファイルを読めない場合は、バックアップか初期状態を使い、「Load Warning」が表示されます。読めなかったファイルはディスクに残ります。</li>
-<li>起動時に自動で再生は始まりません。</li>
 </ul>
 
-<!-- ============================================================ -->
-<h2 id="session">5. SESSION 列</h2>
-<div class="fig"><img src="img/session.png" alt="SESSION 列"></div><div class="cap">SESSION 列</div>
-<p>ノブ：上下ドラッグ（1 pt あたり 0.006）、% 表示、ダブルタップで初期値に戻ります。この列のすべての操作子は MIDI に割り当てられます。</p>
-<h3>STYLE（リズム）</h3>
+<h2 id="draw">5. DRAW 1-4</h2>
+<div class="fig"><img src="img/draw.png" alt="DRAW レーン"></div><div class="cap">DRAW レーン</div>
+<p>DRAW 1〜DRAW 4 は 4 本のレーンです。各レーンはコントロール電圧（CV）とエンベロープ（ENV）を 1 つずつ出力します。上段が DRAW 1 と 2、下段が DRAW 3 と 4 です。</p>
+<h3>線を描く</h3>
+<ul>
+<li>指またはマウスでキャンバスに線を描きます。左から右が時間、下から上が 0〜+10 V です。</li>
+<li>既存の線の上に描くと置き換わります。描いていない部分は 0 V です。</li>
+<li>キャンバスにはエンベロープのプレビューも表示されます。</li>
+<li>縦の再生ラインは再生中に表示されます。</li>
+</ul>
+<h3>再生</h3>
+<ul>
+<li>1 ループ = 4 拍 ÷ SPEED で、テンポに追従します。</li>
+<li>PLAY で線の先頭から始まります。再生中の RESET で先頭に戻ります。</li>
+<li>停止中の CV と ENV は 0 です。</li>
+<li>線が THRESHOLD 未満から THRESHOLD 以上に上がるとエンベロープがトリガーされます。新しいトリガーは、その時点のエンベロープの値からアタックを始めます。</li>
+</ul>
+<h3>キャンバス下のコントロール（左から右）</h3>
+<p>スライダーはダブルタップで初期値に戻ります。ドラッグ中は値が表示されます。</p>
 <table>
-<tr><td class="k">スタイルメニュー</td><td>West African（初期値）、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno。リズムのスタイルと 4 つの密度ノブの初期値を決めます。</td></tr>
-<tr><td class="k">FILL</td><td>8 小節フレーズ内のフィルの量。初期値 50%。フレーズの終わりに近いほどフィルの確率が上がります。</td></tr>
-<tr><td class="k">SWING</td><td>奇数ステップを SWING × 40 ms 遅らせます。最大 1 ステップの 0.95。初期値 50%。</td></tr>
-<tr><td class="k">GHOST</td><td>空のステップに GHOST × 0.7 の確率で小さな音を加えます。ループごとに選び直します。初期値 0%。</td></tr>
-<tr><td class="k">ACCENT</td><td>弱拍のベロシティに（1 − ACCENT × 0.5）を掛けます。初期値 0%。</td></tr>
-<tr><td class="k">FOUNDATION / GROOVE / TIMELINE / LEAD</td><td>各役割の密度。初期値はスタイルに従い、ダブルタップでスタイルの初期値に戻ります。再生中はノブが 50 ms 止まった後にリズムを再生成し、値が 0.04 を超えて変わった役割、または 0 になった役割だけを再生成します。</td></tr>
+<tr><td class="k">CLEAR</td><td>線を消去します。</td></tr>
+<tr><td class="k">EUCLID</td><td>線のモードと EUCLID モードを切り替えます。オンのとき塗りつぶされます。</td></tr>
+<tr><td class="k">SPEED</td><td>ボタンには現在の倍率が表示されます。メニュー：/8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8。初期値 1x。再生中に変更しても位置は保たれます。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>エンベロープのトリガーレベル、0〜10 V。初期値 1 V。スライダーのドラッグ中、キャンバスに破線でレベルを表示します。</td></tr>
+<tr><td class="k">DECAY</td><td>エンベロープのディケイ時間、10〜2000 ms、対数。初期値 100 ms。</td></tr>
+<tr><td class="k">ATTACK</td><td>エンベロープのアタック時間、0.5〜100 ms、対数。初期値 1 ms。</td></tr>
+<tr><td class="k">S&amp;H</td><td>ループを等分し、各ステップの先頭の値を保持します。OFF、2〜16、24、32、48、64。初期値 OFF。階段状の線がキャンバスに表示され、THRESHOLD の判定にも使われます。</td></tr>
 </table>
-<p>FILL、GHOST、ACCENT はリズムを再生成せずにフレーズの表情を変えます。SWING は即時に反映されます。</p>
-<p>スタイルごとの初期密度（TIMELINE / FOUNDATION / GROOVE / LEAD）：</p>
+<p>ディケイのカーブは SETTING の ENV SHAPE で設定します。10 章を参照。</p>
+<h3>EUCLID</h3>
+<div class="fig"><img src="img/draw_euclid.png" alt="EUCLID モード"></div><div class="cap">EUCLID モード</div>
+<p>ループを 16 ステップに分け、打点を均等に配置します。THRESHOLD の位置が FILL、S&amp;H の位置が SHIFT になります。</p>
 <table>
-<tr><td class="k">West African</td><td>45 / 7.5 / 40 / 27.5 %</td></tr>
-<tr><td class="k">Afro-Cuban</td><td>32.5 / 25 / 42.5 / 25 %</td></tr>
-<tr><td class="k">Brazilian</td><td>30 / 12.5 / 50 / 27.5 %</td></tr>
-<tr><td class="k">Balkan</td><td>20 / 17.5 / 45 / 32.5 %</td></tr>
-<tr><td class="k">Indian</td><td>55 / 17.5 / 40 / 32.5 %</td></tr>
-<tr><td class="k">Gamelan</td><td>25 / 7.5 / 47.5 / 47.5 %</td></tr>
-<tr><td class="k">Electronic</td><td>57.5 / 27.5 / 12.5 / 30 %</td></tr>
-<tr><td class="k">Breakbeat</td><td>57.5 / 17.5 / 12.5 / 32.5 %</td></tr>
-<tr><td class="k">Techno</td><td>67.5 / 25 / 12.5 / 20 %</td></tr>
+<tr><td class="k">FILL</td><td>16 ステップのうち打点になる割合、0〜100 %。初期値 100 %。</td></tr>
+<tr><td class="k">SHIFT</td><td>パターンを 0〜15 ステップ回転します。初期値 0。</td></tr>
 </table>
-<h3>HARMONY</h3>
+<ul>
+<li>各打点がエンベロープをトリガーします。エンベロープのピークはそのステップに描いた高さです。何も描いていないときのピークは 10 V です。</li>
+<li>打点のあるステップに描くと、ステップ全体が 1 つの高さになります。打点のないステップは描いても変わりません。</li>
+<li>EUCLID モードの CV 出力は 0 V です。</li>
+<li>再生中に EUCLID をオンにすると、次のステップからトリガーが始まります。</li>
+</ul>
+<h3>CV と ENV の出力</h3>
+<p>CV 1〜4 と ENV 1〜4 は、SAMPLER トラックの VCA と MOD（7 章）、オーディオインターフェースのハードウェア出力の 2 か所で使えます。ハードウェアチャンネルの初期値：</p>
 <table>
-<tr><td class="k">ハーモニーメニュー</td><td>Bebop（初期値）、Cool、Modal、Hard Bop、Post-Bop、Swing、Fusion、Contemporary、Blues。</td></tr>
-<tr><td class="k">KEY</td><td>C（初期値）、C#、D、Eb、E、F、F#、G、Ab、A、Bb、B。</td></tr>
-<tr><td class="k">LENGTH</td><td>コード進行のコード数、4-32、初期値 8。コード進行は 8 小節のリズムとは別に、自身の長さでループします。</td></tr>
-<tr><td class="k">TRITONE</td><td>トライトーン代理の確率。初期値 30%。</td></tr>
-<tr><td class="k">II-V</td><td>ii-V とターンアラウンドを選ぶ度合い。初期値 70%。</td></tr>
-<tr><td class="k">MODAL</td><td>モーダルインターチェンジとマイナー iv。初期値 20%。</td></tr>
-<tr><td class="k">EXTENSION</td><td>テンションの量とオルタレーション。初期値 50%。</td></tr>
+<tr><td class="k">DRAW 1</td><td>CV 3、ENV 4</td></tr>
+<tr><td class="k">DRAW 2</td><td>CV 5、ENV 6</td></tr>
+<tr><td class="k">DRAW 3</td><td>CV 7、ENV 8</td></tr>
+<tr><td class="k">DRAW 4</td><td>CV 9、ENV 10</td></tr>
 </table>
-<p>ハーモニーの操作子はコードだけを再生成します。再生中は次の小節から新しいコードになり、停止中は即時に置き換わります。最初の GENERATE の前は、コードだけのループを作ります。LEAD にまだノートがないため音は出ません。ハーモニーは入力からは取りません。</p>
-<p>コードはベロシティ 100 で LEAD の楽器に送られ、LEAD の 1 ステップの半分で解放されます。</p>
-<h3>INPUT、BAR、BEAT</h3>
-<table>
-<tr><td class="k">INPUT</td><td>入力レイテンシー補正、0-250 ms、0.1 ms 単位、初期値 0。SETTING &gt; AUDIO &gt; INPUT COMP と同じ値。このデバイスに保存され、プロジェクトやフレーズには保存されません。MIDI では整数の ms で設定されます。</td></tr>
-<tr><td class="k">BAR</td><td>8 小節ループ内の小節、n/8。停止中は –/8。</td></tr>
-<tr><td class="k">BEAT</td><td>小節内の拍。停止中は –。</td></tr>
-</table>
+<p>チャンネルは SETTING の AUDIO、CV OUT で設定します。インターフェースにないチャンネルには出力されません。10 章を参照。</p>
+<p>線と設定はプロジェクトとフレーズに保存されます。4 章を参照。</p>
 
-<!-- ============================================================ -->
 <h2 id="mixer">6. MIXER トラック</h2>
 <div class="fig"><img src="img/mixer_strip.png" alt="ミキサーストリップ"></div><div class="cap">ミキサーストリップ</div>
-<p>各トラックの信号経路：ソース、トラック LOOPER、GAIN、3 バンド EQ、MUTE/SOLO、サイドチェーンコンプレッサー、LEVEL、PAN、マスターバス。</p>
-<h3>ストリップ（上から順に）</h3>
+<p>各トラックの信号経路：INPUT または SAMPLER、GAIN、EQ、MUTE/SOLO、SIDECHAIN、音量、PAN、その後 MASTER へ合算。</p>
+<h3>トラックとスクロール</h3>
+<ul>
+<li>トラック数は 1〜8 です。初期状態は 5 トラックで、TRACK 1 が SAMPLER、TRACK 2〜5 が INPUT チャンネル 1〜4 です。</li>
+<li>一度に 4 トラックが表示されます。4 トラック未満のときは幅を等分します。</li>
+<li>4 トラックを超えるときは、オシロスコープの上を左右にドラッグしてスクロールします。2 つの山形の印は続きがある方向を示すもので、ボタンではありません。</li>
+</ul>
+<h3>ストリップ</h3>
 <table>
-<tr><td class="k">VOICE</td><td>トラック 1-4。そのトラックの VOICE ウィンドウを開きます（7 章）。</td></tr>
-<tr><td class="k">INPUT</td><td>トラック 5-8。入力チャンネル：OFF または 1-N。現在の選択には (CURRENT) が付きます。各 IN トラックは 1 チャンネル（モノラル）を読み、PAN でステレオに配置します。MIDI には割り当てられません。</td></tr>
-<tr><td class="k">CHANNEL</td><td>そのトラックの CHANNEL パネルを開きます。</td></tr>
-<tr><td class="k">REC</td><td>トラック LOOPER（8 小節）を録音します。ループ再生中は PLAY と表示されます。LOOPER の規則は 9 章を参照。</td></tr>
-<tr><td class="k">LIVE / LOOP</td><td>ライブ信号とループのクロスフェード、0-100%、初期値 LIVE。等パワー。LOOP n% と表示されます。</td></tr>
-<tr><td class="k">表示部</td><td>トラック 1-4：現在の小節のリズムグリッド。ボイスごとに 1 ブロック、16 ステップを 8 × 2 で表示。明るいほど音が大きく、アクセントには枠、現在のステップには輪郭線が付きます。トラック 5-8：入力のオシロスコープ。</td></tr>
-<tr><td class="k">PAN</td><td>-1 から +1、初期値 CENTER。CENTER / LEFT n% / RIGHT n% と表示。等パワー。</td></tr>
-<tr><td class="k">MUTE</td><td>オンで赤。MUTE は SOLO より優先されます。ミュートしたトラックも他トラックのサイドチェーンをトリガーします。</td></tr>
-<tr><td class="k">SOLO</td><td>オンで黄色。いずれかのトラックがソロのとき、他のトラックはすべて無音になります。0.4 秒長押しで排他ソロ（このトラックのみ）。指が 12 pt 以上動くと長押しは取り消されます。</td></tr>
-<tr><td class="k">LEVEL</td><td>縦フェーダー、0-2×、初期値 1。MUTE または「1.00x +0.0 dB」と表示。指の位置がそのまま値になります。1 本の指で横に滑らせると 8 本のフェーダーを続けて操作できます。ダブルタップで 1 に戻ります。</td></tr>
-<tr><td class="k">メーター</td><td>-60 から 0 dB、ピークホールド 0.8 秒。GAIN 後の入力を測ります。サイドチェーンコンプレッサーのゲインリダクションを上から描画し、フルスケールは 24 dB。</td></tr>
+<tr><td class="k">INPUT</td><td>ソースが INPUT のとき表示されます。ハードウェア入力チャンネルを選びます：OFF、または 1 から入力チャンネル数まで。1 トラックにつき 1 チャンネルです。最後の項目は REMOVE TRACK です。</td></tr>
+<tr><td class="k">SAMPLER</td><td>ソースが SAMPLER のとき表示されます。SAMPLER ウィンドウを開閉します。7 章を参照。</td></tr>
+<tr><td class="k">CHANNEL</td><td>そのトラックの CHANNEL パネルを開閉します。</td></tr>
+<tr><td class="k">音量</td><td>トラック名の付いた縦のフェーダー、0〜2x。初期値 1x。白い線が設定値、下からの塗りがレベル（-60〜0 dB）です。SIDECHAIN による減衰量は上から描かれます。フェーダーを横切ってドラッグすると、複数のトラックを続けて設定できます。ダブルタップで 1x に戻ります。</td></tr>
+<tr><td class="k">オシロスコープ</td><td>トラックの波形を表示します。左右にドラッグするとトラックがスクロールします。</td></tr>
+<tr><td class="k">PAN</td><td>LEFT 100%〜RIGHT 100%。初期値 CENTER。ダブルタップで CENTER に戻ります。</td></tr>
+<tr><td class="k">MUTE</td><td>オンのとき赤。トラックをミュートします。SOLO より MUTE が優先されます。</td></tr>
+<tr><td class="k">SOLO</td><td>オンのとき黄。いずれかの SOLO がオンの間、SOLO でないトラックはミュートされます。0.4 秒長押しすると、このトラックの SOLO をオンにし、ほかをオフにします。</td></tr>
 </table>
-<p>スライダー：ダブルタップ（0.4 秒以内に 2 回）で初期値に戻ります。</p>
+<h3>トラックの追加と削除</h3>
+<ul>
+<li>ADD TRACK は右端にトラックを追加し、そこまでスクロールします。ソースは INPUT で、未使用のうち最も小さい入力チャンネル、なければ OFF になります。8 トラックのときボタンは表示されません。</li>
+<li>トラックの削除は、INPUT メニューの REMOVE TRACK または CHANNEL パネルの REMOVE で行います。確認画面に「This track's input, sample, channel settings and MIDI mappings will be deleted.」（このトラックの入力、サンプル、チャンネル設定、MIDI の割り当てが削除されます）と表示されます。REMOVE で確定、CANCEL で中止します。</li>
+<li>削除したトラックより後ろのトラックは前に詰まります。削除したトラックを使っていた SIDECHAIN は OFF になります。</li>
+<li>トラックは最低 1 つ残ります。録音中（12 章）は削除できません。</li>
+</ul>
 <h3>CHANNEL パネル</h3>
 <div class="fig"><img src="img/channel_panel.png" alt="CHANNEL パネル"></div><div class="cap">CHANNEL パネル</div>
-<p>ストリップの横に開きます。外側をタップすると閉じます。VOICE ウィンドウや MASTER FX パネルと同時には開けません。</p>
+<p>ストリップの横に開きます。外側をタップすると閉じます。</p>
 <table>
-<tr><td class="k">RESET</td><td>3 バンドの EQ を初期値に戻します。</td></tr>
-<tr><td class="k">EQ カーブ</td><td>ドラッグで最も近いバンドを動かします。左右が周波数、上下がゲイン 0-2×（初期値 1 = 0 dB）。iPad では最大 3 本の指で同時に操作できます。LOW 40-500 Hz（初期値 200 Hz）、MID 200-5000 Hz（初期値 1000 Hz）、HIGH 1000-16000 Hz（初期値 4000 Hz）。</td></tr>
-<tr><td class="k">APPLY TO ALL</td><td>このトラックのサイドチェーン SOURCE と DEPTH を、このトラックとソーストラックを除く全トラックにコピーします。SOURCE が OFF のときは使えません。</td></tr>
-<tr><td class="k">SOURCE</td><td>サイドチェーンのソース：OFF（初期値）または他の 7 トラックのいずれか。ソーストラックの音でこのトラックを圧縮します。</td></tr>
-<tr><td class="k">DEPTH</td><td>0-100%、初期値 0。スレッショルド −30 dB × DEPTH、レシオ 1 + 5 × DEPTH（最大で 6:1）、ニー 6 dB。SOURCE が OFF のときは使えません。</td></tr>
-<tr><td class="k">GAIN</td><td>EQ 前の入力ゲイン、−60 から +12 dB、初期値 0 dB。</td></tr>
+<tr><td class="k">REMOVE</td><td>トラックを削除します。</td></tr>
+<tr><td class="k">RESET</td><td>EQ のゲインと周波数を初期値に戻します。</td></tr>
+<tr><td class="k">INPUT / SAMPLER</td><td>トラックのソースを選びます。切り替えても、サンプル、その設定、入力チャンネルは保持されます。</td></tr>
+<tr><td class="k">EQ</td><td>キャンバス上をドラッグします。指に最も近いバンドが動き、左右が周波数、上下がゲインです。iPad では 3 本の指で 3 バンドを同時に動かせます。LOW はシェルフ、40〜500 Hz、初期値 200 Hz。MID はピーク、200〜5000 Hz、初期値 1000 Hz。HIGH はシェルフ、1000〜16000 Hz、初期値 4000 Hz。ゲインは 0〜2x、初期値 0 dB。</td></tr>
+<tr><td class="k">SOURCE</td><td>SIDECHAIN のソース：OFF またはほかのトラック。初期値 OFF。</td></tr>
+<tr><td class="k">DEPTH</td><td>SIDECHAIN コンプレッションの量、0〜100 %。初期値 0 %。100 % でスレッショルド -30 dB、レシオ 6:1 です。SOURCE が OFF のときは使えません。</td></tr>
+<tr><td class="k">APPLY TO ALL</td><td>SOURCE と DEPTH を、ソースのトラックを除くほかのトラックにコピーします。SOURCE が OFF のときは使えません。</td></tr>
+<tr><td class="k">GAIN</td><td>EQ の前のレベル、-60〜+12 dB。初期値 0 dB。</td></tr>
 </table>
-<p>トラック設定はプロジェクトファイルとアプリ設定に保存されます。</p>
+<p>SIDECHAIN は、ソースのトラックのレベルに応じてこのトラックの音量を下げます。ソースは MUTE と SOLO の前から取るため、ミュートしたトラックも動作します。</p>
 
-<!-- ============================================================ -->
-<h2 id="voice">7. VOICE ウィンドウ</h2>
-<p>トラック 1-4 の VOICE で開きます。タイトルは「&lt;TRACK&gt; VOICE」。CLOSE で閉じます。</p>
-<h3>サンプラー（GROOVE、TIMELINE、LEAD）</h3>
-<div class="fig"><img src="img/voice_sampler.png" alt="サンプラー"></div><div class="cap">GROOVE の VOICE ウィンドウ</div>
-<p>GROOVE は VOICE 1-3、TIMELINE は VOICE 1-2、LEAD はサンプラー 1 基。各ボイスはそれぞれのリズムボイスでトリガーされます。</p>
+<h2 id="sampler">7. SAMPLER</h2>
+<div class="fig"><img src="img/sampler.png" alt="SAMPLER ウィンドウ"></div><div class="cap">SAMPLER ウィンドウ</div>
+<p>CHANNEL パネル（6 章）でトラックのソースを SAMPLER にし、ストリップの SAMPLER を押します。1 トラックにつき 1 サンプルです。ウィンドウは画面の下部を覆い、DRAW は表示されたままです。</p>
+<h3>上段</h3>
 <table>
-<tr><td class="k">LOAD SAMPLE</td><td>ファイル選択を開きます。システムが読めるオーディオファイルに対応し、10 分を超えるファイルは読み込めません。ファイル名、または NO SAMPLE LOADED を表示します。</td></tr>
-<tr><td class="k">LOOP</td><td>START と END の間をループし、ループ点でクロスフェードします。</td></tr>
-<tr><td class="k">REVERSE</td><td>逆再生。</td></tr>
-<tr><td class="k">CLEAR</td><td>サンプルを外します。</td></tr>
-<tr><td class="k">RANDOM</td><td>オンで黄色。トリガーごとに PITCH に −48 から +48 半音のランダム値を加え、開始点もランダムに動かします。パネルの値は変わりません。</td></tr>
-<tr><td class="k">PITCH</td><td>−48 から +48 半音、初期値 0。速度とピッチが一緒に変わります。PITCH と RANDOM の合計は ±48 に制限されます。</td></tr>
-<tr><td class="k">GAIN</td><td>0-8×、初期値 1.00×。</td></tr>
-<tr><td class="k">ATTACK</td><td>0.5-100 ms、対数、初期値 1 ms。</td></tr>
-<tr><td class="k">DECAY</td><td>10-2000 ms、対数、初期値 100 ms。エンベロープが各打音の長さを決めます。</td></tr>
-<tr><td class="k">SHAPE</td><td>エンベロープのカーブ、0-0.99、初期値 0.50。</td></tr>
-<tr><td class="k">波形</td><td>START（上のマーカー）と END（下のマーカー）、0-100%、初期値 0% と 100%。ドラッグで最も近いマーカーを動かします。iPad では 2 本の指で両方を動かせます。MIDI Learn モードでは左半分をタップすると START、右半分で END。</td></tr>
+<tr><td class="k">LOAD SAMPLE</td><td>ファイル選択画面を開きます。オーディオファイルを 1 つ選びます。10 分を超えるファイルは読み込まれません。ボタンの横にファイル名が表示されます。</td></tr>
+<tr><td class="k">CLEAR</td><td>トラックからサンプルを外します。</td></tr>
+<tr><td class="k">VCA</td><td>OFF または ENV 1〜4。選んだエンベロープがサンプルをトリガーし、音量を制御します。初期値はトラックと同じ番号の ENV で、トラック 5〜8 は ENV 1〜4 です。OFF では音が出ません。</td></tr>
+<tr><td class="k">ONE SHOT / LOOP</td><td>ONE SHOT は START から END まで 1 回再生します。LOOP はエンベロープが終わるまで START と END の間を繰り返します。初期値 ONE SHOT。</td></tr>
+<tr><td class="k">REVERSE</td><td>チェックボックス。オンのとき END から START へ再生します。初期値オフ。</td></tr>
+<tr><td class="k">CLOSE</td><td>ウィンドウを閉じます。</td></tr>
 </table>
-<p>サンプルを読み込んでいない GROOVE と TIMELINE のボイスは、リズムスタイルに合わせた内蔵ドラム音を鳴らします。内蔵ドラム音には操作子がありません。サンプルのない LEAD のサンプラーは無音です。</p>
-<p>サンプラーの設定とファイルの場所はプロジェクトファイルに保存されます。フレーズに保存されるのは RANDOM のみです。</p>
-<h3>FOUNDATION：theKICK</h3>
-<div class="fig"><img src="img/voice_kick.png" alt="theKICK パネル"></div><div class="cap">FOUNDATION の VOICE ウィンドウ</div>
-<p>FOUNDATION は内蔵の theKICK を使います。別アプリのインストールは不要です。パネルにはそのパラメーターが表示されます：</p>
-<table>
-<tr><td class="k">MAIN</td><td>PITCH 20-200 Hz、初期値 47 Hz（ダブルタップで数値入力）。FREQUENCY AMOUNT −100 から 100、初期値 27.075（ダブルタップで 0）。FREQUENCY DECAY 3.75-500 ms、初期値 約 17.05 ms。</td></tr>
-<tr><td class="k">MODULATION</td><td>RATIO 0.25-16×、初期値 1。MODULATION AMOUNT 0-10、初期値 0。MODULATION DECAY 5-500 ms、初期値 136 ms。</td></tr>
-<tr><td class="k">OUTPUT</td><td>DRIVE 0-10、初期値 0.3。FEEDBACK 0-1、初期値 0。LOW PASS FILTER 0-10、初期値 10。DECAY 10-1000 ms、初期値 136 ms。</td></tr>
-<tr><td class="k">MODE</td><td>PHASE MODULATION（初期値）、RING MODULATION、EXPONENTIAL FM、HARD SYNC。</td></tr>
-<tr><td class="k">LOAD MODULATION OSCILLATOR</td><td>WAV ファイルをモジュレーションオシレーターの波形として読み込みます。読み込んでいないときは「NO MODULATION OSCILLATOR, MODULATION HAS NO EFFECT」と表示されます。</td></tr>
-<tr><td class="k">CLEAR MODULATION OSCILLATOR</td><td>波形を外します。</td></tr>
-</table>
-<p>2X オーバーサンプリングは常にオンです。theKICK の設定はプロジェクトファイルに保存され、フレーズには保存されません。</p>
-<h3>LEAD：コード楽器と SWAP</h3>
-<div class="fig"><img src="img/voice_lead.png" alt="LEAD の VOICE ウィンドウ"></div><div class="cap">LEAD の VOICE ウィンドウ</div>
-<p>上のブロックがコード楽器（VOICE 1）、下のブロックがサンプラー（VOICE 2）です。</p>
-<table>
-<tr><td class="k">名前 / CHANGE</td><td>INSTALLED AUDIO UNITS を開きます。システムにインストールされた楽器と MIDI エフェクトをメーカー別に表示し、FILTER BY NAME で絞り込めます。タップで読み込みます。何も読み込んでいないときは「NO INSTRUMENT LOADED」と表示され、トラックは無音です。</td></tr>
-<tr><td class="k">OPEN EDITOR</td><td>プラグイン自身のエディターを開きます（Mac：別ウィンドウ、iPad：フルスクリーンで CLOSE で閉じる）。エディターを閉じてもプラグインは外れません。</td></tr>
-<tr><td class="k">UNLOAD</td><td>プラグインを外します。</td></tr>
-<tr><td class="k">MACRO KNOBS</td><td>ノブ 8 個。未割り当てのノブをタップ、名前をタップ、または 0.6 秒長押しでパラメーターを選びます（「MACRO n PARAMETER」、CLEAR BINDING で解除）。ノブはパラメーターの 0-1 正規化値を書き込みます。ダブルタップでのリセットはありません。別のプラグインを読み込むと割り当ては解除されます。</td></tr>
-<tr><td class="k">SWAP</td><td>LEAD のタイトルバーにあります。LEAD には 2 つのリズムボイスがあり、通常は 1 つ目がコード、2 つ目がサンプラーをトリガーします。SWAP はこれを入れ替え、ブロックの位置も入れ替わります。プロジェクトファイルに保存され、フレーズには保存されません。</td></tr>
-</table>
-<p>プラグインはアウトオブプロセスで読み込まれます。プラグインの状態とマクロの割り当てはプロジェクトファイルに保存され、フレーズには保存されません。</p>
-
-<!-- ============================================================ -->
-<h2 id="draw">8. DRAW 1 / DRAW 2</h2>
-<div class="fig"><img src="img/draw.png" alt="DRAW レーン"></div><div class="cap">DRAW 1 と DRAW 2</div>
-<p>ミキサーの上にある 2 本の手描きレーン。それぞれオーディオインターフェースのチャンネルに制御電圧（CV）とエンベロープ（ENV）を出力します。指またはマウスでキャンバスに線を描きます。キャンバスは 0 から +10 V、描いていない部分は 0 V を出力します。</p>
-<p>1 ループ = 4 拍 ÷ SPEED で、テンポに追従します。停止中の CV と ENV は 0。PLAY で先頭から始まります。</p>
-<table>
-<tr><td class="k">SPEED</td><td>/8、/6、/4、/3、/2.5、/2、/1.5、1x（初期値）、x1.5、x2、x2.5、x3、x4、x6、x8。再生中に変えても位置は連続します。</td></tr>
-<tr><td class="k">THRESHOLD</td><td>縦スライダー、0-8 V、初期値 +1.00 V。線がスレッショルドまで上がると ENV がトリガーされます。スライダーを押さえている間は破線でスレッショルドを表示します。</td></tr>
-<tr><td class="k">CLEAR</td><td>線を消します。</td></tr>
-<tr><td class="k">EUCLID</td><td>ユークリッドモードに切り替えます（下記）。初期値オフ。</td></tr>
-<tr><td class="k">DECAY</td><td>ENV のディケイ、10-2000 ms、対数、初期値 100 ms。</td></tr>
-<tr><td class="k">ATTACK</td><td>ENV のアタック、0.5-100 ms、対数、初期値 1 ms。新しいトリガーは現在のレベルからアタックを再開します。</td></tr>
-<tr><td class="k">S&amp;H</td><td>OFF（初期値）、2-16、24、32、48、64 ステップ。ループをステップに分け、各ステップの先頭の値を保持します。</td></tr>
-</table>
-<p>ENV のディケイカーブは SETTING &gt; CV OUTPUT の ENV SHAPE で設定します（0-0.99、初期値 0.10）。</p>
-<h3>EUCLID モード</h3>
-<div class="fig"><img src="img/draw_euclid.png" alt="EUCLID モード"></div><div class="cap">EUCLID モード</div>
+<p>サンプルは DRAW レーンからトリガーされるため、再生中に鳴ります。トリガーごとに範囲の先頭から始まります。エンベロープが終わると音も終わり、再生を停止すると止まります。</p>
+<h3>波形</h3>
 <ul>
-<li>16 ステップ。THRESHOLD は FILL（0-100%、初期値 100%、打点数 = FILL × 16）に、S&amp;H は SHIFT（0-15、初期値 0、パターンを回転）に変わります。</li>
-<li>各打点が ENV をトリガーします。高さはそのステップに描いた高さです（描いていなければ最大）。打点のステップに描くと高さが設定されます。</li>
-<li>EUCLID モードでは CV 出力は 0 です。</li>
+<li>波形の上で START または END をドラッグします。指に近い方のマーカーが動きます。iPad では 2 本の指で両方を動かせます。</li>
+<li>初期値は START 0 %、END 100 %。範囲の外は暗く表示されます。</li>
 </ul>
-<p>スライダー：ダブルタップで初期値に戻ります。ラインとパラメーターはプロジェクトファイルとフレーズに保存されます。フレーズを呼び出すとレーンは先頭から始まり、鳴っているエンベロープは切られません。</p>
-<p>初期出力チャンネル（SETTING &gt; CV OUTPUT）：DRAW 1 CV 3、ENV 4。DRAW 2 CV 5、ENV 6。CV OUT が現在の出力デバイスに割り当てられているときだけ電圧が送られます。</p>
-
-<!-- ============================================================ -->
-<h2 id="master">9. MASTER 列</h2>
-<div class="fig"><img src="img/master.png" alt="MASTER 列"></div><div class="cap">MASTER 列</div>
-<p>マスター経路：マスターバス、マスター LOOPER、DELAY、MASTER FX、MASTER FILTER、MASTER VOLUME、ソフトクリップ、出力。</p>
+<h3>スライダー</h3>
+<p>ダブルタップで初期値に戻ります。</p>
 <table>
-<tr><td class="k">MASTER FX</td><td>MASTER FX パネルを開きます。チェーンにエフェクトがあると点灯します。</td></tr>
-<tr><td class="k">RECORD</td><td>録音の開始と停止。録音中は RECORD mm:ss と表示されます。13 章を参照。</td></tr>
-<tr><td class="k">LOOP REC</td><td>マスターバス（DELAY の前）からマスター LOOPER を録音します。ループ再生中は PLAY と表示されます。</td></tr>
-<tr><td class="k">EQ LOW / EQ HIGH</td><td>ループ再生にのみ作用し、ライブ信号には作用しません。0-1、初期値 0.5（0 dB）。0 = KILL、0.5-1 = 0 から +6 dB。LOW は 300 Hz 以下、HIGH は 3000 Hz 以上。ダブルタップで 0.5 に戻ります。プロジェクトファイルには保存されず、アプリ設定とフレーズに保存されます。</td></tr>
-<tr><td class="k">LIVE / LOOP</td><td>マスターのクロスフェード、初期値 LIVE。プロジェクトファイルには保存されず、アプリ設定に保存されます。</td></tr>
-<tr><td class="k">TIME LEFT / TIME RIGHT</td><td>各チャンネルのディレイタイム、0.001-2 秒、初期値 0.250 秒。</td></tr>
-<tr><td class="k">FEEDBACK</td><td>0-95%、初期値 30%。</td></tr>
-<tr><td class="k">MIX</td><td>0 = ドライ、100% = ウェット。初期値 50%。</td></tr>
-<tr><td class="k">CHAOS / S&amp;H</td><td>0-1、初期値 0。50% までは CHAOS：ローレンツアトラクターがタイム（最大 ±0.1 秒）とフィードバック（最大 ±0.1）を滑らかに変調し、量はノブ値 × 2。50% を超えると S&amp;H：ランダムな階段状の値がタイムのみを変調し、量は（1 − ノブ値）× 2 で、右端では変調なし。50% をまたぐと 10 ms で移行します。</td></tr>
-<tr><td class="k">RATE</td><td>0.01-2×、初期値 0.50x。CHAOS と S&amp;H の速さ。フリーランで、テンポとは同期しません。</td></tr>
-<tr><td class="k">MASTER FILTER</td><td>−1 から +1、初期値 OFF。左がローパス（20 kHz から 80 Hz まで）、右がハイパス（20 Hz から 8 kHz まで）。OFF、LPF n%、HPF n% と表示。フェーダーの背景にフィルター後のスペクトラム（20 Hz-20 kHz、−84 から 0 dB）を表示します。</td></tr>
-<tr><td class="k">MASTER VOLUME</td><td>0-1、初期値 1。この後にソフトクリップがあります。</td></tr>
-<tr><td class="k">出力メーター</td><td>ソフトクリップ後の左右。</td></tr>
+<tr><td class="k">PITCH</td><td>-48〜+48 半音、半音単位。初期値 0。</td></tr>
+<tr><td class="k">GAIN</td><td>サンプルのレベル、0〜8x。初期値 1x。</td></tr>
+<tr><td class="k">PAN</td><td>サンプルの左右の位置。初期値 CENTER。ストリップの PAN とは別の設定です。</td></tr>
 </table>
-<p>ノブ：上下ドラッグ、パラメーター名はノブ内に表示、ダブルタップで初期値に戻ります。</p>
-<h3>LOOPER の規則（トラックとマスター）</h3>
+<h3>MOD</h3>
+<p>PITCH MOD、GAIN MOD、PAN MOD、START MOD、END MOD は、それぞれ MOD ROUTE パネルを開きます。ボタンには現在のソースが表示されます。初期値 OFF。</p>
 <ul>
-<li>REC は 4 拍 × 8 小節を録音します。再生中は次の小節から、停止中は直前のテンポ（なければ 120 BPM）ですぐに録音を始めます。</li>
-<li>バッファは 48 秒。8 小節が収まらない場合は収まるまで長さを半分にします（4、2、1 小節）。</li>
-<li>録音が終わるとループが再生されます。継ぎ目は約 5 ms でクロスフェードします。</li>
-<li>待機中または録音中に REC を押すと取り消します。録音中に取り消すと以前のループは破棄されます。</li>
-<li>ループ再生中に REC を押すと、次の小節から新しいテイクを録音します。</li>
-<li>停止ボタンとクリアボタンはありません。ループを聞かないときは LIVE / LOOP を LIVE にします。</li>
-<li>ループのオーディオは保存されません。サンプルレートを変えると消去されます。</li>
+<li>ソースを 1 つ選びます：RANDOM、CV 1〜4、ENV 1〜4。新しく選んだソースの AMOUNT は +50 % から始まります。</li>
+<li>AMOUNT スライダーで量を設定します、-100〜+100 %。値はスライダーを離したときに適用されます。</li>
+<li>選択中のソースをもう一度タップすると量が 0 になります。OFF でモジュレーションを解除します。外側をタップすると閉じます。</li>
+<li>AMOUNT 100 % では、ソースが最大値のときパラメーターを全範囲ぶん動かします：PITCH は 96 半音、GAIN は 8x、PAN は片側から反対側まで、START と END はサンプルの全長。結果はパラメーターの範囲内に制限されます。</li>
+<li>CV と ENV：0〜10 V が 0〜1 に対応します。サンプルが鳴っている間、値に追従します。</li>
+<li>RANDOM：トリガーごとに -1〜+1 の値が 1 つ選ばれます。</li>
+<li>変調後の位置は、スライダーまたは波形の上に線で表示されます。印は c1〜c4（CV）、e1〜e4（ENV）、r（RANDOM）です。設定値は変わりません。</li>
 </ul>
-<h3>MASTER FX パネル</h3>
+
+<h2 id="master">8. MASTER</h2>
+<div class="fig"><img src="img/master.png" alt="MASTER セクション"></div><div class="cap">MASTER セクション</div>
+<p>マスター経路：トラックの合算、ルーパー（LOOP EQ、LIVE/LOOP）、ディレイ、MASTER FX、フィルター、MASTER VOLUME、soft clip、出力。</p>
+<p>ノブとスライダーはダブルタップで初期値に戻ります。ノブは上下にドラッグします。</p>
+<p>RECORD はファイルに録音します。12 章を参照。</p>
+<h3>LOOP REC</h3>
+<p>トラックの合算を 8 小節録音し、ループとして再生します。録音は LOOP EQ、ディレイ、MASTER FX の前の信号です。ボタンに状態が表示されます：</p>
+<table>
+<tr><td class="k">LOOP REC</td><td>ループなし。押すと録音します。録音中はボタンが赤くなり、下から塗りが進みます。</td></tr>
+<tr><td class="k">REC WAIT</td><td>次の小節を待っています。押すと取り消します。</td></tr>
+<tr><td class="k">PLAY</td><td>ループを再生中です。塗りが位置を示します。押すと新しいループを録音します。</td></tr>
+</table>
+<ul>
+<li>再生中は次の小節から録音が始まります。停止中はすぐに始まり、現在のテンポを使います。</li>
+<li>録音が終わると、ループが自動で再生されます。</li>
+<li>録音中に押すと録音を取り消し、ループを破棄します。</li>
+<li>PLAY 中に新しい録音を始めると、録音が始まるまで古いループが再生されます。REC WAIT 中に押すと古いループは残ります。</li>
+<li>録音の最長は 48 秒です。8 小節がこれを超えるとき（40 BPM 未満）は 4 小節を録音します。</li>
+<li>再生を停止してもループは続きます。PLAY と RESET でループの先頭に戻ります。</li>
+<li>録音したループは保存されません。サンプルレートを変更すると消去されます。</li>
+</ul>
+<h3>LOOP EQ, LIVE/LOOP</h3>
+<table>
+<tr><td class="k">LOOP EQ</td><td>ループだけにかかる LOW と HIGH のフェーダーです。LOW は 300 Hz 未満、HIGH は 3 kHz より上。中央が 0 dB（初期値）、上端が +6 dB、下端が KILL です。2 本を横切ってドラッグすると続けて設定できます。</td></tr>
+<tr><td class="k">LIVE/LOOP</td><td>ライブのトラックとループの間を等パワーでクロスフェードします。初期値 LIVE。ループが再生されていない間は作用しません。</td></tr>
+</table>
+<p>これらの設定はプロジェクトを読み込んでも変わりません。LOOP EQ はフレーズにも保存されます（4 章）。</p>
+<h3>ディレイ</h3>
+<table>
+<tr><td class="k">TIME LEFT, TIME RIGHT</td><td>左右チャンネルのディレイタイム、0.001〜2 秒。初期値 0.25 秒。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>0〜95 %。初期値 30 %。</td></tr>
+<tr><td class="k">MIX</td><td>原音とディレイ音のバランス、0〜100 %。初期値 50 %。</td></tr>
+<tr><td class="k">CHAOS</td><td>ランダムなモジュレーション。初期値 0。前半はディレイタイムとフィードバックの滑らかなモジュレーションで、中央に向かって大きくなります。後半は名前が S&amp;H に変わり、ディレイタイムの階段状のモジュレーションになります。右端に向かって 0 まで小さくなります。</td></tr>
+<tr><td class="k">RATE</td><td>CHAOS と S&amp;H の速さ、0.01〜2x。初期値 0.5x。</td></tr>
+</table>
+<h3>フィルターと音量</h3>
+<table>
+<tr><td class="k">フィルター</td><td>LIVE/LOOP の下のスライダーです。スライダーに現在の状態が表示されます。中央が OFF（初期値）。左がローパス（LPF）、20 kHz から 80 Hz まで。右がハイパス（HPF）、20 Hz から 8 kHz まで。</td></tr>
+<tr><td class="k">MASTER VOLUME</td><td>出力音量、0〜1x。初期値 1x。ノブの中の塗りが出力レベルを示します。</td></tr>
+</table>
+<h3>スペクトラムと相関ライン</h3>
+<ul>
+<li>MASTER のコントロールの背後のスペクトラムは、フィルターの後、MASTER VOLUME の前の信号を示します。左から右が 20 Hz〜20 kHz、下から上が -84〜0 dB。左右のうち大きい方を表示します。</li>
+<li>上端の帯にある線は、周波数ごとの左右の相関で、-1〜+1 です。+1 は同相、-1 は逆相です。レベルが -84 dB 未満の部分には描かれません。</li>
+</ul>
+<h3>MASTER FX</h3>
 <div class="fig"><img src="img/masterfx.png" alt="MASTER FX パネル"></div><div class="cap">MASTER FX パネル</div>
+<p>MASTER FX は、デバイスにインストールされた Audio Unit エフェクトで出力を処理します。チェーンにエフェクトがあるとボタンが塗りつぶされます。押すとパネルが開き、外側をタップすると閉じます。</p>
+<table>
+<tr><td class="k">ADD EFFECT</td><td>エフェクトをメーカー別に表示します。選んだエフェクトはチェーンの最後に追加されます。最大 8 個。</td></tr>
+<tr><td class="k">チェックボックス</td><td>オン：エフェクトが有効。オフ：バイパス。</td></tr>
+<tr><td class="k">OPEN</td><td>エフェクトの画面を開きます。画面のないエフェクトでは使えません。</td></tr>
+<tr><td class="k">上、下</td><td>順番を変えます。信号はリストの上から下へ通ります。</td></tr>
+<tr><td class="k">X</td><td>エフェクトを削除します。</td></tr>
+</table>
 <ul>
-<li>ADD EFFECT でインストール済みの Audio Unit エフェクト（Effect または Music Effect）をチェーンの最後に追加します。最大 8 個。</li>
-<li>各行：チェックボックス（オフ = バイパス）、名前とメーカー、OPEN（プラグインのエディター）、上 / 下（順序）、X（削除）。</li>
-<li>エフェクトは上から下の順に処理されます。</li>
-<li>失敗時の表示：「AUDIO UNIT FAILED TO LOAD: &lt;name&gt;」。起動時に見つからないプラグインはその位置に残り、NOT AVAILABLE と表示されます。</li>
-<li>プロジェクトファイルに保存されます。MIDI に割り当てられるのは MASTER FX ボタンのみです。</li>
+<li>デバイスにインストールされていないエフェクトには NOT AVAILABLE と表示されます。設定は保持されます。</li>
+<li>エフェクトを読み込めないときは、AUDIO UNIT FAILED TO LOAD と名前が表示されます。</li>
+<li>エフェクト、順番、バイパス、設定はプロジェクトに保存されます。</li>
 </ul>
 
-<!-- ============================================================ -->
-<h2 id="visual">10. VISUAL</h2>
+<h2 id="visual">9. VISUAL</h2>
 <div class="fig"><img src="img/visual.png" alt="VISUAL ページ"></div><div class="cap">VISUAL ページ</div>
 <p>ミキサーのトラックで駆動する映像エフェクト。4 つのモジュールのチェーンで映像ソースを処理します。</p>
 <h3>SOURCE</h3>
-<div class="fig"><img src="img/visual_source.png" alt="SOURCE メニュー"></div><div class="cap">SOURCE メニュー：CAMERA、PHOTO、VIDEO</div>
 <ul>
-<li>CAMERA、PHOTO、VIDEO。PHOTO と VIDEO は PHOTOS（iPad）または FILES で選びます。動画は無音でループ再生します。</li>
-<li>FLIP H、FLIP V、左右 90° 回転。</li>
+<li>CAMERA、PHOTO、VIDEO。CAMERA のときは、もう 1 つのメニューでカメラを選びます。PHOTO と VIDEO のファイルは PHOTOS（iPad）または FILES で選びます。動画は無音でループ再生します。</li>
+<li>アイコンボタン 4 つ：左右反転、上下反転、左へ 90° 回転、右へ 90° 回転。</li>
+<li>SOURCE はチェーンの先頭に固定で、オフにできません。</li>
 <li>写真と動画のファイルは保存されません。再起動後、ソースは CAMERA に戻ります。</li>
 </ul>
 <h3>プレビュー</h3>
 <ul>
-<li>VISUAL：ON / OFF。OFF でカメラ、描画、VISUAL 出力を止めます。パラメーターは保持されます。初期値 ON。</li>
-<li>iPad：OUTPUT: APP / VISUAL で外部ディスプレイの表示内容を選びます（外部ディスプレイ接続時のみ、初期値 VISUAL）。</li>
-<li>Mac：OUTPUT WINDOW で出力ウィンドウを開きます（14 章）。</li>
-<li>ステータス行に FPS と、CAMERA NO FRAMES（タップで再接続）などのメッセージを表示します。</li>
+<li>VISUAL: ON / VISUAL: OFF。OFF でカメラ、描画、VISUAL 出力を止めます。パラメーターは保持されます。初期値 ON。設定は再起動後も保持されます。</li>
+<li>iPad：OUTPUT: VISUAL / OUTPUT: APP で外部ディスプレイの表示内容を選びます（外部ディスプレイ接続時のみ、初期値 VISUAL、保存されません）。</li>
+<li>Mac：OUTPUT WINDOW で出力ウィンドウを開閉します（13 章）。</li>
+<li>ステータス行に FPS とメッセージを表示します。CAMERA NO FRAMES は、カメラの新しい映像が 2 秒を超えて届いていないことを示します。タップで再接続します。</li>
 </ul>
 <h3>モジュールチェーン</h3>
-<p>CHROMASCOPE、PARTICLE、MESH、FEEDBACK。各行にハンドル（ドラッグで並べ替え）、ON / OFF、MIX（0-1、初期値 1）があります。初期状態でオンなのは CHROMASCOPE のみ。オフのモジュールはスキップされます。1 本の指で MIX スライダーを下へなぞると、通過した各スライダーが設定されます。</p>
+<p>CHROMASCOPE、PARTICLE、MESH、FEEDBACK。各行にハンドル（ドラッグで並べ替え）、ON / OFF、MIX（0-1、初期値 1）があります。初期状態でオンなのは CHROMASCOPE のみ。オフのモジュールはスキップされます。パラメーターは保持され、変更もできます。1 本の指で MIX フェーダーをなぞると、通過した各フェーダーが設定されます。</p>
 <table>
-<tr><td class="k">CHROMASCOPE</td><td>BRIGHTNESS 0-4（1.5）、WARP DEPTH 0-2（0）、AUDIO 0-5（1.0）、BASE HUE 0-333（166.5）、HUE SPREAD 0-100（50）、CURVE 0-100（50）と SPREAD −100-100（0）、ANGLE 0-360（0）と SPREAD 0-360（45）。LEVEL 1-8：縦フェーダー 0-1（1.0）、1 本の指で横になぞれる、ダブルタップで 1。</td></tr>
-<tr><td class="k">PARTICLE</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0）、SIZE 0.001-1（0.002）、SHAPE 0-1（0、円から星形、最上部は粒子ごとにランダム）、DENSITY 0.01-2（1.0）、JITTER 0-0.05（0）、DEPTH MIX 0-1（0）、DISPLACE 0-5（0）、ZOOM −1-1（0）、SCALE X / Y / Z −3-3（1.0）、AUDIO TRACK（ALL）。</td></tr>
-<tr><td class="k">MESH</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0）、SHAPE（内蔵形状 100 種）、LOAD MODEL（.obj）、DISPLACE 0-5（0）、WIREFRAME 0-1（0）、ROTATE X / Y / Z 0-360（0）、SCALE 0.1-5（1.0）、AUDIO TRACK（ALL）。</td></tr>
+<tr><td class="k">CHROMASCOPE</td><td>BRIGHTNESS 0-4（1.5）、WARP DEPTH 0-2（0）、AUDIO 0-5（1.0、波形のゲイン）、BASE HUE 0-333（166.5）、HUE SPREAD 0-100（50）、CURVE 0-100（50）と SPREAD −100-100（0）、ANGLE 0-360（0）と SPREAD 0-360（45）。LEVEL 1-8：縦フェーダー 0-1（1.0）、1 本の指で横になぞれる、ダブルタップで 1。</td></tr>
+<tr><td class="k">PARTICLE</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0、DISPLACE と粒子サイズを変調）、SIZE 0.001-1（0.002）、SHAPE 0-1（0、円、四角、三角、六角、ひし形、星、リング。最大値では粒子ごとにランダム）、DENSITY 0.01-2（1.0）、JITTER 0-0.05（0）、DEPTH MIX 0-1（0）、DISPLACE 0-5（0）、ZOOM −1-1（0）、SCALE X / Y / Z −3-3（1.0）、AUDIO TRACK（ALL）。</td></tr>
+<tr><td class="k">MESH</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0、DISPLACE を変調）、SHAPE（内蔵形状 100 種）、LOAD MODEL（.obj）、DISPLACE 0-5（0）、WIREFRAME 0-1（0）、ROTATE X / Y / Z 0-360（0）、SCALE 0.1-5（1.0）、AUDIO TRACK（ALL）。</td></tr>
 <tr><td class="k">FEEDBACK</td><td>BRIGHTNESS 0-4（1.0）、WARP DEPTH 0-2（0）、AUDIO DEPTH 0-4（0、BRIGHT と CHROMA を変調）、SMOOTH 0-0.5（0）、BRIGHT 0-0.5（0）、CHROMA 0-0.005（0）、DIFFUSE 0-1（0）、TRACK（ALL）。</td></tr>
 </table>
 <p>括弧内は初期値。WARP SPEED（0-1、初期値 0）は全モジュール共通で、0 のときワープはオフになり WARP DEPTH は作用しません。</p>
 <h3>オーディオトラック</h3>
-<p>モジュールはミキサートラックのフェーダー後のレベルに追従します。リストの 8 トラックすべてが映像を動かします（FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4）：</p>
+<p>モジュールはミキサートラックの音量フェーダーと MUTE の後の信号に追従します。SIDECHAIN と PAN は含みません。</p>
 <ul>
-<li>ALL はトラック 1-8 の平均です。</li>
-<li>CHROMASCOPE の LEVEL 1-8 は各トラックの強さを設定します。</li>
+<li>AUDIO TRACK（PARTICLE、MESH）と TRACK（FEEDBACK）には、ALL とミキサーに存在するトラックが並びます。</li>
+<li>ALL はトラック 1-8 のレベルの合計を 8 で割った値です。存在しないトラックは 0 として計算します。</li>
+<li>CHROMASCOPE の LEVEL 1-8 は各トラックの強さを設定します。トラック数に関係なく 8 本すべてを表示します。存在しないトラックの波形は無音です。0 のトラックはレイヤーになりません。</li>
+<li>トラックを削除すると、そのトラックを選んでいたメニューは ALL に戻ります。後ろのトラックを選んでいたメニューは、新しい番号に追従します。</li>
 </ul>
 <h3>RANDOM、GLIDE TIME、RANGE</h3>
 <ul>
-<li>RANDOM はオンのモジュールすべてのパラメーターに新しい値を設定します。MIX、オフのモジュール、WARP SPEED、GLIDE TIME は変えません。.obj を読み込んでいないときは MESH の形状も変わります。</li>
-<li>GLIDE TIME（分：秒、最大 999:59、初期値 0）は新しい値へ移るまでの時間です。移行中は欄がカウントダウンします。直接入力または上下ドラッグで設定します。</li>
-<li>RANGE はスライダーを範囲バーに変え、RANDOM の下限と上限を設定します。ダブルタップで初期範囲に戻ります。MESH では RANGE 中に形状のチェックボックス（ALL / NONE）を表示します。ページを離れると RANGE はオフになります。</li>
+<li>RANDOM はオンのモジュールすべてのパラメーターに新しい値を設定します。MIX、AUDIO TRACK、オフのモジュール、WARP SPEED、GLIDE TIME は変えません。MESH がオンで .obj を読み込んでいないときは形状も変わります。形状はすぐに切り替わります。</li>
+<li>GLIDE TIME（分：秒、最大 999:59、初期値 0）は新しい値へ移るまでの時間です。直接入力または上下ドラッグで設定します。移行中は欄がカウントダウンします。このとき GLIDE TIME を変えると、移行はその時点の値で止まります。</li>
+<li>RANGE は RANDOM の対象となるフェーダーを範囲バーに変え、下限と上限を設定します。ダブルタップで初期範囲に戻ります。ページを離れると RANGE はオフになります。範囲は保持されます。</li>
+<li>RANDOM の制限：4 つのモジュールの WARP DEPTH の合計は最大 0.3、FEEDBACK の SMOOTH と BRIGHT の合計は最大 0.3。BRIGHTNESS の初期範囲は 1.0 から始まります。</li>
+<li>MESH では、RANGE 中に形状メニューが、RANDOM で使う形状を選ぶリストになります。ALL と NONE ですべて選択、すべて解除します。</li>
 </ul>
-<p>VISUAL の設定はアプリ設定とプロジェクトファイルに保存されます。</p>
+<p>VISUAL の設定はアプリ設定とプロジェクトファイルに保存されます。写真、動画、.obj のファイルは含まれません。</p>
 <h3>外部ディスプレイ（iPad）</h3>
-<p>外部ディスプレイ（USB-C または AirPlay）をミラーリングで接続すると、VISUAL の出力が表示されます。OUTPUT: APP にすると iPad の画面をミラーリングします（最大 30 fps）。外部ディスプレイはタッチ操作できません。</p>
+<p>外部ディスプレイを接続すると、VISUAL ページを開いていなくても VISUAL の出力が表示されます。OUTPUT: APP にすると iPad の画面をミラーリングします（最大 30 fps）。映像は黒い背景の上で比率を保ちます。VISUAL: OFF のとき、VISUAL の出力は黒になります。外部ディスプレイはタッチ操作できません。</p>
 
-<!-- ============================================================ -->
-<h2 id="setting">11. SETTING</h2>
-<div class="fig"><img src="img/setting_audio.png" alt="SETTING パネル"></div><div class="cap">SETTING &gt; AUDIO</div>
-<p>タブ：CV OUTPUT、MIDI INPUT、MIXER、AUDIO。最後に開いたタブを記憶します。各タブ右側の HUE ホイールでインターフェースの色を設定します。外側のリングをドラッグで色相、中央を上下ドラッグで彩度（0-2）。初期の色相はコーラルピンク。インターフェースは常にダークです。SETTING は MIDI に割り当てられません。</p>
-<h3>CV OUTPUT</h3>
-<ul>
-<li>CV OUT：CV 出力をオーディオデバイスに割り当てます（iPad：現在の出力デバイスのチェックボックス、Mac：メニューで NONE またはデバイス）。割り当てたデバイスがない場合：「&lt;NAME&gt; NOT CONNECTED. CV OUT IS 0 V.」</li>
-<li>DRAW 1 と DRAW 2：CV と ENV の出力チャンネル（OFF または 1-N）、ENV SHAPE。</li>
-<li>1 つの出力チャンネルには 1 つの信号のみ。使用中のチャンネルを選ぶと 2 つの割り当てが入れ替わります。</li>
-<li>このデバイスに保存されます。</li>
-</ul>
+<h2 id="setting">10. SETTING</h2>
+<p>タブ：MIDI INPUT、MIXER、AUDIO。最後に開いたタブを記憶します。パネルの外をタップすると閉じます。</p>
 <h3>MIDI INPUT</h3>
 <ul>
-<li>MIDI デバイスごとにチェックボックスと ONLINE / OFFLINE。チェックしたデバイスを受信します。チェックしたデバイスがオフラインになっても、再接続すると再び受信します。初期状態ではどれもチェックされていません。</li>
+<li>MIDI デバイスごとにチェックボックス、メーカー名、ONLINE / OFFLINE を表示します。チェックしたデバイスを受信します。初期状態ではどれもチェックされていません。</li>
+<li>チェックしたデバイスがオフラインになっても、再接続すると再び受信します。</li>
+<li>デバイスがないとき：「NO MIDI INPUT DEVICES DETECTED. CONNECT A CONTROLLER AND IT WILL APPEAR HERE.」</li>
+<li>このデバイスに保存されます。</li>
 </ul>
 <h3>MIXER</h3>
+<div class="fig"><img src="img/setting_mixer.png" alt="SETTING &gt; MIXER"></div><div class="cap">SETTING &gt; MIXER</div>
 <table>
-<tr><td class="k">INPUT</td><td>iPad：入力デバイスを表示。Mac：DEVICE メニュー（SYSTEM DEFAULT またはデバイス）。ALLOW INPUT でマイクの許可を求めます。</td></tr>
-<tr><td class="k">ANALYSIS INPUT</td><td>テンポと拍の検出に使う入力チャンネル。初期値 CHANNEL 1。プロジェクトに保存されます。</td></tr>
-<tr><td class="k">MASTER OUTPUT</td><td>OUT L と OUT R、OFF または 1-N。初期値 1 / 2。選んだチャンネルがデバイスの範囲を超え、どちらも OFF でない場合はチャンネル 1 / 2 を使います。</td></tr>
-<tr><td class="k">VIDEO RECORDING</td><td>RECORD APP SCREEN（iPad のみ）と RECORD VISUAL OUTPUT。初期値オフ。映像は録音と同時に開始・停止します。録音中はロックされます。</td></tr>
-<tr><td class="k">RECORD TRACKS</td><td>ALL ON、ALL OFF と 9 個のチェックボックス：FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4、MASTER。初期値はすべてオン。推定書き込み量（MB / 分）を表示します。録音中はロックされます。</td></tr>
+<tr><td class="k">INPUT</td><td>iPad：入力デバイスとチャンネル数を表示します。Mac：DEVICE メニュー、13 章を参照。マイクの許可に未回答の間は ALLOW INPUT が表示されます。</td></tr>
+<tr><td class="k">MASTER OUTPUT</td><td>OUT L と OUT R：OFF または出力チャンネル。初期値 1 / 2。選んだチャンネルがデバイスの範囲を超え、どちらも OFF でない場合はチャンネル 1 / 2 を使います。プロジェクトに保存されます。</td></tr>
+<tr><td class="k">VIDEO RECORDING</td><td>RECORD APP SCREEN と RECORD VISUAL OUTPUT。初期値オフ。映像は録音と同時に開始・停止します。録音中はロックされます。12 章を参照。</td></tr>
+<tr><td class="k">RECORD TRACKS</td><td>ALL ON、ALL OFF と、現在あるトラックおよび MASTER のチェックボックス。初期値はすべてオン。推定書き込み量（MB / 分）を表示します。録音中はロックされます。プロジェクトに保存されます。</td></tr>
 </table>
 <h3>AUDIO</h3>
-<p>各セクションの INFO ボタンで説明を表示します。</p>
+<div class="fig"><img src="img/setting_audio.png" alt="SETTING &gt; AUDIO"></div><div class="cap">SETTING &gt; AUDIO</div>
 <table>
 <tr><td class="k">SAMPLE RATE（iPad）</td><td>44.1 kHz（初期値）または 48 kHz。オーディオ出力とステム録音に適用され、次にオーディオセッションを設定したときに有効になります。</td></tr>
 <tr><td class="k">BUFFER（iPad）</td><td>AUTO（初期値）、256、512、1024、2048 frames。大きいバッファはノイズを減らしますが、レイテンシーが増えます（44.1 kHz で 1024 frames は約 23 ms）。これは要求値で、iOS や他のオーディオアプリが別の値を設定する場合があります。ACTUAL に実際の値を表示します。AUTO に戻す変更はアプリの再起動後に有効になります。</td></tr>
-<tr><td class="k">INPUT COMP</td><td>DELAY 0-250 ms、初期値 0。− / + で 0.1 ms ずつ（長押しで連続）、数値をドラッグ、タップで数値入力。このデバイスに保存されます。</td></tr>
-<tr><td class="k">MEASURE</td><td>PULSE OUT（出力チャンネル）と RETURN IN（入力チャンネル）を選びます。PULSE OUT を外部機材につないで音が RETURN IN に戻るようにするか、PULSE OUT を RETURN IN に直接つなぎ、MEASURE を押します。1 V の短いパルスを 8 回送り、戻り時間の中央値を DELAY に入れます。CANCEL で中止。CV OUTPUT や MASTER OUTPUT が使っているチャンネルはパルスに使えません。</td></tr>
+<tr><td class="k">INFO</td><td>SAMPLE RATE または BUFFER の説明を表示します。</td></tr>
+<tr><td class="k">CV OUT</td><td>CV 出力をオーディオデバイスに割り当てます。iPad：現在の出力デバイスのチェックボックス。Mac：メニューで NONE またはデバイス。初期値オフ。オフのとき、または割り当てたデバイスがないとき、CV 出力は 0 V です。デバイスがない場合は「&lt;NAME&gt; NOT CONNECTED. CV OUT IS 0 V.」と表示されます。</td></tr>
+<tr><td class="k">DRAW 1-4</td><td>CV と ENV の出力チャンネル。OFF またはチャンネル。初期値は CV 3 / 5 / 7 / 9、ENV 4 / 6 / 8 / 10。ENV SHAPE：0-0.99、初期値 0.10。5 章を参照。</td></tr>
 </table>
-<p>測定のメッセージ：MEASURING k/8、成功時「x.x ms, JITTER x.x ms」、NO SIGNAL: CHECK CABLE AND RETURN IN、TOO NOISY: RETURN IN IS NOT QUIET、CLIPPING: LOWER THE INPUT LEVEL、UNSTABLE: AUDIO DROPOUTS WHILE MEASURING、RETURN IN IS NOT AVAILABLE、OVER 250 MS: OUT OF RANGE。失敗時、DELAY は元の値のままです。</p>
-<p>Mac：入力と出力が別のオーディオインターフェースの場合、「BEAT TIMING MAY DRIFT: INPUT AND OUTPUT ARE ON DIFFERENT AUDIO INTERFACES」と表示されます。</p>
+<ul>
+<li>MASTER OUTPUT を含め、1 つの出力チャンネルには 1 つの信号のみ。使用中のチャンネルはメニューに信号名が表示されます。それを選ぶと 2 つの割り当てが入れ替わり、自分の設定が OFF だった場合は相手が OFF になります。</li>
+<li>SAMPLE RATE、BUFFER、CV OUT、CV / ENV のチャンネルはこのデバイスに保存されます。ENV SHAPE はプロジェクトとフレーズに保存されます。</li>
+</ul>
 
-<!-- ============================================================ -->
-<h2 id="midilearn">12. MIDI Learn</h2>
+<h2 id="midilearn">11. MIDI Learn</h2>
+<div class="fig"><img src="img/midilearn.png" alt="MIDI Learn モード"></div><div class="cap">MIDI Learn モード</div>
 <ol>
 <li>SETTING &gt; MIDI INPUT でコントローラーをチェックします。</li>
 <li>トップバーの MIDI を押します。割り当て可能な操作子に破線枠が付き、割り当て（-、CC74、N60、PB）が表示されます。</li>
-<li>操作子をタップすると WAITING と表示されます。コントローラーのノブを動かすかキーを押します。</li>
+<li>操作子をタップすると WAITING（幅の狭い操作子では WAIT）と表示されます。コントローラーのノブを動かすかキーを押します。</li>
 <li>もう一度 MIDI を押すと終了します。</li>
 </ol>
 <ul>
+<li>MIDI Learn がオンの間、割り当て可能な操作子をタップしても操作は行われません。</li>
 <li>学習できるメッセージ：Control Change、Note、Pitch Bend。割り当てはデバイスと MIDI チャンネルに結び付きます。</li>
 <li>10 秒間メッセージがないと待機は取り消されます。</li>
 <li>1 つの操作子に割り当ては 1 つで、再学習すると置き換わります。1 つの MIDI ソースで複数の操作子を動かせます。</li>
-<li>ボタンは値が 0 から 0 より大きくなったときに動作します。スライダーとノブは MIDI の全範囲を操作子の全範囲に対応させます。</li>
-<li>スライダーとノブはピックアップ方式です。コントローラーが現在値に達してから値が変わります。</li>
-<li>割り当ての削除：MIDI Learn モードで操作子右上の × を押します。</li>
-<li>割り当てできないもの：MIDI ボタン、SETTING（HUE を含む）、FILE、フレーズの STORE / CLEAR、トラック 5-8 の INPUT チャンネルメニュー、MASTER FX パネル内のボタン、VISUAL の RANGE。</li>
+<li>ボタンは値が 0 から 0 より大きくなったときに動作します。フェーダーとノブは MIDI の全範囲を操作子の全範囲に対応させます。</li>
+<li>フェーダーとノブはピックアップ方式です。コントローラーが現在値に達してから値が変わります。</li>
+<li>割り当ての削除：MIDI Learn モードで操作子右上の削除ボタンを押します。</li>
+<li>割り当てできないもの：MIDI ボタン、歯車と HUE パネル、ENV SHAPE を除く SETTING、FILE、フレーズの STORE / CLEAR、トラックの INPUT チャンネルメニュー、CHANNEL パネルの REMOVE・RESET・EQ カーブ、サンプラーの MOD の量、MASTER FX のエフェクトの切り替え・並べ替え・追加・削除。</li>
+<li>トラックを削除するとその割り当ても削除され、後ろのトラックの割り当てはトラックと一緒に移動します。</li>
 <li>割り当てはアプリに属し、プロジェクトには属しません。LOAD では変わりません。</li>
 </ul>
 
-<!-- ============================================================ -->
-<h2 id="recording">13. 録音</h2>
+<h2 id="recording">12. 録音</h2>
 <ul>
-<li>MASTER 列の RECORD を押し、もう一度押すと停止します。RECORD で再生は始まりません。</li>
-<li>ファイル：最大 9 個のステレオ 32-bit float WAV。フェーダー後のトラック 1-8（_track1 から _track8 = FOUNDATION、GROOVE、TIMELINE、LEAD、IN 1-IN 4）と _master。どのファイルを書き出すかは RECORD TRACKS で設定します。サンプルレート = 現在のエンジンのレート。</li>
+<li>トラックの右の列にある RECORD を押し、もう一度押すと停止します。録音中はボタンに経過時間を表示します。RECORD で再生は始まりません。</li>
+<li>ファイル：ステレオ 32-bit float WAV。存在する各トラックのフェーダー後（_track1 から _track8）と、MASTER の最終出力（_master）。どれを書き出すかは SETTING &gt; MIXER &gt; RECORD TRACKS で選びます（初期値：すべて）。何も選んでいないと RECORD は開始しません。サンプルレート = 現在のエンジンのレート。</li>
 <li>ファイル名：「HONKI Experiment_&lt;yyyy-MM-dd_HHmmss&gt;_track1.wav」など。録音ごとに Sessions/&lt;yyyyMMdd-HHmmss&gt;/ フォルダに入ります。</li>
+<li>録音中に追加したトラックにも専用のファイルが作られます。追加前の時間は無音です。</li>
 <li>iPad：Documents/Recordings。「ファイル」アプリの「このiPad内 &gt; HONKI Experiment &gt; Recordings」。</li>
-<li>Mac：RECORD を押すたびにフォルダ選択ダイアログが出ます。MIDI で開始したときは前回のフォルダを使います。</li>
-<li>開始前（画面のボタンのみ）：空き容量が 10 分未満なら「Low Storage」（RECORD ANYWAY / CANCEL）、1 分未満なら「Not Enough Storage」で開始しません。</li>
-<li>録音中：残り 2 分未満で「LOW STORAGE: ABOUT … OF RECORDING LEFT」を表示し、30 秒未満で録音を停止します。エラーで停止した場合も録音済みの部分は残ります。</li>
-<li>オーディオが停止して再開したとき、またはサンプルレートが変わったときは、新しいフォルダで新しい録音セグメントが始まります。</li>
+<li>Mac：画面の RECORD を押すたびにフォルダ選択ダイアログが出ます（13 章）。</li>
+</ul>
+<h3>空き容量</h3>
+<ul>
+<li>開始前（画面のボタンのみ）：空き容量が 10 分未満なら「Low Storage」（RECORD ANYWAY / CANCEL）、1 分未満なら「Not Enough Storage」を表示して開始しません。</li>
+<li>録音中：残り 2 分未満で「LOW STORAGE: ABOUT … OF RECORDING LEFT」を表示し、30 秒未満で録音を停止して「Recording Stopped」を表示します。それまでに録音したファイルは残ります。</li>
+</ul>
+<h3>中断</h3>
+<ul>
+<li>サンプルレートが変わったとき、またはほかのアプリや通話がオーディオを中断したとき（iPad）は、現在の録音を閉じます。オーディオが再開すると、新しいフォルダで録音を続けます。</li>
+<li>デバイスの変更などでオーディオが停止し、同じサンプルレートで再開したときは、同じファイルに録音を続けます。間は無音で埋められます。</li>
 </ul>
 <h3>映像</h3>
+<p>SETTING &gt; MIXER &gt; VIDEO RECORDING にスイッチが 2 つあり、初期値はどちらもオフです。映像ファイルは録音のフォルダに書き出されます。</p>
 <ul>
-<li>RECORD VISUAL OUTPUT：VisualOutput.mp4、1280×720、30 fps、H.264、マスター音声（AAC）付き。最初のオーディオサンプルに揃えられます。VISUAL が OFF のときは録画されません。</li>
-<li>RECORD APP SCREEN（iPad）：システムの画面収録による AppScreen.mp4。アプリの音声のみ。外部ディスプレイ接続時は iPad の画面を録画します。オーディオとは揃えられません。</li>
-<li>映像ファイルは同じセッションフォルダに書き出されます。映像のエラーではその映像だけが失われ、録音は続きます。</li>
+<li>RECORD VISUAL OUTPUT：VisualOutput.mp4、1280×720、30 fps、H.264、マスター音声（AAC）付き。録音の開始に揃えられます。VISUAL ページを開いている必要はありません。開始時に VISUAL が OFF なら録画されません。</li>
+<li>iPad：録音中にアプリを離れると、書き出し中の VISUAL の映像ファイルを閉じ、録音は続きます。アプリに戻ると、映像は新しいファイルで続きます：VisualOutput-2.mp4、次は VisualOutput-3.mp4。バックグラウンドの間の映像は含まれません。通知センターやコントロールセンターを開いてもファイルは分割されません。</li>
+<li>RECORD APP SCREEN（iPad）：システムの画面収録による AppScreen.mp4。アプリの音声のみ。システムが許可を求めます。許可しない場合、画面の映像は作られず、録音は行われます。外部ディスプレイ接続時は iPad の画面を録画します。オーディオとは揃えられません。</li>
+<li>VISUAL の映像ファイルを書き出せないときも、録音は続きます。iPad では「Video Not Recorded」を表示します。ストレージがいっぱいになった場合は録音を停止し、それまでの録音は残ります。</li>
 </ul>
 
-<!-- ============================================================ -->
-<h2 id="mac">14. Mac</h2>
+<h2 id="mac">13. Mac</h2>
 <ul>
 <li>ウィンドウは 1133:744 の比率を保ち、1133 × 744 から拡大できます。macOS のフルスクリーンでは比率は保たれず、黒帯が付きます。</li>
-<li>Window メニュー：「HONKI Experiment Main Window」（⌘0）と「Visual Output Full Screen」。</li>
-<li>Help メニュー：「HONKI Experiment Manual」でこのマニュアルをブラウザで開きます。</li>
-<li>SAMPLE RATE と BUFFER の設定はありません。入力デバイスは SETTING &gt; MIXER で選びます。</li>
-<li>アプリが隠れているときやバックグラウンドのときは、オーディオが一時停止し、現在の録音セグメントを閉じます。アプリに戻ると新しいセグメントが始まります。iPad ではバックグラウンドでもオーディオは続きます。</li>
-<li>終了時、書き出し中の映像を先に完了させます（最大 5 秒）。</li>
+<li>メインウィンドウを閉じてもアプリは終了しません。Window &gt; HONKI Experiment Main Window（Command-0）または Dock のアイコンで再び開きます。</li>
+<li>Help &gt; HONKI Experiment Manual で英語版マニュアルをブラウザで開きます。</li>
+<li>SAMPLE RATE と BUFFER の設定はありません。SETTING &gt; MIXER に入力デバイスのメニュー、SETTING &gt; AUDIO に CV OUT デバイスのメニューがあります。</li>
+<li>アプリがバックグラウンドに入ると、オーディオが一時停止し、現在の録音を閉じます。アプリに戻るとオーディオが再開し、新しいフォルダで録音を続けます。バックグラウンドの間は録音されません。iPad ではバックグラウンドでもオーディオと録音は続きます。</li>
+<li>RECORD APP SCREEN は Mac では作用しません。</li>
+<li>終了時は録音を停止し、書き出し中の VISUAL の映像を先に完了させます（最大 5 秒）。</li>
+</ul>
+<h3>録音フォルダ</h3>
+<ul>
+<li>画面の RECORD を押すたびに、フォルダを選ぶダイアログが出ます。前回のフォルダから開きます。ダイアログのボタンは Record です。キャンセルすると録音は始まりません。</li>
+<li>MIDI で RECORD を開始したときは、ダイアログなしで前回のフォルダを使います。前回のフォルダがなければダイアログが出ます。</li>
+<li>選んだフォルダの中に Sessions フォルダが作られます。</li>
 </ul>
 <h3>ビジュアル出力ウィンドウ</h3>
 <ul>
-<li>VISUAL ページの OUTPUT WINDOW チェックボックスで開きます。外部ディスプレイがあればそのディスプレイ全体に、なければ通常のウィンドウで開きます。</li>
-<li>外部ディスプレイを接続すると、フォーカスを奪わずに自動でそのディスプレイ全体に表示します。</li>
-<li>全体表示と通常ウィンドウの切り替え：出力をダブルクリック、Esc（全体表示中）、Window &gt; Visual Output Full Screen、または MIDI。</li>
-<li>ウィンドウを閉じると出力がオフになり、OUTPUT WINDOW のチェックが外れます。</li>
+<li>VISUAL ページの OUTPUT WINDOW ボタンで開閉します。外部ディスプレイがあればそのディスプレイ全体に、なければ通常のウィンドウで開きます。</li>
+<li>外部ディスプレイを接続すると、フォーカスを奪わずに自動で開き、そのディスプレイ全体に表示します。ディスプレイを接続した状態でアプリを起動したときも同じです。</li>
+<li>全体表示と通常ウィンドウの切り替え：出力をダブルクリック、Esc（全体表示中）、Window &gt; Visual Output Full Screen、または MIDI（11 章）。</li>
+<li>ウィンドウを閉じると出力がオフになります。OUTPUT WINDOW を押すか、外部ディスプレイを接続し直すと再び開きます。</li>
+<li>外部ディスプレイを外すと、全体表示中のウィンドウは閉じます。通常のウィンドウは開いたままです。</li>
 <li>映像は比率を保ち、黒帯が付きます。</li>
 </ul>
 
-<footer>MADZINE — HONKI Experiment v2.1</footer>
+<footer>MADZINE — HONKI Experiment v3.2</footer>
 </main>
 </div>
 <script>

@@ -1,5 +1,18 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-23
+
+### HONKI Experiment 頁與說明書換成 3.2
+
+- 來源：`Commercial/HONKIExperiment` 的 `docs/manual_3.2/`、`appstore/3.2/metadata.json`、`appstore/3.2/screenshots/`
+- 說明書：三語 `assets/manuals/honkiexperiment/HONKIExperiment_Manual_{en,ja,zh-Hant}.html` 換成 3.2 版（13 章），檔名不變（Mac 版 Help 選單連英文版）。`img/` 舊圖刪除，換成 3.2 的圖（寬超過 1600 縮到 1600、256 色 PNG）。由該專案 `tools/manual/build_manual_3_2.py --web` 組裝與複製
+- 產品頁：舊 10 張 JPEG 刪除，換成 11 張（iPad 8 張、Mac 3 張，寬 2000、q84），`HONKIExperiment_01_main.jpg`…`_11_mac_channel.jpg`；hero 背景與 software.html 預覽圖用 `_01_main`
+- `js/i18n.js` 三語 `apps.honkiexperiment` 的 desc / subtitle / intro / captions 改寫，內容取自 metadata.json 的 iOS 與 Mac 描述；captions 鍵為 main / sampler / channel / masterfx / midilearn / setaudio / setmixer / visual / mac / macSampler / macChannel。honkiexperiment.html 中文備用文字、meta description、software.html 中文備用描述同步；技術資訊 Audio 改為 Audio Unit host (effect / music effect)
+- 全站 HTML 的 `js/i18n.js?v=` 改為 `20261223a`
+- 隱私權頁（另一個 repo mmmmmmmadman/honkiexperiment-privacy）：生效日 12/23；麥克風用途拿掉追蹤速度與節奏，改為把輸入送進 MIXER 軌；相機段補「開啟錄影時會成為影片檔的一部分」
+- 3.2 當日為 App Store 審核中（iOS、macOS 皆 WAITING_FOR_REVIEW），全區暫停販售
+- 驗證：`node --check js/i18n.js` 通過；圖片、連結、錨點以腳本檢查。未在瀏覽器開頁
+
 ## 2026-12-20
 
 ### WatchNext 頁、支援頁、隱私權頁改為 1.5.5 內容
