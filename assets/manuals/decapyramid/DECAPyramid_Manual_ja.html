@@ -24,7 +24,7 @@ h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bot
 .wrap > h2:first-child { margin-top:0; }
 h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
 p { font-size:18px; color:#C9C9C9; margin:8px 0; }
-ul { margin:8px 0; padding-left:22px; }
+ul, ol { margin:8px 0; padding-left:22px; }
 li { font-size:18px; color:#C9C9C9; margin:6px 0; }
 .term { color:#ECECEC; font-weight:500; }
 table { width:100%; border-collapse:collapse; margin:16px 0; }
@@ -33,6 +33,10 @@ td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
 .fig { margin:20px 0 0; }
 .fig img { width:100%; border:1px solid #2A2A2A; display:block; }
 .cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== PORTRAIT PHONE SCREENSHOTS (side by side, wrap on narrow screens) ===== */
+.fig.phones { display:flex; flex-wrap:wrap; gap:12px; }
+.fig.phones img { width:calc((100% - 24px) / 3); max-width:240px; height:auto; }
+@media (max-width:600px) { .fig.phones img { width:calc((100% - 12px) / 2); } }
 /* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
 nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
   padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
@@ -80,7 +84,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
        break-after:avoid; break-inside:avoid; }
   p, li { font-size:10.5pt; orphans:2; widows:2; }
   p { margin:5px 0; break-inside:auto; }
-  ul { margin:5px 0; break-inside:auto; }
+  ul, ol { margin:5px 0; break-inside:auto; }
   li { margin:3px 0; break-inside:avoid; }
 
   table { margin:10px 0; break-inside:auto; }
@@ -91,6 +95,8 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
   /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
      screenshot; width:100% would squash it */
   .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  .fig.phones { justify-content:center; }
+  .fig.phones img { width:auto; max-width:31%; max-height:110mm; margin:0; }
   .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
          page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
 
@@ -111,7 +117,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>DECA PYRAMID</h1>
-  <div class="sub">取扱説明書 — v1.3 — 日本語</div>
+  <div class="sub">取扱説明書 — v1.3.3 — 日本語</div>
   <div class="langs"><a href="DECAPyramid_Manual_en.html">English</a> <a href="DECAPyramid_Manual_ja.html" class="cur">日本語</a> <a href="DECAPyramid_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
@@ -120,19 +126,23 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li><a href="#overview">1. 概要</a></li>
 <li><a href="#install">2. 動作環境とインストール</a></li>
 <li><a href="#layout">3. 画面構成</a></li>
-<li><a href="#routing">4. オーディオ入出力とルーティング</a></li>
-<li><a href="#tracks">5. トラック</a></li>
-<li><a href="#views">6. 3D ビューとドラッグ</a></li>
-<li><a href="#lfo">7. LFO</a></li>
-<li><a href="#panrecord">8. PAN RECORD</a></li>
-<li><a href="#outputeditor">9. 出力エディター</a></li>
-<li><a href="#trackoutputs">10. トラックごとの出力選択</a></li>
-<li><a href="#returnmaster">11. リターンとマスター</a></li>
-<li><a href="#meters">12. メーター</a></li>
-<li><a href="#hue">13. HUE</a></li>
-<li><a href="#presets">14. プリセットと自動保存</a></li>
-<li><a href="#faq">15. よくある質問</a></li>
-<li><a href="#contact">16. お問い合わせ</a></li>
+<li><a href="#iphone">4. iPhone の画面</a></li>
+<li><a href="#routing">5. オーディオ入出力とルーティング</a></li>
+<li><a href="#tracks">6. トラック</a></li>
+<li><a href="#group">7. GROUP：音量の連動</a></li>
+<li><a href="#views">8. 3D ビューとドラッグ</a></li>
+<li><a href="#lfo">9. LFO</a></li>
+<li><a href="#panrecord">10. PAN RECORD</a></li>
+<li><a href="#outputeditor">11. 出力エディター</a></li>
+<li><a href="#trackoutputs">12. トラックごとの出力選択</a></li>
+<li><a href="#sendfx">13. SEND と SEND FX</a></li>
+<li><a href="#returnmaster">14. RETURN と MASTER</a></li>
+<li><a href="#protection">15. 出力保護</a></li>
+<li><a href="#meters">16. メーター</a></li>
+<li><a href="#hue">17. HUE</a></li>
+<li><a href="#presets">18. プリセット、RESET ALL、自動保存</a></li>
+<li><a href="#faq">19. よくある質問</a></li>
+<li><a href="#contact">20. お問い合わせ</a></li>
 </ul>
 </nav>
 
@@ -140,333 +150,490 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 
 <!-- ============================================================ -->
 <h2 id="overview">1. 概要</h2>
-<p>DECA PYRAMID は macOS と iPad 用の 3D 空間ミキサーです。各トラックはモノラル入力で、三次元空間内の位置に置かれ、複数の出力ポイントに振り分けられます。出力ポイントはスピーカーを表します。</p>
+<p>DECA PYRAMID は Mac、iPad、iPhone 用の 3D 空間ミキサーです。各トラックはモノラル入力 1 つで、三次元空間内の位置に置かれ、複数の出力ポイントに分配されます。出力ポイントはスピーカーを表します。</p>
 <ul>
 <li>トラック：1 から 64。追加と削除ができます。</li>
 <li>出力ポイント：1 から 64。追加、移動、削除ができます。</li>
 <li>トラックごとに、使用する出力ポイントを選べます。</li>
-<li>各トラックは軸ごとに LFO を持ち、動きのパスを録音できます。</li>
-<li>センド 2 系統（SEND A、SEND B）とステレオリターン 2 系統（RETURN A、RETURN B）。</li>
+<li>各トラックの 3 つの軸にそれぞれ LFO があり、移動の軌跡を録音できます。</li>
+<li>SEND は 1 系統です。各トラックから送った音は、アプリ内に読み込んだ Audio Unit エフェクトを通り、RETURN で出力ポイントに戻ります。</li>
 </ul>
-<p>新規の状態はトラック 1 本、出力ポイント 8 個で、出力ポイントは立方体の頂点に置かれます。</p>
-<div class="fig"><img src="img/mac_01_main.png" alt="Mac のメインウインドウ"></div>
-<div class="cap">Mac のメインウインドウ。</div>
+<p>新規の状態はトラック 1 本、出力ポイント 8 つで、出力ポイントは立方体の 8 つの頂点にあります。</p>
+<div class="fig"><img src="img/mac_01_main.png" alt="Mac のメインウィンドウ"></div>
+<div class="cap">Mac のメインウィンドウ。8 トラック、8 出力ポイント。</div>
 
 <!-- ============================================================ -->
 <h2 id="install">2. 動作環境とインストール</h2>
 <table>
 <tr><td class="k">Mac</td><td>macOS 14 以降。Mac App Store で配信。</td></tr>
 <tr><td class="k">iPad</td><td>iPadOS 17 以降。App Store で配信。横向きのみ。</td></tr>
-<tr><td class="k">iPhone</td><td>非対応。</td></tr>
+<tr><td class="k">iPhone</td><td>iOS 17 以降。App Store で配信。縦向きと横向きに対応。</td></tr>
 </table>
-<p>システムがマイクへのアクセスを確認します。音声入力を受け取るために許可してください。</p>
-<p>Mac でメインウインドウを閉じた場合は、Window メニューの <span class="term">DECA PYRAMID Main Window</span>、または Dock のアイコンから開き直せます。</p>
+<p>システムがマイクの許可を求めます。オーディオ入力を受け取るために許可してください。</p>
+<p>Mac でメインウィンドウを閉じたときは、Window メニューの <span class="term">DECA PYRAMID Main Window</span>（Command-0）または Dock アイコンのクリックで開き直せます。</p>
 
 <!-- ============================================================ -->
 <h2 id="layout">3. 画面構成</h2>
-<h3>トップバー</h3>
+<p>この章は Mac と iPad の説明です。iPhone は第 4 章を参照。</p>
+<h3>上部バー</h3>
 <table>
 <tr><td class="k">TRACKS n / 64</td><td>現在のトラック数。</td></tr>
 <tr><td class="k">ADD TRACK</td><td>トラックを 1 本追加します。64 本で無効になります。</td></tr>
-<tr><td class="k">HUE の色見本</td><td><span class="term">ACCENT HUE</span> を開きます。第 13 章を参照。</td></tr>
-<tr><td class="k">歯車</td><td>設定画面を開きます：プリセット、オーディオルーティング、バージョン。</td></tr>
+<tr><td class="k">SAVE、SAVE AS、LOAD</td><td>プリセットの保存と読み込み。第 18 章を参照。</td></tr>
+<tr><td class="k">RESET ALL</td><td>すべてのコントロールを初期値に戻します。第 18 章を参照。</td></tr>
+<tr><td class="k">NO PRESET</td><td>現在のプリセット。プリセットがあるときは <span class="term">PRESET: 名前</span> と表示されます。</td></tr>
+<tr><td class="k">HUE の色見本</td><td><span class="term">ACCENT HUE</span> を開きます。第 17 章を参照。</td></tr>
+<tr><td class="k">歯車</td><td>設定画面を開きます：プリセット、出力保護、オーディオルーティング、バージョン。</td></tr>
 <tr><td class="k">赤い文字</td><td>オーディオに問題があるときに表示されます。</td></tr>
 </table>
 <h3>Mac</h3>
 <ul>
-<li>左：トラックストリップ。画面幅に 8 本まで並びます。8 本を超えると横にスクロールします。追加したトラックは表示位置まで自動でスクロールされます。</li>
+<li>左側：トラックストリップ。ウィンドウが最小サイズのとき 8 本でちょうど埋まり、それより多いときは左右にスクロールします。追加したトラックは自動的に画面内に表示されます。</li>
 <li>右上：3D オーバービュー。すべてのトラックと出力ポイントを表示します。</li>
-<li>右下：<span class="term">RETURN A</span>、<span class="term">RETURN B</span>、<span class="term">MASTER</span>。</li>
+<li>右中央：左が <span class="term">RETURN</span> の LEVEL と FILTER。右が <span class="term">SEND</span> の PRE チェックボックスと SEND FX ボタン（横線 3 本のアイコン）、および <span class="term">RETURN TO</span> の OUTPUTS ボタン。</li>
+<li>右下：<span class="term">MASTER</span> ノブ。</li>
 </ul>
 <h3>iPad</h3>
 <ul>
-<li>左：トラックストリップ。トップバーのスクロールバーをドラッグしてトラック領域をスクロールします。</li>
+<li>左側：トラックストリップ。上部バーのスクロールバーをドラッグしてトラックをスクロールします。</li>
 <li>右上：3D オーバービュー。</li>
-<li>右下：<span class="term">RETURN A</span> と <span class="term">RETURN B</span>。</li>
-<li>下段：出力ポイントごとのレベルノブ（1 から N）と、右端の <span class="term">MASTER</span> ノブ。収まらない場合は横にスクロールします。</li>
+<li>右下：<span class="term">RETURN</span>、<span class="term">SEND</span>、<span class="term">RETURN TO</span>。内容は Mac と同じです。</li>
+<li>最下段：出力ポイントごとの音量ノブ。1 から N の番号が付き、右端に <span class="term">MASTER</span> ノブが固定されています。出力ノブが収まらないときは左右にスクロールします。</li>
 </ul>
 <div class="fig"><img src="img/ipad_01_main.png" alt="iPad のメイン画面"></div>
-<div class="cap">iPad のメイン画面。</div>
+<div class="cap">iPad のメイン画面。ノブの名前はノブの面に表示されます。</div>
 <h3>ノブとフェーダー</h3>
 <ul>
-<li>ノブ：上下にドラッグします。ダブルタップまたはダブルクリックで初期値に戻ります。</li>
-<li><span class="term">LEVEL</span> フェーダー：塗りつぶし式の縦バー。バー上の任意の位置を押すとその値になり、ドラッグで調整します。ダブルタップで 0.7 に戻ります。</li>
+<li>ノブ：上下にドラッグします。ダブルタップ（Mac はダブルクリック）で初期値に戻ります。XYZ ノブでは設定が開きます。</li>
+<li>LEVEL フェーダー：塗りつぶし式の縦バー。バーの任意の位置を押すとその値になり、ドラッグで調整します。ダブルタップ（ダブルクリック）で 0.7 に戻ります。</li>
+<li>FILTER フェーダー：横バーの任意の位置を押すとその値になります。中央はオフです。ダブルタップ（ダブルクリック）で中央に戻ります。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="routing">4. オーディオ入出力とルーティング</h2>
+<h2 id="iphone">4. iPhone の画面</h2>
+<p>iPhone は 3 つのページに分かれています。画面下部の <span class="term">TRACK</span>、<span class="term">MIXER</span>、<span class="term">OUTPUTS</span> ボタンで切り替えます。縦向きと横向きで機能は同じで、配置だけが異なります。</p>
+<div class="fig phones"><img src="img/iphone_01_track.png" alt="iPhone の TRACK ページ"><img src="img/iphone_02_mixer.png" alt="iPhone の MIXER ページ"><img src="img/iphone_03_outputs.png" alt="iPhone の OUTPUTS ページ"></div>
+<div class="cap">iPhone 縦向き：TRACK、MIXER、OUTPUTS。</div>
+<table>
+<tr><td class="k">TRACK</td><td>1 トラックずつ表示します。トラック番号をタップして切り替えます。番号の最後にあるボタンでトラックを追加します。そのトラックの 3D ビュー、ノブ、FILTER、DELETE、OUTPUT、LFO、PAN RECORD、CLEAR、GROUP、LEVEL、メーターがあります。</td></tr>
+<tr><td class="k">MIXER</td><td>各トラックの LEVEL フェーダー、メーター、GROUP を並べて表示します。1 本の指でフェーダーを横になぞると、複数のトラックを続けて調整できます。TRACK n をタップすると、そのトラックの TRACK ページが開きます。トラックが収まらないときは、バンク切り替えボタンでほかのトラックを表示します。</td></tr>
+<tr><td class="k">OUTPUTS</td><td>3D オーバービューと EDIT、RESET、出力ポイントごとの音量フェーダー、RETURN LEVEL、RETURN FILTER、SEND PRE、SEND FX、RETURN TO。出力ポイントが収まらないときは、バンク切り替えボタンでほかの出力ポイントを表示します。</td></tr>
+</table>
+<h3>全ページ共通</h3>
+<table>
+<tr><td class="k">MASTER</td><td>横フェーダー。左右にドラッグして調整し、ダブルタップで 0.7 に戻ります。バーに沿った細い線がメーターです。</td></tr>
+<tr><td class="k">PRESET</td><td>プリセットページを開きます：SAVE、SAVE AS、RESET ALL、プリセット一覧。</td></tr>
+<tr><td class="k">HUE の色見本と歯車</td><td>Mac、iPad と同じです。</td></tr>
+</table>
+<p>LFO、XYZ、OUTPUT、RETURN TO、SEND FX、出力エディターは全画面で開きます。<span class="term">CLOSE</span> で閉じます。</p>
+
+<!-- ============================================================ -->
+<h2 id="routing">5. オーディオ入出力とルーティング</h2>
 <h3>信号の種類</h3>
 <table>
-<tr><td class="k">トラック入力</td><td>トラックごとにモノラル入力 1 つ。</td></tr>
-<tr><td class="k">リターン入力</td><td>Return A Left / Right と Return B Left / Right。</td></tr>
-<tr><td class="k">スピーカー出力</td><td>出力ポイントごとに出力 1 つ。</td></tr>
-<tr><td class="k">センド出力</td><td>Send A と Send B。それぞれモノラル出力 1 つ。</td></tr>
+<tr><td class="k">トラック入力</td><td>トラックごとにモノラル入力 1 つ。設定画面では Track n と表示されます。</td></tr>
+<tr><td class="k">スピーカー出力</td><td>出力ポイントごとに出力 1 つ。設定画面では Speaker n と表示されます。</td></tr>
 </table>
+<p>SEND と RETURN はアプリ内で処理され、オーディオインターフェイスのチャンネルは使いません。</p>
 <h3>Mac：チャンネルごとのルーティング</h3>
-<p>歯車で設定画面を開きます。信号ごとに 1 行あり、デバイスメニューと <span class="term">Channel</span> メニューを持ちます。行ごとに別のオーディオデバイスを使えます。</p>
+<p>歯車を押して設定画面を開きます。信号ごとに 1 行あり、デバイスメニューと Channel メニューがあります。行ごとに異なるオーディオデバイスを使えます。</p>
 <table>
-<tr><td class="k">Outputs</td><td>出力ポイントごとの <span class="term">Speaker n</span>、続いて <span class="term">Send A</span> と <span class="term">Send B</span>。</td></tr>
-<tr><td class="k">Inputs</td><td>トラックごとの <span class="term">Track n</span>、続いて <span class="term">Return A Left</span>、<span class="term">Return A Right</span>、<span class="term">Return B Left</span>、<span class="term">Return B Right</span>。</td></tr>
+<tr><td class="k">Outputs</td><td>出力ポイントごとの <span class="term">Speaker n</span>。</td></tr>
+<tr><td class="k">Inputs</td><td>トラックごとの <span class="term">Track n</span>。</td></tr>
 <tr><td class="k">デバイスメニュー</td><td><span class="term">None</span>、またはデバイス名とそのチャンネル数。</td></tr>
 <tr><td class="k">Refresh Devices</td><td>デバイス一覧を読み込み直します。</td></tr>
 <tr><td class="k">Done</td><td>設定画面を閉じます。</td></tr>
 </table>
 <ul>
-<li>ルーティングの変更は自動で適用されます。</li>
-<li>ルーティングはこの Mac に保存されます。デバイスを接続し直すと、元のルーティングに対応し直されます。</li>
-<li>初回起動時、出力ポイントはシステム標準の出力デバイスのチャンネル 1 から、トラック入力はシステム標準の入力デバイスのチャンネル 1 から割り当てられます。センドとリターンは未割り当てです。</li>
-<li>後から追加した出力ポイントは未割り当てです。ここでデバイスとチャンネルを選んでください。</li>
+<li>ルーティングの変更は自動的に適用されます。</li>
+<li>ルーティングはこの Mac に保存されます。デバイスを接続し直すと、元のルーティングに再び対応します。</li>
+<li>初回起動時、出力ポイントはシステムの既定の出力デバイスのチャンネル 1 から、トラック入力は既定の入力デバイスのチャンネル 1 から、デバイスのチャンネル数まで割り当てられます。</li>
+<li>出力ポイント 9 以降は、最初はデバイスが割り当てられていません。ここでデバイスとチャンネルを選んでください。</li>
 </ul>
 <div class="fig"><img src="img/mac_03_settings.png" alt="Mac の設定画面"></div>
-<div class="cap">Mac の設定画面：プリセットとルーティング。</div>
-<h3>iPad：固定のチャンネル対応</h3>
-<p>iPad はシステムが現在選択しているオーディオデバイスを使います。チャンネル対応は固定で、編集できません。設定画面に対応表と現在のデバイスが表示されます。</p>
+<div class="cap">Mac の設定画面：プリセット、出力保護、出力ルーティング。</div>
+<h3>iPad と iPhone：チャンネルの選択</h3>
+<p>iPad と iPhone は、システムで現在選ばれているオーディオデバイスを使います。歯車を押して設定画面を開き、トラックと出力ポイントごとにチャンネルを選びます。変更はすぐに反映されます。</p>
+<table>
+<tr><td class="k">Input Mapping</td><td>トラックごとの <span class="term">Track n</span>。<span class="term">None</span> またはハードウェア入力チャンネル 1 から N を選びます。複数のトラックで同じ入力チャンネルを使えます。</td></tr>
+<tr><td class="k">Output Mapping</td><td>出力ポイントごとの <span class="term">Speaker n</span>。<span class="term">None</span> またはハードウェア出力チャンネル 1 から N を選びます。出力ポイントごとに異なるチャンネルを使ってください。</td></tr>
+</table>
+<p>最初の割り当ては次のとおりです。</p>
 <table>
 <tr><td class="k">Track 1 から 8</td><td>入力チャンネル 1 から 8</td></tr>
-<tr><td class="k">Return A Left / Right</td><td>入力チャンネル 9 / 10</td></tr>
-<tr><td class="k">Return B Left / Right</td><td>入力チャンネル 11 / 12</td></tr>
 <tr><td class="k">Track 9 以降</td><td>入力チャンネル 13 以降</td></tr>
 <tr><td class="k">Speaker 1 から 8</td><td>出力チャンネル 1 から 8</td></tr>
-<tr><td class="k">Send A</td><td>出力チャンネル 9</td></tr>
-<tr><td class="k">Send B</td><td>出力チャンネル 10</td></tr>
 <tr><td class="k">Speaker 9 以降</td><td>出力チャンネル 11 以降</td></tr>
 </table>
-<p><span class="term">Audio Device</span> には Output Device、Input Device、Sample Rate、Input Channels、Output Channels、Buffer Size が表示されます。これらは表示のみです。</p>
-<p>ほかの app に切り替えたときや画面をロックしたときも、オーディオは続きます。</p>
+<p><span class="term">Audio Device</span> には Output Device、Input Device、Sample Rate、Input Channels、Output Channels、Buffer Size が表示されます。表示のみで、変更はできません。</p>
+<p>iPad は設定ウィンドウの外側をタップすると閉じます。iPhone は <span class="term">CLOSE</span> を押します。</p>
 <div class="fig"><img src="img/ipad_03_settings.png" alt="iPad の設定画面"></div>
-<div class="cap">iPad の設定画面：プリセット、オーディオデバイス、チャンネル対応。</div>
+<div class="cap">iPad の設定画面：プリセットとオーディオデバイス。下にスクロールすると出力保護とチャンネルの割り当てがあります。</div>
+<div class="fig phones"><img src="img/iphone_05_settings.png" alt="iPhone の設定画面"></div>
+<div class="cap">iPhone の設定画面：プリセット、オーディオデバイス、出力保護。下にスクロールするとチャンネルの割り当てがあります。</div>
+<h3>iPad と iPhone：バックグラウンドとほかのアプリ</h3>
+<ul>
+<li>ほかのアプリに切り替えても、画面をロックしても、オーディオは続きます。</li>
+<li>DECA PYRAMID はほかのアプリと同時に音を出せます。</li>
+</ul>
 
 <!-- ============================================================ -->
-<h2 id="tracks">5. トラック</h2>
+<h2 id="tracks">6. トラック</h2>
 <h3>トラックストリップ</h3>
-<p>上から順に：タイトル <span class="term">TRACK n</span>、トラックの 3D ビュー、ノブ、<span class="term">DELETE</span> と <span class="term">OUTPUT</span> の 2 つのボタン、LFO エリア。トラックごとに色があります。</p>
+<p>トラックごとに固有の色があります。Mac では上から順に、タイトル TRACK n、トラックの 3D ビュー、6 つのノブ、FILTER フェーダー、DELETE と OUTPUT、LFO エリア、PAN RECORD、CLEAR、最下部にメーター、GROUP、LEVEL フェーダーがあります。iPad の LEVEL フェーダーと GROUP は、ストリップ下半分の右側にあります。</p>
 <table>
 <tr><td class="k">X</td><td>左右の位置。-1 から 1、初期値 0。</td></tr>
 <tr><td class="k">Y</td><td>下上の位置。-1 から 1、初期値 0。</td></tr>
-<tr><td class="k">Z</td><td>後ろ前の位置。-1 から 1、初期値 0。</td></tr>
-<tr><td class="k">FILTER</td><td>-1 から 1、初期値 0。0 より下はローパスフィルターで、-1 に近いほどカットオフが低くなります。0 より上はハイパスフィルターで、1 に近いほどカットオフが高くなります。0 付近ではフィルターはかかりません。</td></tr>
-<tr><td class="k">SEND A</td><td>Send A 出力へ送る量。0 から 1、初期値 0。</td></tr>
-<tr><td class="k">SEND B</td><td>Send B 出力へ送る量。0 から 1、初期値 0。</td></tr>
-<tr><td class="k">ALL</td><td>定位された信号に加えて、トラックが使用するすべての出力ポイントへ同じレベルで送ります。0 から 1、初期値 0。</td></tr>
-<tr><td class="k">LEVEL</td><td>トラックのレベル。0 から 1、初期値 0.7。</td></tr>
+<tr><td class="k">Z</td><td>後前の位置。-1 から 1、初期値 0。</td></tr>
+<tr><td class="k">XYZ</td><td>1 つのノブで X、Y、Z を同時に動かします。下記を参照。</td></tr>
+<tr><td class="k">SEND</td><td>SEND FX へ送る量。0 から 1、初期値 0。</td></tr>
+<tr><td class="k">ALL</td><td>定位した信号に加えて、このトラックが使うすべての出力ポイントに同じ音量で送ります。0 から 1、初期値 0。</td></tr>
+<tr><td class="k">FILTER</td><td>横フェーダー。初期値は中央で、OFF と表示されます。左はローパスフィルター（LPF）で、左へ行くほどカットオフ周波数が下がります。右はハイパスフィルター（HPF）で、右へ行くほどカットオフ周波数が上がります。</td></tr>
+<tr><td class="k">LEVEL</td><td>トラックの音量。0 から 1、初期値 0.7。</td></tr>
+<tr><td class="k">GROUP</td><td>このトラックを音量の連動に加えます。第 7 章を参照。</td></tr>
 </table>
+<h3>XYZ ノブ</h3>
+<p>XYZ を回すと、3 つの軸がそれぞれの範囲内を往復します。ノブを最小から最大まで回すと、軸は範囲の中央から最大へ、中央に戻り、最小へ、また中央へ戻ります。これが 1 往復です。</p>
+<p>XYZ をダブルタップ（ダブルクリック）すると <span class="term">TRACK n XYZ</span> が開きます。</p>
+<table>
+<tr><td class="k">BACK AND FORTH PER KNOB TURN</td><td>ノブを端から端まで回す間に各軸が往復する回数。0 から 10、初期値 1。0 にすると、XYZ はその軸を動かしません。</td></tr>
+<tr><td class="k">X RANGE、Y RANGE、Z RANGE</td><td>各軸が動く範囲。バーの両端をドラッグして設定します。初期値は -1 から 1。</td></tr>
+</table>
+<p>回数や範囲を変えてもトラックは動きません。次に XYZ を回したときに反映されます。XYZ による動きも PAN RECORD で録音されます。</p>
 <h3>信号の順序</h3>
-<ul>
-<li>入力、次に <span class="term">LEVEL</span>。</li>
-<li><span class="term">SEND A</span> と <span class="term">SEND B</span> は <span class="term">LEVEL</span> の後、<span class="term">FILTER</span> の前から取り出されます。</li>
-<li><span class="term">FILTER</span>、次に位置に応じた出力ポイントへの振り分けと <span class="term">ALL</span> の信号。</li>
-</ul>
+<ol>
+<li>入力。</li>
+<li>FILTER。</li>
+<li>LEVEL。</li>
+<li>位置に応じた出力ポイントへの分配と、ALL の信号。</li>
+<li>RETURN を加算。</li>
+<li>各出力ポイントの音量と MASTER。</li>
+<li>LIMITER または SOFT CLIP（オンのとき）。</li>
+</ol>
+<p>SEND は LEVEL の後から取り出します。<span class="term">PRE</span> をチェックすると、FILTER の後、LEVEL の前から取り出します。</p>
 <h3>定位</h3>
-<p>トラックの位置に近い出力ポイントほど、遠い出力ポイントよりレベルが大きくなります。トラックが空間の片側に近いとき、反対側の出力ポイントはフェードアウトします。出力ポイントの数と選択の組み合わせに制限はありません。</p>
+<p>トラックの位置に近い出力ポイントは、遠い出力ポイントより大きな音量を受け取ります。出力ポイントの数と組み合わせに制限はありません。</p>
 <h3>トラックの追加と削除</h3>
 <ul>
-<li>トップバーの <span class="term">ADD TRACK</span> で末尾に 1 本追加します。</li>
-<li>ストリップの <span class="term">DELETE</span> を押すと <span class="term">Delete TRACK n?</span> と確認されます。削除後、後ろのトラックが前に詰まり、削除したトラックの入力ルーティングも取り除かれます。</li>
-<li>トラックは 1 本以上必要です。残り 1 本のとき <span class="term">DELETE</span> は無効です。</li>
+<li><span class="term">ADD TRACK</span> は最後にトラックを 1 本追加します。</li>
+<li><span class="term">DELETE</span> は <span class="term">Delete TRACK n?</span> と確認します。削除すると後ろのトラックが前に詰まり、削除したトラックの入力ルーティングも取り除かれます。</li>
+<li>トラックは最低 1 本残ります。残り 1 本のとき <span class="term">DELETE</span> は無効です。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="views">6. 3D ビューとドラッグ</h2>
+<h2 id="group">7. GROUP：音量の連動</h2>
+<p><span class="term">GROUP</span> をチェックしたトラックの LEVEL は一緒に動きます。</p>
+<ul>
+<li>その中の 1 本の LEVEL をドラッグすると、チェックしたほかのトラックも比率を保って変わります。</li>
+<li>どれかのトラックが最大に達すると、グループ全体が止まります。</li>
+<li>グループ全体を 0 まで下げてから上げると、元の比率に戻ります。</li>
+<li>1 本をダブルタップ（ダブルクリック）するとそのトラックは 0.7 になり、ほかのトラックも比率を保って変わります。</li>
+<li>ドラッグするトラックが 0 で、チェックしたほかのトラックが 0 でないときは、そのトラックだけが動きます。</li>
+<li>GROUP をチェックしても外しても、音量は変わりません。</li>
+<li>グループは 1 つです。追加したトラックはチェックされていません。</li>
+</ul>
+<p>使い方の例：外部の 8 チャンネル素材を 8 トラックに入れ、各トラックの <span class="term">OUTPUT</span> で出力ポイントを 1 つだけチェックし、8 本すべての GROUP をチェックします。1 本のフェーダーで全体の音量を操作できます。</p>
+
+<!-- ============================================================ -->
+<h2 id="views">8. 3D ビューとドラッグ</h2>
 <h3>トラックの 3D ビュー</h3>
 <ul>
-<li>立方体の枠、すべての出力ポイントの番号、このトラックのドットを表示します。このトラックが使用しない出力ポイントは暗く表示されます。</li>
-<li>ドットをドラッグすると X、Y、Z が同時に変わります。ドラッグ中はドットが大きくなります。</li>
-<li>LFO の動作中、ドットは実際の位置に追従します。</li>
+<li>立方体のワイヤーフレーム、すべての出力ポイントの番号、このトラックの点を表示します。このトラックが使わない出力ポイントは暗く表示されます。</li>
+<li>点をドラッグすると X、Y、Z が同時に変わります。</li>
+<li>LFO の動作中、点は実際の位置に合わせて動きます。</li>
 </ul>
 <h3>3D オーバービュー</h3>
 <ul>
-<li>各トラックはトラック色のドットです。ここのドットは表示のみで、ドラッグできません。</li>
-<li>各出力ポイントは番号付きの四角いマーカーです。マーカーをドラッグすると出力ポイントが動きます。各軸は初期の立方体の 2 倍の大きさまで動かせます。</li>
-<li>マーカーをダブルタップすると、その出力ポイントが初期位置に戻ります。</li>
-<li><span class="term">EDIT</span> で出力エディターを開きます。第 9 章を参照。</li>
-<li><span class="term">RESET</span> で出力ポイント 1 から 8 を立方体の配置に戻します。出力ポイント 9 以降は動かず、削除もされません。</li>
-<li>出力ポイントが 8 個以上のとき、枠線は出力ポイント 1 から 8 を結び、移動後の位置に追従します。8 個未満のときは、標準の立方体が参考として描かれます。</li>
+<li>各トラックはトラック色の点で表示されます。ここの点は表示専用で、ドラッグできません。</li>
+<li>各出力ポイントは番号付きの四角いマーカーです。ドラッグすると出力ポイントが移動します。各軸とも、初期の立方体の 2 倍の大きさまで移動できます。</li>
+<li>出力ポイント 1 から 8 のマーカーをダブルタップ（ダブルクリック）すると、初期位置に戻ります。</li>
+<li><span class="term">EDIT</span> は出力エディターを開きます。第 11 章を参照。</li>
+<li><span class="term">RESET</span> は出力ポイント 1 から 8 を立方体の配置に戻します。出力ポイント 9 以降は移動も削除もされません。</li>
+<li>出力ポイントが 8 つ以上のとき、ワイヤーフレームは出力ポイント 1 から 8 を結び、移動後の位置に追従します。8 つ未満のときは、目安として標準の立方体を描きます。</li>
+<li>初期の立方体配置では、出力ポイント 3 と 6 が画面上で同じ位置に見えます。</li>
 </ul>
 <h3>出力ポイント 1 から 8 の初期位置</h3>
 <table>
 <tr><td class="k">1</td><td>前、左、下</td></tr>
 <tr><td class="k">2</td><td>前、右、下</td></tr>
-<tr><td class="k">3</td><td>後ろ、左、下</td></tr>
-<tr><td class="k">4</td><td>後ろ、右、下</td></tr>
+<tr><td class="k">3</td><td>後、左、下</td></tr>
+<tr><td class="k">4</td><td>後、右、下</td></tr>
 <tr><td class="k">5</td><td>前、左、上</td></tr>
 <tr><td class="k">6</td><td>前、右、上</td></tr>
-<tr><td class="k">7</td><td>後ろ、左、上</td></tr>
-<tr><td class="k">8</td><td>後ろ、右、上</td></tr>
+<tr><td class="k">7</td><td>後、左、上</td></tr>
+<tr><td class="k">8</td><td>後、右、上</td></tr>
 </table>
 
 <!-- ============================================================ -->
-<h2 id="lfo">7. LFO</h2>
-<p>トラックの 3 つの軸は、それぞれ LFO モードを持ちます。ストリップの LFO エリアには X、Y、Z のモードが 3 行で表示され、MANUAL 以外のモードはトラック色で表示されます。このエリアをタップすると <span class="term">TRACK n LFO</span> が開きます。</p>
+<h2 id="lfo">9. LFO</h2>
+<p>各トラックの 3 つの軸に、それぞれ LFO モードがあります。LFO エリアには X、Y、Z のモードが 3 行で表示され、MANUAL 以外のモードはトラック色で表示されます。このエリアを押すと <span class="term">TRACK n LFO</span> が開きます。</p>
 <h3>モード</h3>
 <table>
-<tr><td class="k">MANUAL</td><td>位置はノブの値です。</td></tr>
-<tr><td class="k">SEQUENCER</td><td>PAN RECORD で録音したパスをループ再生します。録音したパスがないとき、位置は HOME にとどまります。</td></tr>
-<tr><td class="k">RANDOM</td><td>周期ごとに新しいランダムな目標を選び、そこへ向かって動きます。ノブの位置が中心です。</td></tr>
-<tr><td class="k">ROTATE</td><td>ノブの位置を中心としたサイン波。ノブを回すと中心が動きます。</td></tr>
+<tr><td class="k">MANUAL</td><td>位置はノブの値と同じです。</td></tr>
+<tr><td class="k">SEQUENCER</td><td>PAN RECORD で録音した軌跡をループ再生します。軌跡がないとき、位置は HOME に留まります。</td></tr>
+<tr><td class="k">RANDOM</td><td>周期ごとに新しいランダムな目標を選び、そこへ移動します。ノブの位置が中心です。</td></tr>
+<tr><td class="k">ROTATE</td><td>ノブの位置を中心とする正弦波。ノブを回すと中心が動きます。</td></tr>
 </table>
-<p><span class="term">ALL</span> の行は 3 つの軸を同じモードにします。MANUAL に戻すと、その軸はすぐにノブの位置へ戻ります。</p>
+<p><span class="term">ALL</span> の行は 3 つの軸を同じモードにします。MANUAL に戻すと、軸はその時点の位置に留まり、ノブもその位置に移ります。</p>
 <h3>軸ごとのノブ</h3>
-<p>その軸が MANUAL 以外のときに表示されます。</p>
+<p>軸が MANUAL 以外のときだけ表示されます。</p>
 <table>
-<tr><td class="k">SPEED</td><td>ROTATE と RANDOM のみ。0 から 2。3 つの軸の初期の速さは異なります。</td></tr>
-<tr><td class="k">SMOOTH</td><td>RANDOM のみ。0 から 1、初期値 0.5。各周期のうち、新しい目標へ滑らかに移るために使う割合。0 は目標へ直接跳び、1 は次の目標が選ばれるときに到達します。</td></tr>
-<tr><td class="k">AMOUNT</td><td>0 から 1、初期値 1。動きの深さ。SEQUENCER では HOME を基準にパスを拡大縮小します。</td></tr>
+<tr><td class="k">SPEED</td><td>ROTATE と RANDOM のみ。0 から 2、単位は 1 秒あたりの周期数。3 つの軸の最初の速度は異なります。</td></tr>
+<tr><td class="k">SMOOTH</td><td>RANDOM のみ。0 から 1、初期値 0.5。周期のうち、新しい目標への移動に使う割合。0 は目標へ直接跳び、1 は次の目標が選ばれるときに到達します。</td></tr>
+<tr><td class="k">AMOUNT</td><td>0 から 1、初期値 1。動きの深さ。SEQUENCER では HOME を基準に軌跡を拡大縮小します。</td></tr>
 </table>
-<h3>共通のコントロール</h3>
+<h3>共通コントロール</h3>
 <table>
-<tr><td class="k">SEQUENCER SPEED</td><td>録音したパスの再生速度。0 から 2、初期値 1。1 のとき、パス全体を 1 秒に 1 回再生します。3 つの軸は 1 本のパスと 1 つの再生位置を共有します。</td></tr>
+<tr><td class="k">SEQUENCER SPEED</td><td>録音した軌跡の再生速度。0 から 2、初期値 1。1 は録音したときの速度です。3 つの軸は 1 つの軌跡と再生位置を共有します。</td></tr>
 <tr><td class="k">HOME</td><td>現在の位置を HOME として記憶します。HOME は SEQUENCER で使われます。</td></tr>
 </table>
 <h3>LFO 動作中の表示</h3>
 <ul>
 <li>X、Y、Z ノブのラベルがトラック色になります。</li>
-<li>ノブ上の白い点が実際の値に追従します。指針は手動で設定した値にとどまります。</li>
+<li>ノブの白い点が実際の値に合わせて動きます。指針は手動で設定した値に留まります。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="panrecord">8. PAN RECORD</h2>
-<p><span class="term">PAN RECORD</span> はトラック 1 本の動きを録音し、ループ再生します。</p>
+<h2 id="panrecord">10. PAN RECORD</h2>
+<p>PAN RECORD はトラックの動きを録音し、ループ再生します。</p>
+<h3>最初の録音</h3>
+<ol>
+<li>トラックの <span class="term">PAN RECORD</span> を押します。ボタンが赤くなり <span class="term">STOP</span> と表示されます。現在の位置が HOME として記憶され、3 つの軸は MANUAL になります。</li>
+<li>トラックを動かします：トラックの 3D ビューで点をドラッグするか、X、Y、Z、XYZ を回します。止まっている時間も録音されます。</li>
+<li><span class="term">STOP</span> を押します。3 つの軸が SEQUENCER になり、録音したときの速度で軌跡がループします。</li>
+</ol>
 <ul>
-<li>ストリップの <span class="term">PAN RECORD</span> を押します。ボタンが赤くなり <span class="term">STOP</span> と表示されます。</li>
-<li>録音を始めると、そのトラックの以前のパスが消去され、現在の位置が HOME として記憶され、3 つの軸が MANUAL になります。</li>
-<li>トラックを動かします：トラックの 3D ビューでドットをドラッグするか、X、Y、Z を回します。</li>
-<li><span class="term">STOP</span> を押します。動きが録音されていれば、3 つの軸が SEQUENCER に切り替わり、パスがループします。</li>
-<li>何も動かさなかった場合、パスは空のままで、軸は MANUAL のままです。</li>
+<li>最初の録音では、このトラックの AMOUNT が 1、SMOOTH が 0、SEQUENCER SPEED が 1 になります。</li>
+<li>1 回の長さは最長で約 273 秒です。上限に達すると自動的に止まり、ループが始まります。</li>
 </ul>
-<p>録音を始めると、そのトラックの AMOUNT は 1、SMOOTH は 0、SEQUENCER SPEED は 1 になります。録音できるのは一度に 1 トラックです。録音中のトラックを削除すると録音は止まります。</p>
+<h3>オーバーダブ</h3>
+<p>すでに軌跡があるときに <span class="term">PAN RECORD</span> を押すと、ループ再生中に重ねて録音します。</p>
+<ul>
+<li>ループの長さは変わりません。</li>
+<li>動かした軸だけが、触れた時点から STOP を押すまで上書きされます。ほかの軸は元の軌跡を再生し続けます。</li>
+<li>3D ビューでドラッグすると 3 つの軸すべてが上書きされます。</li>
+</ul>
+<h3>CLEAR</h3>
+<p><span class="term">CLEAR</span> はこのトラックの軌跡を削除します。SEQUENCER の軸は MANUAL に戻り、その時点の位置に留まります。軌跡がないとき CLEAR は無効です。</p>
+<p>録音は一度に 1 トラックです。別のトラックで PAN RECORD を押すと、録音中のトラックが先に止まり、その録音は残ります。録音中のトラックを削除すると、その録音は破棄されます。</p>
 
 <!-- ============================================================ -->
-<h2 id="outputeditor">9. 出力エディター</h2>
-<p>3D オーバービューの <span class="term">EDIT</span> から開きます。タイトルは <span class="term">OUTPUT EDITOR</span> です。Mac ではシートとして、iPad では全画面で開きます。</p>
+<h2 id="outputeditor">11. 出力エディター</h2>
+<p>3D オーバービューの <span class="term">EDIT</span> で開きます。タイトルは <span class="term">OUTPUT EDITOR</span> です。Mac ではフローティングパネル、iPad と iPhone では全画面で開きます。</p>
 <div class="fig"><img src="img/mac_02_outputs.png" alt="Mac の出力エディター"></div>
 <div class="cap">Mac の出力エディター。</div>
 <table>
-<tr><td class="k">OUTPUTS n / 64</td><td>現在の出力ポイント数。</td></tr>
-<tr><td class="k">ADD OUTPUT</td><td>中心に出力ポイントを追加して選択します。64 個で無効になります。</td></tr>
-<tr><td class="k">DELETE OUTPUT</td><td>確認の後、選択中の出力ポイントを削除します。後ろの出力ポイントが前に詰まり、チャンネルルーティングと各トラックの設定も一緒に移動します。出力ポイントは 1 個以上必要です。</td></tr>
+<tr><td class="k">OUTPUTS n / 64</td><td>現在の出力ポイント数。iPhone では n / 64 だけが表示されます。</td></tr>
+<tr><td class="k">ADD OUTPUT</td><td>中心に出力ポイントを 1 つ追加して選択します。64 で無効になります。</td></tr>
+<tr><td class="k">DELETE OUTPUT</td><td>確認のあと、選択中の出力ポイントを削除します。後ろの出力ポイントが前に詰まり、チャンネルのルーティングとトラックごとの設定も一緒に移動します。最低 1 つは残ります。</td></tr>
 <tr><td class="k">RESET</td><td>出力ポイント 1 から 8 を立方体の配置に戻します。</td></tr>
-<tr><td class="k">CLOSE</td><td>エディターを閉じます。Mac では Esc キーでも閉じます。</td></tr>
+<tr><td class="k">CLOSE</td><td>エディターを閉じます。Mac では Esc でも閉じます。</td></tr>
 </table>
 <h3>キャンバス</h3>
 <ul>
-<li>出力ポイントをタップして選択します。選択中のポイントはアクセント色で塗りつぶされます。</li>
-<li>出力ポイントをドラッグして動かします。破線の枠は動かせる範囲を示します。</li>
-<li>キャンバスの上の行に、選択中のポイントの番号と X、Y、Z の値が表示されます。</li>
+<li>出力ポイントを押すと選択されます。選択中のポイントはアクセントカラーで塗られます。</li>
+<li>出力ポイントをドラッグすると移動します。破線の枠は移動できる範囲です。</li>
+<li>ヘッダーの文字に、選択中のポイントの番号と X、Y、Z の値が表示されます。</li>
 </ul>
 <h3>OUTPUT LEVEL</h3>
 <ul>
-<li>出力ポイントごとに、番号の付いたレベルノブがあります。0 から 1、初期値 0.7。</li>
-<li>ノブ内の塗りはその出力のレベルを示します。</li>
-<li>ノブのマスをタップしても、その出力ポイントが選択されます。2 つのポイントがキャンバス上で重なっているときに使います。</li>
+<li>出力ポイントごとに音量ノブが 1 つあり、番号が付いています。0 から 1、初期値 0.7。</li>
+<li>ノブ内の塗りはその出力のレベルです。</li>
+<li>ノブの枠を押しても、その出力ポイントが選択されます。キャンバス上で 2 つのポイントが重なるときに使います。そのあとのドラッグは選択中のポイントを動かします。</li>
 </ul>
-<p>Mac の出力レベルノブはこのエディターにあります。iPad ではメイン画面の下段にもあります。</p>
+<p>Mac の出力音量ノブはこのエディターにあります。iPad ではメイン画面の最下段にも、iPhone では OUTPUTS ページにもあります。</p>
 <div class="fig"><img src="img/ipad_02_outputs.png" alt="iPad の出力エディター"></div>
 <div class="cap">iPad の出力エディター。</div>
+<div class="fig phones"><img src="img/iphone_04_editor.png" alt="iPhone の出力エディター"></div>
+<div class="cap">iPhone 縦向きの出力エディター。横向きではボタンと音量ノブがキャンバスの横に並びます。</div>
 
 <!-- ============================================================ -->
-<h2 id="trackoutputs">10. トラックごとの出力選択</h2>
-<p>ストリップの <span class="term">OUTPUT</span> を押すと <span class="term">TRACK n OUTPUTS</span> が開きます。出力ポイントごとに 1 行あり、チェックボックスが 2 つあります。</p>
+<h2 id="trackoutputs">12. トラックごとの出力選択</h2>
+<p>トラックの <span class="term">OUTPUT</span> を押すと <span class="term">TRACK n OUTPUTS</span> が開きます。出力ポイントごとに 1 行あり、チェックボックスが 2 つあります。</p>
 <table>
-<tr><td class="k">USE</td><td>チェックあり：トラックがこの出力ポイントへ送られます。チェックなし：この出力ポイントはトラックを受け取りません。レベルはチェックされたポイントの間だけで振り分けられます。センドには影響しません。</td></tr>
-<tr><td class="k">INVERT</td><td>このトラックの ALL の信号を、この出力ポイントで逆相にします。定位された信号は逆相になりません。</td></tr>
-<tr><td class="k">ALL の行</td><td>すべての出力ポイントのチェックボックスをまとめて設定します。</td></tr>
+<tr><td class="k">USE</td><td>チェックあり：トラックをこの出力ポイントに送ります。チェックなし：この出力ポイントは、トラックの定位した信号も ALL の信号も受け取りません。音量はチェックしたポイントだけに分配されます。</td></tr>
+<tr><td class="k">INVERT</td><td>この出力ポイントで、トラックの ALL の信号の極性を反転します。定位した信号は反転しません。</td></tr>
+<tr><td class="k">ALL の行</td><td>すべての出力ポイントのチェックボックスを一度に設定します。</td></tr>
 </table>
-<p>使用しない出力ポイントまたは逆相の設定があるとき、<span class="term">OUTPUT</span> ボタンはトラック色で点灯します。</p>
+<p>使わない出力ポイントや反転した出力ポイントがあると、<span class="term">OUTPUT</span> ボタンがトラック色で点灯します。</p>
+<p>SEND はこの設定の影響を受けません。ただし SEND FX の PER OUTPUT がオンのときを除きます。第 13 章を参照。</p>
 
 <!-- ============================================================ -->
-<h2 id="returnmaster">11. リターンとマスター</h2>
-<h3>センド</h3>
-<p>全トラックの SEND A は合算されて Send A 出力へ、SEND B は合算されて Send B 出力へ送られます。これらの出力を外部エフェクトに接続します。センド出力は MASTER の影響を受けません。</p>
-<h3>RETURN A / RETURN B</h3>
+<h2 id="sendfx">13. SEND と SEND FX</h2>
+<p>すべてのトラックの SEND を合計し、アプリ内に読み込んだ Audio Unit エフェクトに通します。エフェクトの出力が RETURN です。エフェクトがないとき、RETURN は無音です。</p>
+<h3>PRE</h3>
+<p><span class="term">PRE</span>（iPhone では <span class="term">SEND PRE</span>）は初期状態でオフで、SEND は各トラックの LEVEL の後から取り出されます。チェックすると LEVEL の前から取り出され、LEVEL を下げても送る量は変わりません。</p>
+<h3>SEND FX パネル</h3>
+<p>SEND の下にある横線 3 本のボタンで <span class="term">SEND FX</span> を開きます（iPhone は OUTPUTS ページの <span class="term">SEND FX</span>）。エフェクトが読み込まれているとき、ボタンはアクセントカラーで表示されます。</p>
 <table>
-<tr><td class="k">LEVEL</td><td>リターンのレベル。0 から 1、初期値 0.7。</td></tr>
-<tr><td class="k">FILTER</td><td>-1 から 1、初期値 0。トラックの FILTER と同じ動作です。</td></tr>
+<tr><td class="k">ADD EFFECT</td><td>このデバイスにインストールされている Audio Unit エフェクトから選びます。メーカー別に並びます。</td></tr>
+<tr><td class="k">電源ボタン</td><td>エフェクトをオンにするか、バイパスします。</td></tr>
+<tr><td class="k">OPEN</td><td>エフェクトの操作画面を開きます。</td></tr>
+<tr><td class="k">上へ、下へ</td><td>エフェクトの順番を変えます。音は上から下へ順に通ります。</td></tr>
+<tr><td class="k">削除</td><td>エフェクトを取り除きます。</td></tr>
+</table>
+<p>エフェクトとその設定は、プリセットと自動保存に含まれます。</p>
+<h3>PER OUTPUT</h3>
+<p><span class="term">PER OUTPUT</span> がオフのとき、すべてのトラックの SEND は 1 つに合計され、1 組のエフェクトを通ります。</p>
+<p>オンにすると、出力ポイントごとにエフェクトが 1 組ずつ用意されます。SEND はトラックの位置に応じて各出力ポイントに分配され、ALL、USE、INVERT の設定も反映されます。各出力ポイントのエフェクト音は同じ出力ポイントだけに戻るため、エフェクト音は音のある方向に留まります。</p>
+<ul>
+<li>Audio Unit のミックスを 100% wet にしてください。そうしないと原音が重なります。</li>
+<li>エフェクトは出力ポイントと同じ数だけ動き、プロセッサーの使用量もそれに応じて増えます。<span class="term">RETURN TO</span> で選ばれていない出力ポイントはエフェクトを処理しません。</li>
+</ul>
+<table>
+<tr><td class="k">ALL、GROUP、INDIVIDUAL</td><td>1 つの出力ポイントのエフェクトを変えたとき、どの出力ポイントが一緒に変わるか。ALL はすべて、GROUP は同じグループ、INDIVIDUAL はその出力ポイントだけ。</td></tr>
+<tr><td class="k">出力ポイントの番号</td><td>出力ポイントを選びます。OPEN はこの出力ポイントのエフェクトを開き、COPY はここからコピーします。</td></tr>
+<tr><td class="k">フェーダー</td><td>その出力ポイントの RETURN 音量。初期値は最大です。ALL と GROUP では、連動する出力ポイントが比率を保って変わります。INDIVIDUAL では、1 本の指で横になぞると複数を続けて調整できます。ダブルタップ（ダブルクリック）で最大に戻ります。</td></tr>
+<tr><td class="k">A から D</td><td>出力ポイントのグループ。GROUP のときだけ表示されます。最初は、低い位置の出力ポイントが A、高い位置の出力ポイントが B です。</td></tr>
+<tr><td class="k">COPY</td><td>選んだ出力ポイントのエフェクト設定をすべて、ほかの出力ポイントにコピーします：<span class="term">ALL OUTPUTS</span>、または GROUP のときはグループを選びます。コピー中、リバーブの残響が短く途切れます。</td></tr>
+</table>
+<p>Audio Unit によっては、パラメーターとして公開されていない設定があります。これらは自動では連動しないため、<span class="term">COPY</span> を使ってください。</p>
+<h3>手順：出力ごとに個別のリバーブをかける</h3>
+<ol>
+<li><span class="term">SEND FX</span> を開き、<span class="term">ADD EFFECT</span> でリバーブを追加します。</li>
+<li><span class="term">PER OUTPUT</span> をチェックします。</li>
+<li><span class="term">ALL</span> を選び、<span class="term">OPEN</span> を押して、リバーブを 100% wet にし、共通の音を作ります。</li>
+<li>パネルを閉じ、各トラックの <span class="term">SEND</span> を上げます。</li>
+<li>一部の出力ポイントを変えたいときは、<span class="term">SEND FX</span> に戻って <span class="term">GROUP</span> または <span class="term">INDIVIDUAL</span> を選び、番号を押してから <span class="term">OPEN</span> で調整します。</li>
+<li>フェーダーで各出力ポイントのリバーブ音量を調整します。</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="returnmaster">14. RETURN と MASTER</h2>
+<h3>RETURN</h3>
+<table>
+<tr><td class="k">LEVEL</td><td>RETURN の音量。0 から 1、初期値 0.7。</td></tr>
+<tr><td class="k">FILTER</td><td>-1 から 1、初期値 0。左はローパス、右はハイパス、中央はフィルターなし。</td></tr>
+<tr><td class="k">RETURN TO</td><td><span class="term">OUTPUTS</span> を押すと <span class="term">RETURN OUTPUTS</span> が開き、RETURN を送る出力ポイントを選べます。初期値はすべてです。ボタンの下に ALL n または k OF n と表示されます。iPhone では RETURN TO を直接押します。</td></tr>
 </table>
 <ul>
-<li>各リターンはステレオ入力です。</li>
-<li>左チャンネルは奇数番号の出力ポイント（1、3、5 など）に、右チャンネルは偶数番号の出力ポイント（2、4、6 など）にミックスされます。</li>
-<li>リターンは各トラックの USE 設定の影響を受けません。</li>
+<li>エフェクトの出力はステレオです。選んだ出力ポイントが番号順に左チャンネルと右チャンネルを交互に受け取ります。一覧に LEFT または RIGHT と表示されます。</li>
+<li>出力ポイントを 1 つだけ選んだときは、左チャンネルだけを受け取ります。</li>
+<li>PER OUTPUT がオンのときは、左右がモノラルに混ざり、同じ出力ポイントに戻ります。</li>
+<li>RETURN は各トラックの USE 設定の影響を受けません。</li>
+<li>すべての出力ポイントが選ばれていないとき、<span class="term">OUTPUTS</span> ボタンがアクセントカラーで点灯します。</li>
 </ul>
-<h3>出力レベルと MASTER</h3>
+<h3>出力音量と MASTER</h3>
 <ul>
-<li>出力ポイントごとにレベルノブがあります。0 から 1、初期値 0.7。</li>
-<li><span class="term">MASTER</span> はすべての出力ポイントの全体レベルです。0 から 1、初期値 0.7。</li>
+<li>出力ポイントごとに音量があります。0 から 1、初期値 0.7。</li>
+<li><span class="term">MASTER</span> はすべての出力ポイントの全体音量です。0 から 1、初期値 0.7。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="meters">12. メーター</h2>
+<h2 id="protection">15. 出力保護</h2>
+<p>設定画面の <span class="term">Output Protection</span> にあります。最大レベルを超えた出力を処理します。</p>
 <table>
-<tr><td class="k">pre</td><td>トラックの入力レベル。LEVEL の前。暗めに表示されます。</td></tr>
-<tr><td class="k">post</td><td>LEVEL の後、FILTER の前のレベル。明るめに表示されます。</td></tr>
-<tr><td class="k">出力ノブの塗り</td><td>その出力のレベル。</td></tr>
+<tr><td class="k">LIMITER</td><td>Mac、iPad、iPhone。初期状態はオフ。どれかの出力が最大レベルを超えると、すべての出力を同じ量だけ下げるため、出力ポイント間のバランスは変わりません。オンのとき約 2 ミリ秒の遅延が加わります。</td></tr>
+<tr><td class="k">SOFT CLIP</td><td>iPad と iPhone のみ。初期状態はオン。耳障りな音割れを避けます。大きい出力ほど多く下がるため、出力ポイント間のバランスは変わります。</td></tr>
+</table>
+<ul>
+<li>2 つを同時にオンにすることはできません。両方オフにはできます。</li>
+<li>両方オフのとき、出力は処理されず、最大レベルを超えた信号は歪みます。</li>
+<li>この設定はデバイスに保存され、プリセットには含まれません。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="meters">16. メーター</h2>
+<table>
+<tr><td class="k">プリメーター</td><td>トラックの入力レベル。FILTER と LEVEL の前。暗めに表示されます。</td></tr>
+<tr><td class="k">ポストメーター</td><td>FILTER と LEVEL の後のレベル。明るめに表示されます。</td></tr>
+<tr><td class="k">出力ノブの塗り</td><td>その出力のレベル。出力音量と MASTER の後です。</td></tr>
 <tr><td class="k">MASTER ノブの塗り</td><td>各出力のうち最も高いピーク。</td></tr>
 </table>
 <ul>
 <li>メーターの範囲は -60 dB から 0 dB です。</li>
-<li>3 色：下側が緑、その上が黄、最上部が赤。</li>
-<li>Mac では pre と post のメーターはストリップ下部、LEVEL の隣にあります。iPad ではストリップの両側にあります。</li>
+<li>3 段階の色：下は緑、-12 dB から黄、-3 dB から赤。</li>
+<li>Mac のプリメーターとポストメーターは LEVEL フェーダーの左に並びます。iPad ではストリップ下半分でボタンを挟み、左がプリ、右がポストです。iPhone では LEVEL フェーダーの両側にあり、左がプリ、右がポストです。</li>
+<li>iPhone の出力メーターは OUTPUTS ページの各フェーダーの横、マスターのメーターは MASTER フェーダーの下端にあります。</li>
+<li>出力と MASTER のメーターは、LIMITER と SOFT CLIP の前のレベルです。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="hue">13. HUE</h2>
-<p>トップバーの色見本をタップすると <span class="term">ACCENT HUE</span> が開きます。</p>
+<h2 id="hue">17. HUE</h2>
+<p>色見本を押すと <span class="term">ACCENT HUE</span> が開きます。</p>
 <ul>
-<li>外側のリングをドラッグして色相を変えます。</li>
-<li>中央の <span class="term">SATURATION</span> と表示された円を上下にドラッグして彩度を変えます。</li>
-<li>アクセント色とすべてのトラック色は色相に追従します。トラック色はアクセント色の色相から一定の間隔を保ちます。</li>
-<li>メーターの色、録音の赤、MASTER の金色は色相が固定で、彩度だけが彩度設定に追従します。</li>
+<li>外側のリングをドラッグすると色相が変わります。</li>
+<li>中央の <span class="term">SATURATION</span> と書かれた円を上下にドラッグすると彩度が変わります。</li>
+<li>アクセントカラーとすべてのトラック色が色相に合わせて変わります。トラック色とアクセントカラーの色相の間隔は一定です。</li>
+<li>メーターの色、録音の赤、MASTER の金色は色相が固定で、彩度は彩度の設定に従います。</li>
 </ul>
-<p>HUE の設定はデバイスに保存されます。プリセットには含まれません。</p>
+<p>HUE の設定はデバイスに保存され、プリセットには含まれません。</p>
 
 <!-- ============================================================ -->
-<h2 id="presets">14. プリセットと自動保存</h2>
+<h2 id="presets">18. プリセット、RESET ALL、自動保存</h2>
 <h3>自動保存</h3>
 <ul>
-<li>ミキサーの状態は変更の後に自動で保存され、app がバックグラウンドに移るときと終了するときにも保存されます。</li>
-<li>次回の起動時に復元されます：トラック数、出力ポイントの数と位置、各コントロール。</li>
+<li>ミキサーの状態は変更後に自動保存されます。アプリがバックグラウンドに移るときと終了するときにも保存されます。</li>
+<li>次回の起動時に、トラック数、出力ポイントの数と位置、各コントロール、録音した軌跡、SEND FX が復元されます。</li>
 </ul>
-<h3>プリセット</h3>
-<p>プリセットは設定画面の <span class="term">Presets</span> にあります。</p>
+<h3>保存と読み込み</h3>
+<p>Mac と iPad のボタンは上部バーにあります。iPhone は MASTER の横の <span class="term">PRESET</span> を押します。</p>
 <table>
-<tr><td class="k">Save Current Setup</td><td><span class="term">Save Preset</span> が開きます。名前を入力して Save を押します。</td></tr>
-<tr><td class="k">読み込み</td><td>一覧のプリセットをタップします。読み込み中のプリセットにはチェックマークが付きます。トラック数と出力ポイント数はプリセットに従います。</td></tr>
-<tr><td class="k">削除</td><td>Mac：プリセットを右クリックして Delete を選びます。iPad：行を左にスワイプして Delete をタップします。確認が表示されます。</td></tr>
+<tr><td class="k">SAVE</td><td>現在のプリセットに上書きします。現在のプリセットがないときは名前を入力します。</td></tr>
+<tr><td class="k">SAVE AS</td><td>名前を入力して、新しいプリセットとして保存します。</td></tr>
+<tr><td class="k">LOAD</td><td>プリセット一覧を開きます。行を押すと読み込みます。現在のプリセットにはチェックマークが付きます。iPhone では PRESET ページに一覧があります。</td></tr>
+<tr><td class="k">DELETE</td><td>一覧からそのプリセットを削除します。確認が表示されます。</td></tr>
 </table>
 <ul>
-<li>各行には名前と最終変更日時が表示されます。</li>
-<li>Mac のプリセットはオーディオルーティングも保存し、読み込むとルーティングも適用されます。ルーティングを含むプリセットにはコネクタのアイコンが付きます。</li>
-<li>iPad のプリセットはルーティングを含みません。</li>
+<li>一覧の各行には、名前と最終更新日時が表示されます。</li>
+<li>読み込むと、トラック数と出力ポイント数はプリセットに従います。</li>
+<li>保存、読み込み、削除のあと、結果が短い時間表示されます。失敗したときは理由が赤い文字で表示されます。</li>
+<li>Mac のプリセットにはオーディオルーティングも保存され、読み込むと適用されます。ルーティングを含むプリセットには、設定画面でコネクターのアイコンが付きます。iPad と iPhone のプリセットにルーティングは含まれません。</li>
+</ul>
+<p>設定画面の <span class="term">Presets</span> にも同じ一覧と <span class="term">Save As New Preset</span> があります。ここで削除するには、Mac ではプリセットを右クリックして Delete を選びます。iPad と iPhone では行を左にスワイプして Delete をタップします。</p>
+<h3>RESET ALL</h3>
+<p>確認のあと、すべてのコントロールが初期値に戻ります。</p>
+<ul>
+<li>取り除かれるもの：録音した軌跡と SEND FX のエフェクト。</li>
+<li>残るもの：トラック数、出力ポイントの位置、オーディオルーティング、Output Protection、HUE。</li>
+<li>保存済みのプリセットには影響しません。そのあとは現在のプリセットがない状態になり、SAVE を押すと名前を入力します。</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="faq">15. よくある質問</h2>
+<h2 id="faq">19. よくある質問</h2>
 <h3>Mac で音が出ない</h3>
 <ul>
-<li>設定画面を開き、Speaker の各行にデバイスとチャンネルが設定されているか確認します。</li>
-<li>Inputs の Track の各行にデバイスとチャンネルが設定されているか確認します。</li>
-<li>トラックの LEVEL、出力エディターの出力レベルノブ、MASTER を確認します。</li>
+<li>設定画面を開き、すべての Speaker の行にデバイスとチャンネルがあることを確認します。</li>
+<li>Inputs のすべての Track の行にデバイスとチャンネルがあることを確認します。</li>
+<li>トラックの LEVEL、出力エディターの出力音量ノブ、MASTER を確認します。</li>
 </ul>
+<h3>iPad や iPhone で音が出ない、または違うスピーカーから出る</h3>
+<ul>
+<li>設定画面を開き、<span class="term">Input Mapping</span> で各トラックの入力チャンネル、<span class="term">Output Mapping</span> で各出力ポイントの出力チャンネルを確認します。</li>
+<li><span class="term">Audio Device</span> で現在のデバイスとチャンネル数を確認します。デバイスのチャンネル数を超えるチャンネルは無音です。</li>
+<li>マイクの許可を確認します。</li>
+</ul>
+<h3>iPhone にオーディオインターフェイスをつないでいない</h3>
+<p>音は iPhone のスピーカーから出ます。デバイスにあるチャンネルに割り当てた出力ポイントだけが聞こえます。</p>
 <h3>追加した出力ポイントから音が出ない</h3>
-<p>Mac では、追加した出力ポイントはデバイスが未割り当てです。設定画面で割り当ててください。</p>
-<h3>あるトラックが一部の出力ポイントから聞こえない</h3>
-<p>ストリップの OUTPUT を開き、USE を確認します。</p>
+<p>設定画面でチャンネルを選びます。Mac ではデバイスも選びます。</p>
+<h3>SEND を上げてもエフェクト音がしない</h3>
+<ul>
+<li>SEND FX を開き、エフェクトが追加され、電源ボタンがオンになっていることを確認します。エフェクトがないと RETURN は無音です。</li>
+<li>RETURN の LEVEL と RETURN TO を確認します。</li>
+<li>PER OUTPUT がオンのときは、各出力ポイントのフェーダーを確認します。</li>
+</ul>
+<h3>PER OUTPUT をオンにすると原音が大きくなる</h3>
+<p>Audio Unit のミックスを 100% wet にします。</p>
+<h3>一部の出力ポイントでトラックが聞こえない</h3>
+<p>トラックの OUTPUT を開き、USE を確認します。</p>
+<h3>1 本の LEVEL をドラッグするとほかのトラックも動く</h3>
+<p>それらのトラックの GROUP がチェックされています。外すと単独で調整できます。</p>
 <h3>SEQUENCER でトラックが動かない</h3>
-<p>そのトラックに録音したパスがありません。PAN RECORD で録音してください。AMOUNT と SEQUENCER SPEED も確認します。</p>
+<p>トラックに録音した軌跡がありません。PAN RECORD で録音してください。AMOUNT と SEQUENCER SPEED も確認します。</p>
 <h3>RESET で出力ポイント 9 以降が動かない</h3>
-<p>RESET は出力ポイント 1 から 8 にのみ作用します。</p>
-<h3>DELETE または DELETE OUTPUT が押せない</h3>
-<p>トラックと出力ポイントはそれぞれ 1 つ以上必要です。</p>
-<h3>トップバーに赤い文字が出る</h3>
+<p>3D オーバービューとエディターの RESET は、出力ポイント 1 から 8 だけに働きます。</p>
+<h3>DELETE や DELETE OUTPUT が押せない</h3>
+<p>トラックと出力ポイントは最低 1 つずつ残ります。出力ポイントは、選択してから削除します。</p>
+<h3>オーディオの問題を示す赤い文字が出る</h3>
 <p>オーディオシステムが問題を報告しています。デバイスの接続を確認してください。Mac では設定画面のルーティングを確認し、Refresh Devices を押します。</p>
-<h3>iPad のチャンネル対応を変更できない</h3>
-<p>対応表は固定です。チャンネル数の足りるオーディオインターフェースを使い、第 4 章の表に従って接続してください。</p>
 
 <!-- ============================================================ -->
-<h2 id="contact">16. お問い合わせ</h2>
+<h2 id="contact">20. お問い合わせ</h2>
 <p>Email：<a href="mailto:mmmmmmmadman@yahoo.com.tw" style="color:#F27455;text-decoration:none">mmmmmmmadman@yahoo.com.tw</a></p>
-<p>ウェブサイト：<a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
+<p>Web：<a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
 
-<footer>MADZINE — DECA PYRAMID v1.3</footer>
+<footer>MADZINE — DECA PYRAMID v1.3.3</footer>
 </main>
 </div>
 <script>

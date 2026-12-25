@@ -1,5 +1,22 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-25
+
+### DECA PYRAMID 產品頁、支援頁、隱私權頁改為 1.3.3 內容
+
+- 依據：`Commercial/DECAPyramid` 1.3.3 原始碼（DECAPyramidApp/Views、ViewModels、DECAPyramidKit）與 docs 的 TRACK_GROUP、UI_SAVE_RESET、UI_SEND_FX_PER_OUTPUT、UI_IPHONE_LAYOUT
+- `js/i18n.js` 三語 `apps.decapyramid`：
+  - platform、requirementsValue：加入 iPhone（iOS 17 以上）
+  - intro：SEND A/B、RETURN A/B 硬體接法改為一組 SEND 經 SEND FX 回到 RETURN；加 PER OUTPUT、GROUP、SAVE / SAVE AS / LOAD / RESET ALL、LIMITER、SOFT CLIP、背景發聲、iPhone 三頁；iPhone / iPad 的聲道改為可在設定選擇
+  - captions：新增 iphoneTrack / iphoneMixer / iphoneOutputs / iphoneEditor / iphoneSettings
+  - support：由 9 題改為 15 題，q8 以後重新編號。新增 GROUP（q8）、SEND 效果（q9）、每個輸出各自的殘響（q10）、存檔與歸零（q11）、LIMITER 與 SOFT CLIP（q12）、背景發聲（q13）；介面顏色改 q14、系統需求改 q15；其餘除 q2 外答案改寫
+  - privacy：s3Body 加 SEND FX 載入其他開發者效果的說明，s4Body 加 iPhone 與 LOAD 清單，日期改 2026-12-25
+- `decapyramid.html`：加 5 張 iPhone 直式截圖；直式圖當主圖時加 `is-portrait`，高度上限 80vh、不裁切；技術資訊加 SEND FX 一列；intro 中文備用文字補全文
+- `decapyramid-support.html`、`decapyramid-privacy.html`：中文備用文字與 i18n 一致（s2Body、s4Body 補全文）
+- `software.html`：該列平台改 `ios ipados macos`，標籤 iOS, iPadOS, macOS
+- 引用 `js/i18n.js` 的 45 個 HTML 的 `?v=` 改為 `20261225a`（modules.html 未引用，沒有改動）
+- 驗證：`node --check js/i18n.js` 通過；三語鍵一致、中文備用文字與 i18n 一致、圖片存在，以腳本檢查。未在瀏覽器開頁
+
 ## 2026-12-23
 
 ### HONKI Experiment 頁與說明書換成 3.2

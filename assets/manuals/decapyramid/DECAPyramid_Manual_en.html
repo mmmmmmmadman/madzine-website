@@ -24,7 +24,7 @@ h2 { font-size:26px; font-weight:400; color:#F27455; margin-top:56px; margin-bot
 .wrap > h2:first-child { margin-top:0; }
 h3 { font-size:19px; font-weight:500; color:#ECECEC; margin-top:26px; margin-bottom:8px; }
 p { font-size:18px; color:#C9C9C9; margin:8px 0; }
-ul { margin:8px 0; padding-left:22px; }
+ul, ol { margin:8px 0; padding-left:22px; }
 li { font-size:18px; color:#C9C9C9; margin:6px 0; }
 .term { color:#ECECEC; font-weight:500; }
 table { width:100%; border-collapse:collapse; margin:16px 0; }
@@ -33,6 +33,10 @@ td.k { color:#ECECEC; font-weight:500; width:30%; white-space:nowrap; }
 .fig { margin:20px 0 0; }
 .fig img { width:100%; border:1px solid #2A2A2A; display:block; }
 .cap { font-size:15px; color:#9A9A9A; margin:6px 0 16px; }
+/* ===== PORTRAIT PHONE SCREENSHOTS (side by side, wrap on narrow screens) ===== */
+.fig.phones { display:flex; flex-wrap:wrap; gap:12px; }
+.fig.phones img { width:calc((100% - 24px) / 3); max-width:240px; height:auto; }
+@media (max-width:600px) { .fig.phones img { width:calc((100% - 12px) / 2); } }
 /* ===== TABLE OF CONTENTS (desktop: fixed left column) ===== */
 nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; overflow-y:auto;
   padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; background:#0B0B0B; }
@@ -80,7 +84,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
        break-after:avoid; break-inside:avoid; }
   p, li { font-size:10.5pt; orphans:2; widows:2; }
   p { margin:5px 0; break-inside:auto; }
-  ul { margin:5px 0; break-inside:auto; }
+  ul, ol { margin:5px 0; break-inside:auto; }
   li { margin:3px 0; break-inside:avoid; }
 
   table { margin:10px 0; break-inside:auto; }
@@ -91,6 +95,8 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
   /* width:auto keeps the intrinsic aspect ratio when max-height clamps a tall
      screenshot; width:100% would squash it */
   .fig img { width:auto; height:auto; max-width:100%; max-height:128mm; display:block; margin:0 auto; }
+  .fig.phones { justify-content:center; }
+  .fig.phones img { width:auto; max-width:31%; max-height:110mm; margin:0; }
   .cap { font-size:9pt; margin:4px 0 9px; break-before:avoid; break-inside:avoid;
          page-break-before:avoid; page-break-inside:avoid; orphans:2; widows:2; }
 
@@ -111,7 +117,7 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <header>
   <div class="brand"><a href="https://madzine.work" style="color:inherit;text-decoration:none">MADZINE</a></div>
   <h1>DECA PYRAMID</h1>
-  <div class="sub">User Manual — v1.3 — English</div>
+  <div class="sub">User Manual — v1.3.3 — English</div>
   <div class="langs"><a href="DECAPyramid_Manual_en.html" class="cur">English</a> <a href="DECAPyramid_Manual_ja.html">日本語</a> <a href="DECAPyramid_Manual_zh-Hant.html">繁體中文</a></div>
 </header>
 
@@ -120,19 +126,23 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 <li><a href="#overview">1. Overview</a></li>
 <li><a href="#install">2. Requirements and Installation</a></li>
 <li><a href="#layout">3. Screen Layout</a></li>
-<li><a href="#routing">4. Audio Input, Output and Routing</a></li>
-<li><a href="#tracks">5. Tracks</a></li>
-<li><a href="#views">6. 3D Views and Dragging</a></li>
-<li><a href="#lfo">7. LFO</a></li>
-<li><a href="#panrecord">8. PAN RECORD</a></li>
-<li><a href="#outputeditor">9. Output Editor</a></li>
-<li><a href="#trackoutputs">10. Outputs per Track</a></li>
-<li><a href="#returnmaster">11. Return and Master</a></li>
-<li><a href="#meters">12. Meters</a></li>
-<li><a href="#hue">13. HUE</a></li>
-<li><a href="#presets">14. Presets and Autosave</a></li>
-<li><a href="#faq">15. Troubleshooting</a></li>
-<li><a href="#contact">16. Contact</a></li>
+<li><a href="#iphone">4. iPhone Screens</a></li>
+<li><a href="#routing">5. Audio Input, Output and Routing</a></li>
+<li><a href="#tracks">6. Tracks</a></li>
+<li><a href="#group">7. GROUP: Linked Levels</a></li>
+<li><a href="#views">8. 3D Views and Dragging</a></li>
+<li><a href="#lfo">9. LFO</a></li>
+<li><a href="#panrecord">10. PAN RECORD</a></li>
+<li><a href="#outputeditor">11. Output Editor</a></li>
+<li><a href="#trackoutputs">12. Outputs per Track</a></li>
+<li><a href="#sendfx">13. SEND and SEND FX</a></li>
+<li><a href="#returnmaster">14. RETURN and MASTER</a></li>
+<li><a href="#protection">15. Output Protection</a></li>
+<li><a href="#meters">16. Meters</a></li>
+<li><a href="#hue">17. HUE</a></li>
+<li><a href="#presets">18. Presets, RESET ALL and Autosave</a></li>
+<li><a href="#faq">19. Troubleshooting</a></li>
+<li><a href="#contact">20. Contact</a></li>
 </ul>
 </nav>
 
@@ -140,333 +150,490 @@ footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-s
 
 <!-- ============================================================ -->
 <h2 id="overview">1. Overview</h2>
-<p>DECA PYRAMID is a 3D spatial mixer for macOS and iPad. Each track is a mono input that is placed in a three-dimensional space and distributed to a set of output points. Output points stand for speakers.</p>
+<p>DECA PYRAMID is a 3D spatial mixer for Mac, iPad and iPhone. Each track is one mono input. It is placed at a position in three-dimensional space and distributed to a set of output points. An output point represents a speaker.</p>
 <ul>
 <li>Tracks: 1 to 64. Tracks can be added and deleted.</li>
-<li>Output points: 1 to 64. Output points can be added, moved and deleted.</li>
+<li>Output points: 1 to 64. They can be added, moved and deleted.</li>
 <li>Each track can choose which output points it uses.</li>
-<li>Each track has an LFO per axis and can record a movement path.</li>
-<li>Two sends (SEND A, SEND B) and two stereo returns (RETURN A, RETURN B).</li>
+<li>Each track has one LFO per axis and can record a movement path.</li>
+<li>One SEND: the sound sent from the tracks passes through Audio Unit effects loaded inside the app, and RETURN brings it back to the output points.</li>
 </ul>
-<p>A new setup starts with one track and eight output points at the corners of a cube.</p>
-<div class="fig"><img src="img/mac_01_main.png" alt="Main window on Mac"></div>
-<div class="cap">Main window on Mac.</div>
+<p>A new setup has one track and eight output points, placed at the eight corners of a cube.</p>
+<div class="fig"><img src="img/mac_01_main.png" alt="Mac main window"></div>
+<div class="cap">Mac main window with eight tracks and eight output points.</div>
 
 <!-- ============================================================ -->
 <h2 id="install">2. Requirements and Installation</h2>
 <table>
 <tr><td class="k">Mac</td><td>macOS 14 or later. Distributed on the Mac App Store.</td></tr>
 <tr><td class="k">iPad</td><td>iPadOS 17 or later. Distributed on the App Store. Landscape orientation only.</td></tr>
-<tr><td class="k">iPhone</td><td>Not supported.</td></tr>
+<tr><td class="k">iPhone</td><td>iOS 17 or later. Distributed on the App Store. Portrait and landscape orientation.</td></tr>
 </table>
-<p>The system asks for microphone access. Allow it so that the app can receive audio input.</p>
-<p>On Mac the main window can be reopened from the Window menu with <span class="term">DECA PYRAMID Main Window</span>, or by clicking the Dock icon.</p>
+<p>The system asks for microphone permission. Allow it so the app can receive audio input.</p>
+<p>On the Mac, a closed main window can be reopened from the Window menu with <span class="term">DECA PYRAMID Main Window</span> (Command-0), or by clicking the Dock icon.</p>
 
 <!-- ============================================================ -->
 <h2 id="layout">3. Screen Layout</h2>
+<p>This chapter covers Mac and iPad. For iPhone, see chapter 4.</p>
 <h3>Top bar</h3>
 <table>
 <tr><td class="k">TRACKS n / 64</td><td>Current number of tracks.</td></tr>
 <tr><td class="k">ADD TRACK</td><td>Adds one track. Disabled at 64 tracks.</td></tr>
-<tr><td class="k">HUE swatch</td><td>Opens <span class="term">ACCENT HUE</span>. See chapter 13.</td></tr>
-<tr><td class="k">Gear</td><td>Opens the settings screen: presets, audio routing, version.</td></tr>
+<tr><td class="k">SAVE, SAVE AS, LOAD</td><td>Save and load presets. See chapter 18.</td></tr>
+<tr><td class="k">RESET ALL</td><td>Returns all controls to their defaults. See chapter 18.</td></tr>
+<tr><td class="k">NO PRESET</td><td>The current preset. When there is one, this shows <span class="term">PRESET: name</span>.</td></tr>
+<tr><td class="k">HUE swatch</td><td>Opens <span class="term">ACCENT HUE</span>. See chapter 17.</td></tr>
+<tr><td class="k">Gear</td><td>Opens the settings screen: presets, output protection, audio routing, version.</td></tr>
 <tr><td class="k">Red text</td><td>Shown when there is an audio problem.</td></tr>
 </table>
 <h3>Mac</h3>
 <ul>
-<li>Left: track strips. Up to eight strips fit across the area. With more than eight, scroll sideways. A new track is scrolled into view.</li>
-<li>Right, upper half: the 3D overview with all tracks and all output points.</li>
-<li>Right, lower half: <span class="term">RETURN A</span>, <span class="term">RETURN B</span> and <span class="term">MASTER</span>.</li>
+<li>Left: track strips. At the minimum window size, eight strips fill the area. Scroll left and right when there are more. A newly added track is scrolled into view.</li>
+<li>Upper right: the 3D overview, showing all tracks and all output points.</li>
+<li>Middle right: on the left, LEVEL and FILTER of <span class="term">RETURN</span>. On the right, the PRE checkbox and the SEND FX button (three horizontal lines) of <span class="term">SEND</span>, and the OUTPUTS button of <span class="term">RETURN TO</span>.</li>
+<li>Lower right: the <span class="term">MASTER</span> knob.</li>
 </ul>
 <h3>iPad</h3>
 <ul>
-<li>Left: track strips. Drag the scroll bar in the top bar to scroll the track area.</li>
-<li>Right, upper half: the 3D overview.</li>
-<li>Right, lower half: <span class="term">RETURN A</span> and <span class="term">RETURN B</span>.</li>
-<li>Bottom row: one level knob per output point, labelled 1 to N, and the <span class="term">MASTER</span> knob at the right end. The row scrolls sideways when the knobs do not fit.</li>
+<li>Left: track strips. Drag the scroll bar in the top bar to scroll the tracks.</li>
+<li>Upper right: the 3D overview.</li>
+<li>Lower right: <span class="term">RETURN</span>, <span class="term">SEND</span> and <span class="term">RETURN TO</span>, with the same contents as on the Mac.</li>
+<li>Bottom row: one level knob per output point, labelled 1 to N, with the <span class="term">MASTER</span> knob fixed at the right end. Scroll left and right when the output knobs do not fit.</li>
 </ul>
-<div class="fig"><img src="img/ipad_01_main.png" alt="Main screen on iPad"></div>
-<div class="cap">Main screen on iPad.</div>
+<div class="fig"><img src="img/ipad_01_main.png" alt="iPad main screen"></div>
+<div class="cap">iPad main screen. Knob names are shown on the knob faces.</div>
 <h3>Knobs and faders</h3>
 <ul>
-<li>Knob: drag up or down. Double-tap or double-click to return to the default value.</li>
-<li><span class="term">LEVEL</span> fader: a filled vertical bar. Press anywhere on it to set the value, drag to adjust. Double-tap to return to 0.7.</li>
+<li>Knobs: drag up and down. Double-tap or double-click to return to the default. On the XYZ knob, this opens its settings instead.</li>
+<li>LEVEL fader: a filled vertical bar. Press anywhere on it to set the value, and drag to adjust. Double-tap or double-click to return to 0.7.</li>
+<li>FILTER fader: press anywhere on the horizontal bar to set the value. The centre is off. Double-tap or double-click to return to the centre.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="routing">4. Audio Input, Output and Routing</h2>
+<h2 id="iphone">4. iPhone Screens</h2>
+<p>On iPhone the app has three pages. Switch between them with the <span class="term">TRACK</span>, <span class="term">MIXER</span> and <span class="term">OUTPUTS</span> buttons at the bottom of the screen. Portrait and landscape have the same functions in a different arrangement.</p>
+<div class="fig phones"><img src="img/iphone_01_track.png" alt="iPhone TRACK page"><img src="img/iphone_02_mixer.png" alt="iPhone MIXER page"><img src="img/iphone_03_outputs.png" alt="iPhone OUTPUTS page"></div>
+<div class="cap">iPhone in portrait: TRACK, MIXER and OUTPUTS.</div>
+<table>
+<tr><td class="k">TRACK</td><td>Shows one track at a time. Tap a track number to change tracks. The button at the end of the numbers adds a track. The page has the track's 3D view, knobs, FILTER, DELETE, OUTPUT, LFO, PAN RECORD, CLEAR, GROUP, LEVEL and meters.</td></tr>
+<tr><td class="k">MIXER</td><td>Shows the LEVEL faders, meters and GROUP of the tracks side by side. Slide one finger sideways across the faders to set several tracks in one move. Tap TRACK n to open that track on the TRACK page. When the tracks do not fit, use the bank buttons to show the others.</td></tr>
+<tr><td class="k">OUTPUTS</td><td>The 3D overview with EDIT and RESET, a level fader for each output point, RETURN LEVEL, RETURN FILTER, SEND PRE, SEND FX and RETURN TO. When the output points do not fit, use the bank buttons to show the others.</td></tr>
+</table>
+<h3>On every page</h3>
+<table>
+<tr><td class="k">MASTER</td><td>A horizontal fader. Drag left and right to adjust. Double-tap to return to 0.7. The thin bar along it is the meter.</td></tr>
+<tr><td class="k">PRESET</td><td>Opens the preset page: SAVE, SAVE AS, RESET ALL and the preset list.</td></tr>
+<tr><td class="k">HUE swatch and gear</td><td>Same as on Mac and iPad.</td></tr>
+</table>
+<p>LFO, XYZ, OUTPUT, RETURN TO, SEND FX and the output editor open in full screen. Press <span class="term">CLOSE</span> to close them.</p>
+
+<!-- ============================================================ -->
+<h2 id="routing">5. Audio Input, Output and Routing</h2>
 <h3>Signals</h3>
 <table>
-<tr><td class="k">Track inputs</td><td>One mono input per track.</td></tr>
-<tr><td class="k">Return inputs</td><td>Return A Left / Right and Return B Left / Right.</td></tr>
-<tr><td class="k">Speaker outputs</td><td>One output per output point.</td></tr>
-<tr><td class="k">Send outputs</td><td>Send A and Send B, one mono output each.</td></tr>
+<tr><td class="k">Track inputs</td><td>One mono input per track, labelled Track n in the settings screen.</td></tr>
+<tr><td class="k">Speaker outputs</td><td>One output per output point, labelled Speaker n in the settings screen.</td></tr>
 </table>
+<p>SEND and RETURN are processed inside the app and do not use channels of the audio interface.</p>
 <h3>Mac: routing per channel</h3>
-<p>Open the settings screen with the gear. Every signal has its own row with a device menu and a <span class="term">Channel</span> menu, so different rows can use different audio devices.</p>
+<p>Press the gear to open the settings screen. Each signal has its own row with a device menu and a Channel menu. Different rows can use different audio devices.</p>
 <table>
-<tr><td class="k">Outputs</td><td><span class="term">Speaker n</span> for each output point, then <span class="term">Send A</span> and <span class="term">Send B</span>.</td></tr>
-<tr><td class="k">Inputs</td><td><span class="term">Track n</span> for each track, then <span class="term">Return A Left</span>, <span class="term">Return A Right</span>, <span class="term">Return B Left</span>, <span class="term">Return B Right</span>.</td></tr>
+<tr><td class="k">Outputs</td><td>One <span class="term">Speaker n</span> row for each output point.</td></tr>
+<tr><td class="k">Inputs</td><td>One <span class="term">Track n</span> row for each track.</td></tr>
 <tr><td class="k">Device menu</td><td><span class="term">None</span>, or a device shown with its channel count.</td></tr>
 <tr><td class="k">Refresh Devices</td><td>Reloads the device list.</td></tr>
 <tr><td class="k">Done</td><td>Closes the settings screen.</td></tr>
 </table>
 <ul>
 <li>Routing changes are applied automatically.</li>
-<li>Routing is stored on the Mac. When a device is connected again, its routes are matched again.</li>
-<li>At the first launch, output points are routed to the system default output device from channel 1, and track inputs to the system default input device from channel 1. Sends and returns are not assigned.</li>
-<li>An output point added later is not assigned. Choose its device and channel here.</li>
+<li>Routing is stored on this Mac. When a device is connected again, its routing is matched to it again.</li>
+<li>On first launch, output points are routed to the system default output device from channel 1, and track inputs to the system default input device from channel 1, up to the number of channels the device has.</li>
+<li>Output points 9 and later have no device at first. Choose a device and a channel for them here.</li>
 </ul>
-<div class="fig"><img src="img/mac_03_settings.png" alt="Settings on Mac"></div>
-<div class="cap">Settings on Mac: presets and routing.</div>
-<h3>iPad: fixed channel map</h3>
-<p>The iPad uses the audio device currently selected by the system. The channel map is fixed and cannot be edited. The settings screen shows the map and the current device.</p>
+<div class="fig"><img src="img/mac_03_settings.png" alt="Mac settings screen"></div>
+<div class="cap">Mac settings screen: presets, output protection and output routing.</div>
+<h3>iPad and iPhone: choosing channels</h3>
+<p>iPad and iPhone use the audio device currently selected by the system. Press the gear to open the settings screen and choose a channel for each track and each output point. Changes take effect immediately.</p>
+<table>
+<tr><td class="k">Input Mapping</td><td>One <span class="term">Track n</span> row for each track. Choose <span class="term">None</span> or hardware input channel 1 to N. Several tracks can use the same input channel.</td></tr>
+<tr><td class="k">Output Mapping</td><td>One <span class="term">Speaker n</span> row for each output point. Choose <span class="term">None</span> or hardware output channel 1 to N. Use a different channel for each output point.</td></tr>
+</table>
+<p>The starting assignment is:</p>
 <table>
 <tr><td class="k">Track 1 to 8</td><td>Input channels 1 to 8</td></tr>
-<tr><td class="k">Return A Left / Right</td><td>Input channels 9 / 10</td></tr>
-<tr><td class="k">Return B Left / Right</td><td>Input channels 11 / 12</td></tr>
 <tr><td class="k">Track 9 and later</td><td>Input channels 13 and later</td></tr>
 <tr><td class="k">Speaker 1 to 8</td><td>Output channels 1 to 8</td></tr>
-<tr><td class="k">Send A</td><td>Output channel 9</td></tr>
-<tr><td class="k">Send B</td><td>Output channel 10</td></tr>
 <tr><td class="k">Speaker 9 and later</td><td>Output channels 11 and later</td></tr>
 </table>
-<p><span class="term">Audio Device</span> shows Output Device, Input Device, Sample Rate, Input Channels, Output Channels and Buffer Size. These values are read-only.</p>
-<p>Audio continues when you switch to another app or lock the screen.</p>
-<div class="fig"><img src="img/ipad_03_settings.png" alt="Settings on iPad"></div>
-<div class="cap">Settings on iPad: presets, audio device and channel map.</div>
+<p><span class="term">Audio Device</span> shows Output Device, Input Device, Sample Rate, Input Channels, Output Channels and Buffer Size. These values are for display only.</p>
+<p>On iPad, tap outside the settings window to close it. On iPhone, press <span class="term">CLOSE</span>.</p>
+<div class="fig"><img src="img/ipad_03_settings.png" alt="iPad settings screen"></div>
+<div class="cap">iPad settings screen: presets and audio device. Scroll down for output protection and channel mapping.</div>
+<div class="fig phones"><img src="img/iphone_05_settings.png" alt="iPhone settings screen"></div>
+<div class="cap">iPhone settings screen: presets, audio device and output protection. Scroll down for channel mapping.</div>
+<h3>iPad and iPhone: background and other apps</h3>
+<ul>
+<li>Audio continues when you switch to another app or lock the screen.</li>
+<li>DECA PYRAMID can play at the same time as other apps.</li>
+</ul>
 
 <!-- ============================================================ -->
-<h2 id="tracks">5. Tracks</h2>
+<h2 id="tracks">6. Tracks</h2>
 <h3>Track strip</h3>
-<p>From top to bottom: the title <span class="term">TRACK n</span>, the track 3D view, the knobs, the two buttons <span class="term">DELETE</span> and <span class="term">OUTPUT</span>, and the LFO area. Each track has its own colour.</p>
+<p>Each track has its own colour. On the Mac, from top to bottom: the title TRACK n, the track's 3D view, six knobs, the FILTER fader, DELETE and OUTPUT, the LFO area, PAN RECORD, CLEAR, and at the bottom the meters, GROUP and the LEVEL fader. On iPad, the LEVEL fader and GROUP are on the right side of the lower half of the strip.</p>
 <table>
 <tr><td class="k">X</td><td>Left to right position. -1 to 1, default 0.</td></tr>
 <tr><td class="k">Y</td><td>Bottom to top position. -1 to 1, default 0.</td></tr>
-<tr><td class="k">Z</td><td>Rear to front position. -1 to 1, default 0.</td></tr>
-<tr><td class="k">FILTER</td><td>-1 to 1, default 0. Below 0 is a low-pass filter; the cutoff goes lower toward -1. Above 0 is a high-pass filter; the cutoff goes higher toward 1. Around 0 the signal is not filtered.</td></tr>
-<tr><td class="k">SEND A</td><td>Amount sent to the Send A output. 0 to 1, default 0.</td></tr>
-<tr><td class="k">SEND B</td><td>Amount sent to the Send B output. 0 to 1, default 0.</td></tr>
-<tr><td class="k">ALL</td><td>Sends the track at the same level to every output point the track uses, in addition to the positioned signal. 0 to 1, default 0.</td></tr>
+<tr><td class="k">Z</td><td>Back to front position. -1 to 1, default 0.</td></tr>
+<tr><td class="k">XYZ</td><td>One knob that moves X, Y and Z together. See below.</td></tr>
+<tr><td class="k">SEND</td><td>Amount sent to SEND FX. 0 to 1, default 0.</td></tr>
+<tr><td class="k">ALL</td><td>In addition to the positioned signal, sends the track at equal level to every output point the track uses. 0 to 1, default 0.</td></tr>
+<tr><td class="k">FILTER</td><td>A horizontal fader. The default is the centre, shown as OFF. To the left it is a low-pass filter (LPF): the further left, the lower the cutoff. To the right it is a high-pass filter (HPF): the further right, the higher the cutoff.</td></tr>
 <tr><td class="k">LEVEL</td><td>Track level. 0 to 1, default 0.7.</td></tr>
+<tr><td class="k">GROUP</td><td>Adds the track to the linked levels. See chapter 7.</td></tr>
 </table>
+<h3>XYZ knob</h3>
+<p>Turning XYZ moves each of the three axes back and forth inside its own range. As the knob goes from minimum to maximum, an axis goes from the middle of its range to the maximum, back to the middle, to the minimum, and back to the middle. This counts as once back and forth.</p>
+<p>Double-tap or double-click XYZ to open <span class="term">TRACK n XYZ</span>:</p>
+<table>
+<tr><td class="k">BACK AND FORTH PER KNOB TURN</td><td>How many times each axis goes back and forth in one full turn of the knob. 0 to 10, default 1. At 0, XYZ does not move that axis.</td></tr>
+<tr><td class="k">X RANGE, Y RANGE, Z RANGE</td><td>The range each axis moves in. Drag the two ends of the bar. Default -1 to 1.</td></tr>
+</table>
+<p>Changing a count or a range does not move the track. It takes effect the next time XYZ is turned. Movement made with XYZ is also recorded by PAN RECORD.</p>
 <h3>Signal order</h3>
-<ul>
-<li>Input, then <span class="term">LEVEL</span>.</li>
-<li><span class="term">SEND A</span> and <span class="term">SEND B</span> are taken after <span class="term">LEVEL</span> and before <span class="term">FILTER</span>.</li>
-<li><span class="term">FILTER</span>, then distribution to the output points by position, plus the <span class="term">ALL</span> signal.</li>
-</ul>
+<ol>
+<li>Input.</li>
+<li>FILTER.</li>
+<li>LEVEL.</li>
+<li>Distribution to the output points by position, plus the ALL signal.</li>
+<li>RETURN is added.</li>
+<li>Level of each output point, and MASTER.</li>
+<li>LIMITER or SOFT CLIP, when on.</li>
+</ol>
+<p>SEND is taken after LEVEL. With <span class="term">PRE</span> checked, it is taken after FILTER and before LEVEL.</p>
 <h3>Positioning</h3>
-<p>An output point close to the track position receives more level than a distant one. When the track is near one side of the space, the output points on the opposite side fade out. The calculation works with any number of output points and with any selection of them.</p>
+<p>Output points near the track position receive more level than output points far from it. Any number and combination of output points can be used.</p>
 <h3>Adding and deleting tracks</h3>
 <ul>
-<li><span class="term">ADD TRACK</span> in the top bar adds one track at the end.</li>
-<li><span class="term">DELETE</span> on a strip asks <span class="term">Delete TRACK n?</span>. After deletion the tracks after it move up, and the input route of the deleted track is removed.</li>
-<li>At least one track is required. <span class="term">DELETE</span> is disabled when only one track is left.</li>
+<li><span class="term">ADD TRACK</span> adds a track at the end.</li>
+<li><span class="term">DELETE</span> asks <span class="term">Delete TRACK n?</span>. After deletion, the tracks behind it move up, and the input routing of the deleted track is removed.</li>
+<li>At least one track is kept. <span class="term">DELETE</span> is disabled when only one track is left.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="views">6. 3D Views and Dragging</h2>
+<h2 id="group">7. GROUP: Linked Levels</h2>
+<p>The LEVEL faders of tracks with <span class="term">GROUP</span> checked move together.</p>
+<ul>
+<li>Drag the LEVEL of one of them, and the other checked tracks change in proportion. The ratio between them stays the same.</li>
+<li>When one of the tracks reaches the maximum, the whole group stops.</li>
+<li>When the group is pulled down to 0 and pushed up again, the original ratio returns.</li>
+<li>Double-tap or double-click one of the tracks to set it to 0.7. The others change in proportion.</li>
+<li>When the dragged track is at 0 and other checked tracks are not, only the dragged track moves.</li>
+<li>Checking or unchecking GROUP does not change any level.</li>
+<li>There is one group. GROUP is off on new tracks.</li>
+</ul>
+<p>One use: external 8-channel material takes eight tracks. In <span class="term">OUTPUT</span>, check a single output point for each track, then check GROUP on all eight. One fader now controls the overall level.</p>
+
+<!-- ============================================================ -->
+<h2 id="views">8. 3D Views and Dragging</h2>
 <h3>Track 3D view</h3>
 <ul>
-<li>Shows the cube frame, the numbers of all output points and the dot of this track. Output points the track does not use are drawn dark.</li>
-<li>Drag the dot to change X, Y and Z together. The dot grows while it is dragged.</li>
-<li>When an LFO is running, the dot follows the actual position.</li>
+<li>Shows the cube wireframe, the numbers of all output points and the dot of this track. Output points this track does not use are dimmed.</li>
+<li>Drag the dot to change X, Y and Z at the same time.</li>
+<li>While an LFO is active, the dot follows the actual position.</li>
 </ul>
 <h3>3D overview</h3>
 <ul>
-<li>Each track is a dot in its track colour. The dots are for display and cannot be dragged here.</li>
-<li>Each output point is a square marker with its number. Drag a marker to move the output point. Each axis can go to twice the size of the default cube.</li>
-<li>Double-tap a marker to return that output point to its default position.</li>
-<li><span class="term">EDIT</span> opens the output editor. See chapter 9.</li>
-<li><span class="term">RESET</span> returns output points 1 to 8 to the cube layout. Output points 9 and later are not moved and not deleted.</li>
-<li>With eight or more output points, the frame lines connect output points 1 to 8 and follow them when they are moved. With fewer than eight, a standard cube is drawn as a reference.</li>
+<li>Each track is a dot in the track colour. The dots here are for display and cannot be dragged.</li>
+<li>Each output point is a numbered square marker. Drag a marker to move the output point. On each axis it can move out to twice the size of the default cube.</li>
+<li>Double-tap or double-click the marker of output points 1 to 8 to return that point to its default position.</li>
+<li><span class="term">EDIT</span> opens the output editor. See chapter 11.</li>
+<li><span class="term">RESET</span> puts output points 1 to 8 back in the cube layout. Output points 9 and later are neither moved nor deleted.</li>
+<li>With eight or more output points, the wireframe connects output points 1 to 8 and follows them when they are moved. With fewer than eight, a standard cube is drawn for reference.</li>
+<li>In the default cube layout, output points 3 and 6 appear at the same place on the screen.</li>
 </ul>
 <h3>Default positions of output points 1 to 8</h3>
 <table>
-<tr><td class="k">1</td><td>Front left bottom</td></tr>
-<tr><td class="k">2</td><td>Front right bottom</td></tr>
-<tr><td class="k">3</td><td>Rear left bottom</td></tr>
-<tr><td class="k">4</td><td>Rear right bottom</td></tr>
-<tr><td class="k">5</td><td>Front left top</td></tr>
-<tr><td class="k">6</td><td>Front right top</td></tr>
-<tr><td class="k">7</td><td>Rear left top</td></tr>
-<tr><td class="k">8</td><td>Rear right top</td></tr>
+<tr><td class="k">1</td><td>Front, left, bottom</td></tr>
+<tr><td class="k">2</td><td>Front, right, bottom</td></tr>
+<tr><td class="k">3</td><td>Back, left, bottom</td></tr>
+<tr><td class="k">4</td><td>Back, right, bottom</td></tr>
+<tr><td class="k">5</td><td>Front, left, top</td></tr>
+<tr><td class="k">6</td><td>Front, right, top</td></tr>
+<tr><td class="k">7</td><td>Back, left, top</td></tr>
+<tr><td class="k">8</td><td>Back, right, top</td></tr>
 </table>
 
 <!-- ============================================================ -->
-<h2 id="lfo">7. LFO</h2>
-<p>Each of the three axes of a track has its own LFO mode. The LFO area of the strip shows the mode of X, Y and Z in three lines. A mode other than MANUAL is shown in the track colour. Tap the area to open <span class="term">TRACK n LFO</span>.</p>
+<h2 id="lfo">9. LFO</h2>
+<p>Each of the three axes of a track has its own LFO mode. The LFO area shows the modes of X, Y and Z in three lines. Modes other than MANUAL are shown in the track colour. Press the area to open <span class="term">TRACK n LFO</span>.</p>
 <h3>Modes</h3>
 <table>
-<tr><td class="k">MANUAL</td><td>The position is the knob value.</td></tr>
-<tr><td class="k">SEQUENCER</td><td>Loops the path recorded with PAN RECORD. Without a recorded path the position stays at HOME.</td></tr>
-<tr><td class="k">RANDOM</td><td>Picks a new random target every cycle and moves toward it. The knob position is the centre.</td></tr>
-<tr><td class="k">ROTATE</td><td>A sine wave around the knob position. Turning the knob moves the centre.</td></tr>
+<tr><td class="k">MANUAL</td><td>The position equals the knob value.</td></tr>
+<tr><td class="k">SEQUENCER</td><td>Loops the path recorded with PAN RECORD. Without a recorded path, the position stays at HOME.</td></tr>
+<tr><td class="k">RANDOM</td><td>Picks a new random target each cycle and moves to it. Centred on the knob position.</td></tr>
+<tr><td class="k">ROTATE</td><td>A sine wave centred on the knob position. Turning the knob moves the centre.</td></tr>
 </table>
-<p>The <span class="term">ALL</span> row sets the same mode on all three axes. Switching back to MANUAL returns the axis to the knob position at once.</p>
+<p>The <span class="term">ALL</span> row sets all three axes to the same mode. When an axis is switched back to MANUAL, it stays at its current position and the knob moves to that position.</p>
 <h3>Knobs per axis</h3>
-<p>The knobs appear when the axis is not in MANUAL.</p>
+<p>Shown only when the axis is not in MANUAL.</p>
 <table>
-<tr><td class="k">SPEED</td><td>ROTATE and RANDOM only. 0 to 2. The three axes start with different speeds.</td></tr>
-<tr><td class="k">SMOOTH</td><td>RANDOM only. 0 to 1, default 0.5. The part of each cycle used to glide to the new target. 0 jumps. 1 arrives when the next target is picked.</td></tr>
+<tr><td class="k">SPEED</td><td>ROTATE and RANDOM only. 0 to 2, in cycles per second. The three axes start with different speeds.</td></tr>
+<tr><td class="k">SMOOTH</td><td>RANDOM only. 0 to 1, default 0.5. The part of each cycle spent gliding to the new target. 0 jumps to the target. 1 arrives when the next target is picked.</td></tr>
 <tr><td class="k">AMOUNT</td><td>0 to 1, default 1. Depth of the movement. In SEQUENCER it scales the path around HOME.</td></tr>
 </table>
 <h3>Shared controls</h3>
 <table>
-<tr><td class="k">SEQUENCER SPEED</td><td>Playback speed of the recorded path. 0 to 2, default 1. At 1 the whole path plays once per second. The three axes share one path and one playback position.</td></tr>
+<tr><td class="k">SEQUENCER SPEED</td><td>Playback speed of the recorded path. 0 to 2, default 1. At 1 it plays at the speed it was recorded. The three axes share one path and one playback position.</td></tr>
 <tr><td class="k">HOME</td><td>Stores the current position as HOME. HOME is used by SEQUENCER.</td></tr>
 </table>
-<h3>Display while an LFO is running</h3>
+<h3>Display while an LFO is active</h3>
 <ul>
-<li>The label of the X, Y or Z knob turns to the track colour.</li>
-<li>A white dot on the knob follows the actual value. The pointer stays at the manual value.</li>
+<li>The label of the X, Y or Z knob changes to the track colour.</li>
+<li>The white dot on the knob follows the actual value. The pointer stays at the manually set value.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="panrecord">8. PAN RECORD</h2>
-<p><span class="term">PAN RECORD</span> records a movement of one track and plays it back as a loop.</p>
+<h2 id="panrecord">10. PAN RECORD</h2>
+<p>PAN RECORD records the movement of a track and plays it in a loop.</p>
+<h3>First recording</h3>
+<ol>
+<li>Press <span class="term">PAN RECORD</span> on the track. The button turns red and shows <span class="term">STOP</span>. The current position is stored as HOME, and the three axes switch to MANUAL.</li>
+<li>Move the track: drag the dot in the track 3D view, or turn X, Y, Z or XYZ. Time spent standing still is recorded too.</li>
+<li>Press <span class="term">STOP</span>. The three axes switch to SEQUENCER, and the path loops at the speed it was recorded.</li>
+</ol>
 <ul>
-<li>Press <span class="term">PAN RECORD</span> on the strip. The button turns red and shows <span class="term">STOP</span>.</li>
-<li>Recording clears the previous path of the track, stores the current position as HOME and sets all three axes to MANUAL.</li>
-<li>Move the track: drag the dot in the track 3D view, or turn X, Y and Z.</li>
-<li>Press <span class="term">STOP</span>. When a movement was recorded, all three axes switch to SEQUENCER and the path loops.</li>
-<li>When nothing was moved, the path stays empty and the axes stay in MANUAL.</li>
+<li>The first recording sets AMOUNT to 1, SMOOTH to 0 and SEQUENCER SPEED to 1 on this track.</li>
+<li>A recording can be about 273 seconds long. At the limit it stops by itself and starts looping.</li>
 </ul>
-<p>Starting a recording also sets AMOUNT to 1, SMOOTH to 0 and SEQUENCER SPEED to 1 on that track. One track records at a time. Deleting the track that is recording stops the recording.</p>
+<h3>Overdubbing</h3>
+<p>Pressing <span class="term">PAN RECORD</span> when the track already has a path overdubs onto the running loop:</p>
+<ul>
+<li>The loop length does not change.</li>
+<li>Only the axes you move are overwritten, from the moment you touch them until STOP is pressed. The other axes keep playing the existing path.</li>
+<li>Dragging in the 3D view overwrites all three axes.</li>
+</ul>
+<h3>CLEAR</h3>
+<p><span class="term">CLEAR</span> deletes the path of the track. Axes in SEQUENCER switch back to MANUAL and stay at their current position. CLEAR is disabled when there is no path.</p>
+<p>One track is recorded at a time. Pressing PAN RECORD on another track first stops the running recording and keeps it. Deleting the track being recorded discards that recording.</p>
 
 <!-- ============================================================ -->
-<h2 id="outputeditor">9. Output Editor</h2>
-<p>Open it with <span class="term">EDIT</span> in the 3D overview. The title is <span class="term">OUTPUT EDITOR</span>. On Mac it opens as a sheet; on iPad it fills the screen.</p>
-<div class="fig"><img src="img/mac_02_outputs.png" alt="Output editor on Mac"></div>
-<div class="cap">Output editor on Mac.</div>
+<h2 id="outputeditor">11. Output Editor</h2>
+<p>Opened with <span class="term">EDIT</span> in the 3D overview. Its title is <span class="term">OUTPUT EDITOR</span>. On the Mac it opens as a floating panel, on iPad and iPhone in full screen.</p>
+<div class="fig"><img src="img/mac_02_outputs.png" alt="Output editor on the Mac"></div>
+<div class="cap">Output editor on the Mac.</div>
 <table>
-<tr><td class="k">OUTPUTS n / 64</td><td>Current number of output points.</td></tr>
+<tr><td class="k">OUTPUTS n / 64</td><td>Current number of output points. iPhone shows only n / 64.</td></tr>
 <tr><td class="k">ADD OUTPUT</td><td>Adds an output point at the centre and selects it. Disabled at 64.</td></tr>
-<tr><td class="k">DELETE OUTPUT</td><td>Deletes the selected output point after confirmation. The output points after it move up, together with their channel routes and track settings. At least one output point is required.</td></tr>
-<tr><td class="k">RESET</td><td>Returns output points 1 to 8 to the cube layout.</td></tr>
-<tr><td class="k">CLOSE</td><td>Closes the editor. On Mac the Esc key also closes it.</td></tr>
+<tr><td class="k">DELETE OUTPUT</td><td>Deletes the selected output point after a confirmation. The output points behind it move up, together with their channel routing and track settings. At least one output point is kept.</td></tr>
+<tr><td class="k">RESET</td><td>Puts output points 1 to 8 back in the cube layout.</td></tr>
+<tr><td class="k">CLOSE</td><td>Closes the editor. On the Mac, Esc also closes it.</td></tr>
 </table>
 <h3>Canvas</h3>
 <ul>
-<li>Tap an output point to select it. The selected point is filled with the accent colour.</li>
-<li>Drag an output point to move it. The dashed frame shows the range it can be moved in.</li>
-<li>The line above the canvas shows the number and the X, Y, Z values of the selected point.</li>
+<li>Press an output point to select it. The selected point is filled with the accent colour.</li>
+<li>Drag an output point to move it. The dashed frame shows the range it can move in.</li>
+<li>The text in the header shows the number and the X, Y and Z values of the selected point.</li>
 </ul>
 <h3>OUTPUT LEVEL</h3>
 <ul>
 <li>One level knob per output point, labelled with its number. 0 to 1, default 0.7.</li>
 <li>The fill inside the knob shows the level of that output.</li>
-<li>Tapping a knob cell also selects that output point. Use this when two points overlap on the canvas.</li>
+<li>Pressing the cell of a knob also selects that output point. Use this when two points overlap on the canvas. Dragging then moves the selected point.</li>
 </ul>
-<p>On Mac the output level knobs are in this editor. On iPad they are also in the bottom row of the main screen.</p>
+<p>On the Mac, the output level knobs are in this editor. On iPad they are also in the bottom row of the main screen, and on iPhone they are also on the OUTPUTS page.</p>
 <div class="fig"><img src="img/ipad_02_outputs.png" alt="Output editor on iPad"></div>
 <div class="cap">Output editor on iPad.</div>
+<div class="fig phones"><img src="img/iphone_04_editor.png" alt="Output editor on iPhone"></div>
+<div class="cap">Output editor on iPhone in portrait. In landscape, the buttons and level knobs are beside the canvas.</div>
 
 <!-- ============================================================ -->
-<h2 id="trackoutputs">10. Outputs per Track</h2>
-<p>Press <span class="term">OUTPUT</span> on a track strip to open <span class="term">TRACK n OUTPUTS</span>. There is one row per output point with two checkboxes.</p>
+<h2 id="trackoutputs">12. Outputs per Track</h2>
+<p>Press <span class="term">OUTPUT</span> on a track to open <span class="term">TRACK n OUTPUTS</span>. Each output point has a row with two checkboxes.</p>
 <table>
-<tr><td class="k">USE</td><td>Checked: the track is sent to this output point. Unchecked: this output point does not receive the track. The level is distributed among the checked points only. Sends are not affected.</td></tr>
-<tr><td class="k">INVERT</td><td>Inverts the polarity of the ALL signal of this track at this output point. The positioned signal is not inverted.</td></tr>
-<tr><td class="k">ALL row</td><td>Sets the checkbox for every output point at once.</td></tr>
+<tr><td class="k">USE</td><td>Checked: the track is sent to this output point. Unchecked: this output point receives neither the positioned signal nor the ALL signal of the track. The level is distributed among the checked points only.</td></tr>
+<tr><td class="k">INVERT</td><td>Inverts the polarity of the track's ALL signal at this output point. The positioned signal is not inverted.</td></tr>
+<tr><td class="k">ALL row</td><td>Sets the checkboxes of all output points at once.</td></tr>
 </table>
-<p>The <span class="term">OUTPUT</span> button lights in the track colour when the track has an unused output point or an inverted one.</p>
+<p>When a track has unused or inverted output points, its <span class="term">OUTPUT</span> button lights up in the track colour.</p>
+<p>SEND is not affected by these settings, except when PER OUTPUT is on in SEND FX. See chapter 13.</p>
 
 <!-- ============================================================ -->
-<h2 id="returnmaster">11. Return and Master</h2>
-<h3>Send</h3>
-<p>The SEND A amounts of all tracks are summed to the Send A output, and the SEND B amounts to the Send B output. Connect these outputs to external effects. The send outputs are not affected by MASTER.</p>
-<h3>RETURN A / RETURN B</h3>
+<h2 id="sendfx">13. SEND and SEND FX</h2>
+<p>The SEND signals of all tracks are summed and passed through Audio Unit effects loaded inside the app. The output of the effects is RETURN. With no effect loaded, RETURN is silent.</p>
+<h3>PRE</h3>
+<p><span class="term">PRE</span> (<span class="term">SEND PRE</span> on iPhone) is off by default, and SEND is taken after the LEVEL of each track. When it is checked, SEND is taken before LEVEL, so lowering LEVEL does not change the amount sent.</p>
+<h3>SEND FX panel</h3>
+<p>Press the button with three horizontal lines below SEND to open <span class="term">SEND FX</span> (on iPhone, <span class="term">SEND FX</span> on the OUTPUTS page). The button is shown in the accent colour when effects are loaded.</p>
 <table>
-<tr><td class="k">LEVEL</td><td>Return level. 0 to 1, default 0.7.</td></tr>
-<tr><td class="k">FILTER</td><td>-1 to 1, default 0. Same behaviour as the track FILTER.</td></tr>
+<tr><td class="k">ADD EFFECT</td><td>Choose from the Audio Unit effects installed on this device, grouped by manufacturer.</td></tr>
+<tr><td class="k">Power button</td><td>Turns the effect on or bypasses it.</td></tr>
+<tr><td class="k">OPEN</td><td>Opens the screen of the effect.</td></tr>
+<tr><td class="k">Move up, move down</td><td>Changes the order of the effects. The sound passes through them from top to bottom.</td></tr>
+<tr><td class="k">Remove</td><td>Removes the effect.</td></tr>
+</table>
+<p>Effects and their settings are stored in presets and in the autosave.</p>
+<h3>PER OUTPUT</h3>
+<p>With <span class="term">PER OUTPUT</span> unchecked, the SEND signals of all tracks are summed into one signal and pass through one set of effects.</p>
+<p>With it checked, every output point has its own copy of the effects. SEND is distributed to the output points by track position, including the ALL, USE and INVERT settings. The effect sound of an output point returns only to that same output point, so it stays in the direction of the sound.</p>
+<ul>
+<li>Set the mix of the Audio Units to 100% wet. Otherwise the dry sound doubles.</li>
+<li>There are as many copies of the effects as output points, and processor use rises accordingly. Output points not selected in <span class="term">RETURN TO</span> do not run the effects.</li>
+</ul>
+<table>
+<tr><td class="k">ALL, GROUP, INDIVIDUAL</td><td>Which output points follow when you change the effect of one. ALL: every output point. GROUP: the same group. INDIVIDUAL: only that one.</td></tr>
+<tr><td class="k">Output numbers</td><td>Select an output point. OPEN opens the effect of this output point, and COPY copies from it.</td></tr>
+<tr><td class="k">Faders</td><td>RETURN level of each output point. The default is the maximum. In ALL and GROUP, linked output points change in proportion. In INDIVIDUAL, slide one finger sideways to set several in one move. Double-tap or double-click to return to the maximum.</td></tr>
+<tr><td class="k">A to D</td><td>The group of the output point, shown only in GROUP. At first, lower output points are in A and higher ones in B.</td></tr>
+<tr><td class="k">COPY</td><td>Copies all effect settings of the selected output point to others: <span class="term">ALL OUTPUTS</span>, or a group when in GROUP. Reverb tails cut out briefly while copying.</td></tr>
+</table>
+<p>Some Audio Units have settings that are not available as parameters. These do not follow automatically. Use <span class="term">COPY</span> for them.</p>
+<h3>Steps: a separate reverb on every output</h3>
+<ol>
+<li>Open <span class="term">SEND FX</span> and press <span class="term">ADD EFFECT</span> to add a reverb.</li>
+<li>Check <span class="term">PER OUTPUT</span>.</li>
+<li>Choose <span class="term">ALL</span>, press <span class="term">OPEN</span>, set the reverb to 100% wet and set the common sound.</li>
+<li>Close the panel and turn up <span class="term">SEND</span> on the tracks.</li>
+<li>To make some output points different, return to <span class="term">SEND FX</span>, choose <span class="term">GROUP</span> or <span class="term">INDIVIDUAL</span>, press an output number, then press <span class="term">OPEN</span> and adjust.</li>
+<li>Set the reverb level of each output point with the faders.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="returnmaster">14. RETURN and MASTER</h2>
+<h3>RETURN</h3>
+<table>
+<tr><td class="k">LEVEL</td><td>RETURN level. 0 to 1, default 0.7.</td></tr>
+<tr><td class="k">FILTER</td><td>-1 to 1, default 0. Low-pass to the left, high-pass to the right, no filtering at the centre.</td></tr>
+<tr><td class="k">RETURN TO</td><td>Press <span class="term">OUTPUTS</span> to open <span class="term">RETURN OUTPUTS</span> and choose the output points RETURN is sent to. The default is all. ALL n or k OF n is shown below the button. On iPhone, press RETURN TO itself.</td></tr>
 </table>
 <ul>
-<li>Each return is a stereo input.</li>
-<li>The left channel is mixed into the odd-numbered output points (1, 3, 5 and so on). The right channel is mixed into the even-numbered output points (2, 4, 6 and so on).</li>
-<li>Returns are not affected by the USE setting of the tracks.</li>
+<li>The output of the effects is stereo. The selected output points take the left and right channels in turn, in the order of their numbers. The list shows LEFT or RIGHT.</li>
+<li>When only one output point is selected, it receives the left channel only.</li>
+<li>With PER OUTPUT on, left and right are mixed to mono and return to the same output point.</li>
+<li>RETURN is not affected by the USE settings of the tracks.</li>
+<li>The <span class="term">OUTPUTS</span> button lights up in the accent colour when not all output points are selected.</li>
 </ul>
-<h3>Output level and MASTER</h3>
+<h3>Output levels and MASTER</h3>
 <ul>
-<li>Each output point has its own level knob. 0 to 1, default 0.7.</li>
-<li><span class="term">MASTER</span> scales all output points. 0 to 1, default 0.7.</li>
+<li>Each output point has its own level. 0 to 1, default 0.7.</li>
+<li><span class="term">MASTER</span> controls the overall level of all output points. 0 to 1, default 0.7.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="meters">12. Meters</h2>
+<h2 id="protection">15. Output Protection</h2>
+<p>Found under <span class="term">Output Protection</span> in the settings screen. It handles outputs that go over the maximum level.</p>
 <table>
-<tr><td class="k">pre</td><td>Track input level, before LEVEL. Drawn darker.</td></tr>
-<tr><td class="k">post</td><td>Track level after LEVEL and before FILTER. Drawn brighter.</td></tr>
-<tr><td class="k">Output knob fill</td><td>Level of that output.</td></tr>
+<tr><td class="k">LIMITER</td><td>Mac, iPad and iPhone. Off by default. When any output goes over the maximum level, all outputs are lowered by the same amount, so the balance between output points stays the same. Adds about 2 ms of delay when on.</td></tr>
+<tr><td class="k">SOFT CLIP</td><td>iPad and iPhone only. On by default. Avoids harsh clipping. Louder outputs are lowered more, so the balance between output points changes.</td></tr>
+</table>
+<ul>
+<li>The two cannot be on at the same time. Both can be off.</li>
+<li>With both off, the outputs are not processed, and signals over the maximum level distort.</li>
+<li>This setting is stored on the device and is not part of presets.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="meters">16. Meters</h2>
+<table>
+<tr><td class="k">Pre meter</td><td>Track input level, before FILTER and LEVEL. Drawn darker.</td></tr>
+<tr><td class="k">Post meter</td><td>Level after FILTER and LEVEL. Drawn brighter.</td></tr>
+<tr><td class="k">Output knob fill</td><td>Level of that output, after the output level and MASTER.</td></tr>
 <tr><td class="k">MASTER knob fill</td><td>The highest peak among the outputs.</td></tr>
 </table>
 <ul>
-<li>The meters cover -60 dB to 0 dB.</li>
-<li>Three colours: green in the lower part, yellow above it, red at the top.</li>
-<li>On Mac the pre and post meters are at the bottom of the strip next to LEVEL. On iPad they are at the two sides of the strip.</li>
+<li>The meters range from -60 dB to 0 dB.</li>
+<li>Three colours: green at the bottom, yellow from -12 dB, red from -3 dB.</li>
+<li>On the Mac, the pre and post meters are side by side to the left of the LEVEL fader. On iPad they are in the lower half of the strip with the buttons between them, pre on the left and post on the right. On iPhone they are on both sides of the LEVEL fader, pre on the left and post on the right.</li>
+<li>On iPhone, output meters are beside the faders on the OUTPUTS page, and the master meter is along the lower edge of the MASTER fader.</li>
+<li>Output and MASTER meters are measured before LIMITER and SOFT CLIP.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="hue">13. HUE</h2>
-<p>Tap the colour swatch in the top bar to open <span class="term">ACCENT HUE</span>.</p>
+<h2 id="hue">17. HUE</h2>
+<p>Press the swatch to open <span class="term">ACCENT HUE</span>.</p>
 <ul>
 <li>Drag on the outer ring to change the hue.</li>
-<li>Drag up or down on the centre disc, labelled <span class="term">SATURATION</span>, to change the saturation.</li>
-<li>The accent colour and all track colours follow the hue. Track colours keep a fixed distance from the accent hue.</li>
-<li>The meter colours, the recording red and the MASTER gold keep their hue. Their saturation follows the saturation setting.</li>
+<li>Drag up and down on the centre disc, labelled <span class="term">SATURATION</span>, to change the saturation.</li>
+<li>The accent colour and all track colours follow the hue. The hues of the track colours keep a fixed distance from the accent colour.</li>
+<li>The meter colours, the red of recording and the gold of MASTER keep their hue. Their saturation follows the saturation setting.</li>
 </ul>
-<p>The HUE setting is stored on the device. It is not part of a preset.</p>
+<p>The HUE setting is stored on the device and is not part of presets.</p>
 
 <!-- ============================================================ -->
-<h2 id="presets">14. Presets and Autosave</h2>
+<h2 id="presets">18. Presets, RESET ALL and Autosave</h2>
 <h3>Autosave</h3>
 <ul>
-<li>The mixer state is saved automatically after a change, and when the app goes to the background or quits.</li>
-<li>The state is restored at the next launch: the number of tracks, the number and positions of output points, and the controls.</li>
+<li>The mixer state is saved automatically after changes, and when the app goes to the background or quits.</li>
+<li>The next launch restores the number of tracks, the number and positions of the output points, the controls, the recorded paths and SEND FX.</li>
 </ul>
-<h3>Presets</h3>
-<p>Presets are in the <span class="term">Presets</span> section of the settings screen.</p>
+<h3>Saving and loading</h3>
+<p>On Mac and iPad, the buttons are in the top bar. On iPhone, press <span class="term">PRESET</span> next to MASTER.</p>
 <table>
-<tr><td class="k">Save Current Setup</td><td>Opens <span class="term">Save Preset</span>. Enter a name and press Save.</td></tr>
-<tr><td class="k">Load</td><td>Tap a preset in the list. The loaded preset has a check mark. The number of tracks and output points follows the preset.</td></tr>
-<tr><td class="k">Delete</td><td>Mac: right-click the preset and choose Delete. iPad: swipe the row to the left and tap Delete. A confirmation is shown.</td></tr>
+<tr><td class="k">SAVE</td><td>Overwrites the current preset. When there is none, it asks for a name.</td></tr>
+<tr><td class="k">SAVE AS</td><td>Asks for a name and saves a new preset.</td></tr>
+<tr><td class="k">LOAD</td><td>Opens the preset list. Press a row to load it. The current preset has a check mark. On iPhone, the list is on the PRESET page itself.</td></tr>
+<tr><td class="k">DELETE</td><td>Deletes that preset from the list. A confirmation is shown.</td></tr>
 </table>
 <ul>
-<li>Each row shows the name and the time of the last change.</li>
-<li>On Mac a preset also stores the audio routing, and loading it applies the routing. A preset with routing is marked with a connector icon.</li>
-<li>On iPad a preset does not store routing.</li>
+<li>Each row of the list shows the name and the time of the last change.</li>
+<li>When a preset is loaded, the number of tracks and output points follows the preset.</li>
+<li>After saving, loading or deleting, the status text shows the result for a short time. If it fails, the reason is shown in red.</li>
+<li>On the Mac, presets also store the audio routing and apply it when loaded. Presets with routing have a connector icon in the settings screen. Presets on iPad and iPhone do not contain routing.</li>
+</ul>
+<p>The <span class="term">Presets</span> section of the settings screen has the same list and <span class="term">Save As New Preset</span>. To delete there: on the Mac, right-click the preset and choose Delete. On iPad and iPhone, swipe the row to the left and tap Delete.</p>
+<h3>RESET ALL</h3>
+<p>After a confirmation, all controls return to their defaults.</p>
+<ul>
+<li>Removed: recorded paths and the effects in SEND FX.</li>
+<li>Kept: the number of tracks, the positions of the output points, audio routing, Output Protection and HUE.</li>
+<li>Saved presets are not affected. Afterwards there is no current preset, and SAVE asks for a name.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="faq">15. Troubleshooting</h2>
-<h3>No sound on Mac</h3>
+<h2 id="faq">19. Troubleshooting</h2>
+<h3>No sound on the Mac</h3>
 <ul>
-<li>Open the settings screen and check that each Speaker row has a device and a channel.</li>
-<li>Check that each Track row under Inputs has a device and a channel.</li>
-<li>Check LEVEL on the track, the output level knobs in the output editor, and MASTER.</li>
+<li>Open the settings screen and check that every Speaker row has a device and a channel.</li>
+<li>Check that every Track row under Inputs has a device and a channel.</li>
+<li>Check the LEVEL of the track, the output level knobs in the output editor, and MASTER.</li>
 </ul>
-<h3>A new output point is silent</h3>
-<p>On Mac a new output point is not assigned to a device. Assign it in the settings screen.</p>
-<h3>A track is missing from some output points</h3>
-<p>Open OUTPUT on the track strip and check USE.</p>
+<h3>No sound on iPad or iPhone, or sound from the wrong speaker</h3>
+<ul>
+<li>Open the settings screen. Check the input channel of each track in <span class="term">Input Mapping</span> and the output channel of each output point in <span class="term">Output Mapping</span>.</li>
+<li>Check the current device and its channel counts in <span class="term">Audio Device</span>. A channel beyond the channel count of the device is silent.</li>
+<li>Check that microphone permission is allowed.</li>
+</ul>
+<h3>iPhone without an audio interface</h3>
+<p>Sound plays from the iPhone speaker. Only output points assigned to channels the device has can be heard.</p>
+<h3>A new output point has no sound</h3>
+<p>Choose a channel for it in the settings screen. On the Mac, also choose a device.</p>
+<h3>SEND is turned up but there is no effect sound</h3>
+<ul>
+<li>Open SEND FX and check that an effect has been added and its power button is on. RETURN is silent without effects.</li>
+<li>Check the LEVEL of RETURN and RETURN TO.</li>
+<li>With PER OUTPUT on, check the fader of each output point.</li>
+</ul>
+<h3>The dry sound gets louder with PER OUTPUT on</h3>
+<p>Set the mix of the Audio Units to 100% wet.</p>
+<h3>A track cannot be heard on some output points</h3>
+<p>Open OUTPUT on the track and check USE.</p>
+<h3>Other tracks move when one LEVEL is dragged</h3>
+<p>GROUP is checked on these tracks. Uncheck it to adjust a track alone.</p>
 <h3>SEQUENCER does not move the track</h3>
 <p>The track has no recorded path. Record one with PAN RECORD. Also check AMOUNT and SEQUENCER SPEED.</p>
 <h3>RESET does not move output points 9 and later</h3>
-<p>RESET only applies to output points 1 to 8.</p>
+<p>RESET in the 3D overview and in the editor works only on output points 1 to 8.</p>
 <h3>DELETE or DELETE OUTPUT is disabled</h3>
-<p>At least one track and one output point are required.</p>
-<h3>Red text in the top bar</h3>
-<p>The audio system reported a problem. Check the device connection. On Mac, check the routing in the settings screen and press Refresh Devices.</p>
-<h3>The iPad channel map cannot be changed</h3>
-<p>The map is fixed. Use an audio interface with enough channels and connect according to the table in chapter 4.</p>
+<p>At least one track and one output point are kept. Select an output point before deleting it.</p>
+<h3>Red text about an audio problem</h3>
+<p>The audio system reported a problem. Check the device connection. On the Mac, check the routing in the settings screen and press Refresh Devices.</p>
 
 <!-- ============================================================ -->
-<h2 id="contact">16. Contact</h2>
+<h2 id="contact">20. Contact</h2>
 <p>Email: <a href="mailto:mmmmmmmadman@yahoo.com.tw" style="color:#F27455;text-decoration:none">mmmmmmmadman@yahoo.com.tw</a></p>
 <p>Website: <a href="https://madzine.work" style="color:#F27455;text-decoration:none">madzine.work</a></p>
 
-<footer>MADZINE — DECA PYRAMID v1.3</footer>
+<footer>MADZINE — DECA PYRAMID v1.3.3</footer>
 </main>
 </div>
 <script>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADZINE — DECA PYRAMID</title>
-  <meta name="description" content="iPad 與 macOS 的 3D 空間混音器，最多 64 軌、64 個輸出點，每軌 X / Y / Z 各有 LFO">
+  <meta name="description" content="iPhone、iPad 與 macOS 的 3D 空間混音器，最多 64 軌、64 個輸出點，每軌 X / Y / Z 各有 LFO">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -68,6 +68,13 @@
       border: 1px solid var(--border-default);
       transition: opacity var(--duration-slow) var(--ease-default);
       cursor: pointer;
+    }
+    /* Portrait screenshots: whole image, limited height */
+    .col-right > img.is-portrait {
+      width: auto;
+      max-width: 100%;
+      max-height: 80vh;
+      align-self: flex-start;
     }
     .shot-caption {
       margin-top: calc(-1 * var(--space-6));
@@ -234,7 +241,7 @@
         <span data-i18n="common.back">返回</span>
       </a>
       <h1>DECA PYRAMID</h1>
-      <p class="card__tag">iPad / macOS</p>
+      <p class="card__tag">iPhone / iPad / macOS</p>
       <p data-i18n="apps.decapyramid.subtitle">3D 空間混音器</p>
       <p class="hero-collab" data-i18n="apps.decapyramid.collab">Collaborate with HATAKEN</p>
     </div>
@@ -246,7 +253,7 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.decapyramid.intro">DECA PYRAMID 是 iPad 與 macOS 上的 3D 空間混音器，與 HATAKEN 合作開發。</p>
+            <p class="intro-text" data-i18n-html="apps.decapyramid.intro">DECA PYRAMID 是 iPhone、iPad 與 macOS 上的 3D 空間混音器，與 HATAKEN 合作開發。每一軌的聲源在空間中有 X、Y、Z 位置，程式依聲源和每個輸出點的距離分配音量，離得越近越大聲。軌道從 1 軌開始，按 ADD TRACK 增加，最多 64 軌，每一軌都可以刪除，至少保留 1 軌。<br><br>輸出點最多 64 個，預設 8 個，放在立方體的八個角。在 3D 總覽按 EDIT 開啟 OUTPUT EDITOR，可以拖曳移動輸出點，也可以新增或刪除，每個點有 OUTPUT LEVEL 旋鈕；RESET 把第 1 到 8 點放回立方體的位置。每一軌的 OUTPUT 清單用 USE 勾選要送往哪些輸出點；勾選 INVERT 的點，ALL 送過去的訊號會反相。<br><br>每一軌有 X、Y、Z、XYZ、SEND、ALL 旋鈕與 FILTER 橫桿。XYZ 同時移動三軸。FILTER 往左是低通，往右是高通。ALL 把聲音以相同音量送到 USE 勾選的每個輸出點，和依位置分配的聲音相加。LEVEL 推桿雙擊回到 0.7，VU 表分 pre 與 post。勾選 GROUP 的軌道，拖曳其中一支 LEVEL，其他支依比例一起變動。<br><br>SEND 把各軌的聲音送進 SEND FX，也就是 App 內的 Audio Unit 效果鏈，處理後由 RETURN 回到輸出點。效果使用裝置上已安裝的 Audio Unit，App 本身不附效果。RETURN 有 LEVEL 與 FILTER，RETURN TO 選擇回到哪些輸出點。勾選 PER OUTPUT 後，每個輸出各有一份效果，處理後的聲音回到同一個輸出；編輯時可選 ALL、GROUP、INDIVIDUAL，決定改一個輸出時哪些輸出跟著改。<br><br>X、Y、Z 三軸各自選擇 LFO 模式：MANUAL、SEQUENCER、RANDOM、ROTATE。按 PAN RECORD 後在 3D 視圖拖曳聲源，會錄下移動路徑；按 STOP 後三軸切換為 SEQUENCER，循環播放這條路徑。<br><br>SAVE、SAVE AS、LOAD 儲存與載入預設檔，RESET ALL 把控制項恢復為預設值。目前狀態也會自動儲存。齒輪旁的色塊開啟 ACCENT HUE 色相環，可以改介面主色，在中央上下拖曳可調飽和度。<br><br>macOS 版可把每個輸出點與各軌輸入指定到任一音訊裝置的任一聲道，可同時使用多台介面。iPhone 與 iPad 版一次使用一台音訊介面，每一軌的輸入聲道與每個輸出點的輸出聲道在設定中選擇，App 進入背景後繼續發聲。iPhone 版支援直式與橫式，分為 TRACK、MIXER、OUTPUTS 三頁。<br><br>設定中的 LIMITER 在輸出超過滿刻度時，把所有輸出一起降低相同的量。iPhone 與 iPad 版另有 SOFT CLIP，各聲道分開處理。DSP 核心以 C++17 撰寫，介面以 Swift / SwiftUI 撰寫。</p>
           </div>
 
           <div class="col-right">
@@ -259,6 +266,11 @@
               <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_01_main.png" alt="DECA PYRAMID iPad" data-full="assets/images/software/DECAPyramid_ipad_01_main.png" data-caption="apps.decapyramid.captions.ipadMain" onclick="switchImage(this)">
               <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_02_outputs.png" alt="DECA PYRAMID iPad OUTPUT" data-full="assets/images/software/DECAPyramid_ipad_02_outputs.png" data-caption="apps.decapyramid.captions.ipadOutputs" onclick="switchImage(this)">
               <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_ipad_03_settings.png" alt="DECA PYRAMID iPad SETTINGS" data-full="assets/images/software/DECAPyramid_ipad_03_settings.png" data-caption="apps.decapyramid.captions.ipadSettings" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_iphone_01_track.png" alt="DECA PYRAMID iPhone TRACK" data-full="assets/images/software/DECAPyramid_iphone_01_track.png" data-orient="portrait" data-caption="apps.decapyramid.captions.iphoneTrack" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_iphone_02_mixer.png" alt="DECA PYRAMID iPhone MIXER" data-full="assets/images/software/DECAPyramid_iphone_02_mixer.png" data-orient="portrait" data-caption="apps.decapyramid.captions.iphoneMixer" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_iphone_03_outputs.png" alt="DECA PYRAMID iPhone OUTPUTS" data-full="assets/images/software/DECAPyramid_iphone_03_outputs.png" data-orient="portrait" data-caption="apps.decapyramid.captions.iphoneOutputs" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_iphone_04_editor.png" alt="DECA PYRAMID iPhone OUTPUT EDITOR" data-full="assets/images/software/DECAPyramid_iphone_04_editor.png" data-orient="portrait" data-caption="apps.decapyramid.captions.iphoneEditor" onclick="switchImage(this)">
+              <img class="thumb-strip__item" src="assets/images/software/DECAPyramid_iphone_05_settings.png" alt="DECA PYRAMID iPhone SETTINGS" data-full="assets/images/software/DECAPyramid_iphone_05_settings.png" data-orient="portrait" data-caption="apps.decapyramid.captions.iphoneSettings" onclick="switchImage(this)">
             </div>
 
             <a href="https://apps.apple.com/app/id6844573479" target="_blank" rel="noopener" class="launch-btn" data-i18n="apps.decapyramid.appstore">前往 App Store</a>
@@ -284,15 +296,17 @@
               <h2 data-i18n="common.tech">技術資訊</h2>
               <dl class="tech-table">
                 <dt data-i18n="common.platform">平台</dt>
-                <dd>iPad / macOS</dd>
+                <dd>iPhone / iPad / macOS</dd>
                 <dt data-i18n="apps.decapyramid.requirements">系統需求</dt>
-                <dd data-i18n="apps.decapyramid.requirementsValue">macOS 14 以上 / iPadOS 17 以上（只支援 iPad，不含 iPhone）</dd>
+                <dd data-i18n="apps.decapyramid.requirementsValue">macOS 14 以上 / iOS 17 以上 / iPadOS 17 以上</dd>
                 <dt data-i18n="common.language">開發語言</dt>
                 <dd>C++17 / Swift / SwiftUI</dd>
                 <dt>Spatial</dt>
                 <dd>Distance-based amplitude panning, 1–64 tracks, 1–64 output points</dd>
                 <dt>Audio I/O</dt>
-                <dd>macOS: CoreAudio multi-device routing / iPad: USB audio interface</dd>
+                <dd>macOS: CoreAudio multi-device routing / iPhone, iPad: one audio interface, selectable channels</dd>
+                <dt>SEND FX</dt>
+                <dd>Audio Unit host (effect / music effect)</dd>
               </dl>
             </div>
           </div>
@@ -310,13 +324,14 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261223a"></script>
+  <script src="js/i18n.js?v=20261225a"></script>
   <script src="js/main.js"></script>
   <script>
     function switchImage(thumb) {
       var mainImg = document.getElementById('main-image');
       mainImg.src = thumb.dataset.full;
       mainImg.alt = thumb.alt;
+      mainImg.classList.toggle('is-portrait', thumb.dataset.orient === 'portrait');
       var caption = document.getElementById('shot-caption');
       caption.setAttribute('data-i18n', thumb.dataset.caption);
       caption.textContent = I18N.t(thumb.dataset.caption);

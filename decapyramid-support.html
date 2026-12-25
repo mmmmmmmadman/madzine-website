@@ -109,31 +109,49 @@
         <h2 data-i18n="apps.decapyramid.support.faqTitle">常見問題</h2>
 
         <h3 data-i18n="apps.decapyramid.support.q1">如何連接音訊介面？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a1">macOS：按標題列的齒輪開啟設定，把每個輸出點、SEND A、SEND B、各軌輸入與 RETURN A / B 指定到任一裝置與聲道，可同時使用多台裝置；新接上的裝置按 Refresh Devices 重新列出。<br><br>iPad：接上一台 USB 音訊介面，聲道對應固定如下。輸入 1 至 8 為軌道 1 至 8，9 至 10 為 RETURN A，11 至 12 為 RETURN B，13 以後為軌道 9 至 64。輸出 1 至 8 為輸出點 1 至 8，9 為 SEND A，10 為 SEND B，11 以後為輸出點 9 至 64。</p>
+        <p data-i18n-html="apps.decapyramid.support.a1">macOS：按標題列的齒輪開啟設定，把每個輸出點（Speaker）與各軌輸入（Track）指定到任一裝置與聲道，可同時使用多台裝置；新接上的裝置按 Refresh Devices 重新列出。<br><br>iPhone / iPad：一次使用一台音訊介面。按齒輪開啟設定，在 Audio Device 選擇裝置，在 Input Mapping 選擇每一軌的輸入聲道，在 Output Mapping 選擇每個輸出點的輸出聲道，不使用的選 None。初始對應是軌道 1 至 8 使用輸入 1 至 8，輸出點 1 至 8 使用輸出 1 至 8。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q2">聲音怎麼分配到各個輸出點？</h3>
         <p data-i18n-html="apps.decapyramid.support.a2">依聲源和每個輸出點的距離決定音量，離得越近越大聲。聲源接近空間邊緣時，另一側的輸出點音量會逐漸降到零。只有該軌 USE 勾選的輸出點參與分配。預設 8 個輸出點位於立方體頂點，可在 OUTPUT EDITOR 移動、新增或刪除，最多 64 點。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q3">如何增加或刪除軌道？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a3">按標題列的 ADD TRACK 新增軌道，最多 64 軌，標題列顯示目前軌數。每軌的 DELETE 在確認後刪除該軌，後面的軌道依序往前遞補；至少保留 1 軌。</p>
+        <p data-i18n-html="apps.decapyramid.support.a3">按 ADD TRACK 新增軌道，最多 64 軌。macOS 與 iPad 的 ADD TRACK 在標題列；iPhone 在 TRACK 頁軌道編號列的末端，MIXER 頁也有。每軌的 DELETE 在確認後刪除該軌，後面的軌道依序往前遞補；至少保留 1 軌。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q4">如何編輯輸出點？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a4">在 3D 總覽按 EDIT 開啟 OUTPUT EDITOR：拖曳移動輸出點、ADD OUTPUT 新增、DELETE OUTPUT 刪除（至少保留 1 點），每點有 OUTPUT LEVEL 旋鈕。按 RESET 把 1 至 8 點放回立方體位置。每軌的 OUTPUT 清單以 USE 勾選框選擇送往哪些輸出點。</p>
+        <p data-i18n-html="apps.decapyramid.support.a4">在 3D 總覽按 EDIT 開啟 OUTPUT EDITOR（iPhone 的 3D 總覽在 OUTPUTS 頁）：拖曳移動輸出點、ADD OUTPUT 新增，選取一點後按 DELETE OUTPUT 刪除（至少保留 1 點），每點有 OUTPUT LEVEL 旋鈕。按 RESET 把 1 至 8 點放回立方體位置。每軌的 OUTPUT 清單以 USE 勾選框選擇送往哪些輸出點。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q5">每軸 LFO 如何運作？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a5">點軌道上的 LFO 摘要區開啟設定視窗。X、Y、Z 三軸各自選擇 MANUAL、SEQUENCER、RANDOM 或 ROTATE，並分別調整 SPEED、SMOOTH、AMOUNT 等參數；ALL 列可一次設定三軸。</p>
+        <p data-i18n-html="apps.decapyramid.support.a5">點軌道上的 LFO 摘要區開啟設定視窗。X、Y、Z 三軸各自選擇 MANUAL、SEQUENCER、RANDOM 或 ROTATE；ALL 列可一次設定三軸。SPEED 用於 RANDOM 與 ROTATE，SMOOTH 用於 RANDOM，AMOUNT 用於 MANUAL 以外的模式。SEQUENCER SPEED 與 HOME 由三軸共用。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q6">如何錄製空間移動路徑？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a6">按軌道上的 PAN RECORD 開始錄製，按鈕變為 STOP。在 3D 視圖拖曳移動聲源，完成後按 STOP。錄到路徑時，三軸自動切換為 SEQUENCER 循環播放。</p>
+        <p data-i18n-html="apps.decapyramid.support.a6">按軌道上的 PAN RECORD 開始錄製，按鈕變為 STOP。在 3D 視圖拖曳移動聲源，完成後按 STOP，三軸切換為 SEQUENCER 循環播放。已有路徑時再按 PAN RECORD，只會改寫拖動過的軸。CLEAR 清除錄好的路徑。</p>
 
         <h3 data-i18n="apps.decapyramid.support.q7">如何調整軌道音量？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a7">拖曳每軌的 LEVEL 推桿。macOS 版推桿在軌道內，iPad 版在軌道兩側。雙擊推桿回到預設值 0.7。</p>
+        <p data-i18n-html="apps.decapyramid.support.a7">拖曳每軌的 LEVEL 推桿。macOS 版的推桿在軌道下方，iPad 版在軌道下半部右側，iPhone 版在 TRACK 頁右側，MIXER 頁可同時看到多軌的推桿。雙擊推桿回到預設值 0.7。</p>
 
-        <h3 data-i18n="apps.decapyramid.support.q8">如何改變介面顏色？</h3>
-        <p data-i18n-html="apps.decapyramid.support.a8">點標題列齒輪旁的色塊開啟 ACCENT HUE 色相環。拖曳外環改變主色，各軌顏色跟著變動；在中央圓上下拖曳調整飽和度。</p>
+        <h3 data-i18n="apps.decapyramid.support.q8">如何同時調整多軌的音量？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a8">在要一起調整的軌道勾選 GROUP，拖曳其中任一支 LEVEL，其他勾選的軌道依比例變動。其中一支到達頂端時，整組停止上升。GROUP 只有一組。</p>
 
-        <h3 data-i18n="apps.decapyramid.support.q9">系統需求</h3>
-        <div data-i18n-html="apps.decapyramid.support.a9"><ul><li>macOS 14 以上</li><li>iPadOS 17 以上（只支援 iPad，不含 iPhone）</li><li>使用多個輸出點時需要多聲道音訊介面</li></ul></div>
+        <h3 data-i18n="apps.decapyramid.support.q9">如何使用 SEND 效果？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a9">開啟 SEND FX 面板（macOS 與 iPad 是 SEND 旁的清單圖示按鈕，iPhone 是 OUTPUTS 頁的 SEND FX），按 ADD EFFECT 選擇裝置上已安裝的 Audio Unit 效果，再轉動軌道的 SEND 旋鈕。App 本身不附效果；沒有加入效果時，RETURN 沒有聲音。OPEN 開啟效果的操作畫面。效果的乾濕比設為 100% wet，否則原音會重複。勾選 SEND 的 PRE，SEND 取自 LEVEL 之前的訊號；不勾選則取自 LEVEL 之後。RETURN TO 選擇效果聲回到哪些輸出點。</p>
+
+        <h3 data-i18n="apps.decapyramid.support.q10">如何讓每個輸出各自有殘響？</h3>
+        <div data-i18n-html="apps.decapyramid.support.a10"><ul><li>開啟 SEND FX 面板，勾選 PER OUTPUT。</li><li>按 ADD EFFECT 選擇殘響 Audio Unit，並設為 100% wet。每個輸出會各有一份，處理後的聲音回到同一個輸出。</li><li>選擇連動方式：ALL 是改一個輸出，全部跟著改；GROUP 是同組（A 至 D）跟著改；INDIVIDUAL 是只改該輸出。</li><li>點輸出編號選取輸出，再按 OPEN 編輯它的效果。推桿調整各輸出的 RETURN 音量。</li><li>COPY 把選取輸出的全部效果設定複製到所有輸出或某一組。複製時殘響的尾音會短暫中斷。</li><li>在 RETURN TO 沒有勾選的輸出點不執行效果。</li></ul></div>
+
+        <h3 data-i18n="apps.decapyramid.support.q11">如何存檔與歸零？</h3>
+        <div data-i18n-html="apps.decapyramid.support.a11"><ul><li>macOS 與 iPad 的 SAVE、SAVE AS、LOAD、RESET ALL 在標題列；iPhone 按 MASTER 旁的 PRESET 開啟。</li><li>SAVE 覆寫目前的預設檔；還沒有預設檔時會要求輸入名稱。SAVE AS 以新名稱儲存。</li><li>LOAD 列出已儲存的預設檔，點一下載入，每一列的 DELETE 在確認後刪除。iPhone 的清單直接顯示在 PRESET 頁。</li><li>RESET ALL 在確認後把控制項恢復為預設值，並移除錄好的路徑與 SEND FX 的效果。軌道數、輸出點位置、裝置與聲道設定、LIMITER 與 SOFT CLIP 會保留，已儲存的預設檔不受影響。</li><li>macOS 版的預設檔包含裝置路由，iPhone 與 iPad 版不包含。</li></ul></div>
+
+        <h3 data-i18n="apps.decapyramid.support.q12">LIMITER 與 SOFT CLIP 有什麼不同？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a12">兩者都在設定的 Output Protection，用來處理超過滿刻度的輸出。LIMITER 把所有輸出一起降低相同的量，各輸出之間的比例不變，開啟時增加約 2 ms 延遲，預設關閉。SOFT CLIP 只有 iPhone 與 iPad 版有，各聲道分開處理，較大聲的輸出降低較多，預設開啟。兩者一次只能開一個，也可以都關閉；都關閉時，超過滿刻度的訊號會失真。</p>
+
+        <h3 data-i18n="apps.decapyramid.support.q13">切換到其他 App 時會停止發聲嗎？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a13">iPhone 與 iPad 版進入背景後繼續發聲，也可以和其他 App 的聲音同時播放。</p>
+
+        <h3 data-i18n="apps.decapyramid.support.q14">如何改變介面顏色？</h3>
+        <p data-i18n-html="apps.decapyramid.support.a14">點齒輪旁的色塊開啟 ACCENT HUE 色相環。拖曳外環改變主色，各軌顏色跟著變動；在中央圓上下拖曳調整飽和度。</p>
+
+        <h3 data-i18n="apps.decapyramid.support.q15">系統需求</h3>
+        <div data-i18n-html="apps.decapyramid.support.a15"><ul><li>macOS 14 以上</li><li>iOS 17 以上（iPhone）</li><li>iPadOS 17 以上（iPad）</li><li>使用多個輸出點時需要多聲道音訊介面</li><li>使用 SEND FX 時需要已安裝的 Audio Unit 效果</li></ul></div>
 
         <ul class="doc-links">
           <li><a href="decapyramid.html">DECA PYRAMID</a></li>
@@ -148,7 +166,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">© {year} MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261223a"></script>
+  <script src="js/i18n.js?v=20261225a"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
