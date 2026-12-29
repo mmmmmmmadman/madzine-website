@@ -263,18 +263,23 @@
                       allowfullscreen></iframe>
             </div>
 
-            <img id="main-image" src="assets/images/software/AUBundle_modhub_sequencer.jpg" alt="MOD HUB Sequencer">
+            <img id="main-image" src="assets/images/software/AUBundle_modhub_grid.jpg" alt="MOD HUB">
             <!-- Thumbnail strip under main image -->
             <div class="thumb-strip">
               <img class="thumb-strip__item active"
-                   src="assets/images/software/AUBundle_modhub_sequencer.jpg"
-                   alt="MOD HUB Sequencer"
-                   data-full="assets/images/software/AUBundle_modhub_sequencer.jpg"
+                   src="assets/images/software/AUBundle_modhub_grid.jpg"
+                   alt="MOD HUB"
+                   data-full="assets/images/software/AUBundle_modhub_grid.jpg"
                    onclick="switchImage(this)">
               <img class="thumb-strip__item"
-                   src="assets/images/software/AUBundle_modhub_lfo.jpg"
-                   alt="MOD HUB LFO and DRAW"
-                   data-full="assets/images/software/AUBundle_modhub_lfo.jpg"
+                   src="assets/images/software/AUBundle_modhub_focus.jpg"
+                   alt="MOD HUB FOCUS"
+                   data-full="assets/images/software/AUBundle_modhub_focus.jpg"
+                   onclick="switchImage(this)">
+              <img class="thumb-strip__item"
+                   src="assets/images/software/AUBundle_modhub_euclid.jpg"
+                   alt="MOD HUB EUCLID"
+                   data-full="assets/images/software/AUBundle_modhub_euclid.jpg"
                    onclick="switchImage(this)">
               <img class="thumb-strip__item"
                    src="assets/images/software/AUBundle_unirhythm_drums.jpg"
@@ -292,9 +297,9 @@
                    data-full="assets/images/software/AUBundle_chaostrio_full.jpg"
                    onclick="switchImage(this)">
               <img class="thumb-strip__item"
-                   src="assets/images/software/AUBundle_chaostrio_simple.jpg"
+                   src="assets/images/software/AUBundle_chaostrio_simple.jpg?v=20261229a"
                    alt="ChaosTrio Simple View"
-                   data-full="assets/images/software/AUBundle_chaostrio_simple.jpg"
+                   data-full="assets/images/software/AUBundle_chaostrio_simple.jpg?v=20261229a"
                    onclick="switchImage(this)">
               <img class="thumb-strip__item"
                    src="assets/images/software/AUBundle_oscilloscope_overview.jpg"
@@ -315,7 +320,7 @@
               <h2 data-i18n="common.features">特色一覽</h2>
               <ul class="feature-list">
                 <li data-i18n="apps.aubundle.features.format">一個 app 內含六個 AUv3 外掛，在宿主中顯示為八個項目</li>
-                <li data-i18n="apps.aubundle.features.modhub">MOD HUB：8 段 SEQUENCER（A / B 兩組，可 CROSSFADE）、六個 LFO、DRAW 手繪，混合送到四個輸出（MIDI 版 / CV 版）</li>
+                <li data-i18n="apps.aubundle.features.modhub">MOD HUB：六軌手繪電壓，每軌有 CV 與 ENV 兩路輸出，EUCLID，形狀 PRESET 可自存（MIDI 版 / CV 版）</li>
                 <li data-i18n="apps.aubundle.features.unirhythm">Universal Rhythm：四個角色、九個聲部、九種風格，逐步調整 velocity / probability / decay / ratchet（MIDI 版 / 內建鼓聲版）</li>
                 <li data-i18n="apps.aubundle.features.sampler">內建鼓聲版 sampler：載入音訊檔、切片、粒子合成播放，MULTI-OUTPUT 分聲部輸出</li>
                 <li data-i18n="apps.aubundle.features.chaostrio">ChaosTrio：三個 slot，DELAY / KARPLUS / weiii Documenta，五種接法，Lorenz chaos 調變</li>
@@ -323,7 +328,7 @@
                 <li data-i18n="apps.aubundle.features.thekick">theKICK：大鼓合成器，PITCH 20 到 200 Hz，以 WAV 檔做四種調變，用 MIDI 音符演奏</li>
                 <li data-i18n="apps.aubundle.features.weiiiinst">weiii Documenta Instrument：WAV 自動切片，SLICE / PITCH 兩種琴鍵模式，最多 8 個聲部，用 MIDI 音符演奏</li>
                 <li data-i18n="apps.aubundle.features.help">英文 / 繁體中文 / 日文說明模式</li>
-                <li data-i18n="apps.aubundle.features.theme">DARK / LIGHT 介面，色相可調</li>
+                <li data-i18n="apps.aubundle.features.theme">DARK / LIGHT 介面，色相、飽和度、亮度可調</li>
                 <li data-i18n="apps.aubundle.features.automation">參數可在宿主中寫入 automation</li>
               </ul>
             </div>
@@ -354,7 +359,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261225a"></script>
+  <script src="js/i18n.js?v=20261229a"></script>
   <script src="js/main.js"></script>
   <script>
     function switchImage(thumb) {

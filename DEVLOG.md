@@ -1,5 +1,14 @@
 # MADZINE Website 開發紀錄
 
+## 2026-12-29
+
+### AU Bundle 頁改為 1.2.0 內容（上線時 App Store 仍是 1.1.0，1.2.0 送審中）
+
+- 依據：`Commercial/HONKIUtility/docs/manual/MODHUB_Manual_0.1_*.html`、ChaosTrio 三語說明書
+- `js/i18n.js` 三語 `apps.aubundle`：MOD HUB 段落與 features.modhub 改寫；ChaosTrio SIMPLE 改為只使用一個可選的 slot；HUE 加飽和度與亮度
+- 圖：`AUBundle_modhub_sequencer`、`_lfo` 不再引用，換成 `_modhub_grid`、`_modhub_focus`、`_modhub_euclid`；`_chaostrio_simple` 換新圖。皆為離線渲染 2752×2064 縮到 1600 寬、q82
+- 引用 `js/i18n.js` 的 45 個 HTML 的 `?v=` 改為 `20261229a`
+
 ## 2026-12-25
 
 ### DECA PYRAMID 產品頁、支援頁、隱私權頁改為 1.3.3 內容
