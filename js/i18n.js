@@ -516,6 +516,11 @@ const I18N = {
           intro1: '2026 年 4 月，藝術家周穆（Murky Ghost）於札幌天神山藝術工作室駐村期間，邀請每日造訪者講述「未曾說出口的事」，蒐集了九天份的話語。她將這些故事拆解為碎片化的關鍵字、狀態與內在矛盾，化為空間中盤旋的鴉群。',
           intro2: '展場後方的影像作品由 MADZINE 製作，將周穆駐村期間的手寫日記轉化為「打字文字構成手寫筆畫」的即時影像。每分鐘自動換頁切換段落，當觀者走進畫面時，文字會避開人形並縮小，呈現語言「在飛行中」尚未成形或已然破碎的狀態。',
           intro3: '',
+          online: {
+            title: '線上版本',
+            desc: '在瀏覽器中執行，不需安裝。用手指或滑鼠拖曳可推開文字；手機可開啟陀螺儀，傾斜畫面讓文字滑動。可開啟聲音，被推動的字會以 F 利底亞音階的正弦音發聲。線上版不使用相機。',
+            open: '開啟線上版本'
+          },
           program: {
             title: '關於 Calligram Video',
             desc: '本作品所使用的程式，是 MADZINE 為了此次展覽自行開發的工具。可將任意手寫文字轉換為「打字字符組成手寫筆畫」的即時互動影像，並支援人形互動與影片輸出。'
@@ -1237,6 +1242,11 @@ const I18N = {
           intro1: 'In April 2026, artist Murky Ghost (周穆) was in residency at Sapporo Tenjinyama Art Studio. Over nine days, she invited daily visitors to tell her "something they had not said." The collected stories were broken apart, keeping only their keyword fragments, inner states, and contradictions — transformed into a flock of crows circling in the space.',
           intro2: 'At the rear of the exhibition, MADZINE produced a moving-image piece that turns Murky Ghost\'s handwritten residency notes into real-time imagery, where typed characters compose the shape of handwritten strokes. Pages auto-rotate every minute. When a viewer enters the frame, the text shrinks away from the body — words held in the act of flight, not yet formed or already broken.',
           intro3: '',
+          online: {
+            title: 'Online Version',
+            desc: 'Runs in the browser, no installation. Drag with a finger or mouse to push the text aside; on a phone, enable the gyroscope and tilt the screen to make the text drift. Sound can be turned on: glyphs that are pushed sound as sine tones in F Lydian. The online version does not use a camera.',
+            open: 'Open Online Version'
+          },
           program: {
             title: 'About Calligram Video',
             desc: 'The program used in this work was custom-built by MADZINE for this exhibition. It turns any handwritten text into a real-time interactive image where typed characters compose the shape of handwritten strokes, with person-silhouette interaction and video export built in.'
@@ -1958,6 +1968,11 @@ const I18N = {
           intro1: '2026 年 4 月、アーティスト周穆（Murky Ghost）は札幌天神山アートスタジオに滞在し、九日間にわたり来場者へ「言いそびれた一つのこと」を語ってもらいました。集められた言葉は断片的なキーワード、状態、そして内なる矛盾へと分解され、空間を旋回する鴉の群れへと変換されました。',
           intro2: '会場の奥に展示された映像作品は MADZINE が制作。周穆の滞在中の手書きノートを、「タイプ文字が手書き文字のかたちを構成する」リアルタイム映像へと変換しました。一分ごとにページが自動で切り替わり、観者が画面に近づくと、文字は人体を避けて縮小し、まだ言葉になっていない、あるいはすでに崩れた「飛行中の状態」として現れます。',
           intro3: '',
+          online: {
+            title: 'オンライン版',
+            desc: 'ブラウザで動作し、インストール不要。指またはマウスでドラッグすると文字が押しのけられます。スマートフォンではジャイロを有効にし、画面を傾けると文字が流れます。サウンドをオンにすると、押された文字が F リディアンの正弦波で鳴ります。オンライン版はカメラを使用しません。',
+            open: 'オンライン版を開く'
+          },
           program: {
             title: 'Calligram Video について',
             desc: '本作品で使用したプログラムは、本展のために MADZINE が自作したツールです。任意の手書きテキストを「タイプ文字が手書き文字を構成する」リアルタイム映像に変換し、人体インタラクションと映像書き出しに対応します。'
