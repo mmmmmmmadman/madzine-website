@@ -1,0 +1,311 @@
+/* Calligram Video web — control panel
+   Visual language mirrors src/ui.rs (Theme / Card / ThinSlider / LevelSelector).
+   Rules: no dropdown menus, thin-line sliders, all text >= 18px, every control visible in the panel. */
+
+:root {
+  /* src/ui.rs Theme (pure gray + coral accent) */
+  --coral: rgb(250, 130, 110);
+  --coral-dim: rgb(200, 120, 110);
+  --bg: rgb(18, 18, 18);
+  --panel: rgb(26, 26, 26);
+  --card: rgb(33, 33, 33);
+  --stroke: rgb(56, 56, 56);
+  --text-primary: rgb(242, 242, 242);
+  --text-secondary: rgb(158, 158, 158);
+  --text-muted: rgb(115, 115, 115);
+  --track: rgb(51, 51, 51);
+
+  /* src/ui.rs Metric */
+  --label-px: 18px;
+  --header-px: 19px;
+  --card-corner: 8px;
+  --card-padding: 12px;
+  --card-spacing: 10px;
+  --row-spacing: 10px;
+  --slider-height: 28px;
+  --track-thickness: 1.5px;
+  --handle-w: 2px;
+  --handle-h: 22px;
+  --level-cell-h: 32px;
+  --column-w: 360px;
+  --edge: 12px;
+  --toggle-h: 44px;
+
+  --font: Inter, "Segoe UI", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --mono: Consolas, ui-monospace, Menlo, "SF Mono", monospace;
+}
+
+/* ---------- show / hide button (always visible) ---------- */
+#cv-toggle {
+  position: fixed;
+  z-index: 20;
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  height: var(--toggle-h);
+  padding: 0 16px;
+  font: 500 var(--label-px)/1 var(--font);
+  color: var(--text-primary);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.6s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#cv-toggle:hover { border-color: var(--coral); }
+#cv-toggle.idle { opacity: 0.25; }
+
+/* ---------- panel ---------- */
+#cv-panel {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+  font-family: var(--font);
+  font-size: var(--label-px);
+  line-height: 22px;
+  color: var(--text-primary);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#cv-panel[hidden] { display: none; }
+#cv-panel * { box-sizing: border-box; }
+
+.cv-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-spacing);
+  width: var(--column-w);
+}
+
+/* Card — src/ui.rs card() */
+.cv-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-spacing);
+  padding: var(--card-padding);
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: var(--card-corner);
+}
+.cv-card-title {
+  margin: 0;
+  font-size: var(--header-px);
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-primary);
+}
+
+/* Info row — label left, monospace value right */
+.cv-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+.cv-info-label { color: var(--text-secondary); }
+.cv-info-value {
+  font-family: var(--mono);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ThinSlider — header row (label / value) + 28px hit area with 1.5px track and 2x22 handle */
+.cv-slider { display: flex; flex-direction: column; gap: 4px; }
+.cv-slider-head { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.cv-slider-label { color: var(--text-secondary); }
+.cv-slider-value { font-family: var(--mono); color: var(--text-primary); }
+.cv-track {
+  position: relative;
+  height: var(--slider-height);
+  cursor: pointer;
+  touch-action: pan-y; /* vertical swipe scrolls the panel; horizontal drag sets the value */
+  outline: none;
+}
+.cv-track::before, .cv-track-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - var(--track-thickness) / 2);
+  height: var(--track-thickness);
+}
+.cv-track::before { right: 0; background: var(--track); }
+.cv-track-fill { background: var(--coral); }
+.cv-track-handle {
+  position: absolute;
+  top: calc(50% - var(--handle-h) / 2);
+  width: var(--handle-w);
+  height: var(--handle-h);
+  margin-left: calc(var(--handle-w) / -2);
+  background: var(--coral);
+}
+.cv-track:focus-visible::before { background: var(--coral-dim); }
+
+/* LevelSelector — Auto + 0..10 pick-one cells */
+.cv-level { display: flex; gap: 4px; }
+.cv-level button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--level-cell-h);
+  padding: 0;
+  font: var(--label-px)/1 var(--font);
+  color: var(--text-secondary);
+  background: var(--track);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cv-level button.cv-level-auto { flex-grow: 2.2; }
+.cv-level button.selected { background: var(--coral); color: #000; }
+.cv-level button:not(.selected):hover { color: var(--text-primary); }
+
+/* Checkbox — box + tick, label on the right */
+.cv-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  height: 32px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cv-check input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.cv-check-box {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: var(--bg);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+}
+.cv-check input:checked + .cv-check-box { background: var(--coral); border-color: var(--coral); }
+.cv-check input:checked + .cv-check-box::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid #000;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cv-check input:focus-visible + .cv-check-box { border-color: var(--coral); }
+.cv-check-text { color: var(--text-secondary); }
+.cv-check.disabled { cursor: default; }
+.cv-check.disabled .cv-check-box { background: var(--card); border-color: var(--track); }
+.cv-check.disabled .cv-check-text { color: var(--text-muted); }
+
+/* Button — src/ui.rs reset_button() */
+.cv-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-button {
+  height: 40px;
+  padding: 0 14px;
+  font: var(--label-px)/1 var(--font);
+  color: var(--text-primary);
+  background: var(--track);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cv-button:hover:not(:disabled) { border-color: var(--coral); }
+.cv-button:disabled { color: var(--text-muted); background: var(--card); cursor: default; }
+
+.cv-note { margin: 0; color: var(--text-muted); }
+.cv-keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .cv-keys { display: block; } }
+
+/* ?stats readout */
+#cv-stats {
+  position: fixed;
+  z-index: 5;
+  left: calc(var(--edge) + env(safe-area-inset-left));
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  margin: 0;
+  padding: 6px 10px;
+  font: 18px/22px var(--mono);
+  color: var(--text-primary);
+  background: var(--panel);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* ===================== layouts ===================== */
+
+/* Desktop: three fixed columns, auto height, no scrolling (measured panel height 782px + 64px top offset). */
+@media (min-width: 1150px) and (min-height: 860px) {
+  #cv-panel {
+    top: calc(var(--edge) + var(--toggle-h) + 8px);
+    right: var(--edge);
+    display: flex;
+    gap: var(--card-spacing);
+    padding: var(--card-padding);
+    border-radius: var(--card-corner);
+  }
+}
+
+/* Smaller screens: cards flow in one grid (two columns where width allows), panel scrolls. */
+@media not all and (min-width: 1150px) and (min-height: 860px) {
+  #cv-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    align-content: start;
+    gap: var(--card-spacing);
+    padding: var(--card-padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .cv-col { display: contents; }
+  .cv-card { width: auto; }
+  /* phone-first order: tilt and display first, read-only info last */
+  .cv-card[data-card="tilt"] { order: 1; }
+  .cv-card[data-card="display"] { order: 2; }
+  .cv-card[data-card="composition"] { order: 3; }
+  .cv-card[data-card="animation"] { order: 4; }
+  .cv-card[data-card="lifecycle"] { order: 5; }
+  .cv-card[data-card="touch"] { order: 6; }
+  .cv-card[data-card="info"] { order: 7; }
+}
+
+/* Portrait (phone / tablet): bottom sheet; top part of the canvas stays visible and touchable. */
+@media not all and (min-width: 1150px) and (min-height: 860px) {
+  @media (orientation: portrait) {
+    #cv-panel {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58vh;
+      height: 58dvh;
+      padding-left: calc(var(--card-padding) + env(safe-area-inset-left));
+      padding-right: calc(var(--card-padding) + env(safe-area-inset-right));
+      padding-bottom: calc(var(--card-padding) + env(safe-area-inset-bottom));
+      border-width: 1px 0 0 0;
+      border-radius: var(--card-corner) var(--card-corner) 0 0;
+    }
+  }
+  @media (orientation: landscape) {
+    #cv-panel {
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(calc(400px + env(safe-area-inset-right)), 100vw);
+      padding-top: calc(var(--edge) + var(--toggle-h) + 8px + env(safe-area-inset-top));
+      padding-right: calc(var(--card-padding) + env(safe-area-inset-right));
+      padding-bottom: calc(var(--card-padding) + env(safe-area-inset-bottom));
+      border-width: 0 0 0 1px;
+    }
+  }
+  /* wide but short screens (laptops): two card columns in the side panel */
+  @media (orientation: landscape) and (min-width: 1150px) {
+    #cv-panel { width: calc(2 * var(--column-w) + var(--card-spacing) + 2 * var(--card-padding) + 1px); }
+  }
+}
