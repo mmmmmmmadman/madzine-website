@@ -15,6 +15,10 @@ async function boot() {
     setupUi(engine, canvas);
     window.calligram = engine; // debug
     status.remove();
+    // 測試用：?cam=1 → 第一次點擊時開相機（正式 UI 由 ui.js 呼叫 engine.camera.start()）
+    if (new URLSearchParams(location.search).get("cam") === "1") {
+      window.addEventListener("pointerdown", () => engine.camera.start(), { once: true, capture: true });
+    }
     engine.start();
   } catch (e) {
     status.textContent = "load failed: " + e.message;

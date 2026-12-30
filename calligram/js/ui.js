@@ -1,10 +1,12 @@
 // Calligram Video web — control panel
 // Mirrors src/ui.rs: Card / LevelSelector; numeric settings are rotary knobs (src/ui.rs ThinSlider
 // ranges / steps / decimals), on/off settings are checkboxes.
-// Camera cards (flip, keystone, mask overlay) are dropped; touch + tilt replace the camera input.
+// Camera cards (flip, keystone, mask overlay) are dropped; the Camera card only drives engine.camera
+// (on / off, person overlay, face push); touch + tilt remain the other inputs.
 // The panel only edits engine.params; rendering and physics stay in engine.js.
 
 import { defaultParams } from "./engine.js";
+import { defaultCameraParams } from "./camera.js";
 import { requestTilt, tiltNeedsPermission, tiltSupported, startTilt, stopTilt } from "./input.js";
 import { LANGS, getLang, setLang, t } from "./i18n.js";
 import { DEG_MIN, DEG_MAX, DEG_SPAN, LEN_MIN, LEN_MAX, LEN_DEFAULT, DEG_LO_DEFAULT, PCT_MIN, PCT_MAX, PCT_DEFAULT,
@@ -45,6 +47,13 @@ const SOUND_RANGES = {
   pct: [PCT_MIN, PCT_MAX, PCT_DEFAULT],
   volume: [VOLUME_MIN, VOLUME_MAX, VOLUME_DEFAULT],
 };
+// Persisted engine.camera.params (on / off itself is not kept: the camera needs a tap + permission)
+const CAMERA_RANGES = {
+  personOpacity: [0.0, 1.0],
+  faceStrength: [0.0, 4.0],
+  faceScale: [0.5, 2.0],
+};
+
 const soundDefaults = () => Object.fromEntries(Object.entries(SOUND_RANGES).map(([k, r]) => [k, r[2]]));
 
 // note name of an F Lydian degree (F Lydian = F G A B C D E, all natural notes), e.g. 0 -> "F4"
@@ -69,7 +78,7 @@ function loadSettings() {
   }
 }
 
-function applySettings(params, ui, sound, saved) {
+function applySettings(params, ui, sound, cam, saved) {
   if (!saved) return;
   const p = saved.params || {};
   for (const [key, [lo, hi]] of Object.entries(PARAM_RANGES)) {
@@ -93,10 +102,18 @@ function applySettings(params, ui, sound, saved) {
     for (const key of ["deg_lo", "deg_hi", "len_ms", "pct"]) sound.params[key] = Math.round(sound.params[key]);
     if (sound.params.deg_hi < sound.params.deg_lo) sound.params.deg_hi = sound.params.deg_lo;
   }
+  const c = saved.camera || {};
+  if (cam) {
+    for (const [key, [lo, hi]] of Object.entries(CAMERA_RANGES)) {
+      const v = c[key];
+      if (typeof v === "number" && Number.isFinite(v)) cam.params[key] = Math.min(Math.max(v, lo), hi);
+    }
+    if (typeof c.showPerson === "boolean") cam.params.showPerson = c.showPerson;
+  }
 }
 
 let saveTimer = 0;
-function scheduleSave(params, ui, sound) {
+function scheduleSave(params, ui, sound, cam) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try {
@@ -105,6 +122,10 @@ function scheduleSave(params, ui, sound) {
       if (sound) {
         out.sound = {};
         for (const key of Object.keys(SOUND_RANGES)) out.sound[key] = sound.params[key];
+      }
+      if (cam) {
+        out.camera = { showPerson: cam.params.showPerson };
+        for (const key of Object.keys(CAMERA_RANGES)) out.camera[key] = cam.params[key];
       }
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
     } catch (_) {
@@ -364,12 +385,13 @@ export function setupUi(engine, canvas) {
   const params = engine.params;
   const isWide = window.matchMedia("(min-width: 1150px) and (min-height: 860px)").matches;
   const snd = engine.sound || null;
+  const cam = engine.camera || null;
   // sound_enabled = the user's on / off choice; audio itself only starts inside a tap (browser rule)
   const ui = { panel_visible: isWide, tilt_enabled: !tiltNeedsPermission(), sound_enabled: false };
-  applySettings(params, ui, snd, loadSettings());
+  applySettings(params, ui, snd, cam, loadSettings());
 
   const widgets = []; // objects with render()
-  const changed = () => scheduleSave(params, ui, snd);
+  const changed = () => scheduleSave(params, ui, snd, cam);
   const refreshAll = () => { for (const w of widgets) w.render(); };
 
   // ---------- translated text (re-applied on language change) ----------
@@ -632,6 +654,7 @@ export function setupUi(engine, canvas) {
     row.appendChild(tbutton("display.reset", () => {
       Object.assign(params, defaultParams());
       if (snd) Object.assign(snd.params, soundDefaults());
+      if (cam) { Object.assign(cam.params, defaultCameraParams()); renderCamera(); }
       refreshAll();
       changed();
     }));
@@ -710,8 +733,54 @@ export function setupUi(engine, canvas) {
     cards.sound = c;
   }
 
+  // Camera — grid: [on / off][show person] / [opacity][face push] / [face size], status line below.
+  // On / off is never restored on reload: start() needs a tap and the permission prompt.
+  const cameraStatus = el("p", "cv-note", "");
+  let renderCamera = () => {};
+  if (cam) {
+    const c = tcard("camera", "camera.title");
+    const camDefaults = defaultCameraParams();
+    const camCheck = tcheckbox("camera.enable", (on) => {
+      // start() must stay synchronous inside this tap (iOS Safari getUserMedia / video.play rule)
+      if (on) cam.start();
+      else cam.stop();
+      renderCamera();
+    });
+    const personCheck = tcheckbox("camera.showPerson", (on) => {
+      cam.params.showPerson = on;
+      changed();
+    });
+    const camKnob = (g, labelKey, key, min, max, step, decimals) => addKnob(g, labelKey, null,
+      min, max, step, decimals, {
+        def: camDefaults[key],
+        get: () => cam.params[key],
+        set: (v) => { cam.params[key] = v; },
+      });
+    const g = knobGrid();
+    g.append(camCheck.root, personCheck.root);
+    camKnob(g, "camera.opacity", "personOpacity", 0.0, 1.0, 0.01, 2);
+    camKnob(g, "camera.faceStrength", "faceStrength", 0.0, 4.0, 0.05, 2);
+    camKnob(g, "camera.faceScale", "faceScale", 0.5, 2.0, 0.05, 2);
+    c.appendChild(g);
+    c.appendChild(cameraStatus);
+    renderCamera = () => {
+      const s = cam.status;
+      camCheck.set(s === "starting" || s === "loading" || s === "running");
+      personCheck.set(!!cam.params.showPerson);
+      cameraStatus.textContent = t(s === "error" ? "camera.error." + (cam.error || "unknown") : "camera.status." + s);
+    };
+    // single callback slot on engine.camera: keep whatever was there before
+    const prevOnStatus = cam.onStatus;
+    cam.onStatus = (status, error) => {
+      if (prevOnStatus) { try { prevOnStatus(status, error); } catch (e) { console.error(e); } }
+      renderCamera();
+    };
+    renderCamera();
+    cards.camera = c;
+  }
+
   // phone-first order; the CSS columns balance the cards top to bottom
-  for (const id of ["tilt", "display", "sound", "composition", "animation", "lifecycle", "touch", "info"]) {
+  for (const id of ["tilt", "display", "sound", "camera", "composition", "animation", "lifecycle", "touch", "info"]) {
     if (cards[id]) flow.appendChild(cards[id]);
   }
 
@@ -819,6 +888,7 @@ export function setupUi(engine, canvas) {
     toggleBtn.textContent = t(ui.panel_visible ? "toggle.hide" : "toggle.show");
     if (tiltStatusKey) tiltStatus.textContent = t(tiltStatusKey);
     renderSound();
+    renderCamera();
     refreshAll(); // knob values with a translated unit
     renderLangButtons();
   }

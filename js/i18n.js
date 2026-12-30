@@ -518,7 +518,7 @@ const I18N = {
           intro3: '',
           online: {
             title: '線上版本',
-            desc: '在瀏覽器中執行，不需安裝。用手指或滑鼠拖曳可推開文字；手機可開啟陀螺儀，傾斜畫面讓文字滑動。可開啟聲音，被推動的字會以 F 利底亞音階的正弦音發聲。線上版不使用相機。',
+            desc: '在瀏覽器中執行，不需安裝。用手指或滑鼠拖曳可推開文字；手機可開啟陀螺儀，傾斜畫面讓文字滑動。可開啟聲音，被推動的字會以 F 利底亞音階的正弦音發聲。也可開啟相機，畫面中會出現鏡像的人像，文字從臉前方飛過，碰到臉會彈開。',
             open: '開啟線上版本'
           },
           program: {
@@ -1244,7 +1244,7 @@ const I18N = {
           intro3: '',
           online: {
             title: 'Online Version',
-            desc: 'Runs in the browser, no installation. Drag with a finger or mouse to push the text aside; on a phone, enable the gyroscope and tilt the screen to make the text drift. Sound can be turned on: glyphs that are pushed sound as sine tones in F Lydian. The online version does not use a camera.',
+            desc: 'Runs in the browser, no installation. Drag with a finger or mouse to push the text aside; on a phone, enable the gyroscope and tilt the screen to make the text drift. Sound can be turned on: glyphs that are pushed sound as sine tones in F Lydian. The camera can also be turned on: a mirrored cutout of the viewer appears, and text flying in front of the face bounces off it.',
             open: 'Open Online Version'
           },
           program: {
@@ -1970,7 +1970,7 @@ const I18N = {
           intro3: '',
           online: {
             title: 'オンライン版',
-            desc: 'ブラウザで動作し、インストール不要。指またはマウスでドラッグすると文字が押しのけられます。スマートフォンではジャイロを有効にし、画面を傾けると文字が流れます。サウンドをオンにすると、押された文字が F リディアンの正弦波で鳴ります。オンライン版はカメラを使用しません。',
+            desc: 'ブラウザで動作し、インストール不要。指またはマウスでドラッグすると文字が押しのけられます。スマートフォンではジャイロを有効にし、画面を傾けると文字が流れます。サウンドをオンにすると、押された文字が F リディアンの正弦波で鳴ります。カメラをオンにすると鏡のように人物が映り、顔の前を飛ぶ文字は顔に当たると跳ね返ります。',
             open: 'オンライン版を開く'
           },
           program: {

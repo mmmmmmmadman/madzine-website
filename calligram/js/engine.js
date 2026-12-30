@@ -1,7 +1,10 @@
 // Calligram Video — web engine（對等 src/main.rs build_instances + render）
 // 相機改為：指標/觸控 → 640×360 mask（同 EMA + box blur + sample_mask_grad 推力）
 //          陀螺儀 → 對所有字加均勻力；兩者相加，spring 拉回原位
+//          相機（camera.js）→ 鏡像人像畫在字的後面；臉橢圓寫入同一張 mask
 // UI 不在此檔，見 ui.js
+
+import { Camera, SEG_SIZE } from "./camera.js";
 
 const CANVAS_W = 1920.0;
 const CANVAS_H = 1080.0;
@@ -112,6 +115,30 @@ void main() {
   o = vec4(c.rgb, c.a * v_op);
 }`;
 
+// 鏡像人像：全螢幕三角帶（gl_VertexID），畫面 uv → 影像 uv（cover-fit + 水平鏡像）
+const PERSON_VS = `#version 300 es
+out vec2 v_suv;
+void main() {
+  vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
+  v_suv = vec2(q.x, 1.0 - q.y);           // 畫面 uv，v 向下
+  gl_Position = vec4(q * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+const PERSON_FS = `#version 300 es
+precision mediump float;
+uniform sampler2D u_video;
+uniform sampler2D u_mask;
+uniform vec2 u_scale;     // cover 縮放（畫面 → 影像 uv）
+uniform float u_opacity;
+in vec2 v_suv;
+out vec4 o;
+void main() {
+  vec2 vuv = vec2(0.5 - (v_suv.x - 0.5) * u_scale.x, 0.5 + (v_suv.y - 0.5) * u_scale.y);
+  float m = texture(u_mask, vuv).r;
+  float a = smoothstep(0.4, 0.8, m) * u_opacity;  // 軟邊
+  o = vec4(texture(u_video, vuv).rgb, a);
+}`;
+
 function compile(gl, type, src) {
   const s = gl.createShader(type);
   gl.shaderSource(s, src);
@@ -167,6 +194,36 @@ export class Engine {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     this.prog = prog;
+    this.uAtlas = gl.getUniformLocation(prog, "u_atlas");
+
+    // 鏡像人像 program
+    const pp = gl.createProgram();
+    gl.attachShader(pp, compile(gl, gl.VERTEX_SHADER, PERSON_VS));
+    gl.attachShader(pp, compile(gl, gl.FRAGMENT_SHADER, PERSON_FS));
+    gl.linkProgram(pp);
+    if (!gl.getProgramParameter(pp, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pp));
+    this.personProg = pp;
+    this.personU = {
+      video: gl.getUniformLocation(pp, "u_video"),
+      mask: gl.getUniformLocation(pp, "u_mask"),
+      scale: gl.getUniformLocation(pp, "u_scale"),
+      opacity: gl.getUniformLocation(pp, "u_opacity"),
+    };
+    this.emptyVao = gl.createVertexArray();
+    const mkTex = () => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return t;
+    };
+    this.videoTex = mkTex();
+    this.personMaskTex = mkTex();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, SEG_SIZE, SEG_SIZE, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+    this.videoTexSeq = -1;
+    this.personMaskSeq = -1;
 
     this.vao = gl.createVertexArray();
     gl.bindVertexArray(this.vao);
@@ -228,6 +285,12 @@ export class Engine {
     this.instanceCount = 0;
     this.sound = null;             // sound.js 的 Sound（main.js 設定）；null = 無聲音
 
+    // 相機鏡像（camera.js）；start() 須由 UI 在使用者手勢內呼叫
+    this.camera = new Camera();
+    this.camReady = false;         // 本幀是否有相機畫面
+    this.camMs = 0;                // camera.update + 人像上傳/繪製的 CPU 時間（ms，EMA）
+    this.maskMs = 0;               // updateMask 的 CPU 時間（ms，EMA）
+
     this.resize();
   }
 
@@ -250,7 +313,9 @@ export class Engine {
   // ===== mask 更新：EMA（時間換算）+ 寫入觸點 + box blur =====
   updateMask(dt) {
     const hasPointers = this.pointers.size > 0;
-    if (!hasPointers && this.maskEnergy < 1e-3) {
+    const faces = this.camReady ? this.camera.faces : null;
+    const hasFaces = faces !== null && faces.length > 0;
+    if (!hasPointers && !hasFaces && this.maskEnergy < 1e-3) {
       if (this.maskEnergy !== 0) {
         this.smoothedMask.fill(0);
         this.blurredMask.fill(0);
@@ -285,6 +350,36 @@ export class Engine {
       }
     }
     if (hasPointers) this.maskEnergy = Math.max(this.maskEnergy, 1);
+
+    // 臉：鏡像 + cover-fit 到畫面 → 橢圓錐形（中心 amp → 邊緣 0），斜坡遍及整張臉，
+    // 字在臉上任何位置都被往外推（「撞到臉彈開」）；力 ∝ amp²，故 amp = sqrt(faceStrength)
+    if (hasFaces) {
+      const cp = this.camera.params;
+      const amp = Math.sqrt(Math.max(cp.faceStrength, 0));
+      const ca = this.canvas.clientWidth / Math.max(this.canvas.clientHeight, 1);
+      const [sx, sy] = this.camera.coverScale(ca);
+      const fs = Math.max(cp.faceScale, 0);
+      for (const f of faces) {
+        const cx = (0.5 - (f.cx - 0.5) / sx) * MASK_W;
+        const cy = (0.5 + (f.cy - 0.5) / sy) * MASK_H;
+        const rx = Math.max(2, (f.rx * fs / sx) * MASK_W);
+        const ry = Math.max(2, (f.ry * fs / sy) * MASK_H);
+        const x0 = Math.max(0, Math.floor(cx - rx)), x1 = Math.min(MASK_W - 1, Math.ceil(cx + rx));
+        const y0 = Math.max(0, Math.floor(cy - ry)), y1 = Math.min(MASK_H - 1, Math.ceil(cy + ry));
+        for (let y = y0; y <= y1; y++) {
+          const dy = (y - cy) / ry;
+          for (let x = x0; x <= x1; x++) {
+            const dx = (x - cx) / rx;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= 1) continue;
+            const raw = amp * (1 - Math.sqrt(d2));
+            const i = y * MASK_W + x;
+            m[i] = Math.min(m[i] + raw * beta, Math.max(m[i], raw));
+          }
+        }
+      }
+      this.maskEnergy = Math.max(this.maskEnergy, amp);
+    }
 
     this.blurredMask.set(m);
     boxBlur2Pass(this.blurredMask, this.blurScratch, MASK_W, MASK_H, BLUR_RADIUS);
@@ -473,7 +568,11 @@ export class Engine {
     this.lastTime = Math.max(now, this.lastTime);
 
     this.resize();
+    const tc0 = performance.now();
+    this.camReady = this.camera.update(now);
+    const tc1 = performance.now();
     const maskActive = this.updateMask(dt);
+    this.maskMs += (performance.now() - tc1 - this.maskMs) * 0.1;
     const n = this.buildInstances(t, dt, maskActive);
     this.instanceCount = n;
 
@@ -481,6 +580,9 @@ export class Engine {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(1, 1, 1, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    const tp0 = performance.now();
+    this.drawPerson();
+    this.camMs += (tc1 - tc0 + performance.now() - tp0 - this.camMs) * 0.1;
     if (n > 0) {
       gl.useProgram(this.prog);
       gl.bindVertexArray(this.vao);
@@ -488,13 +590,46 @@ export class Engine {
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.instData, 0, n * FLOATS_PER_INSTANCE);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.atlasTex);
-      gl.uniform1i(gl.getUniformLocation(this.prog, "u_atlas"), 0);
+      gl.uniform1i(this.uAtlas, 0);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
       gl.bindVertexArray(null);
     }
     this.frameMs = performance.now() - t0;
+  }
+
+  /** 鏡像人像（字的後面）：影像 RGB × 人像 matte，cover-fit、水平鏡像 */
+  drawPerson() {
+    const cam = this.camera;
+    const cp = cam.params;
+    if (!this.camReady || !cam.hasMask || !cp.showPerson || cp.personOpacity <= 0) return;
+    const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.videoTex);
+    if (this.videoTexSeq !== cam.frameSeq) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cam.video);
+      this.videoTexSeq = cam.frameSeq;
+    }
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, this.personMaskTex);
+    if (this.personMaskSeq !== cam.maskSeq) {
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SEG_SIZE, SEG_SIZE, gl.RED, gl.UNSIGNED_BYTE, cam.mask);
+      this.personMaskSeq = cam.maskSeq;
+    }
+    const ca = this.canvas.clientWidth / Math.max(this.canvas.clientHeight, 1);
+    const [sx, sy] = cam.coverScale(ca);
+    gl.useProgram(this.personProg);
+    gl.uniform1i(this.personU.video, 1);
+    gl.uniform1i(this.personU.mask, 2);
+    gl.uniform2f(this.personU.scale, sx, sy);
+    gl.uniform1f(this.personU.opacity, Math.min(Math.max(cp.personOpacity, 0), 1));
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindVertexArray(this.emptyVao);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.bindVertexArray(null);
+    gl.activeTexture(gl.TEXTURE0);
   }
 
   start() {
