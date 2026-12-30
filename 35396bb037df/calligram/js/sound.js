@@ -39,7 +39,8 @@ export const THR_MULT_DEFAULT = 0.86944;
 const ROLL = 0.55;
 export const DEG_SPAN = N_DEG - 1 + SHIFT_MAX;   // 35
 export const DEG_MIN = -21, DEG_MAX = 35;        // F1..F9
-export const LEN_MIN = 2, LEN_MAX = 200, LEN_DEFAULT = 10;
+export const LEN_MIN = 2, LEN_MAX = 200, LEN_DEFAULT = 150; // HORITOMO default is 10; web default set by user
+export const DEG_LO_DEFAULT = 11;                         // C6 (F Lydian degree 11 above F4); user-set default
 export const PCT_MIN = 25, PCT_MAX = 300, PCT_DEFAULT = 100;
 export const VOLUME_MIN = 0, VOLUME_MAX = 1, VOLUME_DEFAULT = 1;
 
@@ -88,7 +89,7 @@ function pctSorted(a, n, p) {
 
 export class Sound {
   constructor() {
-    this.params = { deg_lo: 0, deg_hi: DEG_SPAN, len_ms: LEN_DEFAULT, pct: PCT_DEFAULT, volume: VOLUME_DEFAULT };
+    this.params = { deg_lo: DEG_LO_DEFAULT, deg_hi: DEG_SPAN, len_ms: LEN_DEFAULT, pct: PCT_DEFAULT, volume: VOLUME_DEFAULT };
     this.enabled = false;
     this.capture = null;         // 測試用：非 null 時把 hit 存進陣列（不需 AudioContext）
     this.ctx = null;

@@ -7,7 +7,7 @@
 import { defaultParams } from "./engine.js";
 import { requestTilt, tiltNeedsPermission, tiltSupported, startTilt, stopTilt } from "./input.js";
 import { LANGS, getLang, setLang, t } from "./i18n.js";
-import { DEG_MIN, DEG_MAX, DEG_SPAN, LEN_MIN, LEN_MAX, LEN_DEFAULT, PCT_MIN, PCT_MAX, PCT_DEFAULT,
+import { DEG_MIN, DEG_MAX, DEG_SPAN, LEN_MIN, LEN_MAX, LEN_DEFAULT, DEG_LO_DEFAULT, PCT_MIN, PCT_MAX, PCT_DEFAULT,
   VOLUME_MIN, VOLUME_MAX, VOLUME_DEFAULT, midiOfDegree } from "./sound.js";
 
 const STORAGE_KEY = "calligram_video_web.settings.v1";
@@ -39,7 +39,7 @@ const PARAM_RANGES = {
 
 // Persisted sound.params (sound.js ranges and defaults; degrees are F Lydian steps from F4)
 const SOUND_RANGES = {
-  deg_lo: [DEG_MIN, DEG_MAX, 0],
+  deg_lo: [DEG_MIN, DEG_MAX, DEG_LO_DEFAULT],
   deg_hi: [DEG_MIN, DEG_MAX, DEG_SPAN],
   len_ms: [LEN_MIN, LEN_MAX, LEN_DEFAULT],
   pct: [PCT_MIN, PCT_MAX, PCT_DEFAULT],
@@ -735,6 +735,28 @@ export function setupUi(engine, canvas) {
     changed();
   }
   toggleBtn.addEventListener("click", () => setPanelVisible(!ui.panel_visible));
+
+  // a press outside the panel (and outside the button) only closes it: the whole gesture
+  // (down / move / up) is kept from the canvas so it does not push glyphs. Window capture
+  // runs before the canvas listeners; stopPropagation (not stopImmediate) still lets the
+  // other window listeners (e.g. the sound start on pointerup / touchend) see the tap.
+  const swallowed = new Set(); // pointerIds of closing gestures
+  let closedAt = -Infinity;
+  window.addEventListener("pointerdown", (e) => {
+    if (!ui.panel_visible || panel.contains(e.target) || toggleBtn.contains(e.target)) return;
+    swallowed.add(e.pointerId);
+    closedAt = performance.now();
+    e.stopPropagation();
+    setPanelVisible(false);
+  }, { capture: true });
+  const swallowRest = (e) => {
+    if (!swallowed.has(e.pointerId)) return;
+    if (e.type !== "pointermove") swallowed.delete(e.pointerId);
+    e.stopPropagation();
+  };
+  for (const type of ["pointermove", "pointerup", "pointercancel"]) {
+    window.addEventListener(type, swallowRest, { capture: true });
+  }
   window.addEventListener("pointerdown", wake, { passive: true });
   window.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") wake(); }, { passive: true });
 
@@ -744,7 +766,11 @@ export function setupUi(engine, canvas) {
     if (e.key === "f" || e.key === "F" || e.key === "F11") { e.preventDefault(); fs.toggle(); }
     else if (e.key === "h" || e.key === "H") { e.preventDefault(); setPanelVisible(!ui.panel_visible); }
   });
-  canvas.addEventListener("dblclick", () => fs.toggle());
+  canvas.addEventListener("dblclick", () => {
+    // the closing tap plus a quick second tap is not a double click
+    if (performance.now() - closedAt < 800) return;
+    fs.toggle();
+  });
 
   // ---------- Display Info ----------
   const meta = engine.data.meta;
