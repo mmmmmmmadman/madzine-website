@@ -5,6 +5,7 @@
 
 import { defaultParams } from "./engine.js";
 import { requestTilt, tiltNeedsPermission, tiltSupported, startTilt, stopTilt } from "./input.js";
+import { LANGS, getLang, setLang, t } from "./i18n.js";
 
 const STORAGE_KEY = "calligram_video_web.settings.v1";
 const PAGE_DURATION_SEC = 60.0; // engine.js PAGE_DURATION_SEC
@@ -106,7 +107,7 @@ function infoRow(label) {
 
 // ThinSlider — src/ui.rs thin_slider_f32
 // Mouse / pen: press jumps to the pointer and drags (same as egui).
-// Touch: value follows horizontal drag; a vertical swipe scrolls the panel and restores the start value.
+// Touch: a horizontal drag sets the value; a vertical swipe on the track scrolls the panel (value untouched).
 function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
   const root = el("div", "cv-slider");
   const head = el("div", "cv-slider-head");
@@ -155,30 +156,51 @@ function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
     return min + frac * span;
   };
 
-  let active = null; // { id, touch, startValue }
+  // Touch gestures are arbitrated here, not by the browser: the track is touch-action: none, so the
+  // browser never starts a native pan (which fired pointercancel and reverted the value). The first
+  // TOUCH_SLOP px of movement pick the axis: horizontal -> drag the value, vertical -> scroll the
+  // nearest scrollable ancestor manually. Pointer capture keeps moves coming when the finger leaves.
+  const TOUCH_SLOP = 10;
+  const scrollParent = () => {
+    for (let n = track.parentElement; n; n = n.parentElement) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight) return n;
+    }
+    return null;
+  };
+  let active = null; // { id, touch, mode: null | "drag" | "scroll", x0, y0, lastY, scroller }
   track.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    active = { id: e.pointerId, touch: e.pointerType === "touch", startValue: get() };
-    if (!active.touch) {
-      track.setPointerCapture(e.pointerId);
+    const touch = e.pointerType === "touch";
+    active = { id: e.pointerId, touch, mode: touch ? null : "drag", x0: e.clientX, y0: e.clientY,
+      lastY: e.clientY, scroller: touch ? scrollParent() : null };
+    try { track.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+    if (!touch) {
       commit(fromPointer(e));
       e.preventDefault();
     }
   });
   track.addEventListener("pointermove", (e) => {
     if (!active || active.id !== e.pointerId) return;
-    commit(fromPointer(e));
+    if (active.mode === null) {
+      const dx = Math.abs(e.clientX - active.x0), dy = Math.abs(e.clientY - active.y0);
+      if (Math.max(dx, dy) < TOUCH_SLOP) return;
+      active.mode = dx >= dy ? "drag" : "scroll";
+    }
+    if (active.mode === "drag") commit(fromPointer(e));
+    else if (active.scroller) active.scroller.scrollTop -= e.clientY - active.lastY;
+    active.lastY = e.clientY;
   });
-  track.addEventListener("pointerup", (e) => {
+  const endGesture = (e, apply) => {
     if (!active || active.id !== e.pointerId) return;
-    commit(fromPointer(e));
+    if (apply && active.mode !== "scroll") commit(fromPointer(e)); // tap or drag: value at release point
     active = null;
-  });
-  track.addEventListener("pointercancel", (e) => {
-    if (!active || active.id !== e.pointerId) return;
-    if (active.touch) commit(active.startValue); // browser took the gesture as a scroll
-    active = null;
-  });
+  };
+  track.addEventListener("pointerup", (e) => endGesture(e, true));
+  track.addEventListener("pointercancel", (e) => endGesture(e, false)); // keep the dragged value
+  track.addEventListener("lostpointercapture", (e) => endGesture(e, false));
+  // iOS Safari: also block the native gesture at the touch-event level.
+  track.addEventListener("touchmove", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
   track.addEventListener("keydown", (e) => {
     const k = e.key;
     let d = 0;
@@ -294,14 +316,37 @@ export function setupUi(engine, canvas) {
   const changed = () => scheduleSave(params, ui);
   const refreshAll = () => { for (const w of widgets) w.render(); };
 
-  const slider = (label, key, min, max, step, decimals, opts = {}) => {
+  // ---------- translated text (re-applied on language change) ----------
+  const texts = []; // { node, key, attr }
+  const bind = (node, key, attr) => {
+    if (!node) return node;
+    texts.push({ node, key, attr });
+    if (attr) node.setAttribute(attr, t(key));
+    else node.textContent = t(key);
+    return node;
+  };
+  const tcard = (id, key) => {
+    const c = card(id, t(key));
+    bind(c.querySelector(".cv-card-title"), key);
+    return c;
+  };
+  const tbutton = (key, onClick) => bind(button(t(key), onClick), key);
+  const tcheckbox = (key, onToggle) => {
+    const cb = checkbox(t(key), onToggle);
+    bind(cb.root.querySelector(".cv-check-text"), key);
+    return cb;
+  };
+
+  const slider = (labelKey, key, min, max, step, decimals, opts = {}) => {
     const w = thinSlider({
-      label, min, max, step, decimals,
+      label: t(labelKey), min, max, step, decimals,
       get: opts.get || (() => params[key]),
       set: opts.set || ((v) => { params[key] = v; }),
       onChange: () => { if (opts.after) opts.after(); changed(); },
     });
     widgets.push(w);
+    bind(w.root.querySelector(".cv-slider-label"), labelKey);
+    bind(w.root.querySelector(".cv-track"), labelKey, "aria-label");
     return w.root;
   };
 
@@ -309,66 +354,88 @@ export function setupUi(engine, canvas) {
   const toggleBtn = el("button", "", "");
   toggleBtn.id = "cv-toggle";
   toggleBtn.type = "button";
-  toggleBtn.title = "Show or hide the controls (key H)";
+  bind(toggleBtn, "toggle.title", "title");
 
   // ---------- panel ----------
   const panel = el("div", "");
   panel.id = "cv-panel";
   panel.setAttribute("role", "region");
-  panel.setAttribute("aria-label", "Controls");
+  bind(panel, "panel.aria", "aria-label");
   const colA = el("div", "cv-col");
   const colB = el("div", "cv-col");
   const colC = el("div", "cv-col");
   panel.append(colA, colB, colC);
 
+  // Language — three always-visible buttons, each name in its own language
+  const langButtons = [];
+  {
+    const c = tcard("language", "language.title");
+    const row = el("div", "cv-lang");
+    row.setAttribute("role", "radiogroup");
+    bind(row, "language.title", "aria-label");
+    for (const { code, label } of LANGS) {
+      const b = el("button", "", label);
+      b.type = "button";
+      b.lang = code;
+      b.setAttribute("role", "radio");
+      b.addEventListener("click", () => applyLang(code));
+      langButtons.push({ b, code });
+      row.appendChild(b);
+    }
+    c.appendChild(row);
+    colA.appendChild(c);
+  }
+
   // Composition
   {
-    const c = card("composition", "Composition");
-    c.appendChild(slider("Sentences Shown", "sentence_count", 1, 20, 1, 0));
-    c.appendChild(el("span", "cv-slider-label", "Level"));
+    const c = tcard("composition", "composition.title");
+    c.appendChild(slider("composition.sentences", "sentence_count", 1, 20, 1, 0));
+    bind(c.appendChild(el("span", "cv-slider-label", "")), "composition.level");
     const lv = levelSelector(params, changed);
     widgets.push(lv);
+    bind(lv.root.querySelector(".cv-level-auto"), "composition.auto");
+    bind(lv.root, "composition.level", "aria-label");
     c.appendChild(lv.root);
-    c.appendChild(slider("Minimum Screen Pixels", "min_screen_px", 0, 200, 1, 0));
+    c.appendChild(slider("composition.minPx", "min_screen_px", 0, 200, 1, 0));
     colA.appendChild(c);
   }
 
   // Animation
   {
-    const c = card("animation", "Animation");
-    c.appendChild(slider("Zoom Minimum", "display_h_min", 0.01, 3.0, 0.01, 2));
-    c.appendChild(slider("Zoom Maximum", "display_h_max", 0.1, 20.0, 0.1, 2));
-    c.appendChild(slider("Drift Magnitude", "drift_magnitude", 0.0, 3.0, 0.05, 2));
-    c.appendChild(slider("Rotation Magnitude", "rot_magnitude", 0.0, 3.14, 0.05, 2));
-    c.appendChild(slider("Pulse Magnitude", "pulse_magnitude", 0.0, 2.0, 0.01, 2));
+    const c = tcard("animation", "animation.title");
+    c.appendChild(slider("animation.zoomMin", "display_h_min", 0.01, 3.0, 0.01, 2));
+    c.appendChild(slider("animation.zoomMax", "display_h_max", 0.1, 20.0, 0.1, 2));
+    c.appendChild(slider("animation.drift", "drift_magnitude", 0.0, 3.0, 0.05, 2));
+    c.appendChild(slider("animation.rotation", "rot_magnitude", 0.0, 3.14, 0.05, 2));
+    c.appendChild(slider("animation.pulse", "pulse_magnitude", 0.0, 2.0, 0.01, 2));
     colA.appendChild(c);
   }
 
   // Glyph Lifecycle
   {
-    const c = card("lifecycle", "Glyph Lifecycle (Fade)");
+    const c = tcard("lifecycle", "lifecycle.title");
     const keepOrder = () => {
       if (params.lifespan_max < params.lifespan_min + 0.05) {
         params.lifespan_max = Number((params.lifespan_min + 0.05).toFixed(2));
       }
       refreshAll();
     };
-    c.appendChild(slider("Lifespan Minimum (seconds)", "lifespan_min", 0.3, 10.0, 0.1, 1, { after: keepOrder }));
-    c.appendChild(slider("Lifespan Maximum (seconds)", "lifespan_max", 0.5, 20.0, 0.1, 1, { after: keepOrder }));
-    c.appendChild(slider("Fade Ratio (in/out)", "fade_ratio", 0.01, 0.49, 0.01, 2));
+    c.appendChild(slider("lifecycle.min", "lifespan_min", 0.3, 10.0, 0.1, 1, { after: keepOrder }));
+    c.appendChild(slider("lifecycle.max", "lifespan_max", 0.5, 20.0, 0.1, 1, { after: keepOrder }));
+    c.appendChild(slider("lifecycle.fade", "fade_ratio", 0.01, 0.49, 0.01, 2));
     colB.appendChild(c);
   }
 
   // Touch + Repulse (replaces Camera + Person Repulse)
   {
-    const c = card("touch", "Touch + Repulse");
-    c.appendChild(slider("Push Strength", "push_strength", 0.0, 20.0, 0.1, 1));
-    c.appendChild(slider("Push Range", "push_range", 0.02, 0.30, 0.005, 3));
-    c.appendChild(slider("Touch Gain", "touch_gain", 0.0, 30.0, 0.5, 1));
-    c.appendChild(slider("Touch Radius", "touch_radius", 0.02, 0.40, 0.005, 3));
-    c.appendChild(slider("Spring (return rate)", "spring_k", 0.5, 30.0, 0.1, 1));
-    c.appendChild(slider("Damping", "damping", 0.5, 15.0, 0.1, 1));
-    c.appendChild(slider("Touch Tracking Speed", null, 0.05, 1.0, 0.01, 2, {
+    const c = tcard("touch", "touch.title");
+    c.appendChild(slider("touch.pushStrength", "push_strength", 0.0, 20.0, 0.1, 1));
+    c.appendChild(slider("touch.pushRange", "push_range", 0.02, 0.30, 0.005, 3));
+    c.appendChild(slider("touch.gain", "touch_gain", 0.0, 30.0, 0.5, 1));
+    c.appendChild(slider("touch.radius", "touch_radius", 0.02, 0.40, 0.005, 3));
+    c.appendChild(slider("touch.spring", "spring_k", 0.5, 30.0, 0.1, 1));
+    c.appendChild(slider("touch.damping", "damping", 0.5, 15.0, 0.1, 1));
+    c.appendChild(slider("touch.tracking", null, 0.05, 1.0, 0.01, 2, {
       get: () => Number((1 - params.mask_smoothing).toFixed(4)),
       set: (v) => { params.mask_smoothing = Math.min(Math.max(1 - v, 0), 0.98); },
     }));
@@ -378,12 +445,10 @@ export function setupUi(engine, canvas) {
   // Display Info
   const info = {};
   {
-    const c = card("info", "Display Info");
-    for (const [k, label] of [
-      ["window", "Window"], ["sentences", "Sentences"], ["atlas", "Atlas"],
-      ["page", "Page"], ["elapsed", "Elapsed"], ["glyphs", "Glyphs"], ["cpu", "Frame CPU"],
-    ]) {
-      const r = infoRow(label);
+    const c = tcard("info", "info.title");
+    for (const k of ["window", "sentences", "atlas", "page", "elapsed", "glyphs", "cpu"]) {
+      const r = infoRow(t("info." + k));
+      bind(r.row.querySelector(".cv-info-label"), "info." + k);
       info[k] = r.value;
       c.appendChild(r.row);
     }
@@ -391,11 +456,13 @@ export function setupUi(engine, canvas) {
   }
 
   // Tilt
-  const tiltCard = card("tilt", "Tilt");
+  const tiltCard = tcard("tilt", "tilt.title");
   const tiltStatus = el("p", "cv-note", "");
-  const recalBtn = button("Recalibrate Tilt", () => {
+  let tiltStatusKey = "";
+  const setTiltStatus = (key) => { tiltStatusKey = key; tiltStatus.textContent = t(key); };
+  const recalBtn = tbutton("tilt.recalibrate", () => {
     if (engine.recalibrateTilt) engine.recalibrateTilt();
-    tiltStatus.textContent = "Current position set as neutral.";
+    setTiltStatus("tilt.neutral");
   });
   let lastTiltEvent = 0;
   let tiltEnabledAt = performance.now();
@@ -403,7 +470,7 @@ export function setupUi(engine, canvas) {
   window.addEventListener("deviceorientation", (e) => {
     if (e.beta != null && e.gamma != null) lastTiltEvent = performance.now();
   });
-  const tiltCheck = checkbox("Tilt Input", async (on) => {
+  const tiltCheck = tcheckbox("tilt.input", async (on) => {
     if (on) {
       // iOS: requestTilt must run inside this tap; other platforms start immediately
       const ok = await requestTilt(engine);
@@ -428,23 +495,21 @@ export function setupUi(engine, canvas) {
   const renderTilt = () => {
     recalBtn.disabled = !ui.tilt_enabled;
     if (tiltState === "denied") {
-      tiltStatus.textContent = "Permission denied. Allow Motion and Orientation Access in the browser settings, then reload.";
+      setTiltStatus("tilt.denied");
     } else if (tiltState === "unsupported") {
-      tiltStatus.textContent = "This browser has no motion sensor access.";
+      setTiltStatus("tilt.unsupported");
     } else if (!ui.tilt_enabled) {
-      tiltStatus.textContent = tiltNeedsPermission()
-        ? "Tap Tilt Input to allow motion sensor access."
-        : "Tilt Input is off.";
+      setTiltStatus(tiltNeedsPermission() ? "tilt.tapToAllow" : "tilt.off");
     } else if (performance.now() - lastTiltEvent < 1500) {
-      if (!tiltStatus.textContent.startsWith("Current position")) tiltStatus.textContent = "Receiving motion sensor data.";
+      setTiltStatus(tiltStatusKey === "tilt.neutral" ? "tilt.neutral" : "tilt.receiving");
     } else if (performance.now() - tiltEnabledAt < 3000) {
-      tiltStatus.textContent = "Waiting for motion sensor data.";
+      setTiltStatus("tilt.waiting");
     } else {
-      tiltStatus.textContent = "No motion sensor data on this device.";
+      setTiltStatus("tilt.none");
     }
   };
   tiltCard.appendChild(tiltCheck.root);
-  tiltCard.appendChild(slider("Tilt Strength", "tilt_strength", 0.0, 10.0, 0.1, 1));
+  tiltCard.appendChild(slider("tilt.strength", "tilt_strength", 0.0, 10.0, 0.1, 1));
   const tiltButtons = el("div", "cv-buttons");
   tiltButtons.appendChild(recalBtn);
   tiltCard.appendChild(tiltButtons);
@@ -467,16 +532,14 @@ export function setupUi(engine, canvas) {
 
   // Display (fullscreen / reset)
   {
-    const c = card("display", "Display");
-    const fsCheck = checkbox("Fullscreen", (on) => { if (on) fs.enter(); else fs.exit(); });
+    const c = tcard("display", "display.title");
+    const fsCheck = tcheckbox("display.fullscreen", (on) => { if (on) fs.enter(); else fs.exit(); });
     c.appendChild(fsCheck.root);
     if (!fs.supported()) {
       fsCheck.setDisabled(true);
       const standalone = window.navigator.standalone === true ||
         window.matchMedia("(display-mode: standalone)").matches;
-      c.appendChild(el("p", "cv-note", standalone
-        ? "Running from the Home Screen without browser bars."
-        : "Fullscreen is not available in this browser. On iPhone, use Share, then Add to Home Screen."));
+      c.appendChild(bind(el("p", "cv-note", ""), standalone ? "display.standalone" : "display.noFullscreen"));
     }
     const syncFs = () => {
       fsCheck.set(fs.active());
@@ -487,13 +550,13 @@ export function setupUi(engine, canvas) {
     document.addEventListener("webkitfullscreenchange", syncFs);
 
     const row = el("div", "cv-buttons");
-    row.appendChild(button("Reset to Defaults", () => {
+    row.appendChild(tbutton("display.reset", () => {
       Object.assign(params, defaultParams());
       refreshAll();
       changed();
     }));
     c.appendChild(row);
-    c.appendChild(el("p", "cv-note cv-keys", "Keys: H shows or hides the controls, F toggles fullscreen."));
+    c.appendChild(bind(el("p", "cv-note cv-keys", ""), "display.keys"));
     colC.appendChild(c);
   }
 
@@ -510,7 +573,7 @@ export function setupUi(engine, canvas) {
   function setPanelVisible(v) {
     ui.panel_visible = v;
     panel.hidden = !v; // display: none — canvas receives every touch
-    toggleBtn.textContent = v ? "Hide Controls" : "Show Controls";
+    toggleBtn.textContent = t(v ? "toggle.hide" : "toggle.show");
     toggleBtn.setAttribute("aria-expanded", v ? "true" : "false");
     if (v) updateInfo();
     wake();
@@ -555,6 +618,26 @@ export function setupUi(engine, canvas) {
       s.textContent = `Glyphs ${engine.instanceCount}  Frame CPU ${engine.frameMs.toFixed(2)} ms`;
     }, 250);
   }
+
+  // ---------- language ----------
+  function renderLangButtons() {
+    for (const { b, code } of langButtons) {
+      const sel = code === getLang();
+      b.classList.toggle("selected", sel);
+      b.setAttribute("aria-checked", sel ? "true" : "false");
+    }
+  }
+  function applyLang(code) {
+    setLang(code);
+    for (const { node, key, attr } of texts) {
+      if (attr) node.setAttribute(attr, t(key));
+      else node.textContent = t(key);
+    }
+    toggleBtn.textContent = t(ui.panel_visible ? "toggle.hide" : "toggle.show");
+    if (tiltStatusKey) tiltStatus.textContent = t(tiltStatusKey);
+    renderLangButtons();
+  }
+  renderLangButtons();
 
   setPanelVisible(ui.panel_visible);
 }

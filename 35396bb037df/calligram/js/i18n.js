@@ -1,0 +1,238 @@
+// Calligram Video web — UI text in Traditional Chinese / English / Japanese.
+// Language order: saved choice (localStorage) > navigator.language > English.
+
+const LANG_KEY = "calligram_video_web.lang";
+
+export const LANGS = [
+  { code: "zh-TW", label: "中文" },
+  { code: "en", label: "English" },
+  { code: "ja", label: "日本語" },
+];
+
+const STRINGS = {
+  "zh-TW": {
+    "panel.aria": "控制面板",
+    "toggle.show": "顯示控制面板",
+    "toggle.hide": "隱藏控制面板",
+    "toggle.title": "顯示或隱藏控制面板（H 鍵）",
+    "language.title": "語言",
+
+    "composition.title": "構成",
+    "composition.sentences": "顯示句數",
+    "composition.level": "層級",
+    "composition.auto": "自動",
+    "composition.minPx": "最小螢幕像素",
+
+    "animation.title": "動畫",
+    "animation.zoomMin": "縮放最小值",
+    "animation.zoomMax": "縮放最大值",
+    "animation.drift": "飄移幅度",
+    "animation.rotation": "旋轉幅度",
+    "animation.pulse": "脈動幅度",
+
+    "lifecycle.title": "字的壽命（淡入淡出）",
+    "lifecycle.min": "最短壽命（秒）",
+    "lifecycle.max": "最長壽命（秒）",
+    "lifecycle.fade": "淡入淡出比例",
+
+    "touch.title": "觸控與推開",
+    "touch.pushStrength": "推開強度",
+    "touch.pushRange": "推開範圍",
+    "touch.gain": "觸控強度",
+    "touch.radius": "觸控半徑",
+    "touch.spring": "回彈（回到原位的速度）",
+    "touch.damping": "阻尼",
+    "touch.tracking": "觸控跟隨速度",
+
+    "info.title": "顯示資訊",
+    "info.window": "視窗",
+    "info.sentences": "句數",
+    "info.atlas": "字形圖集",
+    "info.page": "頁",
+    "info.elapsed": "經過時間",
+    "info.glyphs": "字數",
+    "info.cpu": "每幀 CPU 時間",
+
+    "tilt.title": "傾斜",
+    "tilt.input": "傾斜輸入",
+    "tilt.strength": "傾斜強度",
+    "tilt.recalibrate": "重新校正傾斜",
+    "tilt.neutral": "已將目前角度設為基準。",
+    "tilt.denied": "沒有取得權限。請在瀏覽器設定中允許動作與方向的存取，再重新載入頁面。",
+    "tilt.unsupported": "這個瀏覽器無法使用動作感測器。",
+    "tilt.tapToAllow": "點「傾斜輸入」即可允許使用動作感測器。",
+    "tilt.off": "傾斜輸入已關閉。",
+    "tilt.receiving": "正在接收動作感測器資料。",
+    "tilt.waiting": "正在等待動作感測器資料。",
+    "tilt.none": "這台裝置沒有傳來動作感測器資料。",
+
+    "display.title": "顯示",
+    "display.fullscreen": "全螢幕",
+    "display.standalone": "正在從主畫面執行，不顯示瀏覽器的工具列。",
+    "display.noFullscreen": "這個瀏覽器無法全螢幕顯示。在 iPhone 上，請點「分享」，再選「加入主畫面」。",
+    "display.reset": "恢復預設值",
+    "display.keys": "按鍵：H 顯示或隱藏控制面板，F 切換全螢幕。",
+  },
+
+  en: {
+    "panel.aria": "Controls",
+    "toggle.show": "Show Controls",
+    "toggle.hide": "Hide Controls",
+    "toggle.title": "Show or hide the controls (key H)",
+    "language.title": "Language",
+
+    "composition.title": "Composition",
+    "composition.sentences": "Sentences Shown",
+    "composition.level": "Level",
+    "composition.auto": "Auto",
+    "composition.minPx": "Minimum Screen Pixels",
+
+    "animation.title": "Animation",
+    "animation.zoomMin": "Zoom Minimum",
+    "animation.zoomMax": "Zoom Maximum",
+    "animation.drift": "Drift Magnitude",
+    "animation.rotation": "Rotation Magnitude",
+    "animation.pulse": "Pulse Magnitude",
+
+    "lifecycle.title": "Glyph Lifecycle (Fade)",
+    "lifecycle.min": "Lifespan Minimum (seconds)",
+    "lifecycle.max": "Lifespan Maximum (seconds)",
+    "lifecycle.fade": "Fade Ratio (in/out)",
+
+    "touch.title": "Touch + Repulse",
+    "touch.pushStrength": "Push Strength",
+    "touch.pushRange": "Push Range",
+    "touch.gain": "Touch Gain",
+    "touch.radius": "Touch Radius",
+    "touch.spring": "Spring (return rate)",
+    "touch.damping": "Damping",
+    "touch.tracking": "Touch Tracking Speed",
+
+    "info.title": "Display Info",
+    "info.window": "Window",
+    "info.sentences": "Sentences",
+    "info.atlas": "Atlas",
+    "info.page": "Page",
+    "info.elapsed": "Elapsed",
+    "info.glyphs": "Glyphs",
+    "info.cpu": "Frame CPU",
+
+    "tilt.title": "Tilt",
+    "tilt.input": "Tilt Input",
+    "tilt.strength": "Tilt Strength",
+    "tilt.recalibrate": "Recalibrate Tilt",
+    "tilt.neutral": "Current position set as neutral.",
+    "tilt.denied": "Permission denied. Allow Motion and Orientation Access in the browser settings, then reload.",
+    "tilt.unsupported": "This browser has no motion sensor access.",
+    "tilt.tapToAllow": "Tap Tilt Input to allow motion sensor access.",
+    "tilt.off": "Tilt Input is off.",
+    "tilt.receiving": "Receiving motion sensor data.",
+    "tilt.waiting": "Waiting for motion sensor data.",
+    "tilt.none": "No motion sensor data on this device.",
+
+    "display.title": "Display",
+    "display.fullscreen": "Fullscreen",
+    "display.standalone": "Running from the Home Screen without browser bars.",
+    "display.noFullscreen": "Fullscreen is not available in this browser. On iPhone, use Share, then Add to Home Screen.",
+    "display.reset": "Reset to Defaults",
+    "display.keys": "Keys: H shows or hides the controls, F toggles fullscreen.",
+  },
+
+  ja: {
+    "panel.aria": "操作パネル",
+    "toggle.show": "操作パネルを表示",
+    "toggle.hide": "操作パネルを隠す",
+    "toggle.title": "操作パネルの表示／非表示（H キー）",
+    "language.title": "言語",
+
+    "composition.title": "構成",
+    "composition.sentences": "表示する文の数",
+    "composition.level": "レベル",
+    "composition.auto": "自動",
+    "composition.minPx": "画面上の最小ピクセル数",
+
+    "animation.title": "アニメーション",
+    "animation.zoomMin": "ズームの最小値",
+    "animation.zoomMax": "ズームの最大値",
+    "animation.drift": "漂う動きの大きさ",
+    "animation.rotation": "回転の大きさ",
+    "animation.pulse": "脈動の大きさ",
+
+    "lifecycle.title": "文字の寿命（フェード）",
+    "lifecycle.min": "寿命の最短（秒）",
+    "lifecycle.max": "寿命の最長（秒）",
+    "lifecycle.fade": "フェードの割合（イン／アウト）",
+
+    "touch.title": "タッチと押しのけ",
+    "touch.pushStrength": "押しのける強さ",
+    "touch.pushRange": "押しのける範囲",
+    "touch.gain": "タッチの強さ",
+    "touch.radius": "タッチの半径",
+    "touch.spring": "ばね（元の位置に戻る速さ）",
+    "touch.damping": "減衰",
+    "touch.tracking": "タッチへの追従の速さ",
+
+    "info.title": "表示情報",
+    "info.window": "ウィンドウ",
+    "info.sentences": "文の数",
+    "info.atlas": "グリフアトラス",
+    "info.page": "ページ",
+    "info.elapsed": "経過時間",
+    "info.glyphs": "文字数",
+    "info.cpu": "1 フレームの CPU 時間",
+
+    "tilt.title": "傾き",
+    "tilt.input": "傾き入力",
+    "tilt.strength": "傾きの強さ",
+    "tilt.recalibrate": "傾きを再調整",
+    "tilt.neutral": "今の角度を基準にしました。",
+    "tilt.denied": "許可されませんでした。ブラウザの設定でモーションと画面の向きへのアクセスを許可してから、ページを再読み込みしてください。",
+    "tilt.unsupported": "このブラウザではモーションセンサーを使えません。",
+    "tilt.tapToAllow": "「傾き入力」をタップすると、モーションセンサーの使用を許可できます。",
+    "tilt.off": "傾き入力はオフです。",
+    "tilt.receiving": "モーションセンサーのデータを受信しています。",
+    "tilt.waiting": "モーションセンサーのデータを待っています。",
+    "tilt.none": "この端末からはモーションセンサーのデータが届いていません。",
+
+    "display.title": "表示",
+    "display.fullscreen": "全画面",
+    "display.standalone": "ホーム画面から起動しているため、ブラウザのバーは表示されません。",
+    "display.noFullscreen": "このブラウザでは全画面表示を使えません。iPhone では「共有」から「ホーム画面に追加」を選んでください。",
+    "display.reset": "初期設定に戻す",
+    "display.keys": "キー操作：H で操作パネルの表示／非表示、F で全画面の切り替え。",
+  },
+};
+
+function detectLang() {
+  try {
+    const saved = window.localStorage.getItem(LANG_KEY);
+    if (saved && STRINGS[saved]) return saved;
+  } catch (_) {
+    // storage disabled: fall back to the browser language
+  }
+  const nav = String(navigator.language || "").toLowerCase();
+  if (nav.startsWith("zh")) return "zh-TW";
+  if (nav.startsWith("ja")) return "ja";
+  return "en";
+}
+
+let current = detectLang();
+document.documentElement.lang = current;
+
+export function getLang() { return current; }
+
+export function setLang(code) {
+  if (!STRINGS[code]) return;
+  current = code;
+  document.documentElement.lang = code;
+  try {
+    window.localStorage.setItem(LANG_KEY, code);
+  } catch (_) {
+    // private mode / storage disabled: the choice lasts for this page only
+  }
+}
+
+export function t(key) {
+  const s = STRINGS[current][key];
+  return s !== undefined ? s : STRINGS.en[key] !== undefined ? STRINGS.en[key] : key;
+}
