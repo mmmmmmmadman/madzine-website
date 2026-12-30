@@ -226,6 +226,7 @@ export class Engine {
     this.lastTime = this.startTime;
     this.frameMs = 0;              // build + upload CPU 時間（ms）
     this.instanceCount = 0;
+    this.sound = null;             // sound.js 的 Sound（main.js 設定）；null = 無聲音
 
     this.resize();
   }
@@ -345,6 +346,11 @@ export class Engine {
     const uvTab = D.uv;
     const grad = [0, 0, 0];
     let count = 0;
+    // 聲音觸發偵測（sound.js）：只在開啟時做；比較速度平方，sqrt 只對穿越門檻的字
+    const snd = this.sound;
+    const sndOn = snd !== null && snd.active;
+    const thr2 = sndOn ? snd.frameBegin(t - dt, t) : 0;
+    let sumCh = 0;
 
     outer:
     for (let sSlot = 0; sSlot < nSent; sSlot++) {
@@ -394,17 +400,26 @@ export class Engine {
         let st = prev.get(key);
         if (st !== undefined || maskActive || tiltActive) {
           if (st === undefined) st = [0, 0, 0, 0];
+          const v2Prev = st[2] * st[2] + st[3] * st[3];
+          // 受輸入力：傾斜力非零，或觸控推力非零（只有這些字可以發聲）
+          let forced = tiltActive;
           let fx = -st[0] * springK + tiltFx;
           let fy = -st[1] * springK + tiltFy;
           if (maskActive) {
             this.sampleMaskGrad(posX, posY, pushRange, grad);
             fx += -grad[0] * grad[2] * pushStrength;
             fy += -grad[1] * grad[2] * pushStrength;
+            if (grad[2] > 0 && (grad[0] !== 0 || grad[1] !== 0)) forced = true;
           }
           st[2] = (st[2] + fx * dt) * dampFactor;
           st[3] = (st[3] + fy * dt) * dampFactor;
           st[0] += st[2] * dt;
           st[1] += st[3] * dt;
+          if (sndOn && forced) {
+            // 物理速度（只含 push / tilt / spring 積分的速度，不含 drift / pulse / page / lifecycle）
+            const v2 = st[2] * st[2] + st[3] * st[3];
+            if (v2Prev <= thr2 && v2 > thr2) snd.candidate(count, Math.sqrt(v2Prev), Math.sqrt(v2));
+          }
           // 完全靜止且無輸入 → 丟掉狀態（省 Map 成本）
           const settled = !maskActive && !tiltActive &&
             Math.abs(st[0]) < 1e-4 && Math.abs(st[1]) < 1e-4 &&
@@ -430,6 +445,7 @@ export class Engine {
           age = 0.0;
         }
         const alpha = fadeEnvelope(age, fadeRatio);
+        if (sndOn) sumCh += ch;
 
         const o = count * FLOATS_PER_INSTANCE;
         out[o + 0] = cw * cosR;  out[o + 1] = cw * sinR;
@@ -445,6 +461,7 @@ export class Engine {
     }
     this.physics = next;
     this.physicsScratch = prev;
+    if (sndOn) snd.frameEnd(out, count, sumCh, this.startTime);
     return count;
   }
 

@@ -1,11 +1,14 @@
 // Calligram Video web — control panel
-// Mirrors src/ui.rs: Card / ThinSlider / LevelSelector; on/off settings are checkboxes.
+// Mirrors src/ui.rs: Card / LevelSelector; numeric settings are rotary knobs (src/ui.rs ThinSlider
+// ranges / steps / decimals), on/off settings are checkboxes.
 // Camera cards (flip, keystone, mask overlay) are dropped; touch + tilt replace the camera input.
 // The panel only edits engine.params; rendering and physics stay in engine.js.
 
 import { defaultParams } from "./engine.js";
 import { requestTilt, tiltNeedsPermission, tiltSupported, startTilt, stopTilt } from "./input.js";
 import { LANGS, getLang, setLang, t } from "./i18n.js";
+import { DEG_MIN, DEG_MAX, DEG_SPAN, LEN_MIN, LEN_MAX, LEN_DEFAULT, PCT_MIN, PCT_MAX, PCT_DEFAULT,
+  VOLUME_MIN, VOLUME_MAX, VOLUME_DEFAULT, midiOfDegree } from "./sound.js";
 
 const STORAGE_KEY = "calligram_video_web.settings.v1";
 const PAGE_DURATION_SEC = 60.0; // engine.js PAGE_DURATION_SEC
@@ -34,6 +37,23 @@ const PARAM_RANGES = {
   tilt_strength: [0.0, 10.0],
 };
 
+// Persisted sound.params (sound.js ranges and defaults; degrees are F Lydian steps from F4)
+const SOUND_RANGES = {
+  deg_lo: [DEG_MIN, DEG_MAX, 0],
+  deg_hi: [DEG_MIN, DEG_MAX, DEG_SPAN],
+  len_ms: [LEN_MIN, LEN_MAX, LEN_DEFAULT],
+  pct: [PCT_MIN, PCT_MAX, PCT_DEFAULT],
+  volume: [VOLUME_MIN, VOLUME_MAX, VOLUME_DEFAULT],
+};
+const soundDefaults = () => Object.fromEntries(Object.entries(SOUND_RANGES).map(([k, r]) => [k, r[2]]));
+
+// note name of an F Lydian degree (F Lydian = F G A B C D E, all natural notes), e.g. 0 -> "F4"
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+function noteName(deg) {
+  const midi = midiOfDegree(Math.round(deg));
+  return NOTE_NAMES[midi % 12] + String(Math.floor(midi / 12) - 1);
+}
+
 // ============================================================
 // persistence (localStorage, every access wrapped)
 // ============================================================
@@ -49,7 +69,7 @@ function loadSettings() {
   }
 }
 
-function applySettings(params, ui, saved) {
+function applySettings(params, ui, sound, saved) {
   if (!saved) return;
   const p = saved.params || {};
   for (const [key, [lo, hi]] of Object.entries(PARAM_RANGES)) {
@@ -63,15 +83,29 @@ function applySettings(params, ui, saved) {
   const u = saved.ui || {};
   if (typeof u.panel_visible === "boolean") ui.panel_visible = u.panel_visible;
   if (typeof u.tilt_enabled === "boolean") ui.tilt_enabled = u.tilt_enabled;
+  if (typeof u.sound_enabled === "boolean") ui.sound_enabled = u.sound_enabled;
+  const s = saved.sound || {};
+  if (sound) {
+    for (const [key, [lo, hi]] of Object.entries(SOUND_RANGES)) {
+      const v = s[key];
+      if (typeof v === "number" && Number.isFinite(v)) sound.params[key] = Math.min(Math.max(v, lo), hi);
+    }
+    for (const key of ["deg_lo", "deg_hi", "len_ms", "pct"]) sound.params[key] = Math.round(sound.params[key]);
+    if (sound.params.deg_hi < sound.params.deg_lo) sound.params.deg_hi = sound.params.deg_lo;
+  }
 }
 
 let saveTimer = 0;
-function scheduleSave(params, ui) {
+function scheduleSave(params, ui, sound) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try {
       const out = { params: { level_auto: params.level_auto }, ui: { ...ui } };
       for (const key of Object.keys(PARAM_RANGES)) out.params[key] = params[key];
+      if (sound) {
+        out.sound = {};
+        for (const key of Object.keys(SOUND_RANGES)) out.sound[key] = sound.params[key];
+      }
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
     } catch (_) {
       // private mode / storage disabled: settings simply are not kept
@@ -105,28 +139,46 @@ function infoRow(label) {
   return { row, value };
 }
 
-// ThinSlider — src/ui.rs thin_slider_f32
-// Mouse / pen: press jumps to the pointer and drags (same as egui).
-// Touch: a horizontal drag sets the value; a vertical swipe on the track scrolls the panel (value untouched).
-function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
-  const root = el("div", "cv-slider");
-  const head = el("div", "cv-slider-head");
-  head.appendChild(el("span", "cv-slider-label", label));
-  const valueEl = el("span", "cv-slider-value", "");
-  head.appendChild(valueEl);
-  root.appendChild(head);
+// Knob — compact rotary control: dial (270° arc + pointer) on the left, label and value on the right.
+// Drag on the dial vertically (mouse, pen or touch): up = more. Full range = KNOB_DRAG_PX of travel,
+// Shift = ten times finer. Double tap / double click resets to `def`. Arrows / Page / Home / End keys.
+// Only the dial is touch-action: none, so a swipe on the label, value or gaps still scrolls the panel.
+const KNOB_DRAG_PX = 200;
+const KNOB_FINE = 0.1;
+const DOUBLE_TAP_MS = 450; // first release -> second press (Windows default double-click time 500 ms)
+const TAP_SLOP = 4;
+const SVG_NS = "http://www.w3.org/2000/svg";
+// 44 x 44 dial, radius 17, arc from -135° to +135° (0° = top, clockwise)
+const KNOB_ARC = "M 9.98 34.02 A 17 17 0 1 1 34.02 34.02";
 
-  const track = el("div", "cv-track");
-  track.tabIndex = 0;
-  track.setAttribute("role", "slider");
-  track.setAttribute("aria-label", label);
-  track.setAttribute("aria-valuemin", String(min));
-  track.setAttribute("aria-valuemax", String(max));
-  const fill = el("div", "cv-track-fill");
-  const handle = el("div", "cv-track-handle");
-  track.appendChild(fill);
-  track.appendChild(handle);
-  root.appendChild(track);
+function svg(tag, attrs) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+
+// unit: optional () => string shown after the value (re-read on every render, so it follows the language)
+// format: optional (value) => string that replaces the numeric read-out (e.g. a note name)
+function knob({ label, min, max, step, decimals, def, unit, format, get, set, onChange }) {
+  const root = el("div", "cv-knob");
+  const dial = el("div", "cv-knob-dial");
+  dial.tabIndex = 0;
+  dial.setAttribute("role", "slider");
+  dial.setAttribute("aria-label", label);
+  dial.setAttribute("aria-valuemin", String(min));
+  dial.setAttribute("aria-valuemax", String(max));
+  const face = svg("svg", { viewBox: "0 0 44 44", width: "44", height: "44", "aria-hidden": "true" });
+  const track = svg("path", { d: KNOB_ARC, class: "cv-knob-track", pathLength: "100" });
+  const arc = svg("path", { d: KNOB_ARC, class: "cv-knob-arc", pathLength: "100" });
+  const pointer = svg("line", { x1: "22", y1: "14", x2: "22", y2: "3", class: "cv-knob-pointer" });
+  face.append(track, arc, pointer);
+  dial.appendChild(face);
+  root.appendChild(dial);
+  const text = el("div", "cv-knob-text");
+  text.appendChild(el("span", "cv-knob-label", label));
+  const valueEl = el("span", "cv-knob-value", "");
+  text.appendChild(valueEl);
+  root.appendChild(text);
 
   const span = Math.max(max - min, 1e-6);
   const quantize = (raw) => {
@@ -136,11 +188,13 @@ function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
   };
   const render = () => {
     const v = get();
-    const frac = Math.min(Math.max((v - min) / span, 0), 1) * 100;
-    fill.style.width = frac + "%";
-    handle.style.left = frac + "%";
-    valueEl.textContent = v.toFixed(decimals);
-    track.setAttribute("aria-valuenow", v.toFixed(decimals));
+    const frac = Math.min(Math.max((v - min) / span, 0), 1);
+    arc.setAttribute("stroke-dasharray", `${(frac * 100).toFixed(2)} 200`);
+    pointer.setAttribute("transform", `rotate(${(-135 + frac * 270).toFixed(2)} 22 22)`);
+    const shown = format ? format(v) : unit ? `${v.toFixed(decimals)} ${unit()}` : v.toFixed(decimals);
+    valueEl.textContent = shown;
+    dial.setAttribute("aria-valuenow", v.toFixed(decimals));
+    dial.setAttribute("aria-valuetext", shown);
   };
   const commit = (v) => {
     const q = quantize(v);
@@ -150,58 +204,52 @@ function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
     }
     render();
   };
-  const fromPointer = (e) => {
-    const r = track.getBoundingClientRect();
-    const frac = Math.min(Math.max((e.clientX - r.left) / Math.max(r.width, 1), 0), 1);
-    return min + frac * span;
-  };
 
-  // Touch gestures are arbitrated here, not by the browser: the track is touch-action: none, so the
-  // browser never starts a native pan (which fired pointercancel and reverted the value). The first
-  // TOUCH_SLOP px of movement pick the axis: horizontal -> drag the value, vertical -> scroll the
-  // nearest scrollable ancestor manually. Pointer capture keeps moves coming when the finger leaves.
-  const TOUCH_SLOP = 10;
-  const scrollParent = () => {
-    for (let n = track.parentElement; n; n = n.parentElement) {
-      const oy = getComputedStyle(n).overflowY;
-      if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight) return n;
-    }
-    return null;
-  };
-  let active = null; // { id, touch, mode: null | "drag" | "scroll", x0, y0, lastY, scroller }
-  track.addEventListener("pointerdown", (e) => {
+  let active = null; // { id, x0, y0, lastY, raw, moved, downAt }
+  let lastTap = null; // { time, x, y }
+  dial.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    const touch = e.pointerType === "touch";
-    active = { id: e.pointerId, touch, mode: touch ? null : "drag", x0: e.clientX, y0: e.clientY,
-      lastY: e.clientY, scroller: touch ? scrollParent() : null };
-    try { track.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
-    if (!touch) {
-      commit(fromPointer(e));
-      e.preventDefault();
-    }
+    active = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastY: e.clientY, raw: get(), moved: false,
+      downAt: performance.now() };
+    try { dial.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+    dial.classList.add("active");
+    if (e.pointerType === "mouse") dial.focus({ preventScroll: true });
+    e.preventDefault();
   });
-  track.addEventListener("pointermove", (e) => {
+  dial.addEventListener("pointermove", (e) => {
     if (!active || active.id !== e.pointerId) return;
-    if (active.mode === null) {
-      const dx = Math.abs(e.clientX - active.x0), dy = Math.abs(e.clientY - active.y0);
-      if (Math.max(dx, dy) < TOUCH_SLOP) return;
-      active.mode = dx >= dy ? "drag" : "scroll";
+    if (!active.moved && Math.max(Math.abs(e.clientX - active.x0), Math.abs(e.clientY - active.y0)) > TAP_SLOP) {
+      active.moved = true;
     }
-    if (active.mode === "drag") commit(fromPointer(e));
-    else if (active.scroller) active.scroller.scrollTop -= e.clientY - active.lastY;
+    const dy = active.lastY - e.clientY;
     active.lastY = e.clientY;
+    if (!active.moved || dy === 0) return;
+    const scale = (span / KNOB_DRAG_PX) * (e.shiftKey ? KNOB_FINE : 1);
+    active.raw = Math.min(Math.max(active.raw + dy * scale, min), max);
+    commit(active.raw);
   });
-  const endGesture = (e, apply) => {
+  const endGesture = (e, isUp) => {
     if (!active || active.id !== e.pointerId) return;
-    if (apply && active.mode !== "scroll") commit(fromPointer(e)); // tap or drag: value at release point
+    const tap = isUp && !active.moved;
+    const downAt = active.downAt;
     active = null;
+    dial.classList.remove("active");
+    if (!tap) { lastTap = null; return; }
+    if (lastTap && downAt - lastTap.time < DOUBLE_TAP_MS &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24) {
+      lastTap = null;
+      commit(def);
+    } else {
+      lastTap = { time: performance.now(), x: e.clientX, y: e.clientY };
+    }
   };
-  track.addEventListener("pointerup", (e) => endGesture(e, true));
-  track.addEventListener("pointercancel", (e) => endGesture(e, false)); // keep the dragged value
-  track.addEventListener("lostpointercapture", (e) => endGesture(e, false));
-  // iOS Safari: also block the native gesture at the touch-event level.
-  track.addEventListener("touchmove", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-  track.addEventListener("keydown", (e) => {
+  dial.addEventListener("pointerup", (e) => endGesture(e, true));
+  dial.addEventListener("pointercancel", (e) => endGesture(e, false));
+  dial.addEventListener("lostpointercapture", (e) => endGesture(e, false));
+  // iOS Safari: block the native pan / zoom at the touch-event level as well.
+  dial.addEventListener("touchmove", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  dial.addEventListener("dblclick", (e) => e.preventDefault());
+  dial.addEventListener("keydown", (e) => {
     const k = e.key;
     let d = 0;
     if (k === "ArrowRight" || k === "ArrowUp") d = 1;
@@ -210,6 +258,7 @@ function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
     else if (k === "PageDown") d = -10;
     else if (k === "Home") { commit(min); e.preventDefault(); return; }
     else if (k === "End") { commit(max); e.preventDefault(); return; }
+    else if (k === "Delete" || k === "Backspace") { commit(def); e.preventDefault(); return; }
     else return;
     e.preventDefault();
     commit(get() + d * (step > 0 ? step : span / 100));
@@ -217,6 +266,11 @@ function thinSlider({ label, min, max, step, decimals, get, set, onChange }) {
 
   render();
   return { root, render };
+}
+
+// grid of knobs inside a card (column count follows the card width)
+function knobGrid() {
+  return el("div", "cv-knobs");
 }
 
 // LevelSelector — Auto + 0..10, pick-one cells
@@ -309,11 +363,13 @@ const fs = {
 export function setupUi(engine, canvas) {
   const params = engine.params;
   const isWide = window.matchMedia("(min-width: 1150px) and (min-height: 860px)").matches;
-  const ui = { panel_visible: isWide, tilt_enabled: !tiltNeedsPermission() };
-  applySettings(params, ui, loadSettings());
+  const snd = engine.sound || null;
+  // sound_enabled = the user's on / off choice; audio itself only starts inside a tap (browser rule)
+  const ui = { panel_visible: isWide, tilt_enabled: !tiltNeedsPermission(), sound_enabled: false };
+  applySettings(params, ui, snd, loadSettings());
 
   const widgets = []; // objects with render()
-  const changed = () => scheduleSave(params, ui);
+  const changed = () => scheduleSave(params, ui, snd);
   const refreshAll = () => { for (const w of widgets) w.render(); };
 
   // ---------- translated text (re-applied on language change) ----------
@@ -337,17 +393,27 @@ export function setupUi(engine, canvas) {
     return cb;
   };
 
-  const slider = (labelKey, key, min, max, step, decimals, opts = {}) => {
-    const w = thinSlider({
+  // addKnob(grid, labelKey, key, min, max, step, decimals, opts)
+  // key: engine.params field (null when opts.get / opts.set are given). opts.def: reset value
+  // (defaults to defaultParams()[key]); opts.after: runs after every change, before saving;
+  // opts.unitKey: i18n key of a unit shown after the value; opts.format: (value) => read-out text.
+  // A later section (e.g. Sound) only needs: const g = knobGrid(); addKnob(g, ...); card.appendChild(g).
+  const defaults = defaultParams();
+  const addKnob = (grid, labelKey, key, min, max, step, decimals, opts = {}) => {
+    const w = knob({
       label: t(labelKey), min, max, step, decimals,
+      def: opts.def !== undefined ? opts.def : defaults[key],
+      unit: opts.unitKey ? () => t(opts.unitKey) : null,
+      format: opts.format || null,
       get: opts.get || (() => params[key]),
       set: opts.set || ((v) => { params[key] = v; }),
       onChange: () => { if (opts.after) opts.after(); changed(); },
     });
     widgets.push(w);
-    bind(w.root.querySelector(".cv-slider-label"), labelKey);
-    bind(w.root.querySelector(".cv-track"), labelKey, "aria-label");
-    return w.root;
+    bind(w.root.querySelector(".cv-knob-label"), labelKey);
+    bind(w.root.querySelector(".cv-knob-dial"), labelKey, "aria-label");
+    grid.appendChild(w.root);
+    return w;
   };
 
   // ---------- show / hide button ----------
@@ -361,15 +427,16 @@ export function setupUi(engine, canvas) {
   panel.id = "cv-panel";
   panel.setAttribute("role", "region");
   bind(panel, "panel.aria", "aria-label");
-  const colA = el("div", "cv-col");
-  const colB = el("div", "cv-col");
-  const colC = el("div", "cv-col");
-  panel.append(colA, colB, colC);
+  // header row (language, shares its row with the show / hide button) + cards flowing in columns
+  const header = el("div", "cv-header");
+  const flow = el("div", "cv-flow");
+  panel.append(header, flow);
+  const cards = {};
 
   // Language — three always-visible buttons, each name in its own language
   const langButtons = [];
   {
-    const c = tcard("language", "language.title");
+    bind(header.appendChild(el("span", "cv-header-label", "")), "language.title");
     const row = el("div", "cv-lang");
     row.setAttribute("role", "radiogroup");
     bind(row, "language.title", "aria-label");
@@ -382,33 +449,36 @@ export function setupUi(engine, canvas) {
       langButtons.push({ b, code });
       row.appendChild(b);
     }
-    c.appendChild(row);
-    colA.appendChild(c);
+    header.appendChild(row);
   }
 
   // Composition
   {
     const c = tcard("composition", "composition.title");
-    c.appendChild(slider("composition.sentences", "sentence_count", 1, 20, 1, 0));
-    bind(c.appendChild(el("span", "cv-slider-label", "")), "composition.level");
+    const g = knobGrid();
+    addKnob(g, "composition.sentences", "sentence_count", 1, 20, 1, 0);
+    addKnob(g, "composition.minPx", "min_screen_px", 0, 200, 1, 0);
+    c.appendChild(g);
+    bind(c.appendChild(el("span", "cv-sub-label", "")), "composition.level");
     const lv = levelSelector(params, changed);
     widgets.push(lv);
     bind(lv.root.querySelector(".cv-level-auto"), "composition.auto");
     bind(lv.root, "composition.level", "aria-label");
     c.appendChild(lv.root);
-    c.appendChild(slider("composition.minPx", "min_screen_px", 0, 200, 1, 0));
-    colA.appendChild(c);
+    cards.composition = c;
   }
 
   // Animation
   {
     const c = tcard("animation", "animation.title");
-    c.appendChild(slider("animation.zoomMin", "display_h_min", 0.01, 3.0, 0.01, 2));
-    c.appendChild(slider("animation.zoomMax", "display_h_max", 0.1, 20.0, 0.1, 2));
-    c.appendChild(slider("animation.drift", "drift_magnitude", 0.0, 3.0, 0.05, 2));
-    c.appendChild(slider("animation.rotation", "rot_magnitude", 0.0, 3.14, 0.05, 2));
-    c.appendChild(slider("animation.pulse", "pulse_magnitude", 0.0, 2.0, 0.01, 2));
-    colA.appendChild(c);
+    const g = knobGrid();
+    addKnob(g, "animation.zoomMin", "display_h_min", 0.01, 3.0, 0.01, 2);
+    addKnob(g, "animation.zoomMax", "display_h_max", 0.1, 20.0, 0.1, 2);
+    addKnob(g, "animation.drift", "drift_magnitude", 0.0, 3.0, 0.05, 2);
+    addKnob(g, "animation.rotation", "rot_magnitude", 0.0, 3.14, 0.05, 2);
+    addKnob(g, "animation.pulse", "pulse_magnitude", 0.0, 2.0, 0.01, 2);
+    c.appendChild(g);
+    cards.animation = c;
   }
 
   // Glyph Lifecycle
@@ -420,26 +490,31 @@ export function setupUi(engine, canvas) {
       }
       refreshAll();
     };
-    c.appendChild(slider("lifecycle.min", "lifespan_min", 0.3, 10.0, 0.1, 1, { after: keepOrder }));
-    c.appendChild(slider("lifecycle.max", "lifespan_max", 0.5, 20.0, 0.1, 1, { after: keepOrder }));
-    c.appendChild(slider("lifecycle.fade", "fade_ratio", 0.01, 0.49, 0.01, 2));
-    colB.appendChild(c);
+    const g = knobGrid();
+    addKnob(g, "lifecycle.min", "lifespan_min", 0.3, 10.0, 0.1, 1, { after: keepOrder, unitKey: "unit.seconds" });
+    addKnob(g, "lifecycle.max", "lifespan_max", 0.5, 20.0, 0.1, 1, { after: keepOrder, unitKey: "unit.seconds" });
+    addKnob(g, "lifecycle.fade", "fade_ratio", 0.01, 0.49, 0.01, 2);
+    c.appendChild(g);
+    cards.lifecycle = c;
   }
 
   // Touch + Repulse (replaces Camera + Person Repulse)
   {
     const c = tcard("touch", "touch.title");
-    c.appendChild(slider("touch.pushStrength", "push_strength", 0.0, 20.0, 0.1, 1));
-    c.appendChild(slider("touch.pushRange", "push_range", 0.02, 0.30, 0.005, 3));
-    c.appendChild(slider("touch.gain", "touch_gain", 0.0, 30.0, 0.5, 1));
-    c.appendChild(slider("touch.radius", "touch_radius", 0.02, 0.40, 0.005, 3));
-    c.appendChild(slider("touch.spring", "spring_k", 0.5, 30.0, 0.1, 1));
-    c.appendChild(slider("touch.damping", "damping", 0.5, 15.0, 0.1, 1));
-    c.appendChild(slider("touch.tracking", null, 0.05, 1.0, 0.01, 2, {
+    const g = knobGrid();
+    addKnob(g, "touch.pushStrength", "push_strength", 0.0, 20.0, 0.1, 1);
+    addKnob(g, "touch.pushRange", "push_range", 0.02, 0.30, 0.005, 3);
+    addKnob(g, "touch.gain", "touch_gain", 0.0, 30.0, 0.5, 1);
+    addKnob(g, "touch.radius", "touch_radius", 0.02, 0.40, 0.005, 3);
+    addKnob(g, "touch.spring", "spring_k", 0.5, 30.0, 0.1, 1);
+    addKnob(g, "touch.damping", "damping", 0.5, 15.0, 0.1, 1);
+    addKnob(g, "touch.tracking", null, 0.05, 1.0, 0.01, 2, {
+      def: Number((1 - defaults.mask_smoothing).toFixed(4)),
       get: () => Number((1 - params.mask_smoothing).toFixed(4)),
       set: (v) => { params.mask_smoothing = Math.min(Math.max(1 - v, 0), 0.98); },
-    }));
-    colB.appendChild(c);
+    });
+    c.appendChild(g);
+    cards.touch = c;
   }
 
   // Display Info
@@ -452,7 +527,7 @@ export function setupUi(engine, canvas) {
       info[k] = r.value;
       c.appendChild(r.row);
     }
-    colC.appendChild(c);
+    cards.info = c;
   }
 
   // Tilt
@@ -508,13 +583,16 @@ export function setupUi(engine, canvas) {
       setTiltStatus("tilt.none");
     }
   };
-  tiltCard.appendChild(tiltCheck.root);
-  tiltCard.appendChild(slider("tilt.strength", "tilt_strength", 0.0, 10.0, 0.1, 1));
-  const tiltButtons = el("div", "cv-buttons");
-  tiltButtons.appendChild(recalBtn);
-  tiltCard.appendChild(tiltButtons);
-  tiltCard.appendChild(tiltStatus);
-  colC.appendChild(tiltCard);
+  // row 1: checkbox + recalibrate; row 2: strength knob + status text beside it
+  const tiltRow = el("div", "cv-buttons");
+  tiltRow.append(tiltCheck.root, recalBtn);
+  tiltCard.appendChild(tiltRow);
+  const tiltGrid = knobGrid();
+  addKnob(tiltGrid, "tilt.strength", "tilt_strength", 0.0, 10.0, 0.1, 1);
+  tiltStatus.classList.add("cv-knobs-note");
+  tiltGrid.appendChild(tiltStatus);
+  tiltCard.appendChild(tiltGrid);
+  cards.tilt = tiltCard;
 
   // start tilt per saved state (iOS cannot start without a tap)
   if (!tiltSupported()) {
@@ -534,7 +612,9 @@ export function setupUi(engine, canvas) {
   {
     const c = tcard("display", "display.title");
     const fsCheck = tcheckbox("display.fullscreen", (on) => { if (on) fs.enter(); else fs.exit(); });
-    c.appendChild(fsCheck.root);
+    const row = el("div", "cv-buttons");
+    row.appendChild(fsCheck.root);
+    c.appendChild(row);
     if (!fs.supported()) {
       fsCheck.setDisabled(true);
       const standalone = window.navigator.standalone === true ||
@@ -549,15 +629,90 @@ export function setupUi(engine, canvas) {
     document.addEventListener("fullscreenchange", syncFs);
     document.addEventListener("webkitfullscreenchange", syncFs);
 
-    const row = el("div", "cv-buttons");
     row.appendChild(tbutton("display.reset", () => {
       Object.assign(params, defaultParams());
+      if (snd) Object.assign(snd.params, soundDefaults());
       refreshAll();
       changed();
     }));
-    c.appendChild(row);
     c.appendChild(bind(el("p", "cv-note cv-keys", ""), "display.keys"));
-    colC.appendChild(c);
+    cards.display = c;
+  }
+
+  // Sound — grid: [on / off][volume] / [lowest][highest] / [length][threshold], status line below
+  const soundStatus = el("p", "cv-note", "");
+  let renderSound = () => {};
+  if (snd) {
+    const c = tcard("sound", "sound.title");
+    const running = () => !!(snd.enabled && snd.ctx && snd.ctx.state === "running");
+    // must run synchronously inside the tap: iOS only lets an AudioContext start in a user gesture
+    const startSound = () => {
+      // iPhone: "playback" keeps the sound on when the silent switch is set
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) { /* ignored */ }
+      snd.error = null;
+      let p;
+      try { p = snd.enable(); } catch (e) { p = Promise.reject(e); }
+      Promise.resolve(p).then(renderSound, () => {
+        ui.sound_enabled = false;
+        soundCheck.set(false);
+        snd.disable();
+        renderSound();
+        changed();
+      });
+      renderSound();
+    };
+    const soundCheck = tcheckbox("sound.play", (on) => {
+      ui.sound_enabled = on;
+      if (on) startSound();
+      else { snd.disable(); renderSound(); }
+      changed();
+    });
+    // the on / off choice is kept across reloads, but audio waits for the first tap anywhere
+    const onGesture = (e) => {
+      if (!ui.sound_enabled || running() || soundCheck.root.contains(e.target)) return;
+      startSound();
+    };
+    for (const type of ["pointerup", "touchend", "keydown"]) {
+      window.addEventListener(type, onGesture, { capture: true, passive: true });
+    }
+    const keepOrder = (changedKey) => () => {
+      const P = snd.params;
+      if (P.deg_hi < P.deg_lo) {
+        if (changedKey === "deg_lo") P.deg_hi = P.deg_lo;
+        else P.deg_lo = P.deg_hi;
+      }
+      refreshAll();
+    };
+    const soundKnob = (g, labelKey, key, min, max, step, decimals, opts = {}) => addKnob(g, labelKey, null,
+      min, max, step, decimals, {
+        def: SOUND_RANGES[key][2],
+        get: () => snd.params[key],
+        set: (v) => { snd.params[key] = v; },
+        ...opts,
+      });
+    const g = knobGrid();
+    g.appendChild(soundCheck.root);
+    soundKnob(g, "sound.volume", "volume", VOLUME_MIN, VOLUME_MAX, 0.01, 2);
+    soundKnob(g, "sound.lowest", "deg_lo", DEG_MIN, DEG_MAX, 1, 0, { format: noteName, after: keepOrder("deg_lo") });
+    soundKnob(g, "sound.highest", "deg_hi", DEG_MIN, DEG_MAX, 1, 0, { format: noteName, after: keepOrder("deg_hi") });
+    soundKnob(g, "sound.length", "len_ms", LEN_MIN, LEN_MAX, 1, 0, { unitKey: "unit.milliseconds" });
+    soundKnob(g, "sound.threshold", "pct", PCT_MIN, PCT_MAX, 1, 0, { unitKey: "unit.percent" });
+    c.appendChild(g);
+    c.appendChild(soundStatus);
+    renderSound = () => {
+      if (snd.error) soundStatus.textContent = `${t("sound.error")} ${snd.error}`;
+      else if (!ui.sound_enabled) soundStatus.textContent = t("sound.off");
+      else if (!running()) soundStatus.textContent = t("sound.tapToStart");
+      else soundStatus.textContent = t("sound.rate").replace("{n}", snd.triggersPerSec.toFixed(1));
+    };
+    soundCheck.set(ui.sound_enabled);
+    renderSound();
+    cards.sound = c;
+  }
+
+  // phone-first order; the CSS columns balance the cards top to bottom
+  for (const id of ["tilt", "display", "sound", "composition", "animation", "lifecycle", "touch", "info"]) {
+    if (cards[id]) flow.appendChild(cards[id]);
   }
 
   document.body.appendChild(panel);
@@ -606,7 +761,7 @@ export function setupUi(engine, canvas) {
     info.cpu.textContent = `${engine.frameMs.toFixed(2)} ms`;
   }
   setInterval(() => {
-    if (ui.panel_visible) { updateInfo(); renderTilt(); }
+    if (ui.panel_visible) { updateInfo(); renderTilt(); renderSound(); }
   }, 250);
 
   // ---------- ?stats readout (visible with the panel hidden) ----------
@@ -615,7 +770,9 @@ export function setupUi(engine, canvas) {
     s.id = "cv-stats";
     document.body.appendChild(s);
     setInterval(() => {
-      s.textContent = `Glyphs ${engine.instanceCount}  Frame CPU ${engine.frameMs.toFixed(2)} ms`;
+      const snd = engine.sound;
+      const trig = snd && snd.enabled ? `  Triggers ${snd.triggersPerSec.toFixed(1)}/s` : "";
+      s.textContent = `Glyphs ${engine.instanceCount}  Frame CPU ${engine.frameMs.toFixed(2)} ms${trig}`;
     }, 250);
   }
 
@@ -635,6 +792,8 @@ export function setupUi(engine, canvas) {
     }
     toggleBtn.textContent = t(ui.panel_visible ? "toggle.hide" : "toggle.show");
     if (tiltStatusKey) tiltStatus.textContent = t(tiltStatusKey);
+    renderSound();
+    refreshAll(); // knob values with a translated unit
     renderLangButtons();
   }
   renderLangButtons();

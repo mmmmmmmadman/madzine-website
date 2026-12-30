@@ -1,5 +1,6 @@
 // Calligram Video web — UI text in Traditional Chinese / English / Japanese.
 // Language order: saved choice (localStorage) > navigator.language > English.
+// Knob labels: "\n" marks the break of a two-line label (ui.css .cv-knob-label pre-line).
 
 const LANG_KEY = "calligram_video_web.lang";
 
@@ -31,16 +32,17 @@ const STRINGS = {
     "animation.pulse": "脈動幅度",
 
     "lifecycle.title": "字的壽命（淡入淡出）",
-    "lifecycle.min": "最短壽命（秒）",
-    "lifecycle.max": "最長壽命（秒）",
+    "lifecycle.min": "最短壽命",
+    "lifecycle.max": "最長壽命",
     "lifecycle.fade": "淡入淡出比例",
+    "unit.seconds": "秒",
 
     "touch.title": "觸控與推開",
     "touch.pushStrength": "推開強度",
     "touch.pushRange": "推開範圍",
     "touch.gain": "觸控強度",
     "touch.radius": "觸控半徑",
-    "touch.spring": "回彈（回到原位的速度）",
+    "touch.spring": "回彈\n（回位速度）",
     "touch.damping": "阻尼",
     "touch.tracking": "觸控跟隨速度",
 
@@ -72,6 +74,19 @@ const STRINGS = {
     "display.noFullscreen": "這個瀏覽器無法全螢幕顯示。在 iPhone 上，請點「分享」，再選「加入主畫面」。",
     "display.reset": "恢復預設值",
     "display.keys": "按鍵：H 顯示或隱藏控制面板，F 切換全螢幕。",
+    "sound.title": "聲音",
+    "sound.play": "播放聲音",
+    "sound.volume": "音量",
+    "sound.lowest": "最低音",
+    "sound.highest": "最高音",
+    "sound.length": "音的長度",
+    "sound.threshold": "觸發門檻",
+    "unit.milliseconds": "毫秒",
+    "unit.percent": "%",
+    "sound.off": "聲音已關閉。",
+    "sound.tapToStart": "點一下畫面即可開始播放聲音。",
+    "sound.rate": "每秒觸發 {n} 次",
+    "sound.error": "無法播放聲音：",
   },
 
   en: {
@@ -95,9 +110,10 @@ const STRINGS = {
     "animation.pulse": "Pulse Magnitude",
 
     "lifecycle.title": "Glyph Lifecycle (Fade)",
-    "lifecycle.min": "Lifespan Minimum (seconds)",
-    "lifecycle.max": "Lifespan Maximum (seconds)",
+    "lifecycle.min": "Lifespan\nMinimum",
+    "lifecycle.max": "Lifespan\nMaximum",
     "lifecycle.fade": "Fade Ratio (in/out)",
+    "unit.seconds": "seconds",
 
     "touch.title": "Touch + Repulse",
     "touch.pushStrength": "Push Strength",
@@ -106,7 +122,7 @@ const STRINGS = {
     "touch.radius": "Touch Radius",
     "touch.spring": "Spring (return rate)",
     "touch.damping": "Damping",
-    "touch.tracking": "Touch Tracking Speed",
+    "touch.tracking": "Tracking Speed",
 
     "info.title": "Display Info",
     "info.window": "Window",
@@ -136,6 +152,19 @@ const STRINGS = {
     "display.noFullscreen": "Fullscreen is not available in this browser. On iPhone, use Share, then Add to Home Screen.",
     "display.reset": "Reset to Defaults",
     "display.keys": "Keys: H shows or hides the controls, F toggles fullscreen.",
+    "sound.title": "Sound",
+    "sound.play": "Play Sound",
+    "sound.volume": "Volume",
+    "sound.lowest": "Lowest Pitch",
+    "sound.highest": "Highest Pitch",
+    "sound.length": "Note Length",
+    "sound.threshold": "Threshold",
+    "unit.milliseconds": "milliseconds",
+    "unit.percent": "%",
+    "sound.off": "Sound is off.",
+    "sound.tapToStart": "Tap the screen to start the sound.",
+    "sound.rate": "{n} triggers per second",
+    "sound.error": "Sound could not start:",
   },
 
   ja: {
@@ -146,31 +175,32 @@ const STRINGS = {
     "language.title": "言語",
 
     "composition.title": "構成",
-    "composition.sentences": "表示する文の数",
+    "composition.sentences": "表示する\n文の数",
     "composition.level": "レベル",
     "composition.auto": "自動",
-    "composition.minPx": "画面上の最小ピクセル数",
+    "composition.minPx": "画面上の最小\nピクセル数",
 
     "animation.title": "アニメーション",
-    "animation.zoomMin": "ズームの最小値",
-    "animation.zoomMax": "ズームの最大値",
-    "animation.drift": "漂う動きの大きさ",
+    "animation.zoomMin": "ズームの\n最小値",
+    "animation.zoomMax": "ズームの\n最大値",
+    "animation.drift": "漂う動きの\n大きさ",
     "animation.rotation": "回転の大きさ",
     "animation.pulse": "脈動の大きさ",
 
     "lifecycle.title": "文字の寿命（フェード）",
-    "lifecycle.min": "寿命の最短（秒）",
-    "lifecycle.max": "寿命の最長（秒）",
-    "lifecycle.fade": "フェードの割合（イン／アウト）",
+    "lifecycle.min": "寿命の最短",
+    "lifecycle.max": "寿命の最長",
+    "lifecycle.fade": "フェードの\n割合",
+    "unit.seconds": "秒",
 
     "touch.title": "タッチと押しのけ",
-    "touch.pushStrength": "押しのける強さ",
-    "touch.pushRange": "押しのける範囲",
+    "touch.pushStrength": "押しのける\n強さ",
+    "touch.pushRange": "押しのける\n範囲",
     "touch.gain": "タッチの強さ",
     "touch.radius": "タッチの半径",
-    "touch.spring": "ばね（元の位置に戻る速さ）",
+    "touch.spring": "ばね\n（戻る速さ）",
     "touch.damping": "減衰",
-    "touch.tracking": "タッチへの追従の速さ",
+    "touch.tracking": "タッチへの\n追従の速さ",
 
     "info.title": "表示情報",
     "info.window": "ウィンドウ",
@@ -200,6 +230,19 @@ const STRINGS = {
     "display.noFullscreen": "このブラウザでは全画面表示を使えません。iPhone では「共有」から「ホーム画面に追加」を選んでください。",
     "display.reset": "初期設定に戻す",
     "display.keys": "キー操作：H で操作パネルの表示／非表示、F で全画面の切り替え。",
+    "sound.title": "サウンド",
+    "sound.play": "音を鳴らす",
+    "sound.volume": "音量",
+    "sound.lowest": "最も低い音",
+    "sound.highest": "最も高い音",
+    "sound.length": "音の長さ",
+    "sound.threshold": "しきい値",
+    "unit.milliseconds": "ミリ秒",
+    "unit.percent": "%",
+    "sound.off": "サウンドはオフです。",
+    "sound.tapToStart": "画面をタップすると音が鳴り始めます。",
+    "sound.rate": "1 秒あたり {n} 回鳴っています",
+    "sound.error": "音を鳴らせませんでした：",
   },
 };
 
