@@ -1022,3 +1022,14 @@ assets/                 圖片、Logo
 
 - macOS DMG（已公證）與 Windows 安裝程式換成 0.2.3（滑鼠靜止 1 秒隱藏工具列與游標），說明書換 0.2.3 版，版本欄改 v0.2.3。
 - 同日追加：使用者確認 0.2.3「可以了」，Mac 與 Windows 版皆已上線。
+
+## 2026-12-30 Calligram Video 線上版（周穆作品頁）
+
+- 新增 `calligram/`：Calligram Video 瀏覽器版（WebGL2 + ES modules，無建置）。原始碼在 `calligram_video_rust/web/`，部署時整個複製進來。
+- 輸入：手指／滑鼠拖曳推字、陀螺儀傾斜（iOS 需點按授權）、相機鏡像（MediaPipe tasks-vision 1.5.0，selfie_segmenter 去背 + blaze_face_short_range 臉部偵測，模型放 `calligram/assets/models/`，wasm 由 jsDelivr 載入，開相機時才下載）。只有臉會推字。
+- 聲音：照 HORITOMO 影像發聲規則（F 利底亞、正弦、AudioWorklet），只有被觸控／傾斜／臉推動的字會發聲，固定門檻。預設音長 150 ms、最低音 C6。
+- 面板：三語、旋鈕、點面板外收起；設定存 localStorage `calligram_video_web.settings.v1`。
+- `work-mu.html` 加「線上版本」區塊（三語，i18n `works.mu.online.*`），按鈕開新分頁到 `calligram/`。
+- 最初放在不公開路徑 `35396bb037df/calligram/`（noindex），已移到 `calligram/` 並移除 noindex，舊路徑 404。
+- 未驗證：iPhone Safari / Android 實機的聲音、相機去背與臉部偵測速度。只在電腦 headless Edge 以假相機測過。
+- 未做：把字念出來（TTS）作為聲音選項，使用者決定暫緩。
