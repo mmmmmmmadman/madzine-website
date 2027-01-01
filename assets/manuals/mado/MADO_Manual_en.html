@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADO User Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/mado.html">MADZINE</a></div>
+<h1>MADO</h1>
+<div class="sub">User Manual v0.2.3</div>
+<div class="langs"><a href="MADO_Manual_en.html" lang="en" class=cur>English</a> <a href="MADO_Manual_ja.html" lang="ja">日本語</a> <a href="MADO_Manual_zh-Hant.html" lang="zh-Hant">繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="Contents">
+<div class="t">Contents</div>
+<ul>
+<li><a href="#s1">1. Overview</a></li>
+<li><a href="#s2">2. Installation</a></li>
+<li><a href="#s3">3. Window</a></li>
+<li><a href="#s4">4. Toolbar</a></li>
+<li><a href="#s5">5. Camera</a></li>
+<li><a href="#s6">6. Video and Playlist</a></li>
+<li><a href="#s7">7. Keyboard</a></li>
+<li><a href="#s8">8. Settings</a></li>
+<li><a href="#s9">9. HUE Wheel</a></li>
+<li><a href="#s10">10. What MADO Saves</a></li>
+</ul>
+</nav>
+<main>
+<h2 id="s1">1. Overview</h2>
+<p>MADO shows a live camera picture or plays a list of video files in a window without a frame.</p>
+<figure><img src="img/MADO_4.png" alt="Playing a video, with the toolbar shown."><figcaption>Playing a video, with the toolbar shown.</figcaption></figure>
+
+<h2 id="s2">2. Installation</h2>
+<table>
+<tr><td class="k">macOS</td><td>macOS 13.0 or later, Apple silicon. Open the DMG and drag MADO to Applications.</td></tr>
+<tr><td class="k">Windows</td><td>Windows 10 or later, 64-bit. Run the Setup file. A desktop shortcut is optional.</td></tr>
+</table>
+<p>On macOS, allow camera access when asked. To change it later, open System Settings &gt; Privacy &amp; Security &gt; Camera.</p>
+
+<h2 id="s3">3. Window</h2>
+<table>
+<tr><td class="k">Move</td><td>Drag the picture or an empty part of the toolbar.</td></tr>
+<tr><td class="k">Resize</td><td>Drag the bottom-right corner. Two diagonal lines mark it while the toolbar is shown.</td></tr>
+<tr><td class="k">Fullscreen</td><td>Double-click the picture. Double-click again to return.</td></tr>
+<tr><td class="k">Quit</td><td>Click Close on the toolbar.</td></tr>
+</table>
+<p>The picture is stretched to fill the window. If the window and the picture have different proportions, the picture is distorted.</p>
+
+<h2 id="s4">4. Toolbar</h2>
+<p>Move the mouse inside the window to show the toolbar. After 1 second without mouse movement, the toolbar and the cursor are hidden. The toolbar stays while the mouse is on it, or while Settings or the HUE wheel is open.</p>
+<figure><img src="img/MADO_1.png" alt="The toolbar in Camera mode."><figcaption>The toolbar in Camera mode.</figcaption></figure>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Settings"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5.2"/><path d="M12 2.5v4" transform="rotate(0 12 12)"/><path d="M12 2.5v4" transform="rotate(45 12 12)"/><path d="M12 2.5v4" transform="rotate(90 12 12)"/><path d="M12 2.5v4" transform="rotate(135 12 12)"/><path d="M12 2.5v4" transform="rotate(180 12 12)"/><path d="M12 2.5v4" transform="rotate(225 12 12)"/><path d="M12 2.5v4" transform="rotate(270 12 12)"/><path d="M12 2.5v4" transform="rotate(315 12 12)"/></g></svg></td><td>Opens and closes Settings.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="HUE"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></td><td>Opens and closes the HUE wheel.</td></tr>
+<tr><td class="k">Camera</td><td>Shows the camera picture.</td></tr>
+<tr><td class="k">Video</td><td>Plays the playlist. Available when the playlist contains a video.</td></tr>
+<tr><td class="k">Camera menu</td><td>Selects the camera. Shown in Camera mode.</td></tr>
+<tr><td class="k">File name</td><td>Number in the playlist, total and file name. Shown in Video mode.</td></tr>
+<tr><td class="k">Loop</td><td>Each click changes the setting: Loop Off, Loop One, Loop All.</td></tr>
+<tr><td class="k">Playlist</td><td>Opens and closes the playlist. Shown when the playlist contains a video.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Flips the picture left and right.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Flips the picture upside down.</td></tr>
+<tr><td class="k">Always On Top</td><td>Keeps the window in front of other windows. Click again to turn it off.</td></tr>
+<tr><td class="k">Close</td><td>Quits MADO.</td></tr>
+</table>
+
+<h2 id="s5">5. Camera</h2>
+<p>MADO starts in Camera mode with the first camera in the list. Select another camera from the menu on the toolbar.</p>
+<p>The camera list is read when MADO starts. If you connect a camera later, quit MADO and open it again.</p>
+<p>Camera mode has no sound.</p>
+
+<h2 id="s6">6. Video and Playlist</h2>
+<h3>Adding videos</h3>
+<p>Drag video files onto the window. You can drop several at once. They are added to the end of the playlist.</p>
+<p>When the playlist is empty, dropping videos switches to Video mode and plays the first one. When it already contains videos, the current picture continues.</p>
+<p>File types: mp4, mov, m4v, qt, mkv, avi, mpg, mpeg, 3gp, webm. Other files are ignored.</p>
+<h3>Playlist</h3>
+<figure><img src="img/MADO_3.png" alt="The playlist opens in the lower part of the window."><figcaption>The playlist opens in the lower part of the window.</figcaption></figure>
+<table>
+<tr><td class="k">File name</td><td>Click to play the video from the start.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="play"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></td><td>Marks the current video in Video mode.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Flips that video.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up"><path d="M12 5l8 14H4z" fill="currentColor"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="down"><path d="M12 19L4 5h16z" fill="currentColor"/></svg></td><td>Moves the video up or down in the list.</td></tr>
+<tr><td class="k">Remove</td><td>Removes the video from the list. The file is not deleted.</td></tr>
+<tr><td class="k">Clear All</td><td>Empties the list and returns to the camera.</td></tr>
+</table>
+<p>Click outside the playlist to close it.</p>
+<h3>Loop</h3>
+<table>
+<tr><td class="k">Loop Off</td><td>Plays to the end of the playlist and stops on the last picture.</td></tr>
+<tr><td class="k">Loop One</td><td>Repeats the current video.</td></tr>
+<tr><td class="k">Loop All</td><td>Repeats the whole playlist.</td></tr>
+</table>
+<h3>Flip</h3>
+<p>The camera and each video have their own flip settings. The toolbar buttons change the picture shown now.</p>
+
+<h2 id="s7">7. Keyboard</h2>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Down arrow"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Blackout. The window turns black. The camera, video and sound continue.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Up arrow"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Ends the blackout.</td></tr>
+<tr><td class="k">Space</td><td>Pauses or resumes the video. Video mode only.</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Left arrow"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>Returns to the start of the video. A paused video stays paused. Video mode only.</td></tr>
+</table>
+
+<h2 id="s8">8. Settings</h2>
+<figure><img src="img/MADO_2.png" alt="Settings, with the HUE wheel open on the right."><figcaption>Settings, with the HUE wheel open on the right.</figcaption></figure>
+<table>
+<tr><td class="k">Audio Output Device</td><td>Selects where the sound of videos is played. Changing it during a video starts that video again from the beginning.</td></tr>
+<tr><td class="k">Volume</td><td>0.00 to 1.00. The initial value is 0.80.</td></tr>
+<tr><td class="k">Manual</td><td>Short instructions in English, Japanese or Traditional Chinese.</td></tr>
+</table>
+<p>System Default uses the first output device MADO finds. To use a particular device, select its name.</p>
+<p>Click outside Settings, or click the gear button again, to close it.</p>
+
+<h2 id="s9">9. HUE Wheel</h2>
+<p>The HUE wheel changes the accent color of the interface. It does not change the picture.</p>
+<table>
+<tr><td class="k">Outer ring</td><td>Drag to change the hue.</td></tr>
+<tr><td class="k">Center</td><td>Drag up to raise the saturation, down to lower it.</td></tr>
+<tr><td class="k">Close</td><td>Click outside the wheel or press Esc.</td></tr>
+</table>
+
+<h2 id="s10">10. What MADO Saves</h2>
+<table>
+<tr><td class="k">Saved</td><td>Audio Output Device, Volume, the language of the Manual, and the color of the HUE wheel.</td></tr>
+<tr><td class="k">Not saved</td><td>The playlist, Loop, flip settings, the selected camera, and Always On Top.</td></tr>
+</table>
+<p>The settings are stored in this folder:</p>
+<table>
+<tr><td class="k">macOS</td><td>~/Library/Application Support/MADO</td></tr>
+<tr><td class="k">Windows</td><td>%APPDATA%\MADO</td></tr>
+</table>
+<footer>MADZINE</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

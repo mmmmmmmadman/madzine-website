@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADO 取扱説明書</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed","Noto Sans JP",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/mado.html">MADZINE</a></div>
+<h1>MADO</h1>
+<div class="sub">取扱説明書 v0.2.3</div>
+<div class="langs"><a href="MADO_Manual_en.html" lang="en">English</a> <a href="MADO_Manual_ja.html" lang="ja" class=cur>日本語</a> <a href="MADO_Manual_zh-Hant.html" lang="zh-Hant">繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="目次">
+<div class="t">目次</div>
+<ul>
+<li><a href="#s1">1. 概要</a></li>
+<li><a href="#s2">2. インストール</a></li>
+<li><a href="#s3">3. ウィンドウ</a></li>
+<li><a href="#s4">4. ツールバー</a></li>
+<li><a href="#s5">5. カメラ</a></li>
+<li><a href="#s6">6. 動画とプレイリスト</a></li>
+<li><a href="#s7">7. キーボード</a></li>
+<li><a href="#s8">8. 設定</a></li>
+<li><a href="#s9">9. HUE ホイール</a></li>
+<li><a href="#s10">10. 保存される内容</a></li>
+</ul>
+</nav>
+<main>
+<h2 id="s1">1. 概要</h2>
+<p>MADO は、カメラのライブ映像、または動画ファイルのプレイリストを、枠のないウィンドウに表示します。</p>
+<figure><img src="img/MADO_4.png" alt="動画を再生中。ツールバーを表示した状態。"><figcaption>動画を再生中。ツールバーを表示した状態。</figcaption></figure>
+
+<h2 id="s2">2. インストール</h2>
+<table>
+<tr><td class="k">macOS</td><td>macOS 13.0 以降、Apple シリコン。DMG を開き、MADO を Applications にドラッグします。</td></tr>
+<tr><td class="k">Windows</td><td>Windows 10 以降、64 ビット。Setup ファイルを実行します。デスクトップのショートカットは任意です。</td></tr>
+</table>
+<p>macOS でカメラへのアクセスを求められたら許可します。後で変更するときは「システム設定」&gt;「プライバシーとセキュリティ」&gt;「カメラ」を開きます。</p>
+
+<h2 id="s3">3. ウィンドウ</h2>
+<table>
+<tr><td class="k">移動</td><td>映像、またはツールバーの空いている部分をドラッグします。</td></tr>
+<tr><td class="k">サイズ変更</td><td>右下隅をドラッグします。ツールバーの表示中は、斜めの線 2 本が目印です。</td></tr>
+<tr><td class="k">フルスクリーン</td><td>映像をダブルクリックします。もう一度ダブルクリックすると戻ります。</td></tr>
+<tr><td class="k">終了</td><td>ツールバーの Close をクリックします。</td></tr>
+</table>
+<p>映像はウィンドウ全体に引き伸ばして表示されます。ウィンドウと映像の縦横比が違うと、映像は変形します。</p>
+
+<h2 id="s4">4. ツールバー</h2>
+<p>ウィンドウ内でマウスを動かすとツールバーが表示されます。マウスを 1 秒動かさないと、ツールバーとカーソルが隠れます。マウスがツールバーの上にある間、または設定画面か HUE ホイールを開いている間は、表示されたままです。</p>
+<figure><img src="img/MADO_1.png" alt="Camera モードのツールバー。"><figcaption>Camera モードのツールバー。</figcaption></figure>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Settings"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5.2"/><path d="M12 2.5v4" transform="rotate(0 12 12)"/><path d="M12 2.5v4" transform="rotate(45 12 12)"/><path d="M12 2.5v4" transform="rotate(90 12 12)"/><path d="M12 2.5v4" transform="rotate(135 12 12)"/><path d="M12 2.5v4" transform="rotate(180 12 12)"/><path d="M12 2.5v4" transform="rotate(225 12 12)"/><path d="M12 2.5v4" transform="rotate(270 12 12)"/><path d="M12 2.5v4" transform="rotate(315 12 12)"/></g></svg></td><td>設定画面を開閉します。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="HUE"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></td><td>HUE ホイールを開閉します。</td></tr>
+<tr><td class="k">Camera</td><td>カメラの映像を表示します。</td></tr>
+<tr><td class="k">Video</td><td>プレイリストを再生します。プレイリストに動画があるときに使えます。</td></tr>
+<tr><td class="k">カメラメニュー</td><td>カメラを選びます。Camera モードで表示されます。</td></tr>
+<tr><td class="k">ファイル名</td><td>プレイリスト内の番号、総数、ファイル名。Video モードで表示されます。</td></tr>
+<tr><td class="k">Loop</td><td>クリックするたびに Loop Off、Loop One、Loop All の順に切り替わります。</td></tr>
+<tr><td class="k">Playlist</td><td>プレイリストを開閉します。プレイリストに動画があるときに表示されます。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>映像を左右反転します。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>映像を上下反転します。</td></tr>
+<tr><td class="k">Always On Top</td><td>ウィンドウを他のウィンドウより手前に表示します。もう一度クリックするとオフになります。</td></tr>
+<tr><td class="k">Close</td><td>MADO を終了します。</td></tr>
+</table>
+
+<h2 id="s5">5. カメラ</h2>
+<p>MADO は Camera モードで起動し、一覧の最初のカメラを使います。別のカメラは、ツールバーのメニューから選びます。</p>
+<p>カメラの一覧は MADO の起動時に読み込まれます。後からカメラを接続したときは、MADO を終了して開き直します。</p>
+<p>Camera モードに音声はありません。</p>
+
+<h2 id="s6">6. 動画とプレイリスト</h2>
+<h3>動画を追加する</h3>
+<p>動画ファイルをウィンドウにドラッグします。複数のファイルを一度にドロップできます。動画はプレイリストの最後に追加されます。</p>
+<p>プレイリストが空のときに動画をドロップすると、Video モードに切り替わり、最初の動画を再生します。すでに動画があるときは、現在の映像がそのまま続きます。</p>
+<p>ファイル形式：mp4、mov、m4v、qt、mkv、avi、mpg、mpeg、3gp、webm。その他のファイルは追加されません。</p>
+<h3>プレイリスト</h3>
+<figure><img src="img/MADO_3.png" alt="プレイリストはウィンドウの下側に開きます。"><figcaption>プレイリストはウィンドウの下側に開きます。</figcaption></figure>
+<table>
+<tr><td class="k">ファイル名</td><td>クリックすると、その動画を最初から再生します。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="play"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></td><td>Video モードで、現在の動画を示します。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>その動画を反転します。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up"><path d="M12 5l8 14H4z" fill="currentColor"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="down"><path d="M12 19L4 5h16z" fill="currentColor"/></svg></td><td>一覧の中で動画を上下に移動します。</td></tr>
+<tr><td class="k">Remove</td><td>動画を一覧から外します。ファイルは削除されません。</td></tr>
+<tr><td class="k">Clear All</td><td>一覧を空にして、カメラに戻ります。</td></tr>
+</table>
+<p>プレイリストの外側をクリックすると閉じます。</p>
+<h3>ループ</h3>
+<table>
+<tr><td class="k">Loop Off</td><td>プレイリストの最後まで再生し、最後の映像で止まります。</td></tr>
+<tr><td class="k">Loop One</td><td>現在の動画を繰り返します。</td></tr>
+<tr><td class="k">Loop All</td><td>プレイリスト全体を繰り返します。</td></tr>
+</table>
+<h3>反転</h3>
+<p>反転の設定は、カメラと動画ごとに別々です。ツールバーのボタンは、現在表示している映像の設定を変えます。</p>
+
+<h2 id="s7">7. キーボード</h2>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Down arrow"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>ブラックアウト。ウィンドウが黒くなります。カメラ、動画、音声は続きます。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Up arrow"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>ブラックアウトを解除します。</td></tr>
+<tr><td class="k">Space</td><td>動画を一時停止、または再開します。Video モードのみ。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Left arrow"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>動画の先頭に戻ります。一時停止中の動画は、停止したままです。Video モードのみ。</td></tr>
+</table>
+
+<h2 id="s8">8. 設定</h2>
+<figure><img src="img/MADO_2.png" alt="設定画面。右側は HUE ホイール。"><figcaption>設定画面。右側は HUE ホイール。</figcaption></figure>
+<table>
+<tr><td class="k">Audio Output Device</td><td>動画の音声を出す機器を選びます。動画の再生中に変更すると、その動画は最初から再生されます。</td></tr>
+<tr><td class="k">Volume</td><td>0.00 〜 1.00。初期値は 0.80 です。</td></tr>
+<tr><td class="k">Manual</td><td>簡単な説明。英語、日本語、繁体字中国語を選べます。</td></tr>
+</table>
+<p>System Default は、MADO が最初に見つけた出力機器を使います。特定の機器を使うときは、その名前を選びます。</p>
+<p>設定画面の外側をクリックするか、歯車のボタンをもう一度クリックすると閉じます。</p>
+
+<h2 id="s9">9. HUE ホイール</h2>
+<p>HUE ホイールは、画面の操作部分の強調色を変えます。映像の色は変わりません。</p>
+<table>
+<tr><td class="k">外側のリング</td><td>ドラッグして色相を変えます。</td></tr>
+<tr><td class="k">中央</td><td>上にドラッグすると彩度が上がり、下にドラッグすると下がります。</td></tr>
+<tr><td class="k">閉じる</td><td>ホイールの外側をクリックするか、Esc キーを押します。</td></tr>
+</table>
+
+<h2 id="s10">10. 保存される内容</h2>
+<table>
+<tr><td class="k">保存される</td><td>Audio Output Device、Volume、Manual の言語、HUE ホイールの色。</td></tr>
+<tr><td class="k">保存されない</td><td>プレイリスト、Loop、反転の設定、選択したカメラ、Always On Top。</td></tr>
+</table>
+<p>設定は次のフォルダに保存されます。</p>
+<table>
+<tr><td class="k">macOS</td><td>~/Library/Application Support/MADO</td></tr>
+<tr><td class="k">Windows</td><td>%APPDATA%\MADO</td></tr>
+</table>
+<footer>MADZINE</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

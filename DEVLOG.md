@@ -2,6 +2,12 @@
 
 ## 2027-01-01
 
+### MADO 說明書由 PDF 改為 HTML，目錄固定在左側
+
+- 新增 `assets/manuals/mado/MADO_Manual_{zh-Hant,en,ja}.html` 與 `img/`，由 MADO 專案 `tools/build_manual_html.py` 產生（內容來源 `tools/manual_content.py`），複製自該專案 `docs/manual/web/`；三份 PDF 從本站移除
+- 版型取自 DECAPyramid 說明書；差別：手機窄畫面的目錄也固定在左側，不改成上方橫列
+- 驗證：無頭 Chromium 1280 / 768 / 390 寬 × 三語，逐一點十個章節，目錄都在左側、目前章節標示正確、無橫向溢出、零錯誤。未在實機 iPhone Safari 驗證
+
 ### MADO 頁嵌入兩支 YouTube 說明影片
 
 - `mado.html` 右欄最上方加兩個 16:9 iframe：中文版 `jUlNwbqesOg`、英文版 `_6EYB_jmt8U`；樣式與參數自 honki.html 的 `.video-frame` 複製（本頁行內 CSS）

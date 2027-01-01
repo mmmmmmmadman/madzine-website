@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADO 使用手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed","Noto Sans TC",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/mado.html">MADZINE</a></div>
+<h1>MADO</h1>
+<div class="sub">使用手冊 v0.2.3</div>
+<div class="langs"><a href="MADO_Manual_en.html" lang="en">English</a> <a href="MADO_Manual_ja.html" lang="ja">日本語</a> <a href="MADO_Manual_zh-Hant.html" lang="zh-Hant" class=cur>繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="目錄">
+<div class="t">目錄</div>
+<ul>
+<li><a href="#s1">1. 簡介</a></li>
+<li><a href="#s2">2. 安裝</a></li>
+<li><a href="#s3">3. 視窗</a></li>
+<li><a href="#s4">4. 工具列</a></li>
+<li><a href="#s5">5. 相機</a></li>
+<li><a href="#s6">6. 影片與播放清單</a></li>
+<li><a href="#s7">7. 鍵盤</a></li>
+<li><a href="#s8">8. 設定</a></li>
+<li><a href="#s9">9. HUE 色環</a></li>
+<li><a href="#s10">10. 會保存的內容</a></li>
+</ul>
+</nav>
+<main>
+<h2 id="s1">1. 簡介</h2>
+<p>MADO 在沒有邊框的視窗裡顯示相機的即時畫面，或播放影片清單。</p>
+<figure><img src="img/MADO_4.png" alt="播放影片中，工具列顯示的狀態。"><figcaption>播放影片中，工具列顯示的狀態。</figcaption></figure>
+
+<h2 id="s2">2. 安裝</h2>
+<table>
+<tr><td class="k">macOS</td><td>macOS 13.0 以上，Apple 晶片。打開 DMG，把 MADO 拖到 Applications。</td></tr>
+<tr><td class="k">Windows</td><td>Windows 10 以上，64 位元。執行 Setup 安裝檔。可選擇是否建立桌面捷徑。</td></tr>
+</table>
+<p>macOS 詢問相機權限時，請選擇允許。之後要更改，到「系統設定」&gt;「隱私權與安全性」&gt;「相機」。</p>
+
+<h2 id="s3">3. 視窗</h2>
+<table>
+<tr><td class="k">移動</td><td>拖曳畫面，或工具列的空白處。</td></tr>
+<tr><td class="k">調整大小</td><td>拖曳右下角。工具列顯示時，右下角有兩條斜線標示位置。</td></tr>
+<tr><td class="k">全螢幕</td><td>在畫面上按兩下。再按兩下回到視窗。</td></tr>
+<tr><td class="k">結束</td><td>按工具列的 Close。</td></tr>
+</table>
+<p>影像會拉伸到填滿整個視窗。視窗和影像的長寬比例不同時，影像會變形。</p>
+
+<h2 id="s4">4. 工具列</h2>
+<p>滑鼠在視窗內移動時，工具列會出現。滑鼠靜止 1 秒後，工具列和游標一起隱藏。滑鼠停在工具列上，或設定畫面、HUE 色環開著時，工具列會保持顯示。</p>
+<figure><img src="img/MADO_1.png" alt="Camera 模式的工具列。"><figcaption>Camera 模式的工具列。</figcaption></figure>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Settings"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5.2"/><path d="M12 2.5v4" transform="rotate(0 12 12)"/><path d="M12 2.5v4" transform="rotate(45 12 12)"/><path d="M12 2.5v4" transform="rotate(90 12 12)"/><path d="M12 2.5v4" transform="rotate(135 12 12)"/><path d="M12 2.5v4" transform="rotate(180 12 12)"/><path d="M12 2.5v4" transform="rotate(225 12 12)"/><path d="M12 2.5v4" transform="rotate(270 12 12)"/><path d="M12 2.5v4" transform="rotate(315 12 12)"/></g></svg></td><td>開啟或關閉設定畫面。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="HUE"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></td><td>開啟或關閉 HUE 色環。</td></tr>
+<tr><td class="k">Camera</td><td>顯示相機畫面。</td></tr>
+<tr><td class="k">Video</td><td>播放清單裡的影片。清單裡有影片時才能按。</td></tr>
+<tr><td class="k">相機選單</td><td>選擇相機。Camera 模式時顯示。</td></tr>
+<tr><td class="k">檔名</td><td>目前是第幾支、總數和檔名。Video 模式時顯示。</td></tr>
+<tr><td class="k">Loop</td><td>每按一次，依 Loop Off、Loop One、Loop All 的順序切換。</td></tr>
+<tr><td class="k">Playlist</td><td>開啟或關閉播放清單。清單裡有影片時才顯示。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>左右翻轉畫面。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>上下翻轉畫面。</td></tr>
+<tr><td class="k">Always On Top</td><td>讓視窗保持在其他視窗前面。再按一次關閉。</td></tr>
+<tr><td class="k">Close</td><td>結束 MADO。</td></tr>
+</table>
+
+<h2 id="s5">5. 相機</h2>
+<p>MADO 啟動時是 Camera 模式，使用清單上的第一台相機。要換相機，從工具列的選單選擇。</p>
+<p>相機清單在 MADO 啟動時讀取。之後才接上的相機，要結束 MADO 再重新開啟才會出現。</p>
+<p>Camera 模式沒有聲音。</p>
+
+<h2 id="s6">6. 影片與播放清單</h2>
+<h3>加入影片</h3>
+<p>把影片檔拖進視窗，可以一次拖多個檔案。影片會加到播放清單的最後。</p>
+<p>清單是空的時候拖入影片，會切換到 Video 模式並播放第一支。清單已有影片時，目前的畫面會繼續，不會切換。</p>
+<p>檔案格式：mp4、mov、m4v、qt、mkv、avi、mpg、mpeg、3gp、webm。其他檔案不會加入。</p>
+<h3>播放清單</h3>
+<figure><img src="img/MADO_3.png" alt="播放清單在視窗下方打開。"><figcaption>播放清單在視窗下方打開。</figcaption></figure>
+<table>
+<tr><td class="k">檔名</td><td>按一下，從頭播放這支影片。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="play"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></td><td>Video 模式時，標示目前的影片。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="left-right"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up-down"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>翻轉這支影片。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="up"><path d="M12 5l8 14H4z" fill="currentColor"/></svg>  <svg class="sym" viewBox="0 0 24 24" role="img" aria-label="down"><path d="M12 19L4 5h16z" fill="currentColor"/></svg></td><td>把影片往上或往下移。</td></tr>
+<tr><td class="k">Remove</td><td>把影片從清單移除。不會刪除檔案。</td></tr>
+<tr><td class="k">Clear All</td><td>清空清單，回到相機畫面。</td></tr>
+</table>
+<p>在播放清單以外的地方按一下，就會關閉。</p>
+<h3>循環</h3>
+<table>
+<tr><td class="k">Loop Off</td><td>播完整個清單，停在最後的畫面。</td></tr>
+<tr><td class="k">Loop One</td><td>重複播放目前的影片。</td></tr>
+<tr><td class="k">Loop All</td><td>重複播放整個清單。</td></tr>
+</table>
+<h3>翻轉</h3>
+<p>相機和每支影片的翻轉設定是分開的。工具列的按鈕會改變目前顯示的畫面。</p>
+
+<h2 id="s7">7. 鍵盤</h2>
+<table>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Down arrow"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>全黑。視窗變成黑色，相機、影片和聲音繼續執行。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Up arrow"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>解除全黑。</td></tr>
+<tr><td class="k">Space</td><td>暫停或繼續影片。只在 Video 模式有作用。</td></tr>
+<tr><td class="k"><svg class="sym" viewBox="0 0 24 24" role="img" aria-label="Left arrow"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></td><td>回到影片開頭。暫停中的影片會維持暫停。只在 Video 模式有作用。</td></tr>
+</table>
+
+<h2 id="s8">8. 設定</h2>
+<figure><img src="img/MADO_2.png" alt="設定畫面，右邊是打開的 HUE 色環。"><figcaption>設定畫面，右邊是打開的 HUE 色環。</figcaption></figure>
+<table>
+<tr><td class="k">Audio Output Device</td><td>選擇影片聲音從哪個裝置輸出。播放影片時更換，影片會從頭開始。</td></tr>
+<tr><td class="k">Volume</td><td>0.00 到 1.00，初始值是 0.80。</td></tr>
+<tr><td class="k">Manual</td><td>簡短的操作說明，可切換英文、日文、繁體中文。</td></tr>
+</table>
+<p>System Default 使用 MADO 找到的第一個輸出裝置。要指定裝置時，請直接選它的名稱。</p>
+<p>在設定畫面以外的地方按一下，或再按一次齒輪按鈕，就會關閉。</p>
+
+<h2 id="s9">9. HUE 色環</h2>
+<p>HUE 色環改變操作介面的強調色，不會改變影像的顏色。</p>
+<table>
+<tr><td class="k">外環</td><td>拖曳改變色相。</td></tr>
+<tr><td class="k">中央</td><td>往上拖提高飽和度，往下拖降低。</td></tr>
+<tr><td class="k">關閉</td><td>在色環以外的地方按一下，或按 Esc。</td></tr>
+</table>
+
+<h2 id="s10">10. 會保存的內容</h2>
+<table>
+<tr><td class="k">會保存</td><td>Audio Output Device、Volume、Manual 的語言、HUE 色環的顏色。</td></tr>
+<tr><td class="k">不會保存</td><td>播放清單、Loop、翻轉設定、選擇的相機、Always On Top。</td></tr>
+</table>
+<p>設定存放在這個資料夾：</p>
+<table>
+<tr><td class="k">macOS</td><td>~/Library/Application Support/MADO</td></tr>
+<tr><td class="k">Windows</td><td>%APPDATA%\MADO</td></tr>
+</table>
+<footer>MADZINE</footer>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>
