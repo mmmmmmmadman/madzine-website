@@ -1,5 +1,13 @@
 # MADZINE Website 開發紀錄
 
+## 2027-01-01
+
+### MADO 頁：說明書換成三語 PDF
+
+- 新增 `assets/manuals/mado/MADO_v0.2.3_Manual_{ZH,EN,JA}.pdf`（來源：MADO 專案 `docs/manual/`）；`mado.html` 的文字版說明書按鈕改為「使用手冊」三語連結，寫法同 honki.html。`assets/downloads/MADO_MANUAL.txt` 保留，頁面不再連結
+- 三語 `apps.mado` 與中文備用文字改正：平台由只寫 macOS 改為 macOS 和 Windows；刪除「四個預設色」（程式畫面沒有）
+- 引用 `js/i18n.js` 的 45 個 HTML 的 `?v=` 改為 `20270101a`
+
 ## 2026-12-29
 
 ### AU Bundle 頁改為 1.2.0 內容（上線時 App Store 仍是 1.1.0，1.2.0 送審中）

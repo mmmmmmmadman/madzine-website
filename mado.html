@@ -99,6 +99,23 @@
       font-size: var(--text-base);
       color: var(--text-secondary);
     }
+    .manual-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      font-size: var(--text-base);
+    }
+    .manual-list a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      transition: color var(--duration-normal) var(--ease-default);
+    }
+    .manual-list a:hover {
+      color: var(--color-primary);
+    }
     .tech-table {
       margin-top: var(--space-4);
       font-size: var(--text-base);
@@ -220,11 +237,10 @@
         <div class="two-col">
           <div class="col-text">
             <h2 data-i18n="common.intro">功能介紹</h2>
-            <p class="intro-text" data-i18n-html="apps.mado.intro">MADO 是 macOS 上沒有邊框的視窗。視窗沒有標題列，只顯示畫面。可以顯示相機的即時畫面，也可以播放影片。<br><br>相機可以從清單中選擇。影片用拖曳載入：把影片檔拖進視窗，就會加到播放清單的最後，不會取代原有的項目。播放清單可以排序和移除，每支影片可以各自設定左右或上下翻轉。循環有三種：播完清單就停止、重複目前這支、重複整個清單。<br><br>拖曳畫面或工具列可以移動視窗。雙擊畫面切換全螢幕，拖曳右下角調整大小。也可以讓視窗一直留在最上層。鍵盤上，向下鍵讓畫面變全黑，相機和影片會繼續執行；向上鍵恢復畫面。空白鍵暫停或繼續播放，向左鍵回到開頭。<br><br>影片的聲音可以選擇從哪個輸出裝置播出，也可以調整音量。介面的強調色用色相環調整，有 Coral、Mint、Sky、Violet 四個預設色。選好的顏色下次開啟時會保留。<br><br>說明書有英文、日文、繁體中文三種語言。</p>
+            <p class="intro-text" data-i18n-html="apps.mado.intro">MADO 是 macOS 和 Windows 上沒有邊框的視窗。視窗沒有標題列，只顯示畫面。可以顯示相機的即時畫面，也可以播放影片。<br><br>相機可以從清單中選擇。影片用拖曳載入：把影片檔拖進視窗，就會加到播放清單的最後，不會取代原有的項目。播放清單可以排序和移除，每支影片可以各自設定左右或上下翻轉。循環有三種：播完清單就停止、重複目前這支、重複整個清單。<br><br>拖曳畫面或工具列可以移動視窗。雙擊畫面切換全螢幕，拖曳右下角調整大小。也可以讓視窗一直留在最上層。鍵盤上，向下鍵讓畫面變全黑，相機和影片會繼續執行；向上鍵恢復畫面。空白鍵暫停或繼續播放，向左鍵回到開頭。<br><br>影片的聲音可以選擇從哪個輸出裝置播出，也可以調整音量。介面的強調色用色相環調整。選好的顏色下次開啟時會保留。<br><br>說明書有英文、日文、繁體中文三種語言。</p>
 
             <a href="assets/downloads/MADO_v0.2.3.dmg" download class="buy-btn" data-i18n="apps.mado.download">下載 macOS 版（DMG）</a>
             <a href="assets/downloads/MADO-v0.2.3-Windows-Setup.exe" download class="buy-btn" data-i18n="apps.mado.downloadWin">下載 Windows 版（安裝程式）</a>
-            <a href="assets/downloads/MADO_MANUAL.txt" target="_blank" rel="noopener" class="buy-btn" data-i18n="apps.mado.manual">說明書（英日中）</a>
           </div>
 
           <div class="col-right">
@@ -263,9 +279,18 @@
                 <li data-i18n="apps.mado.features.loop">三種循環：播完就停、重複單支、重複整個清單</li>
                 <li data-i18n="apps.mado.features.flip">每支影片可各自左右或上下翻轉</li>
                 <li data-i18n="apps.mado.features.audio">可選擇聲音輸出裝置和音量</li>
-                <li data-i18n="apps.mado.features.hue">用色相環調整強調色，有四個預設色</li>
+                <li data-i18n="apps.mado.features.hue">用色相環調整強調色</li>
                 <li data-i18n="apps.mado.features.keyboard">鍵盤操作：畫面全黑、恢復、暫停或繼續、回到開頭</li>
                 <li data-i18n="apps.mado.features.multilang">說明書有英文、日文、繁體中文</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 data-i18n="apps.mado.manual">使用手冊</h2>
+              <ul class="manual-list">
+                <li><a href="assets/manuals/mado/MADO_v0.2.3_Manual_ZH.pdf" target="_blank" rel="noopener">繁體中文</a></li>
+                <li><a href="assets/manuals/mado/MADO_v0.2.3_Manual_EN.pdf" target="_blank" rel="noopener">English</a></li>
+                <li><a href="assets/manuals/mado/MADO_v0.2.3_Manual_JA.pdf" target="_blank" rel="noopener">日本語</a></li>
               </ul>
             </div>
 
@@ -305,7 +330,7 @@
     <span class="bottom-bar__copyright" data-i18n="footer.copyright">&copy; 2026 MADZINE. 保留所有權利。</span>
   </div>
 
-  <script src="js/i18n.js?v=20261229a"></script>
+  <script src="js/i18n.js?v=20270101a"></script>
   <script src="js/main.js"></script>
   <script>
     function switchImage(thumb) {
