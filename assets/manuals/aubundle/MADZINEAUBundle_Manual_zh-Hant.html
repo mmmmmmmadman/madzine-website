@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADZINE AU Bundle 使用手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed","Noto Sans TC",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+
+/* 兩層目錄：只展開目前的外掛 */
+h3 { font-size:22px; margin:40px 0 10px; scroll-margin-top:24px; }
+h2 + h3 { margin-top:16px; }
+h4 { font-size:19px; font-weight:400; margin:24px 0 6px; color:#ECECEC; }
+main ul { margin:10px 0; padding-left:22px; }
+main li { font-size:18px; color:#C9C9C9; margin:4px 0; }
+nav.toc ul ul { display:none; padding:0 0 8px; }
+nav.toc li.open > ul { display:block; }
+nav.toc ul ul a { font-size:16px; padding:5px 10px 5px 28px; }
+nav.toc li.open > a { color:#ECECEC; }
+nav.toc li.open > a.active { color:#F27455; }
+figure img.narrow { width:auto; max-width:100%; }
+@media (max-width:600px) { nav.toc ul ul a { padding:6px 2px 6px 12px; } main ul { padding-left:18px; } }
+@media print { nav.toc ul ul { display:block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/aubundle.html">MADZINE</a></div>
+<h1>MADZINE AU Bundle</h1>
+<div class="sub">使用手冊 v1.2.0</div>
+<div class="langs"><a href="MADZINEAUBundle_Manual_en.html" lang="en">English</a> <a href="MADZINEAUBundle_Manual_ja.html" lang="ja">日本語</a> <a href="MADZINEAUBundle_Manual_zh-Hant.html" lang="zh-Hant" class=cur>繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="目錄">
+<div class="t">目錄</div>
+<ul>
+<li><a href="#start">1. 開始使用</a>
+<ul>
+<li><a href="#start-1">六個外掛</a></li>
+<li><a href="#start-2">系統需求</a></li>
+<li><a href="#start-3">安裝</a></li>
+<li><a href="#start-4">在宿主中載入</a></li>
+</ul></li>
+<li><a href="#mh">2. MOD HUB</a>
+<ul>
+<li><a href="#mh-1">簡介</a></li>
+<li><a href="#mh-2">畫面概覽</a></li>
+<li><a href="#mh-3">手繪電壓</a></li>
+<li><a href="#mh-4">THRESHOLD 與 ENVELOPE</a></li>
+<li><a href="#mh-5">EUCLID</a></li>
+<li><a href="#mh-6">PRESET</a></li>
+<li><a href="#mh-7">輸出</a></li>
+<li><a href="#mh-8">SETTING：音符與音階</a></li>
+<li><a href="#mh-9">播放與 NOTE RETRIGGER</a></li>
+<li><a href="#mh-10">宿主參數與自動化</a></li>
+<li><a href="#mh-11">預設值</a></li>
+<li><a href="#mh-12">儲存的內容</a></li>
+</ul></li>
+<li><a href="#ur">3. Universal Rhythm</a>
+<ul>
+<li><a href="#ur-1">簡介</a></li>
+<li><a href="#ur-2">畫面總覽</a></li>
+<li><a href="#ur-3">風格與四個角色</a></li>
+<li><a href="#ur-4">GENERATE、DEVELOP 與 FILL</a></li>
+<li><a href="#ur-5">STEP EDIT</a></li>
+<li><a href="#ur-6">Sampler</a></li>
+<li><a href="#ur-7">多輸出（樂器版）</a></li>
+<li><a href="#ur-8">DRAG MIDI 與錄製 MIDI</a></li>
+<li><a href="#ur-9">自動化與 MIDI CC</a></li>
+</ul></li>
+<li><a href="#ct">4. ChaosTrio</a>
+<ul>
+<li><a href="#ct-1">簡介</a></li>
+<li><a href="#ct-2">畫面總覽</a></li>
+<li><a href="#ct-3">FULL / SIMPLE</a></li>
+<li><a href="#ct-4">路由與 MIX</a></li>
+<li><a href="#ct-5">Slot</a></li>
+<li><a href="#ct-6">DELAY</a></li>
+<li><a href="#ct-7">KARPLUS</a></li>
+<li><a href="#ct-8">weiii Documenta</a></li>
+<li><a href="#ct-9">Slot 共用參數</a></li>
+<li><a href="#ct-10">COPY / PASTE</a></li>
+<li><a href="#ct-11">UNDO / REDO</a></li>
+<li><a href="#ct-12">自動化與 MIDI CC</a></li>
+</ul></li>
+<li><a href="#os">5. Oscilloscope</a>
+<ul>
+<li><a href="#os-1">簡介</a></li>
+<li><a href="#os-2">畫面總覽</a></li>
+<li><a href="#os-3">OSCILLOSCOPE</a></li>
+<li><a href="#os-4">SPECTRUM</a></li>
+<li><a href="#os-5">FOURIER BOX</a></li>
+<li><a href="#os-6">設定選單</a></li>
+<li><a href="#os-7">Automation 與 MIDI CC</a></li>
+</ul></li>
+<li><a href="#tk">6. theKICK</a>
+<ul>
+<li><a href="#tk-1">簡介</a></li>
+<li><a href="#tk-2">畫面</a></li>
+<li><a href="#tk-3">SETUP</a></li>
+<li><a href="#tk-4">音高</a></li>
+<li><a href="#tk-5">調變</a></li>
+<li><a href="#tk-6">音色與音量</a></li>
+<li><a href="#tk-7">自動化</a></li>
+</ul></li>
+<li><a href="#wd">7. weiii Documenta Instrument</a>
+<ul>
+<li><a href="#wd-1">簡介</a></li>
+<li><a href="#wd-2">畫面與載入</a></li>
+<li><a href="#wd-3">切片</a></li>
+<li><a href="#wd-4">播放</a></li>
+<li><a href="#wd-5">MORPH</a></li>
+<li><a href="#wd-6">EQ</a></li>
+<li><a href="#wd-7">CHAOS</a></li>
+<li><a href="#wd-8">SETUP</a></li>
+<li><a href="#wd-9">自動化</a></li>
+</ul></li>
+<li><a href="#common">8. 共用操作</a>
+<ul>
+<li><a href="#common-1">HUE 與 BRIGHTNESS</a></li>
+<li><a href="#common-2">HELP 與語言</a></li>
+<li><a href="#common-3">Logic Pro：指派 MIDI 控制器</a></li>
+<li><a href="#common-4">Logic Pro：選擇自動化參數</a></li>
+</ul></li>
+<li><a href="#legal">9. 授權與商標</a>
+<ul>
+<li><a href="#legal-1">第三方授權</a></li>
+<li><a href="#legal-2">商標</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h2 id="start">1. 開始使用</h2>
+<h3 id="start-1">六個外掛</h3>
+<p>MADZINE AU Bundle 是一個 App，內含六個 Audio Unit（AUv3）外掛。外掛在支援 AUv3 的宿主（例如 Logic Pro、GarageBand、AUM）裡使用；App 本身不播放、也不處理聲音。</p>
+<p>在宿主的外掛清單中，它們列在 MADZINE 之下，共八個項目。</p>
+<table>
+<tr><td class="k">MOD HUB</td><td>MOD HUB MIDI<br>MOD HUB CV<br>手繪電壓的調變來源。MIDI 版送出 MIDI CC，CV 版從音訊輸出聲道送出控制訊號。</td></tr>
+<tr><td class="k">Universal Rhythm</td><td>Universal Rhythm<br>Universal Rhythm Drums<br>節奏產生器。Universal Rhythm 送出 MIDI 音符，Universal Rhythm Drums 內建鼓聲與 sampler。</td></tr>
+<tr><td class="k">ChaosTrio</td><td>音訊效果器，三個 slot，以混沌訊號調變。</td></tr>
+<tr><td class="k">Oscilloscope</td><td>顯示波形、頻譜與 FOURIER BOX，不改變聲音。</td></tr>
+<tr><td class="k">theKICK</td><td>大鼓合成器，以 MIDI 音符演奏。</td></tr>
+<tr><td class="k">weiii Documenta Instrument</td><td>切片取樣器，以 MIDI 音符演奏。</td></tr>
+</table>
+<h3 id="start-2">系統需求</h3>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 以上</td></tr>
+<tr><td class="k">iPad / iPhone</td><td>iPadOS 17、iOS 17 以上</td></tr>
+<tr><td class="k">宿主</td><td>支援 AUv3 外掛的 App</td></tr>
+</table>
+<h3 id="start-3">安裝</h3>
+<table>
+<tr><td class="k">App Store</td><td>安裝 MADZINE AU Bundle，打開一次，再開啟宿主。</td></tr>
+<tr><td class="k">Mac 安裝檔</td><td>打開安裝檔，把 MADZINE AU Bundle 拖到 Applications。打開 MADZINE AU Bundle 一次，再開啟宿主。</td></tr>
+</table>
+<h3 id="start-4">在宿主中載入</h3>
+<p>以 Logic Pro 為例：</p>
+<table>
+<tr><td class="k">MIDI FX 插槽</td><td>MOD HUB MIDI<br>Universal Rhythm</td></tr>
+<tr><td class="k">樂器插槽</td><td>MOD HUB CV<br>Universal Rhythm Drums<br>theKICK<br>weiii Documenta Instrument</td></tr>
+<tr><td class="k">音訊效果插槽</td><td>ChaosTrio<br>Oscilloscope</td></tr>
+</table>
+<h2 id="mh">2. MOD HUB</h2>
+<h3 id="mh-1">簡介</h3>
+<p>MOD HUB 是 MADZINE 製作的調變來源外掛，內有六軌序列。每一軌可以手繪一條電壓線，線跟著宿主的拍子循環，並觸發該軌的 envelope。每一軌送出兩路訊號：CV 是手繪的電壓，ENV 是 envelope。</p>
+<p>MOD HUB 以 Audio Unit（AUv3）形式運作於 macOS 14 以上，以及 iOS 17 以上的 iPhone 與 iPad。</p>
+<figure><img width=1520 height=998 src="img/mh_overview.png" alt="MOD HUB MIDI 的六軌畫面。" loading="lazy">
+<figcaption>MOD HUB MIDI 的六軌畫面。</figcaption></figure>
+<h4>兩個外掛</h4>
+<table>
+<tr><td class="k">MOD HUB MIDI</td><td>MIDI 效果器，宿主中顯示為 MADZINE: MOD HUB MIDI。CV 與 ENV 以 MIDI CC 送出，CV 也可以用音符送出。外掛收到的 MIDI 會原樣轉送。音訊輸出為無聲。</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>樂器，宿主中顯示為 MADZINE: MOD HUB CV。CV 與 ENV 以音訊訊號從 12 個音訊輸出聲道送出，也可以選擇 MIDI CC 與音符。</td></tr>
+</table>
+<h4>在宿主中載入</h4>
+<table>
+<tr><td class="k">Logic Pro</td><td>MOD HUB MIDI 插在軟體樂器音軌的 MIDI FX 欄位，送出的 CC 與音符進入該音軌的樂器。MOD HUB CV 插在 Instrument 欄位，多輸出版本在選單中顯示為 Multi-Output (25xStereo)。</td></tr>
+<tr><td class="k">Ableton Live</td><td>Live 不載入 Audio Unit 的 MIDI 效果器，因此不能使用 MOD HUB MIDI。MOD HUB CV 是樂器。</td></tr>
+</table>
+<h3 id="mh-2">畫面概覽</h3>
+<h4>上方列</h4>
+<figure><img width=1520 height=67 src="img/mh_topbar.png" alt="上方列。最右邊的圓形按鈕是 HUE。" loading="lazy">
+<figcaption>上方列。最右邊的圓形按鈕是 HUE。</figcaption></figure>
+<table>
+<tr><td class="k">NOTE RETRIGGER</td><td>宿主播放中按下，六軌都從第一拍重新開始。SETTING 的 NOTE RETRIGGER 開或關都可以使用。</td></tr>
+<tr><td class="k">SETTING</td><td>六軌的 RANGE、NOTE、SCALE、ROOT，以及 NOTE RETRIGGER。</td></tr>
+<tr><td class="k">HELP</td><td>開：顯示指標所在控件的說明。在 iPad 與 iPhone 上，點控件顯示它的說明。</td></tr>
+<tr><td class="k">EN / 中 / 日</td><td>HELP 說明的語言。控件名稱維持英文。</td></tr>
+<tr><td class="k">HUE</td><td>開啟主題色面板：色相、飽和度、DARK / LIGHT 與 BRIGHTNESS。</td></tr>
+</table>
+<h4>一軌的內容</h4>
+<figure><img class=narrow width=754 height=694 src="img/mh_panel.png" alt="第 6 軌，線是手繪的。" loading="lazy">
+<figcaption>第 6 軌，線是手繪的。</figcaption></figure>
+<ul>
+<li>上排：編號、FOCUS、PRESET 選單、EUCLID。PRESET 選單顯示目前載入的形狀名稱；線是手繪或改過時顯示 EDITED；沒有線時顯示 PRESET。</li>
+<li>繪圖區：手繪線、綠色的 envelope，以及宿主播放時表示目前位置的直線。</li>
+<li>繪圖區下方：SPEED 選單、THRESHOLD、S&amp;H、CLEAR。EUCLID 開啟時，THRESHOLD 與 S&amp;H 換成 FILL 與 SHIFT。</li>
+<li>下排：ENVELOPE，以及 CV 與 ENV 的輸出按鈕。</li>
+</ul>
+<h4>FOCUS</h4>
+<table>
+<tr><td class="k">FOCUS</td><td>把這一軌放大到視窗的 60 %。按 RESTORE 回到六軌等大，按別軌的 FOCUS 直接切換。</td></tr>
+</table>
+<p>放大的一軌多出 RANGE、整排的 SPEED 按鈕、附數值的 ATTACK / DECAY / SHAPE 推桿、NOTE、SCALE、ROOT，以及兩路輸出目前的值。</p>
+<figure><img width=1520 height=998 src="img/mh_focus.png" alt="以 FOCUS 放大第 2 軌。" loading="lazy">
+<figcaption>以 FOCUS 放大第 2 軌。</figcaption></figure>
+<h4>推桿與面板</h4>
+<ul>
+<li>拖曳推桿改變數值，拖曳時顯示目前的值。按兩下回預設值。</li>
+<li>再按一次同一個按鈕，或按面板外面，可以關閉面板。在 Mac 上也可以按 Esc。</li>
+</ul>
+<h3 id="mh-3">手繪電壓</h3>
+<table>
+<tr><td class="k">DRAW</td><td>按住拖曳，畫出一圈的電壓。1x 時一圈是 4 拍。後畫的線取代先畫的線，沒畫的部分輸出 0 V。EUCLID 時，在有觸發的步上畫，設定該步 envelope 的峰值。</td></tr>
+<tr><td class="k">CLEAR</td><td>清除這一軌的整條線。</td></tr>
+</table>
+<p>在 iPad 與 iPhone 上，每根手指各畫一條線，可以同時畫好幾軌。</p>
+<h4>SPEED</h4>
+<table>
+<tr><td class="k">SPEED</td><td>以 4 拍為基準的循環倍率，/8 到 x8。</td></tr>
+</table>
+<p>可選 /8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8。/2 時一圈是 8 拍，x2 時一圈是 2 拍。</p>
+<h4>S&amp;H</h4>
+<table>
+<tr><td class="k">S&amp;H</td><td>在每一步的起點取線的值並保持，數值是一圈的步數。OFF：照畫的線輸出。按兩下回預設值。</td></tr>
+</table>
+<p>S&amp;H 可設 OFF、2 到 16、24、32、48、64 步。保持的值以階梯線疊在手繪線上。</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_sh.png" alt="第 2 軌：三角形的線，S&amp;H 設為 8 步。" loading="lazy">
+<figcaption>第 2 軌：三角形的線，S&amp;H 設為 8 步。</figcaption></figure>
+<h4>RANGE</h4>
+<table>
+<tr><td class="k">RANGE</td><td>CV 輸出的電壓範圍：0 到 +10 V 或 -10 到 +10 V。MIDI CC 的 0 到 127 對應同一範圍。</td></tr>
+</table>
+<p>RANGE 在 SETTING 面板，以及用 FOCUS 放大後的面板裡。</p>
+<h3 id="mh-4">THRESHOLD 與 ENVELOPE</h3>
+<p>每一軌有一個 envelope，由 attack 與 decay 組成。線升到 THRESHOLD 時觸發。</p>
+<table>
+<tr><td class="k">THRESHOLD</td><td>線升到這個電壓時觸發 envelope。按兩下回預設值。</td></tr>
+</table>
+<p>THRESHOLD 的範圍是 -10 到 +10 V。RANGE 為 0 到 +10 V 時，低於 0 V 的值以 0 V 計算。拖曳時以虛線標出電壓位置。</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_threshold.png" alt="拖曳第 3 軌的 THRESHOLD。" loading="lazy">
+<figcaption>拖曳第 3 軌的 THRESHOLD。</figcaption></figure>
+<figure><img width=1462 height=276 src="img/mh_envelope.png" alt="放大面板中的 ENVELOPE 與三支推桿。" loading="lazy">
+<figcaption>放大面板中的 ENVELOPE 與三支推桿。</figcaption></figure>
+<table>
+<tr><td class="k">ENVELOPE</td><td>拖頂點調 ATTACK，拖終點調 DECAY，拖曲線本身調 SHAPE，曲線會通過手指位置。在點上按兩下回預設值。</td></tr>
+<tr><td class="k">ATTACK</td><td>envelope 的上升時間，0.5 到 100 ms。</td></tr>
+<tr><td class="k">DECAY</td><td>envelope 的下降時間，10 到 2000 ms。</td></tr>
+<tr><td class="k">SHAPE</td><td>decay 的曲線。低：一開始很快下降；高：維持在高處，最後才下降。</td></tr>
+</table>
+<h3 id="mh-5">EUCLID</h3>
+<table>
+<tr><td class="k">EUCLID</td><td>開：一圈 16 步。FILL 決定觸發的步數，SHIFT 旋轉樣式。在有觸發的步上畫，設定該步 envelope 的峰值。此時 CV 輸出 0 V。</td></tr>
+<tr><td class="k">FILL</td><td>EUCLID 的 16 步中有多少比例觸發，0 到 100 %。觸發的步分散在一圈裡。按兩下回預設值。</td></tr>
+<tr><td class="k">SHIFT</td><td>把 EUCLID 的樣式旋轉 0 到 15 步。按兩下回預設值。</td></tr>
+</table>
+<p>每一步 envelope 的峰值，是該步起點的線高。該步沒有畫線時，峰值為滿高。EUCLID 開啟時不使用 THRESHOLD 與 S&amp;H。</p>
+<figure><img class=narrow width=754 height=694 src="img/mh_euclid.png" alt="第 5 軌開啟 EUCLID。短橫線標出各觸發步的 envelope 峰值。" loading="lazy">
+<figcaption>第 5 軌開啟 EUCLID。短橫線標出各觸發步的 envelope 峰值。</figcaption></figure>
+<h3 id="mh-6">PRESET</h3>
+<table>
+<tr><td class="k">PRESET</td><td>開啟形狀 preset。選取後只取代手繪線，envelope、速度、輸出不變。自己存的 preset 六軌共用。</td></tr>
+</table>
+<table>
+<tr><td class="k">SHAPES</td><td>按一個形狀，取代這一軌的手繪線。BUILT-IN 的形狀不能改名或刪除。USER 是你自己存的形狀。</td></tr>
+<tr><td class="k">PAGE</td><td>切換 USER 形狀的頁面，每頁 6 個。</td></tr>
+<tr><td class="k">PRESET NAME</td><td>SAVE 與 RENAME 使用的名稱，最多 14 字。英文字母會轉成大寫。名稱已有人用時自動加編號。</td></tr>
+<tr><td class="k">SAVE</td><td>把這一軌的手繪線存成新的 USER 形狀，不含 envelope、速度、輸出。沒有輸入名稱時存成 PRESET。</td></tr>
+<tr><td class="k">RENAME</td><td>把目前載入的 USER 形狀改成上面輸入的名稱。</td></tr>
+<tr><td class="k">DELETE</td><td>刪除目前載入的 USER 形狀，再按 CONFIRM DELETE 才會刪除。手繪線會留著。</td></tr>
+</table>
+<figure><img class=narrow width=736 height=900 src="img/mh_preset.png" alt="PRESET 面板，USER 有四個形狀。" loading="lazy">
+<figcaption>PRESET 面板，USER 有四個形狀。</figcaption></figure>
+<p>BUILT-IN 的形狀有 SINE、TRIANGLE、SQUARE、SAWTOOTH UP、SAWTOOTH DOWN、S&amp;H。S&amp;H 是一條固定的 16 步階梯線。</p>
+<h3 id="mh-7">輸出</h3>
+<p>每一軌有 CV 與 ENV 兩個輸出按鈕，按鈕上顯示目前的目的地。按下按鈕可以更改。</p>
+<table>
+<tr><td class="k">CV OUTPUT</td><td>開啟手繪電壓的目的地：MIDI CC 編號與頻道。CV 版外掛也可以送到音訊輸出聲道。底部橫條是目前的值。</td></tr>
+<tr><td class="k">ENV OUTPUT</td><td>開啟 envelope 的目的地：MIDI CC 編號與頻道。CV 版外掛也可以送到音訊輸出聲道。底部橫條是目前的值。</td></tr>
+<tr><td class="k">OUTPUT</td><td>這個訊號送到哪裡。OFF：不送出。MIDI CC：以控制訊息送出。AUDIO OUT（只有 CV 版外掛）：以音訊訊號送出。</td></tr>
+</table>
+<h4>MIDI CC</h4>
+<figure><img class=narrow width=736 height=520 src="img/mh_output_cc.png" alt="第 6 軌的 CV OUTPUT 設為 MIDI CC。" loading="lazy">
+<figcaption>第 6 軌的 CV OUTPUT 設為 MIDI CC。</figcaption></figure>
+<table>
+<tr><td class="k">CC NUMBER</td><td>MIDI CC 編號，0 到 127。兩側按鈕每次加減 1。</td></tr>
+<tr><td class="k">CHANNEL</td><td>MIDI 頻道，1 到 16。在 CV OUTPUT 裡，NOTE 也用同一個頻道。</td></tr>
+</table>
+<p>CC 只在數值改變時送出。</p>
+<h4>AUDIO OUT（只有 MOD HUB CV）</h4>
+<figure><img class=narrow width=736 height=496 src="img/mh_output_audio.png" alt="第 2 軌的 CV OUTPUT 設為 AUDIO OUT 2。其他聲道顯示使用中的訊號。" loading="lazy">
+<figcaption>第 2 軌的 CV OUTPUT 設為 AUDIO OUT 2。其他聲道顯示使用中的訊號。</figcaption></figure>
+<table>
+<tr><td class="k">AUDIO OUT</td><td>音訊輸出聲道，1 到 12。10 V 是滿刻度。一個聲道只能給一路訊號；使用中的聲道會顯示來源，不能選。</td></tr>
+</table>
+<p>MOD HUB CV 有 25 組立體聲輸出。前六組 OUT 1/2 到 OUT 11/12 對應 AUDIO OUT 1 到 12，其餘 19 組無聲。</p>
+<h3 id="mh-8">SETTING：音符與音階</h3>
+<p>SETTING 列出 DRAW 1 到 DRAW 6（六軌）的 RANGE、NOTE、SCALE、ROOT。用 FOCUS 放大的面板裡也有同樣的控件。</p>
+<table>
+<tr><td class="k">NOTE</td><td>開：宿主播放時把 CV 以 MIDI 音符送出。0 V 是 C4，每 1 V 一個八度，velocity 100。MIDI 頻道是 CV OUTPUT 的 CHANNEL。</td></tr>
+<tr><td class="k">SCALE</td><td>把 CV 輸出與音符量化到這個音階。OFF：CV 不量化，音符取最近的半音。</td></tr>
+<tr><td class="k">ROOT</td><td>音階的根音。</td></tr>
+</table>
+<figure><img width=1376 height=680 src="img/mh_setting.png" alt="SETTING 面板。" loading="lazy">
+<figcaption>SETTING 面板。</figcaption></figure>
+<p>音階有 Chromatic、Major、Minor、Penta Major、Penta Minor、Dorian、Phrygian、Lydian、Mixolydian、Locrian、Major Triad、Minor Triad、Blues、Arabic、Japanese、Whole Tone。</p>
+<p>NOTE 與 CV OUTPUT 的目的地無關：目的地是 OFF 或 AUDIO OUT 時，音符照樣送出。</p>
+<h3 id="mh-9">播放與 NOTE RETRIGGER</h3>
+<p>MOD HUB 沒有播放鍵，播放、位置與速度都跟著宿主。</p>
+<p>名為 NOTE RETRIGGER 的控件有兩個。</p>
+<table>
+<tr><td class="k">NOTE RETRIGGER（上方列）</td><td>宿主播放中按下，六軌都從第一拍重新開始。SETTING 的 NOTE RETRIGGER 開或關都可以使用。</td></tr>
+<tr><td class="k">NOTE RETRIGGER（SETTING）</td><td>開：每次收到 MIDI note-on，所有軌都從第一拍重新開始。</td></tr>
+</table>
+<p>重新開始後，各軌以宿主的速度從第一拍往下走。宿主停止再播放時，回到跟隨宿主的位置。</p>
+<h3 id="mh-10">宿主參數與自動化</h3>
+<p>MOD HUB 有 134 個宿主參數：每軌 21 項設定與 CLEAR，另有兩個 NOTE RETRIGGER。這些參數可以在宿主中寫自動化。</p>
+<p>每軌的參數以 TRACK 加編號開頭，例如 TRACK 1 THRESHOLD。以下參數的名稱與畫面不同：</p>
+<table>
+<tr><td class="k">RATIO</td><td>SPEED</td></tr>
+<tr><td class="k">STEPS</td><td>S&amp;H</td></tr>
+<tr><td class="k">MODE</td><td>EUCLID（DRAW 為關，EUCLID 為開）</td></tr>
+<tr><td class="k">CV DEST / ENV DEST</td><td>CV OUTPUT / ENV OUTPUT 的目的地</td></tr>
+<tr><td class="k">CV CC / ENV CC</td><td>CC NUMBER</td></tr>
+<tr><td class="k">CV CH / ENV CH</td><td>CHANNEL</td></tr>
+<tr><td class="k">CV AUDIO / ENV AUDIO</td><td>AUDIO OUT</td></tr>
+<tr><td class="k">NOTE RETRIGGER</td><td>SETTING 裡的開關</td></tr>
+<tr><td class="k">NOTE RETRIGGER BUTTON</td><td>上方列的按鈕</td></tr>
+</table>
+<p>CLEAR 與 NOTE RETRIGGER BUTTON 的值每次從 0 變成 1 時，動作一次。</p>
+<p>手繪線、PRESET、FOCUS、HELP、語言與 HUE 不是宿主參數。</p>
+<h3 id="mh-11">預設值</h3>
+<table>
+<tr><td class="k">SPEED</td><td>1x</td></tr>
+<tr><td class="k">THRESHOLD</td><td>+1.00 V</td></tr>
+<tr><td class="k">S&amp;H</td><td>OFF</td></tr>
+<tr><td class="k">EUCLID</td><td>關。FILL 100 %，SHIFT 0</td></tr>
+<tr><td class="k">RANGE</td><td>0 到 +10 V</td></tr>
+<tr><td class="k">ATTACK</td><td>1.0 ms</td></tr>
+<tr><td class="k">DECAY</td><td>100 ms</td></tr>
+<tr><td class="k">SHAPE</td><td>0.10</td></tr>
+<tr><td class="k">NOTE / SCALE / ROOT</td><td>關 / OFF / C</td></tr>
+<tr><td class="k">NOTE RETRIGGER (SETTING)</td><td>關</td></tr>
+<tr><td class="k">MOD HUB MIDI</td><td>第 1 到 6 軌的 CV 為 CC 20 到 25，ENV 為 CC 26 到 31，頻道都是 1。</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>第 1 到 6 軌的 CV 為 AUDIO OUT 1 到 6，ENV 為 AUDIO OUT 7 到 12。</td></tr>
+</table>
+<h3 id="mh-12">儲存的內容</h3>
+<table>
+<tr><td class="k">宿主專案</td><td>所有設定、六軌的手繪線、載入的形狀名稱，以及 HUE 的色相、飽和度與 BRIGHTNESS。</td></tr>
+<tr><td class="k">電腦或裝置</td><td>USER 形狀、DARK / LIGHT 與 HELP 語言。</td></tr>
+<tr><td class="k">不儲存</td><td>HELP 開關。外掛開啟時為關。</td></tr>
+</table>
+<h2 id="ur">3. Universal Rhythm</h2>
+<h3 id="ur-1">簡介</h3>
+<p>Universal Rhythm 為四個角色（LEAD、TIMELINE、GROOVE、FOUNDATION）產生鼓的節奏，共九種風格。共有兩個版本，畫面與節奏引擎相同。</p>
+<table>
+<tr><td class="k">MIDI 版</td><td>Audio Unit MIDI 效果器「MADZINE: Universal Rhythm」。本身不出聲，送出 channel 10 的 MIDI 音符。播放跟隨宿主的播放與速度。</td></tr>
+<tr><td class="k">樂器版</td><td>Audio Unit 樂器「MADZINE: Universal Rhythm Drums」。自己播放鼓聲與 sample，並送出同樣的 MIDI 音符。可用 Stereo 或 Multi-Output 載入（見「多輸出（樂器版）」）。播放跟隨宿主的播放與速度。</td></tr>
+</table>
+<figure><img width=1182 height=840 src="img/ur_m03_aumi.png" alt="MIDI 版。沒有 BRIGHTNESS、SPREAD，沒有 FREQUENCY 與 DECAY 欄，也沒有 sample 圖示。" loading="lazy">
+<figcaption>MIDI 版。沒有 BRIGHTNESS、SPREAD，沒有 FREQUENCY 與 DECAY 欄，也沒有 sample 圖示。</figcaption></figure>
+<h4>在 Logic Pro 載入</h4>
+<ul>
+<li>MIDI 版：在軟體樂器軌打開 MIDI FX 插槽，從 Audio Units 清單選 MADZINE &gt; Universal Rhythm。音符送給同一軌的樂器。</li>
+<li>樂器版：在軟體樂器軌的樂器插槽選 MADZINE &gt; Universal Rhythm Drums。</li>
+<li>外掛的設定、節奏與載入的 sample 存在宿主的專案裡。</li>
+</ul>
+<h3 id="ur-2">畫面總覽</h3>
+<p>由上到下：頂列、PATTERN 面板（小節列、角色與音色欄、格子）、功能矩陣。</p>
+<figure><img width=1188 height=840 src="img/ur_m02_aumu.png" alt="樂器版。" loading="lazy">
+<figcaption>樂器版。</figcaption></figure>
+<h4>頂列</h4>
+<figure><img class=narrow width=528 height=66 src="img/ur_c_topbar_left.png" alt="頂列左半部。" loading="lazy">
+<figcaption>頂列左半部。</figcaption></figure>
+<figure><img class=narrow width=660 height=66 src="img/ur_c_topbar_right.png" alt="頂列右半部。" loading="lazy">
+<figcaption>頂列右半部。</figcaption></figure>
+<table>
+<tr><td class="k">STYLE</td><td>選擇節奏風格。角色 STYLE 設為 GLOBAL 的角色跟隨這個風格。切換時內建鼓聲與音色名稱改為該風格，並產生新的節奏。</td></tr>
+<tr><td class="k">GENERATE</td><td>為四個角色產生新的節奏與新的過門。鎖定的格子保留原內容。</td></tr>
+<tr><td class="k">SWING</td><td>把每兩步中的第二步往後延。數值越大延得越多（預設 50%）。只改時間點，不重新產生節奏。雙擊回到預設值。</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>鼓聲（含載入的 sample）的明亮度，數值越低聲音越暗。雙擊回到預設值。</td></tr>
+<tr><td class="k">SPREAD</td><td>鼓聲的立體聲寬度。0 時所有音色在正中央；100%（預設）時各音色在各自的左右位置。雙擊回到預設值。</td></tr>
+<tr><td class="k">DRAG MIDI</td><td>按住拖出即可取得目前整段播放內容的 MIDI 檔（含過門、DEVELOP、每步數值、SWING、靜音與獨奏），放到 DAW 的軌道或 Finder。只點不拖不會有動作。PROBABILITY 每拖一次重新抽一次。</td></tr>
+<tr><td class="k">HUE</td><td>打開配色面板。圖示顯示目前的介面顏色。</td></tr>
+</table>
+<p>BRIGHTNESS 與 SPREAD 只在樂器版。</p>
+<figure><img class=narrow width=266 height=436 src="img/ur_c_hue.png" alt="HUE 面板。MULTI-OUTPUT 勾選框只在樂器版。" loading="lazy">
+<figcaption>HUE 面板。MULTI-OUTPUT 勾選框只在樂器版。</figcaption></figure>
+<h4>小節列</h4>
+<figure><img class=narrow width=580 height=106 src="img/ur_c_barrow.png" alt="BARS 設為 8 時的小節列。" loading="lazy">
+<figcaption>BARS 設為 8 時的小節列。</figcaption></figure>
+<table>
+<tr><td class="k">BAR</td><td>選擇格子顯示與編輯的小節。圓點標示正在播放的小節。上緣的線標示有過門的小節：滿寬 = 主要過門，半寬 = 短過門。</td></tr>
+<tr><td class="k">BARS</td><td>循環的小節數，1 到 8（預設 4）。小節數也決定過門出現的位置。</td></tr>
+<tr><td class="k">DEVELOP</td><td>其他小節相對於主題小節（第 1、5 小節）的變化量。依所選風格的節奏產生規則增加或拿掉打點。0 時每小節都相同。TIMELINE 與鎖定的格子不變。結果屬於節奏本身，格子以實心顯示；相同設定永遠得到相同結果。編輯格子會改變主題節奏，再重新套用 DEVELOP。雙擊回到預設值。</td></tr>
+<tr><td class="k">FOLLOW</td><td>勾選時，播放多個小節時格子跟著切到正在播放的小節。編輯格子時暫停跟隨。</td></tr>
+<tr><td class="k">LOCK</td><td>勾選時，點格子即鎖定或解鎖；此時不能拖曳改力度。鎖定的格子（有打點或空格）在 GENERATE、自動重新產生，以及 DEVELOP、VARIATION、REST、GHOST、ACCENT、FILL 的播放變化中都保留原內容。</td></tr>
+<tr><td class="k">STEP EDIT</td><td>選擇格子要編輯的內容。VELOCITY：增減打點與改變力度。PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY：每一步一個數值，每個小節與每個音色各自獨立。</td></tr>
+<tr><td class="k">PATTERN</td><td>顯示小節數與正在播放的小節。</td></tr>
+<tr><td class="k">BEATS</td><td>小節的拍號。每個角色都填滿同一個小節寬度，所以長度不同的角色依時間對齊。</td></tr>
+</table>
+<h4>角色與音色欄</h4>
+<figure><img class=narrow width=576 height=328 src="img/ur_c_roles.png" alt="每個角色有自己的 STYLE 選單；每個音色有 SOLO、MUTE、名稱、音符與 sample 圖示。" loading="lazy">
+<figcaption>每個角色有自己的 STYLE 選單；每個音色有 SOLO、MUTE、名稱、音符與 sample 圖示。</figcaption></figure>
+<table>
+<tr><td class="k">ROLE</td><td>四個角色：LEAD、TIMELINE、GROOVE、FOUNDATION。每個角色各有自己的音色、STYLE，以及下方功能區每一欄的推桿。</td></tr>
+<tr><td class="k">ROLE STYLE</td><td>只套用在這個角色的風格。GLOBAL = 跟隨頂列的 STYLE。切換時這個角色產生新的節奏。</td></tr>
+<tr><td class="k">SOLO</td><td>只播放開啟 SOLO 的音色，可同時開多個。MUTE 優先於 SOLO。只影響聲音與 MIDI 輸出，格子不變。</td></tr>
+<tr><td class="k">MUTE</td><td>讓這個音色靜音：不出聲也不送 MIDI。格子不變。</td></tr>
+<tr><td class="k">VOICE</td><td>音色名稱。點名稱可放大這一列，其他列縮小；再點一次恢復。音色名稱隨風格改變。</td></tr>
+<tr><td class="k">PITCH</td><td>音色的 MIDI 音符（C3 = 60）。上下拖曳改變。雙擊後可輸入音名（如 C3、D#2、Eb4）或 MIDI 數字 0 到 127，按 Return 確認；按 Esc 或點別處取消。音符也改變內建音色的音高，SLICE 模式下用來選切片。</td></tr>
+<tr><td class="k">SAMPLE</td><td>打開這個音色的 SAMPLER 編輯畫面。長按（Mac 也可按右鍵）移除 sample。也可以把音訊檔拖到音色上。有 sample 的音色會以 sample 取代內建聲音。</td></tr>
+<tr><td class="k">FILE NAME</td><td>這個音色載入的 sample 名稱。點一下打開 SAMPLER 編輯畫面。</td></tr>
+</table>
+<figure><img width=1385 height=328 src="img/ur_c_expanded.png" alt="點音色名稱後，該列放大，其他列縮小。" loading="lazy">
+<figcaption>點音色名稱後，該列放大，其他列縮小。</figcaption></figure>
+<h4>功能矩陣</h4>
+<figure><img width=1400 height=268 src="img/ur_c_matrix.png" alt="上排：主推桿。下面：每欄每個角色一支推桿。" loading="lazy">
+<figcaption>上排：主推桿。下面：每欄每個角色一支推桿。</figcaption></figure>
+<p>主推桿對四個角色加上相同的偏移量，保留彼此差距；不改寫角色自己的值。雙擊回到 0。</p>
+<p>每個角色一支推桿。跨推桿拖曳可一筆設定多個角色：上下選角色、左右設值。同一支快速點兩下即重設。短刻度標示加上主推桿偏移後實際作用的值。</p>
+<table>
+<tr><td class="k">LENGTH</td><td>每個角色一個循環的步數，1 到 16（預設 16）。改變時該角色產生新的節奏。</td></tr>
+<tr><td class="k">DENSITY</td><td>每個角色節奏的打點多寡。改變時該角色產生新的節奏。</td></tr>
+<tr><td class="k">FREQUENCY</td><td>每個角色聲音（含 sample）的音高，上下各一個八度（預設 0）。</td></tr>
+<tr><td class="k">DECAY</td><td>每個角色聲音（含 sample）的衰減時間，20% 到 200%。</td></tr>
+<tr><td class="k">VARIATION</td><td>把打點移到相鄰的步，並把附近的打點複製到空步。</td></tr>
+<tr><td class="k">REST</td><td>移除打點；強拍上的打點較少被移除。</td></tr>
+<tr><td class="k">GHOST</td><td>在空的弱拍步加入小聲的音（鬼音）。只作用在播放：不改寫儲存的格子，鎖定的步保持不變。哪些步加入鬼音，每次節奏回到開頭時重新決定。</td></tr>
+<tr><td class="k">ACCENT</td><td>降低弱拍打點的力度，讓強拍突出。</td></tr>
+<tr><td class="k">FILL</td><td>過門量，連續值（預設 50%）：決定過門長度（最長 8 拍）與該風格使用哪一種有出處的音型；0 = 沒有過門。數值調高不一定音更多，因為各風格會在文獻給的音型之間切換。過門位置由 BARS 決定（樂句最後一小節），過門類型跟隨 LEAD 角色的風格。雙擊回到預設值。</td></tr>
+<tr><td class="k">FILL (role)</td><td>每個角色參與過門的程度；0 = 演奏主題。TIMELINE 在過門中不變。鎖定的格子保持不變。</td></tr>
+</table>
+<p>VARIATION、REST、ACCENT 只作用在播放：不改寫儲存的格子，相同設定得到相同結果，鎖定的步保持不變。</p>
+<p>主 FILL 推桿直接設定過門量，不是偏移量。FREQUENCY 與 DECAY 兩欄只在樂器版。</p>
+<h3 id="ur-3">風格與四個角色</h3>
+<h4>風格</h4>
+<p>九種風格：WEST AFRICAN、AFRO-CUBAN、BRAZILIAN、BALKAN、INDIAN、GAMELAN、ELECTRONIC、BREAKBEAT、TECHNO。</p>
+<p>選擇節奏風格。角色 STYLE 設為 GLOBAL 的角色跟隨這個風格。切換時內建鼓聲與音色名稱改為該風格，並產生新的節奏。</p>
+<p>只套用在這個角色的風格。GLOBAL = 跟隨頂列的 STYLE。切換時這個角色產生新的節奏。</p>
+<h4>四個角色</h4>
+<p>畫面上由上到下為 LEAD、TIMELINE、GROOVE、FOUNDATION。LEAD、TIMELINE、FOUNDATION 各兩個音色，GROOVE 三個音色。</p>
+<table>
+<tr><td class="k">LEAD</td><td>在其他角色之上的裝飾、即興式聲部。</td></tr>
+<tr><td class="k">TIMELINE</td><td>恆定的參考節奏，例如鈴的節奏型或 clave。過門與 DEVELOP 都不改變它。</td></tr>
+<tr><td class="k">GROOVE</td><td>填在中間的中頻聲部，例如康加鼓或小鼓。</td></tr>
+<tr><td class="k">FOUNDATION</td><td>支撐底部的低音鼓，例如大鼓或 surdo。</td></tr>
+</table>
+<p>每個角色有自己的長度，1 到 16 步（ROLE LENGTH）。每個角色都填滿同一個小節寬度，所以長度不同的角色依時間對齊。</p>
+<p>改變某角色的 STYLE、DENSITY 或 LENGTH 時，只有該角色產生新的節奏。</p>
+<h3 id="ur-4">GENERATE、DEVELOP 與 FILL</h3>
+<h4>GENERATE 與 LOCK</h4>
+<p>為四個角色產生新的節奏與新的過門。鎖定的格子保留原內容。</p>
+<p>勾選時，點格子即鎖定或解鎖；此時不能拖曳改力度。鎖定的格子（有打點或空格）在 GENERATE、自動重新產生，以及 DEVELOP、VARIATION、REST、GHOST、ACCENT、FILL 的播放變化中都保留原內容。</p>
+<h4>DEVELOP</h4>
+<p>其他小節相對於主題小節（第 1、5 小節）的變化量。依所選風格的節奏產生規則增加或拿掉打點。0 時每小節都相同。TIMELINE 與鎖定的格子不變。結果屬於節奏本身，格子以實心顯示；相同設定永遠得到相同結果。編輯格子會改變主題節奏，再重新套用 DEVELOP。雙擊回到預設值。</p>
+<h4>FILL</h4>
+<p>過門量，連續值（預設 50%）：決定過門長度（最長 8 拍）與該風格使用哪一種有出處的音型；0 = 沒有過門。數值調高不一定音更多，因為各風格會在文獻給的音型之間切換。過門位置由 BARS 決定（樂句最後一小節），過門類型跟隨 LEAD 角色的風格。雙擊回到預設值。</p>
+<figure><img class=narrow width=668 height=362 src="img/ur_c_help_fill_zh.png" alt="功能矩陣中 FILL 的說明框。" loading="lazy">
+<figcaption>功能矩陣中 FILL 的說明框。</figcaption></figure>
+<p>過門的位置依 BARS 而定：</p>
+<ul>
+<li>BARS 1：沒有過門。</li>
+<li>BARS 2 到 3：最後一小節有短過門。</li>
+<li>BARS 4 到 8：最後一小節有主要過門。</li>
+</ul>
+<ul>
+<li>較長的過門可以從前一小節開始，但不會佔用第 1 與第 5 小節。</li>
+<li>ROLE FILL 決定每個角色參與過門的程度；0 時該角色演奏主題。TIMELINE 在過門中不變。</li>
+<li>鎖定的格子在過門中保留原內容。</li>
+<li>小節頁籤上緣的線標示過門：滿寬 = 主要過門，半寬 = 短過門。</li>
+</ul>
+<h3 id="ur-5">STEP EDIT</h3>
+<p>選擇格子要編輯的內容。VELOCITY：增減打點與改變力度。PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY：每一步一個數值，每個小節與每個音色各自獨立。</p>
+<figure><img width=805 height=431 src="img/ur_c_step_velocity.png" alt="VELOCITY。" loading="lazy">
+<figcaption>VELOCITY。</figcaption></figure>
+<p>數值依每個小節、每個音色各自保存，也會包含在 DRAG MIDI 裡。</p>
+<p>PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY 的編輯方式：</p>
+<p>沿著音色列拖曳：左右選步、上下設值；整段拖曳固定在起手的那一列。同一步快速點兩下即重設。</p>
+<table>
+<tr><td class="k">VELOCITY</td><td>每列一個音色，每格一步。點格子增減打點；在格子上上下拖曳改變力度。只有外框的格子是播放時加出來的音，不存在格子裡。</td></tr>
+<tr><td class="k">PROBABILITY</td><td>每個打點會出聲的機率，每次重新抽籤（預設 100%）。</td></tr>
+<tr><td class="k">STEP DECAY</td><td>讓這一步的打點比角色 DECAY 響得更久，只能變長（預設 0 = 不變）。MIDI 輸出時音符變長。</td></tr>
+<tr><td class="k">RATCHET</td><td>打點在該步之內連打多次的機率（預設 0）。連打次數由 RATCHET COUNT 決定。</td></tr>
+<tr><td class="k">RATCHET COUNT</td><td>RATCHET 發生時一步之內的次數：2、3、4、6、8、12、16、24 或 32（預設 2）。</td></tr>
+<tr><td class="k">COUNT PROBABILITY</td><td>RATCHET 發生時，改用隨機次數取代 RATCHET COUNT 的機率：從不超過 RATCHET COUNT 的次數或只打一下之中選一個（預設 0）。</td></tr>
+</table>
+<figure><img width=805 height=431 src="img/ur_c_step_probability.png" alt="PROBABILITY。" loading="lazy">
+<figcaption>PROBABILITY。</figcaption></figure>
+<figure><img width=805 height=431 src="img/ur_c_step_ratchetcount.png" alt="RATCHET COUNT。" loading="lazy">
+<figcaption>RATCHET COUNT。</figcaption></figure>
+<h3 id="ur-6">Sampler</h3>
+<p>在樂器版，每個音色都可以用 sample 取代內建聲音。點音色旁的 sample 圖示或檔名，打開該音色的 SAMPLER 編輯畫面。MIDI 版沒有 sampler。</p>
+<ul>
+<li>把音訊檔拖到音色上即可載入。</li>
+<li>長按 sample 圖示（Mac 也可按右鍵）移除 sample。</li>
+<li>立體聲 sample 會混成單聲道。</li>
+</ul>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_empty.png" alt="尚未載入 sample 的 SAMPLER 編輯畫面。" loading="lazy">
+<figcaption>尚未載入 sample 的 SAMPLER 編輯畫面。</figcaption></figure>
+<h4>載入與播放</h4>
+<table>
+<tr><td class="k">SAMPLER</td><td>這裡標示的音色的 sample 設定。按 CLOSE 或點外面的暗處即關閉。</td></tr>
+<tr><td class="k">CLOSE</td><td>關閉 SAMPLER 編輯畫面。修改已即時套用。</td></tr>
+<tr><td class="k">LOAD SAMPLE</td><td>為這個音色選擇音訊檔，之後這個音色以 sample 取代內建聲音。音訊會存進專案。</td></tr>
+<tr><td class="k">SAMPLE NAME</td><td>已載入的 sample 名稱；讀取中顯示 LOADING，沒有 sample 時顯示 NO SAMPLE。</td></tr>
+<tr><td class="k">PLAY MODE</td><td>每按一次依序切換 ONE SHOT、LOOP、SYNC LOOP。ONE SHOT 從 START 播到 END 一次；LOOP 重複這個區段；SYNC LOOP 依目前速度把區段伸縮成 BEATS 設定的拍數。</td></tr>
+<tr><td class="k">REVERSE</td><td>倒轉播放 sample。</td></tr>
+<tr><td class="k">BEATS</td><td>SYNC LOOP 區段的長度（拍數），1 到 128。</td></tr>
+<tr><td class="k">SLICE</td><td>把 sample 切成多段。由音色的音高音符決定播放哪一段：MIDI 音符 24 = 第一段，每升一個半音換下一段。</td></tr>
+<tr><td class="k">SLICES</td><td>切片數，2 到 36。SLICE 開啟時可用。改變時切片邊界重設為等分。</td></tr>
+<tr><td class="k">CLEAR</td><td>移除這個音色的 sample，音色回到內建聲音。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>sample 的波形。在 START 或 END 標記附近拖曳即可移動，移動的是起手位置最近的那個標記；SLICE 模式下改為移動切片邊界。移動中的記號表示正在發聲的粒子。</td></tr>
+</table>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_syncloop.png" alt="SYNC LOOP、BEATS 設為 8。S 與 E 是 START 與 END 標記。" loading="lazy">
+<figcaption>SYNC LOOP、BEATS 設為 8。S 與 E 是 START 與 END 標記。</figcaption></figure>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_slice8.png" alt="SLICE 切成 8 段。波形下方的音名是播放各段的音符。" loading="lazy">
+<figcaption>SLICE 切成 8 段。波形下方的音名是播放各段的音符。</figcaption></figure>
+<h4>粒子合成、音高與音量</h4>
+<table>
+<tr><td class="k">GRAIN SIZE / DENSITY</td><td>粒子合成播放。左右設定 GRAIN SIZE（每個粒子的長度），上下設定 DENSITY（每秒粒子數）；DENSITY 最低時 sample 正常播放。減號與加號按鈕逐步調整一個軸，按住連續調整。</td></tr>
+<tr><td class="k">SPRAY / JITTER</td><td>左右設定 SPRAY（每個粒子起點的隨機散佈），上下設定 JITTER（粒子間隔的隨機抖動）。DENSITY 高於最低值時才有作用。減號與加號按鈕逐步調整一個軸，按住連續調整。</td></tr>
+<tr><td class="k">GRAIN SHAPE</td><td>每個粒子的包絡：0 為平頂、邊緣陡，100% 為平滑淡入淡出（預設 0）。雙擊回到預設值。</td></tr>
+<tr><td class="k">SAMPLE PITCH</td><td>sample 的音高（半音），-48 到 +48（預設 0），再加上角色的 FREQUENCY。雙擊回到預設值。</td></tr>
+<tr><td class="k">GAIN</td><td>sample 的音量，0 到 8 倍（預設 1 倍）。雙擊回到預設值。</td></tr>
+</table>
+<h4>預設</h4>
+<table>
+<tr><td class="k">PRESET</td><td>這個音色上次儲存或載入的預設名稱，沒有時顯示 NONE。SAVED 等結果會在這裡顯示幾秒。</td></tr>
+<tr><td class="k">SAVE</td><td>以目前的 sample 與所有設定覆寫目前的預設；沒有目前預設時等同 SAVE AS。需要已載入 sample。</td></tr>
+<tr><td class="k">SAVE AS</td><td>以輸入的名稱另存新預設。預設包含 sample 的複本與所有設定。需要已載入 sample。</td></tr>
+<tr><td class="k">LOAD</td><td>列出已存的預設，選一個即把它的 sample 與設定載入這個音色。</td></tr>
+<tr><td class="k">DELETE</td><td>列出已存的預設，選一個並確認即刪除，無法復原。</td></tr>
+<tr><td class="k">PRESET LIST</td><td>已存的預設與建立日期。按 CANCEL 或點外面即關閉清單。</td></tr>
+<tr><td class="k">PRESET NAME</td><td>新預設的名稱。按 Return 或 SAVE 儲存；CANCEL 不儲存並關閉。</td></tr>
+</table>
+<p>預設存放在儲存它的程式的 Application Support/UniversalRhythm/SamplerPresets。每個預設是一個資料夾，內含 sample 的複本與設定。</p>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_saveas.png" alt="SAVE AS 對話框。" loading="lazy">
+<figcaption>SAVE AS 對話框。</figcaption></figure>
+<h3 id="ur-7">多輸出（樂器版）</h3>
+<p>在 Logic Pro，樂器版可以用 Stereo 或 Multi-Output 載入。Logic 把多輸出版本顯示為 25x Stereo。</p>
+<p>MULTI-OUTPUT 勾選框在樂器版的 HUE 面板裡。</p>
+<table>
+<tr><td class="k">MULTI-OUTPUT</td><td>不勾：九個聲部全部從主立體聲輸出。勾選：宿主有使用的聲部輸出才分到該聲部自己的輸出，其餘留在主輸出。存在專案裡。</td></tr>
+</table>
+<h4>在 Logic Pro 設定</h4>
+<ul>
+<li>在樂器插槽選 MADZINE &gt; Universal Rhythm Drums &gt; Multi-Output（25x Stereo）。</li>
+<li>選單沒有 Multi-Output 時：先載入 Stereo 版，再在同一個插槽把它換成 Universal Rhythm Drums 並選 Multi-Output，或重新啟動 Logic。</li>
+<li>樂器軌本身是 Lead 1。</li>
+<li>在 Mixer 按樂器 channel strip 上的 + 新增 aux，依下表順序加入。</li>
+</ul>
+<table>
+<tr><td class="k">樂器軌</td><td>Lead 1</td></tr>
+<tr><td class="k">Aux 1</td><td>Lead 2</td></tr>
+<tr><td class="k">Aux 2</td><td>Timeline 1</td></tr>
+<tr><td class="k">Aux 3</td><td>Timeline 2</td></tr>
+<tr><td class="k">Aux 4</td><td>Groove 1</td></tr>
+<tr><td class="k">Aux 5</td><td>Groove 2</td></tr>
+<tr><td class="k">Aux 6</td><td>Groove 3</td></tr>
+<tr><td class="k">Aux 7</td><td>Foundation 1</td></tr>
+<tr><td class="k">Aux 8</td><td>Foundation 2</td></tr>
+<tr><td class="k">Aux 9 - 24</td><td>無聲（Unused 10 到 25），不需要新增。</td></tr>
+</table>
+<h4>各音色從哪裡出聲</h4>
+<ul>
+<li>以 Stereo 載入時，九個音色全部從樂器軌出聲。</li>
+<li>以 Multi-Output 載入、MULTI-OUTPUT 不勾時，九個音色全部從樂器軌出聲。</li>
+<li>以 Multi-Output 載入、MULTI-OUTPUT 勾選時，還沒新增 aux 的音色從樂器軌出聲；它的 aux 建立後，該音色只從那個 aux 出聲。</li>
+<li>SOLO、MUTE、音色設定、每步數值與 sample 都跟著各音色到它的輸出。</li>
+</ul>
+<h4>限制</h4>
+<ul>
+<li>輸出數固定為 25，因為其他數量時 Logic 無法載入多輸出版本。其中 16 組無聲。</li>
+<li>每組輸出各自做柔性限幅，所以多輸出時各輸出相加不完全等於 Stereo 的聲音。</li>
+<li>多輸出只在樂器版。MIDI 版沒有多輸出。</li>
+</ul>
+<h3 id="ur-8">DRAG MIDI 與錄製 MIDI</h3>
+<h4>DRAG MIDI</h4>
+<p>按住拖出即可取得目前整段播放內容的 MIDI 檔（含過門、DEVELOP、每步數值、SWING、靜音與獨奏），放到 DAW 的軌道或 Finder。只點不拖不會有動作。PROBABILITY 每拖一次重新抽一次。</p>
+<ul>
+<li>檔案為標準 MIDI 檔（type 0）、channel 10，長度等於 BARS 的小節數。</li>
+<li>檔名：「UniversalRhythm &lt;風格&gt; &lt;速度&gt; BPM.mid」。</li>
+<li>速度：宿主的速度。</li>
+<li>畫面上的音名與 Logic 相同：C3 = MIDI 音符 60。</li>
+</ul>
+<h4>把 MIDI 版錄進軌道</h4>
+<p>在 Logic Pro 打開 MIDI FX 外掛的選單，選 Record MIDI to Track Here。</p>
+<h4>把樂器版錄進軌道</h4>
+<p>依 Logic Pro 使用手冊（在內部把 MIDI 送到軟體樂器軌）的做法：</p>
+<ul>
+<li>軌 1：樂器插槽放 Universal Rhythm Drums。</li>
+<li>新增軌 2（軟體樂器軌，用來接收音符）。</li>
+<li>選軌 2，在 Track inspector 把 Internal MIDI In 設為 Instrument Output &gt; 軌 1。</li>
+<li>軌 2 的 Record 選單選 Internal MIDI In，按下軌 2 的 Record Enable 後錄音。</li>
+<li>音符在 channel 10，軌 2 的 MIDI In Channel 必須接收 channel 10。</li>
+</ul>
+<h3 id="ur-9">自動化與 MIDI CC</h3>
+<p>外掛的推桿、選單、開關鈕與勾選框都是宿主參數，可以在 Logic Pro 自動化與用 MIDI CC 控制。包括 STYLE、角色與主推桿、角色 STYLE 選單、音色音符、SOLO、MUTE、SWING、BARS、DEVELOP、FILL、FOLLOW、STEP EDIT 頁、BRIGHTNESS、SPREAD。</p>
+<p>樂器版的 SAMPLER 設定也是參數：每個音色 14 個（START、END、播放模式、BEATS、REVERSE、SLICE、SLICES、GRAIN SIZE、DENSITY、SPRAY、JITTER、GRAIN SHAPE、PITCH、GAIN）。參數名稱含音色名，例如「Timeline 1 Start」。</p>
+<p>不是參數的項目：GENERATE、LOCK、小節頁籤、格子與每步數值、放大音色列、HELP 與說明語言、HUE、LOAD SAMPLE、CLEAR、SAVE、SAVE AS、預設的 LOAD 與 DELETE、切片邊界。</p>
+<h2 id="ct">4. ChaosTrio</h2>
+<h3 id="ct-1">簡介</h3>
+<p>ChaosTrio 是 MADZINE 的音訊效果器，有三個 slot。每個 slot 執行三種效果之一：DELAY、KARPLUS 或 weiii Documenta，或設為 NONE（不使用效果）。五種路由決定輸入聲音如何經過三個 slot。每個 slot 有各自的混沌訊號（Lorenz 吸子）調變該 slot 的效果。</p>
+<p>隨 MADZINE AU Bundle 安裝的 Audio Unit（AUv3）效果器。</p>
+<h3 id="ct-2">畫面總覽</h3>
+<p>FULL 畫面分三區：最上方的標題列、五個路由圖的路由列，以及三個 slot。</p>
+<figure><img width=1520 height=1060 src="img/ct_full_zh.png" alt="FULL 畫面。SLOT 1 為 DELAY、SLOT 2 為 weiii Documenta、SLOT 3 為 KARPLUS，各 slot 有各自的顏色。" loading="lazy">
+<figcaption>FULL 畫面。SLOT 1 為 DELAY、SLOT 2 為 weiii Documenta、SLOT 3 為 KARPLUS，各 slot 有各自的顏色。</figcaption></figure>
+<p>雙擊推桿回到預設值。本手冊的參數表列出各推桿的預設值。</p>
+<h4>標題列</h4>
+<figure><img width=1520 height=86 src="img/ct_topbar_zh.png" alt="標題列：FULL / SIMPLE、MIX、UNDO、REDO、HELP 與語言鈕、HUE 鈕。" loading="lazy">
+<figcaption>標題列：FULL / SIMPLE、MIX、UNDO、REDO、HELP 與語言鈕、HUE 鈕。</figcaption></figure>
+<p>FULL / SIMPLE 見「FULL / SIMPLE」；MIX 見「路由與 MIX」；UNDO、REDO 見「UNDO / REDO」；HELP 與語言鈕見「共用操作」。</p>
+<h3 id="ct-3">FULL / SIMPLE</h3>
+<table>
+<tr><td class="k">FULL / SIMPLE</td><td>FULL 使用全部三個 slot 與路由圖。SIMPLE 只用一個 slot：輸入直接進所選的 slot，另外兩個 slot 不處理，路由不影響結果。切回 FULL 時三個 slot 的設定與路由原樣恢復。模式與所選 slot 隨專案存檔。</td></tr>
+<tr><td class="k">SLOT 1 / 2 / 3</td><td>選擇 SIMPLE 使用哪一個 slot（預設 1）。只顯示並處理這一個 slot。</td></tr>
+</table>
+<p>SIMPLE 的標題列排成三列：ChaosTrio 字標與 HUE 鈕；FULL / SIMPLE 與 HELP、語言鈕；MIX 與 UNDO、REDO。拖曳搬移 slot 只在 FULL 可用。</p>
+<figure><img width=854 height=1722 src="img/ct_simple_zh.png" alt="SIMPLE 畫面，SLOT 1 為 weiii Documenta。" loading="lazy">
+<figcaption>SIMPLE 畫面，SLOT 1 為 weiii Documenta。</figcaption></figure>
+<h3 id="ct-4">路由與 MIX</h3>
+<p>點路由列中的圖，選擇三個 slot 的連接方式，選中的路由會亮起。標題列的 MIX 設定輸入聲音與三個 slot 結果之間的比例。</p>
+<figure><img width=1520 height=159 src="img/ct_routing_zh.png" alt="路由列。由左至右：SERIAL（選中）、PARALLEL、SPLIT、MERGE、FEEDBACK。" loading="lazy">
+<figcaption>路由列。由左至右：SERIAL（選中）、PARALLEL、SPLIT、MERGE、FEEDBACK。</figcaption></figure>
+<table>
+<tr><td class="k">SERIAL</td><td>路由：輸入依序經過 SLOT 1、SLOT 2、SLOT 3 後輸出。</td></tr>
+<tr><td class="k">PARALLEL</td><td>路由：輸入同時送進三個 slot，三者輸出取平均。</td></tr>
+<tr><td class="k">SPLIT</td><td>路由：輸入先經過 SLOT 1，其輸出同時送進 SLOT 2 與 SLOT 3，兩者輸出取平均。</td></tr>
+<tr><td class="k">MERGE</td><td>路由：輸入同時送進 SLOT 1 與 SLOT 2，兩者輸出取平均後經過 SLOT 3。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>路由：輸入依序經過 SLOT 1、SLOT 2，同時另一路經過 SLOT 3，兩路結果取平均。此路由沒有回授路徑。</td></tr>
+<tr><td class="k">MIX</td><td>整體乾濕比例，0 到 100%（預設 50%）。0% 只輸出輸入聲音，100% 只輸出經過三個 slot（SIMPLE 為所選 slot）的結果。</td></tr>
+</table>
+<h3 id="ct-5">Slot</h3>
+<p>每個 slot 最上方是標題列：拖曳把手、slot 編號、效果選單與 COPY。下方控件隨所選效果改變；最後五個控件在各效果都相同，見「Slot 共用參數」。選 NONE 時 slot 只顯示 PAN 與 LEVEL。</p>
+<figure><img width=1520 height=818 src="img/ct_drag_zh.png" alt="按住 SLOT 1 的把手拖到 SLOT 3 上。被拖曳的 slot 與目標 slot 會加上外框。" loading="lazy">
+<figcaption>按住 SLOT 1 的把手拖到 SLOT 3 上。被拖曳的 slot 與目標 slot 會加上外框。</figcaption></figure>
+<table>
+<tr><td class="k">MOVE SLOT</td><td>拖到另一個 slot 上放開，兩個 slot 互換位置；效果、全部設定與 weiii Documenta 的錄音一起移動。只在 FULL 可用。每次互換算一步 UNDO。</td></tr>
+<tr><td class="k">EFFECT</td><td>選擇此 slot 的效果：DELAY、weiii Documenta、KARPLUS 或 NONE。切到其他效果時，各效果的設定會保留。NONE 不執行任何效果、CPU 負載較低：輸入聲音直接通過，只有 PAN 與 LEVEL 作用。重新選回 DELAY 或 KARPLUS 時，不會帶出先前殘留的聲音。</td></tr>
+</table>
+<h3 id="ct-6">DELAY</h3>
+<p>左右時間分開設定的立體聲延遲，回授迴路內有低通濾波器，並有反向播放與內建殘響。</p>
+<figure><img width=840 height=1378 src="img/ct_delay_zh.png" alt="SYNC 未勾選的 DELAY：L TIME 與 R TIME 以毫秒顯示。" loading="lazy">
+<figcaption>SYNC 未勾選的 DELAY：L TIME 與 R TIME 以毫秒顯示。</figcaption></figure>
+<table>
+<tr><td class="k">DELAY DISPLAY</td><td>上半為左聲道、下半為右聲道。顯示延遲線中的聲音、回音標記（大小隨 FEEDBACK 與 CHAOS）與 REVERSE 讀取位置。在任一半左右拖曳可改該聲道的時間：每 120 點加倍或減半，範圍 1 ms 到 2 s。SYNC 開啟時每 24 點換一格音符長度。</td></tr>
+<tr><td class="k">SYNC</td><td>勾選：L TIME 與 R TIME 改選跟隨速度的音符長度（宿主速度，宿主未提供時為 120 BPM），時間上限 2 s。未勾選：L TIME 與 R TIME 以毫秒與秒設定。</td></tr>
+<tr><td class="k">REVERSE</td><td>勾選：將延遲聲反向播放。各聲道以與延遲時間等長的片段反向讀取延遲線，回授迴路仍是正向。切換時約 10 ms 淡入淡出。</td></tr>
+<tr><td class="k">L TIME</td><td>左聲道延遲時間，1 ms 到 2 s（預設 250 ms）。推桿行程為曲線，短時間較容易設定。SYNC 開啟時改選 1/32T 到 1/1D 的音符長度（預設 1/8），T 為三連音、D 為附點。</td></tr>
+<tr><td class="k">R TIME</td><td>右聲道延遲時間，1 ms 到 2 s（預設 250 ms）。推桿行程為曲線，短時間較容易設定。SYNC 開啟時改選 1/32T 到 1/1D 的音符長度（預設 1/8），T 為三連音、D 為附點。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>延遲聲送回延遲線的量，0 到 95%（預設 30%）。數值越大重複越多。</td></tr>
+<tr><td class="k">TONE</td><td>回授迴路內的低通濾波，0 到 100%（預設 80%）。截止頻率從 0% 的 120 Hz 到 100% 的不濾波。數值越低，每次重複越暗。</td></tr>
+<tr><td class="k">REVERB SEND</td><td>送進 DELAY 內建殘響的延遲聲量，0 到 100%（預設 0%）。殘響回送加到延遲輸出上，並受 DRY WET 影響。0% 時不處理殘響。</td></tr>
+<tr><td class="k">REVERB ROOM</td><td>殘響的空間大小，0 到 100%（預設 50%）。REVERB SEND 大於 0% 時才有作用。</td></tr>
+<tr><td class="k">REVERB TONE</td><td>殘響的明亮度，0 到 100%（預設 40%）。數值越低殘響尾音越暗。REVERB SEND 大於 0% 時才有作用。</td></tr>
+<tr><td class="k">REVERB DECAY</td><td>殘響尾音長度，0 到 100%（預設 60%）。REVERB SEND 大於 0% 時才有作用。</td></tr>
+</table>
+<figure><img width=840 height=1378 src="img/ct_delay_sync_zh.png" alt="SYNC 勾選的 DELAY：L TIME 與 R TIME 顯示音符長度。" loading="lazy">
+<figcaption>SYNC 勾選的 DELAY：L TIME 與 R TIME 顯示音符長度。</figcaption></figure>
+<h3 id="ct-7">KARPLUS</h3>
+<p>由進入此 slot 的聲音激發的 24 條共鳴弦。</p>
+<figure><img width=840 height=1378 src="img/ct_karplus_zh.png" alt="KARPLUS：琴弦顯示區（兩排各 12 鍵）與推桿。" loading="lazy">
+<figcaption>KARPLUS：琴弦顯示區（兩排各 12 鍵）與推桿。</figcaption></figure>
+<table>
+<tr><td class="k">STRINGS</td><td>24 條弦，從 PITCH 的音開始以半音排列兩個八度。下排為低八度、上排為高八度。在琴鍵上上下拖曳設定該弦音量（0 到 100%），一次拖曳可橫掃多個琴鍵。填色為設定值，琴鍵右緣的細條為該弦目前的能量。雙擊琴鍵回到 100%。</td></tr>
+<tr><td class="k">PITCH</td><td>最低弦的音名，G0 到 F7，以半音為單位（預設 C2）。24 條弦一起移動，維持平均律（A = 440 Hz）。弦由進入 slot 的聲音激發。</td></tr>
+<tr><td class="k">DRIFT</td><td>左右聲道間的固定失諧，最多 3 個半音（預設 0）。正值使左聲道的弦變低、右聲道的弦變高，負值相反。</td></tr>
+<tr><td class="k">STIFF</td><td>弦的硬度，0 到 100%（預設 0%）。數值越大泛音越偏離整數比，像硬的金屬弦。右聲道的弦作用最多 1.3 倍。0% 為關閉。</td></tr>
+<tr><td class="k">DECAY</td><td>弦的延音長度，0 到 100%（預設 50%）。90% 以下延音時間為 0.05 s 到 20 s，各音高相同。超過 90% 時弦會自激持續發聲。</td></tr>
+<tr><td class="k">LPF</td><td>弦的明亮度，0 到 100%（預設 100% = 全開）。數值越低，高泛音衰減越多。</td></tr>
+<tr><td class="k">VERB</td><td>0%：各弦獨立共鳴。數值越大，弦之間互相傳遞能量、調音最多偏離半個半音，並在弦聲上加入房間殘響（預設 0%）。</td></tr>
+<tr><td class="k">DIFFUSE</td><td>每條弦內部擴散器的量，0 到 100%（預設 0%）。使起音模糊、弦的延音變長。0% 為關閉。</td></tr>
+</table>
+<h3 id="ct-8">weiii Documenta</h3>
+<p>錄下進入此 slot 的聲音、切成片段，最多以 8 個聲部播放。</p>
+<figure><img width=840 height=1378 src="img/ct_weiii_zh.png" alt="有錄音的 weiii Documenta：狀態列、帶片段標記的波形、推桿與 EQ 曲線。" loading="lazy">
+<figcaption>有錄音的 weiii Documenta：狀態列、帶片段標記的波形、推桿與 EQ 曲線。</figcaption></figure>
+<table>
+<tr><td class="k">REC</td><td>按一下開始錄下進入此 slot 的聲音，再按一下停止。開始新錄音會取代舊的錄音。最長 60 秒，超過後不再寫入。錄音時同時偵測切片。</td></tr>
+<tr><td class="k">PLAY / LOOP</td><td>每按一下在 LOOP 與 PLAY 之間切換（停止時按下從 LOOP 開始）。LOOP 重複目前的切片；PLAY 依序播放各切片，到循環終點回到開頭。沒有切片時兩者都重複播放到循環終點。</td></tr>
+<tr><td class="k">STOP / CLEAR</td><td>按一下停止播放。按住 2 秒清除錄音與切片。</td></tr>
+<tr><td class="k">SETUP</td><td>打開此 slot 的 SETUP 面板：WAV 載入與儲存、MORPH TIME、MORPH AMOUNT、MORPH TARGETS。</td></tr>
+<tr><td class="k">STATUS</td><td>顯示 RECORDING（錄音中）、RECORDED（已有錄音）或 EMPTY（無錄音）；WAV 操作失敗時顯示 LOAD FAILED 或 SAVE FAILED。LENGTH 為錄音長度（秒），SLICES 為偵測到的切片數。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>錄音波形：上為左聲道、下為右聲道。直線標示切片起點，移動的線為各聲部的播放位置，錄音中也顯示錄音位置。左右拖曳循環終點線可設定播放循環的位置（錄音的 1% 到 100%）。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>開始新切片的音量門檻：錄音聲音向上越過此音量的位置即開始一個切片。0 到 10，10 為滿刻度（預設 1 = -20 dB）。推桿行程為曲線。錄音後調整會重新偵測切片。</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>重新偵測切片時的最短切片長度，1 ms 到 1000 ms（預設 50 ms）。推桿行程為指數曲線，50% 為 100 ms。錄音後調整會重新偵測切片。</td></tr>
+<tr><td class="k">SCAN</td><td>選擇要播放的切片（預設 0%）。0% 時播放自行依序前進；超過 1% 時，0 到 100% 對應第一個到最後一個切片。需要至少兩個切片。CHAOS AMT 也會移動此位置。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>將輸出經柔和飽和送回自身，0 到 100%（預設 0%）。沒有輸入也會作用。</td></tr>
+<tr><td class="k">SPEED</td><td>播放速度（預設 1 倍）。0% 為 -8 倍（反向）、25% 為 0（停止）、50% 為 1 倍、100% 為 8 倍。</td></tr>
+<tr><td class="k">POLY</td><td>聲部數，1 到 8（預設 1）。額外聲部以 0.5 到 2 倍的隨機速度播放隨機選出的切片，分散在左右聲場，並依 CHAOS RATE 決定的間隔跳到其他切片。輸出除以聲部數。</td></tr>
+<tr><td class="k">SHAPE</td><td>套在每個切片上的音量包絡（預設 0%）。0%：無包絡，即原音。約 33%：每個切片在全長內淡出。100%：每個切片在全長內淡入。</td></tr>
+<tr><td class="k">MORPH</td><td>按住：在 MORPH TARGETS 開啟的參數於 MORPH TIME 內漸變到隨機值，按住期間保持。放開：在 MORPH TIME 內漸變回原設定。變化幅度依 MORPH AMOUNT 與此 slot 的混沌訊號。</td></tr>
+<tr><td class="k">EQ</td><td>weiii Documenta 輸出上的三段 EQ。在頻段附近拖曳：左右改頻率（LOW 40 到 500 Hz、MID 200 到 5000 Hz、HIGH 1000 到 16000 Hz，預設 80 / 2500 / 12000 Hz），上下改增益 -12 到 +12 dB（預設 0 dB，即中線）。MORPH 進行中顯示實際使用的值。</td></tr>
+</table>
+<h4>SETUP 面板</h4>
+<figure><img width=840 height=1378 src="img/ct_weiii_setup_zh.png" alt="以齒輪鈕打開的 SLOT 2 SETUP 面板。" loading="lazy">
+<figcaption>以齒輪鈕打開的 SLOT 2 SETUP 面板。</figcaption></figure>
+<table>
+<tr><td class="k">CLOSE</td><td>關閉 SETUP 面板。點面板外的暗色區域也會關閉。</td></tr>
+<tr><td class="k">LOAD WAV</td><td>載入 WAV 檔作為此 slot 的錄音，取代目前的錄音。最多使用開頭 60 秒（以 48 kHz 計）。無法讀取時顯示 LOAD FAILED。</td></tr>
+<tr><td class="k">SAVE WAV</td><td>將此 slot 的錄音存成 WAV 檔。有錄音時才能使用。儲存失敗時顯示 SAVE FAILED。</td></tr>
+<tr><td class="k">MORPH TIME</td><td>MORPH 的漸變時間，往隨機值與回復時相同，0 到 20 s（預設 1 s）。</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>MORPH 隨機變化的幅度，0 到 5 倍（預設 1 倍）。</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>選擇 MORPH 要改變的參數。勾選的參數會被改變，取消勾選則不改變。預設除 THRESHOLD 與 MIN SLICE TIME 外全部勾選。</td></tr>
+</table>
+<h3 id="ct-9">Slot 共用參數</h3>
+<p>選擇 DELAY、KARPLUS 或 weiii Documenta 時，以下五個控件位於每個 slot 的最下方。選 NONE 時只顯示 PAN 與 LEVEL。</p>
+<table>
+<tr><td class="k">DRY WET</td><td>進入此 slot 的聲音與效果聲的比例，0 到 100%（預設 50%）。</td></tr>
+<tr><td class="k">PAN</td><td>此 slot 輸出的左右位置，LEFT 100% 到 RIGHT 100%（預設 CENTER）。線性聲像：CENTER 時左右各為一半音量。</td></tr>
+<tr><td class="k">LEVEL</td><td>此 slot 的輸出音量，0 到 6 倍（預設 3 倍 = +9.5 dB）。以倍率與 dB 顯示，低於 0.001 倍顯示 MUTE。</td></tr>
+<tr><td class="k">CHAOS AMT</td><td>此 slot 混沌訊號（Lorenz 吸子）的量，0 到 100%（預設 0%）。DELAY：讓 L TIME 與 R TIME 最多變動半個八度，並加到 FEEDBACK 與殘響。KARPLUS：各弦音高隨機飄移，最多 1 個半音。weiii Documenta：移動 SCAN 位置，並決定 MORPH 的變化幅度。0% 關閉混沌調變。</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>此 slot 混沌訊號的速度，0.01 到 2.00（預設 0.50）。在 weiii Documenta 也決定 POLY 額外聲部跳到其他切片的頻率（平均每秒 CHAOS RATE x 2 次）。</td></tr>
+</table>
+<h3 id="ct-10">COPY / PASTE</h3>
+<figure><img width=1520 height=76 src="img/ct_copy_zh.png" alt="以 SLOT 1 為來源的 COPY 模式：SLOT 1 顯示 EXIT，其他 slot 顯示 PASTE。" loading="lazy">
+<figcaption>以 SLOT 1 為來源的 COPY 模式：SLOT 1 顯示 EXIT，其他 slot 顯示 PASTE。</figcaption></figure>
+<table>
+<tr><td class="k">COPY / PASTE / EXIT</td><td>COPY 將此 slot 設為來源，其他 slot 會顯示 PASTE；按下即把來源的效果與全部設定複製到該 slot，weiii Documenta 連錄音一起複製。每次 PASTE 算一步 UNDO。貼上後仍在 COPY 模式，按來源 slot 的 EXIT 離開。</td></tr>
+</table>
+<h3 id="ct-11">UNDO / REDO</h3>
+<table>
+<tr><td class="k">UNDO</td><td>復原畫面上最近一次的改動，最多 5 步。一次推桿拖曳、一次選單選擇、一次開關、一次 slot 換位、一次 PASTE、一次演算法變更、一次錄音、一次 STOP / CLEAR 清除各算一步。宿主自動化與載入 preset 不算一步。歷史不存檔。</td></tr>
+<tr><td class="k">REDO</td><td>重做被 UNDO 復原的改動。做了新的改動後，可重做的步驟會清空。</td></tr>
+</table>
+<h3 id="ct-12">自動化與 MIDI CC</h3>
+<p>各 slot 的所有推桿、按鈕、勾選框與選單、各 slot 的效果選單、路由與 MIX 都是 AU 參數，可以在宿主中自動化。在宿主的參數清單中，slot 參數以 slot 名稱開頭，例如 Slot 1 Delay Time L。自動化播放時，畫面上的控件會跟著參數值移動。</p>
+<p>FULL / SIMPLE 模式與 SIMPLE 使用的 slot 也是參數（Simple Mode、Simple Mode Slot）。UNDO、REDO、COPY / PASTE、搬移 slot、HUE、HELP 與說明語言不是參數。</p>
+<h2 id="os">5. Oscilloscope</h2>
+<h3 id="os-1">簡介</h3>
+<p>Oscilloscope 以三個面板顯示輸入的聲音：OSCILLOSCOPE（波形）、SPECTRUM（左右聲道頻譜）、FOURIER BOX（把波形拆成頻率成分的立體圖）。它只做顯示，聲音原樣通過、不做任何改變。</p>
+<h4>格式</h4>
+<ul>
+<li>Audio Unit 效果器（類型 aufx），在宿主中顯示為 MADZINE: Oscilloscope。</li>
+</ul>
+<h4>在宿主中載入</h4>
+<p>把 MADZINE: Oscilloscope 插在想觀察的軌道或匯流排的音訊效果槽。畫面顯示的是到達該效果槽的聲音。在 Logic Pro 中屬於 Audio FX 外掛。</p>
+<h3 id="os-2">畫面總覽</h3>
+<figure><img width=1520 height=979 src="img/os_overview_zh.png" alt="預設視窗。最上方是標題列；OSCILLOSCOPE 在上，SPECTRUM 與 FOURIER BOX 在下方並排。" loading="lazy">
+<figcaption>預設視窗。最上方是標題列；OSCILLOSCOPE 在上，SPECTRUM 與 FOURIER BOX 在下方並排。</figcaption></figure>
+<h4>標題列</h4>
+<p>由右到左：設定鈕（齒輪）、HUE 鈕、三個語言鈕與 HELP 鈕。</p>
+<table>
+<tr><td class="k">齒輪</td><td>打開設定選單。點選單以外任何地方即關閉。</td></tr>
+<tr><td class="k">HUE</td><td>打開配色面板。圖示顯示目前的介面顏色。</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>選擇說明框的語言：中文、英文或日文。選擇記在這台裝置上，不存進專案。說明模式關閉時也可以切換。</td></tr>
+<tr><td class="k">HELP</td><td>開關說明模式。開啟時，滑鼠移到控件或顯示區上就會顯示它的說明，控件照常可以操作。再按一次關閉。</td></tr>
+</table>
+<h4>面板排列</h4>
+<p>三個面板依視窗大小自動排列：兩列（預設視窗）、寬視窗時排成一列、高視窗時排成一欄。採用讓面板顯示最大的排法。</p>
+<figure><img width=1520 height=383 src="img/os_layout_row_zh.png" alt="寬視窗：三個面板排成一列。" loading="lazy">
+<figcaption>寬視窗：三個面板排成一列。</figcaption></figure>
+<figure><img width=1520 height=1991 src="img/os_layout_stacked_zh.png" alt="高視窗：三個面板排成一欄。" loading="lazy">
+<figcaption>高視窗：三個面板排成一欄。</figcaption></figure>
+<h4>移動面板</h4>
+<table>
+<tr><td class="k">握把（六點）</td><td>把握把拖到另一個面板上，這個面板會移到那個位置。面板順序會被儲存。</td></tr>
+</table>
+<h3 id="os-3">OSCILLOSCOPE</h3>
+<figure><img width=1520 height=402 src="img/os_panel_scope.png" alt="勾選 TRIGGER 時的 OSCILLOSCOPE：準位線、觸發狀態（AUTO TRIGGERED），底部為格線標示與時間縮放條。" loading="lazy">
+<figcaption>勾選 TRIGGER 時的 OSCILLOSCOPE：準位線、觸發狀態（AUTO TRIGGERED），底部為格線標示與時間縮放條。</figcaption></figure>
+<table>
+<tr><td class="k">OSCILLOSCOPE</td><td>輸入的波形（左右聲道混合為單聲道）。橫向 10 格。下方依序為每格時間、總時間（寬度足夠時才顯示）、每格滿刻度數值。虛線是 COMPONENT SUM。TRIGGER 開啟時顯示觸發準位線與觸發狀態。</td></tr>
+<tr><td class="k">TRIGGER</td><td>開關觸發的勾選框。開啟時，OSCILLOSCOPE 從波形穿越 TRIGGER LEVEL 的位置開始顯示，依設定選單中的模式與方向運作，並顯示準位線與觸發狀態。關閉時自動對齊波形位置。</td></tr>
+<tr><td class="k">TRIGGER LEVEL</td><td>設定觸發準位，在 OSCILLOSCOPE 上以一條線顯示。範圍為可見格線的上緣到下緣，因此對應的滿刻度數值也隨 Y GAIN 改變。拖曳時的數值標籤顯示滿刻度數值。雙擊回到 0。</td></tr>
+<tr><td class="k">時間縮放條</td><td>波形下方的時間縮放條。往右拖曳拉近（畫面橫向的時間變短），往左拖曳拉遠（時間變長）。填色長度表示縮放量。點兩下回到預設長度。時間標示跟著縮放改變。隨專案存檔，不能自動化。</td></tr>
+<tr><td class="k">PEAK</td><td>PEAK：目前顯示波形中最大的樣本絕對值（1 為滿刻度）。後面的數字是取樣率（kHz）。</td></tr>
+</table>
+<p>觸發模式（AUTO / NORMAL / SINGLE）、觸發方向（RISING / FALLING）、Y GAIN 與 COMPONENT SUM 在設定選單中。</p>
+<h3 id="os-4">SPECTRUM</h3>
+<figure><img width=1476 height=736 src="img/os_panel_spec.png" alt="載入參考檔時的 SPECTRUM。右側為電平表，底部為相關係數帶。" loading="lazy">
+<figcaption>載入參考檔時的 SPECTRUM。右側為電平表，底部為相關係數帶。</figcaption></figure>
+<table>
+<tr><td class="k">SPECTRUM</td><td>左右聲道的頻譜。橫軸為 20 Hz 到 20 kHz 對數刻度，縱軸為音量（dB）。載入參考檔後另外畫一條參考曲線。按住或拖曳可讀出該位置的頻率。CORRELATION 開啟時，底部的帶狀區顯示左右聲道相關係數。</td></tr>
+<tr><td class="k">LEFT</td><td>勾選框。勾選時 SPECTRUM 顯示左聲道曲線。勾選時方框的顏色即曲線顏色。</td></tr>
+<tr><td class="k">RIGHT</td><td>勾選框。勾選時 SPECTRUM 顯示右聲道曲線。勾選時方框的顏色即曲線顏色。</td></tr>
+<tr><td class="k">CORRELATION</td><td>勾選框。勾選時 SPECTRUM 底部顯示相關係數帶。每個頻帶顯示左右聲道的相似程度：+1 為相同，0 為無關，-1 為反相。音量太低無法量測的頻帶，線會斷開。</td></tr>
+<tr><td class="k">FILL</td><td>勾選框。勾選時 SPECTRUM 左右聲道曲線下方填色。</td></tr>
+<tr><td class="k">REFERENCE</td><td>參考檔狀態：未載入、分析中、已載入的檔名，或載入失敗。載入後 REFERENCE 字樣為參考曲線的顏色。</td></tr>
+<tr><td class="k">相關係數刻度</td><td>相關係數帶的刻度：上緣 +1（左右相同），下緣 -1（反相），中線為 0。</td></tr>
+<tr><td class="k">電平表</td><td>左右聲道的峰值音量。刻度線為滿刻度以下 -6、-12、-24、-48 dB，底部為 -60 dB。每條上方的短線會短暫保留最近的峰值，之後下降。</td></tr>
+</table>
+<p>參考檔在設定選單的 REFERENCE 載入與清除。</p>
+<h3 id="os-5">FOURIER BOX</h3>
+<figure><img width=816 height=736 src="img/os_panel_flip.png" alt="35 度的 FOURIER BOX：正面是波形，各成分以正弦波沿頻率軸排列。" loading="lazy">
+<figcaption>35 度的 FOURIER BOX：正面是波形，各成分以正弦波沿頻率軸排列。</figcaption></figure>
+<figure><img width=816 height=736 src="img/os_panel_flip_side.png" alt="90 度的 FOURIER BOX：側面牆顯示頻譜，每個成分的位置有一條垂直線。" loading="lazy">
+<figcaption>90 度的 FOURIER BOX：側面牆顯示頻譜，每個成分的位置有一條垂直線。</figcaption></figure>
+<table>
+<tr><td class="k">FOURIER BOX</td><td>把波形拆成頻率成分的立體圖。正面是波形，深度方向是頻率，各成分以正弦波排列（COMPONENT LINES）。側面牆是頻譜，每個成分的位置有一條垂直線。點一下在正面與側面之間翻轉，左右拖曳可設定 0 到 90 度之間的任意角度。高度自動縮放。</td></tr>
+<tr><td class="k">DEGREES / COMPONENTS</td><td>FOURIER BOX 目前的視角（度）與找到的成分數量。</td></tr>
+</table>
+<p>COMPONENTS、COMPONENT LINES 與 LOG FREQUENCY 在設定選單中。</p>
+<h3 id="os-6">設定選單</h3>
+<p>打開設定選單。點選單以外任何地方即關閉。</p>
+<figure><img width=1204 height=656 src="img/os_menu.png" alt="設定選單：VIEW、TRIGGER、REFERENCE。" loading="lazy">
+<figcaption>設定選單：VIEW、TRIGGER、REFERENCE。</figcaption></figure>
+<h4>VIEW</h4>
+<table>
+<tr><td class="k">Y GAIN</td><td>OSCILLOSCOPE 波形的垂直放大倍率，0.5 倍到 8 倍（預設 1 倍）。FOURIER BOX 會自動縮放，不受影響。雙擊回到預設值。</td></tr>
+<tr><td class="k">COMPONENTS</td><td>從頻譜中取出的頻率成分上限（1 到 48，預設 12），由最大的峰值依序選出；峰值較少的聲音會少於這個數。這些成分在 FOURIER BOX 畫成正弦波，也用於 COMPONENT SUM。雙擊回到預設值。</td></tr>
+<tr><td class="k">COMPONENT LINES</td><td>勾選框。勾選時 FOURIER BOX 顯示各成分的正弦波。各成分依頻率上色。</td></tr>
+<tr><td class="k">COMPONENT SUM</td><td>勾選框。勾選時 OSCILLOSCOPE 以虛線顯示取出成分相加後的波形。</td></tr>
+<tr><td class="k">LOG FREQUENCY</td><td>勾選框。勾選時 FOURIER BOX 頻率軸為對數，不勾為線性。SPECTRUM 面板固定為對數軸。</td></tr>
+</table>
+<h4>TRIGGER</h4>
+<table>
+<tr><td class="k">AUTO / NORMAL / SINGLE</td><td>TRIGGER 開啟時 OSCILLOSCOPE 的更新方式。AUTO：在波形穿越觸發準位的位置更新，沒有穿越時照常更新。NORMAL：只在穿越時更新，否則保留上一個畫面（WAITING）。SINGLE：抓到一次後停住（STOPPED）；要再抓一次，把 TRIGGER 關掉再打開，或切換模式。</td></tr>
+<tr><td class="k">RISING / FALLING</td><td>TRIGGER 開啟時，以波形往哪個方向穿越準位作為觸發。RISING 為往上穿越，FALLING 為往下穿越。</td></tr>
+</table>
+<h4>REFERENCE</h4>
+<table>
+<tr><td class="k">LOAD REFERENCE FILE</td><td>選擇一個音檔。分析檔案中最大聲的一段，在 SPECTRUM 上畫成固定的參考曲線，用來和即時聲音對照。隨宿主專案儲存。</td></tr>
+<tr><td class="k">CLEAR REFERENCE</td><td>移除 SPECTRUM 上的參考曲線。只有載入參考檔時才能按。</td></tr>
+</table>
+<h3 id="os-7">Automation 與 MIDI CC</h3>
+<p>下列 14 個參數都可以在宿主寫入 automation，也可以在宿主指定給 MIDI CC。參數值隨宿主專案儲存。以下不是參數：面板順序、FOURIER BOX 角度、時間縮放、HUE 與 DARK / LIGHT、LOAD REFERENCE FILE、說明模式與說明語言。</p>
+<table>
+<tr><td class="k">Correlation</td><td>SPECTRUM 的 CORRELATION。開 / 關。</td></tr>
+<tr><td class="k">Show Left</td><td>SPECTRUM 的 LEFT。開 / 關。</td></tr>
+<tr><td class="k">Show Right</td><td>SPECTRUM 的 RIGHT。開 / 關。</td></tr>
+<tr><td class="k">Show Fill</td><td>SPECTRUM 的 FILL。開 / 關。</td></tr>
+<tr><td class="k">Clear Reference</td><td>同 CLEAR REFERENCE。值為 1 時移除參考曲線，之後參數回到 0。</td></tr>
+<tr><td class="k">Trigger</td><td>OSCILLOSCOPE 的 TRIGGER。開 / 關。</td></tr>
+<tr><td class="k">Trigger Mode</td><td>Auto / Normal / Single。</td></tr>
+<tr><td class="k">Trigger Level</td><td>TRIGGER LEVEL，-1 到 1（預設 0）。</td></tr>
+<tr><td class="k">Trigger Slope</td><td>Rising / Falling。</td></tr>
+<tr><td class="k">Y Gain</td><td>Y GAIN，宿主中為 0 到 100（預設 25，即 1 倍）。</td></tr>
+<tr><td class="k">Components</td><td>COMPONENTS，1 到 48（預設 12）。</td></tr>
+<tr><td class="k">Component Lines</td><td>COMPONENT LINES。開 / 關。</td></tr>
+<tr><td class="k">Component Sum</td><td>COMPONENT SUM。開 / 關。</td></tr>
+<tr><td class="k">Log Frequency</td><td>LOG FREQUENCY。開 / 關。</td></tr>
+</table>
+<h2 id="tk">6. theKICK</h2>
+<h3 id="tk-1">簡介</h3>
+<p>theKICK 是大鼓合成器，用於樂器軌，以 MIDI 音符演奏。在宿主中顯示為 MADZINE: theKICK。</p>
+<p>力度大於 0 的任何音符都會觸發大鼓。音高由 PITCH 決定，和彈哪個鍵無關。力度是重音：改變音量、音高包絡的深度與 DRIVE 之前的增益。</p>
+<h3 id="tk-2">畫面</h3>
+<figure><img width=1520 height=950 src="img/tk_overview.png" alt="theKICK 的畫面。" loading="lazy">
+<figcaption>theKICK 的畫面。</figcaption></figure>
+<table>
+<tr><td class="k">MODE</td><td>選擇載入的調變 WAV 如何改變振盪器。WAV 以原速 × RATIO 播放、循環，每個音符從頭開始；深度從 MOD AMOUNT 開始，依 MODULATION DECAY 遞減。PHASE MODULATION 偏移振盪器相位。RING MODULATION 把振盪器乘上 WAV，深度未達最大時保留部分原本的振盪器聲音。EXPONENTIAL FM 改變振盪器頻率，深度最大時上下各 5 個八度。HARD SYNC 在 WAV 每次由負轉正時讓振盪器從頭開始，依深度把振盪器頻率最多提高 10 個八度，只輸出振盪器本身；MOD AMOUNT 為 0 時仍保持同步。沒有載入 WAV 時，任何模式都沒有效果。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>平常：以目前設定、力度 100 發出一個音符的完整聲音，依它自己的峰值縮放顯示。音符發聲期間：以示波器方式顯示當下正在輸出的訊號，從由負轉正的過零點開始畫，畫面不左右飄；長度跟隨 ZOOM，高度跟隨音符力度。聲音結束或宿主停止播放時，回到完整聲音的顯示。</td></tr>
+<tr><td class="k">ZOOM</td><td>波形框最下面的細條，決定顯示多長的時間，起點固定在 0 ms。最左顯示完整聲音，最右顯示 20 ms，行程為對數。時間刻度寫在細條上。雙擊回到完整聲音。只是顯示設定，不是參數，不存檔。</td></tr>
+<tr><td class="k">MODULATION OSC STATUS</td><td>顯示已載入的調變 WAV 檔名；讀取中顯示 LOADING MODULATION OSC；無法載入時顯示原因。沒有 WAV 時顯示 NO MODULATION OSC, MOD HAS NO EFFECT。</td></tr>
+<tr><td class="k">SETUP</td><td>打開 SETUP 面板：載入或清除調變 WAV，以及 2X OVERSAMPLING 開關。</td></tr>
+</table>
+<h3 id="tk-3">SETUP</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_setup.png" alt="SETUP 面板。" loading="lazy">
+<figcaption>SETUP 面板。</figcaption></figure>
+<table>
+<tr><td class="k">LOAD MODULATION OSC</td><td>選擇一個 WAV 檔（16 或 24 bit）作為調變訊號。只使用第一聲道，並縮放到峰值為滿刻度。取樣資料存在外掛狀態裡，會隨宿主專案一起存檔。</td></tr>
+<tr><td class="k">CLEAR MODULATION OSC</td><td>清除已載入的調變 WAV。清除後 MOD AMOUNT、RATIO、MODULATION DECAY、MODE 都沒有效果。沒有載入 WAV 時無法使用。</td></tr>
+<tr><td class="k">2X OVERSAMPLING</td><td>開：以兩倍取樣率計算聲音，再經濾波降回原取樣率。關：以原取樣率計算。兩者音量相同。預設為開，隨外掛狀態存檔。</td></tr>
+<tr><td class="k">CLOSE</td><td>關閉 SETUP 面板。點面板以外的地方也會關閉。</td></tr>
+</table>
+<h3 id="tk-4">音高</h3>
+<table>
+<tr><td class="k">PITCH</td><td>振盪器的基本頻率，20 到 200 Hz（預設 47 Hz）。數值一直顯示在推桿上。雙擊可直接輸入數字。</td></tr>
+<tr><td class="k">FREQ AMT</td><td>音高包絡的深度，-100 到 +100%（預設 27.075%）。+100% 時每個音符從 PITCH 之上 10 個八度開始，降回 PITCH；負值則從 PITCH 之下開始，升回 PITCH。音符力度最多讓包絡加深到 1.8 倍。雙擊回到 0（沒有音高包絡）。</td></tr>
+<tr><td class="k">FREQ DECAY</td><td>音高包絡的時間常數，3.75 到 500 ms（預設 17.05 ms）。行程中點為 80 ms。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="tk-5">調變</h3>
+<table>
+<tr><td class="k">RATIO</td><td>調變 WAV 的播放速度，0.25x 到 16x（預設 1x）。1x 為原速。行程為對數。雙擊回到預設值。</td></tr>
+<tr><td class="k">MOD AMOUNT</td><td>每個音符開始時的調變深度，0 到 10（預設 0）。為 0 時 PHASE MODULATION、RING MODULATION、EXPONENTIAL FM 旁通；HARD SYNC 仍保持同步。雙擊回到預設值。</td></tr>
+<tr><td class="k">MODULATION DECAY</td><td>調變深度的時間常數，5 到 500 ms（預設 136 ms）。深度從 MOD AMOUNT 開始，依這個時間遞減。行程中點為 80 ms。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="tk-6">音色與音量</h3>
+<table>
+<tr><td class="k">DRIVE</td><td>LPF 之後的飽和失真，0 到 10（預設 0.3）。音符力度會提高飽和前的增益。雙擊回到預設值。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>振盪器以自己的輸出調變自己的相位，0 到 1（預設 0）。雙擊回到預設值。</td></tr>
+<tr><td class="k">LPF</td><td>4 極低通濾波器，每八度 24 dB，0 到 10（預設 10）。0 為 40 Hz、10 為 20 kHz，以對數變化。雙擊回到預設值。</td></tr>
+<tr><td class="k">DECAY</td><td>音量包絡的時間常數，10 到 1000 ms（預設 136 ms）。音符力度決定音量，力度 0 為一半、127 為最大。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="tk-7">自動化</h3>
+<p>宿主參數共 11 個：Pitch、Freq Amt、Freq Decay、Decay、Drive、Mod Amount、Feedback、LPF、Mode、Ratio、Mod Decay。2X OVERSAMPLING 與 ZOOM 不是宿主參數。</p>
+<h2 id="wd">7. weiii Documenta Instrument</h2>
+<h3 id="wd-1">簡介</h3>
+<p>weiii Documenta Instrument 是切片取樣器，用於樂器軌，以 MIDI 音符演奏。載入 WAV 檔後自動切片。在宿主中顯示為 MADZINE: weiii Documenta Instrument。</p>
+<p>接收延音踏板（CC 64）與 pitch bend（上下 2 個半音）。</p>
+<h3 id="wd-2">畫面與載入</h3>
+<figure><img width=1520 height=950 src="img/wd_overview.png" alt="weiii Documenta Instrument 的畫面。" loading="lazy">
+<figcaption>weiii Documenta Instrument 的畫面。</figcaption></figure>
+<table>
+<tr><td class="k">LOAD</td><td>載入 WAV 檔（16／24／32 位元 PCM 或 32 位元浮點），取代目前的聲音。長度上限是樣本數：48 kHz 為 60 秒，96 kHz 為 30 秒。更長的檔案只載入開頭，狀態列顯示 WAV TOO LONG, ONLY THE START WAS LOADED。發聲中的聲部先淡出再停止。載入後循環終點設為 100%、SPEED 設為 1 倍、FEEDBACK 設為 0%，並以目前的 THRESHOLD 與 MIN SLICE TIME 偵測切片。聲音存在宿主專案裡。無法載入時狀態列顯示原因。</td></tr>
+<tr><td class="k">CLEAR</td><td>清除載入的聲音與切片，發聲中的聲部先淡出再停止。有載入聲音時才能使用。</td></tr>
+<tr><td class="k">SETUP</td><td>打開 SETUP 面板：KEY MODE、MORPH TIME、MORPH AMOUNT、MORPH TARGETS。</td></tr>
+<tr><td class="k">STATUS</td><td>顯示檔名與 SLICES（偵測到的切片數）。沒有載入聲音時顯示 NO FILE，載入中顯示 LOADING，載入失敗時顯示原因，載入的檔案超過長度上限時顯示 WAV TOO LONG, ONLY THE START WAS LOADED。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>載入聲音的波形：上為左聲道、下為右聲道。直線標示切片起點，移動的線為各發聲聲部的播放位置。左右拖曳循環終點線可設定播放循環的位置（聲音的 1% 到 100%）。</td></tr>
+</table>
+<h3 id="wd-3">切片</h3>
+<table>
+<tr><td class="k">THRESHOLD</td><td>開始新切片的音量門檻：載入的聲音向上越過此音量的位置即開始一個切片。0 到 10，10 為滿刻度（預設 1 = -20 dB）。推桿行程為曲線。載入後調整會重新偵測切片。雙擊回到預設值。</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>重新偵測切片時的最短切片長度，1 ms 到 1000 ms（預設 50 ms）。推桿行程為指數曲線，50% 為 100 ms。載入後調整會重新偵測切片。雙擊回到預設值。</td></tr>
+<tr><td class="k">SCAN</td><td>選擇 PITCH 模式下播放的切片（POLY 為 1 時所有琴鍵都用此切片）：0% 為第一個切片、100% 為最後一個（預設 0%）。超過 1% 時，PITCH 模式下按住的琴鍵也會跟著 SCAN 換到新切片。需要至少兩個切片。CHAOS AMT 也會移動此位置。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="wd-4">播放</h3>
+<table>
+<tr><td class="k">SPEED</td><td>播放速度（預設 1 倍）。0% 為 -8 倍（反向）、25% 為 0（停止）、50% 為 1 倍、100% 為 8 倍。PITCH 模式下 C3 以此速度播放。雙擊回到預設值。</td></tr>
+<tr><td class="k">POLY</td><td>聲部數，1 到 8（預設 1），即可同時發聲的琴鍵數。兩個以上琴鍵發聲時，各聲部分散在左右聲場並平衡音量。為 1 時不論 KEY MODE，每個琴鍵都播放 SCAN 選的切片、只改變音高。CHAOS AMT 大於 0% 時，第二個以後的聲部依 CHAOS RATE 決定的間隔，以 0.5 到 2 倍的隨機速度跳到隨機切片。調低 POLY 時，超出新數量的聲部淡出。雙擊回到預設值。</td></tr>
+<tr><td class="k">SHAPE</td><td>套在每個切片上的音量包絡（預設 0%）。0%：無包絡，即原音。約 33%：每個切片在全長內淡出。100%：每個切片在全長內淡入。雙擊回到預設值。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>將輸出經柔和飽和送回自身，0 到 100%（預設 0%）。沒有輸入也會作用。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="wd-5">MORPH</h3>
+<table>
+<tr><td class="k">MORPH</td><td>按住：在 MORPH TARGETS 開啟的參數於 MORPH TIME 內漸變到隨機值，按住期間保持。放開：在 MORPH TIME 內漸變回原設定。變化幅度依 MORPH AMOUNT 與混沌訊號。推桿與 EQ 曲線顯示實際使用的值，按鈕亮到漸變回原值結束為止。</td></tr>
+</table>
+<h3 id="wd-6">EQ</h3>
+<table>
+<tr><td class="k">EQ</td><td>輸出上的三段 EQ。在頻段附近拖曳：左右改頻率（LOW 40 到 500 Hz、MID 200 到 5000 Hz、HIGH 1000 到 16000 Hz，預設 80 / 2500 / 12000 Hz），上下改增益 -12 到 +12 dB（預設 0 dB，即中線）。MORPH 進行中顯示實際使用的值。</td></tr>
+</table>
+<h3 id="wd-7">CHAOS</h3>
+<table>
+<tr><td class="k">CHAOS AMT</td><td>混沌訊號（Lorenz 吸子）的量，0 到 100%（預設 0%）。移動 SCAN 位置，並決定 MORPH 的變化幅度。大於 0% 時，第二個以後的聲部以隨機速度跳到隨機切片（見 POLY）。0% 關閉混沌調變。雙擊回到預設值。</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>混沌訊號的速度，0.01 到 2.00（預設 0.50）。CHAOS AMT 大於 0% 時，也決定第二個以後的聲部跳到其他切片的頻率（平均每秒 CHAOS RATE x 2 次）。雙擊回到預設值。</td></tr>
+</table>
+<h3 id="wd-8">SETUP</h3>
+<figure><img width=1520 height=950 src="img/wd_setup.png" alt="SETUP 面板。" loading="lazy">
+<figcaption>SETUP 面板。</figcaption></figure>
+<table>
+<tr><td class="k">KEY MODE</td><td>選擇 MIDI 音符要播放什麼（預設 SLICE）。SLICE：最低的 MIDI 音符（音符 0）播放第一個切片，每往上一個半音播放下一個切片；切片用完後，下一個琴鍵從第一個切片重新開始。切片超過 128 個時，琴鍵只彈得到前 128 個，其餘只能用 SCAN 選到。PITCH：每個琴鍵都從 SCAN 選的切片開始，C3（MIDI 音符 60）以 SPEED 設定的速度播放，每半音速度改變一個半音。POLY 為 1 時所有琴鍵都照 PITCH 運作。力度決定音量。</td></tr>
+<tr><td class="k">MORPH TIME</td><td>MORPH 的漸變時間，往隨機值與回復時相同，0 到 20 s（預設 1 s）。雙擊回到預設值。</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>MORPH 隨機變化的幅度，0 到 5 倍（預設 1 倍）。雙擊回到預設值。</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>選擇 MORPH 要改變的參數，點一下勾選框切換開關。預設除 THRESHOLD 與 MIN SLICE TIME 外全部開啟。</td></tr>
+<tr><td class="k">CLOSE</td><td>關閉 SETUP 面板。點面板外的暗色區域也會關閉。</td></tr>
+</table>
+<h3 id="wd-9">自動化</h3>
+<p>宿主參數共 28 個：Scan、Threshold、Min Slice Time、Loop End、Feedback、EQ Low、EQ Mid、EQ High、Speed、Poly、Shape、Morph、Morph Time、Morph Amount、Morph EQ Low、Morph EQ Mid、Morph EQ High、Morph Threshold、Morph Min Slice Time、Morph Scan、Morph Feedback、Morph Speed、EQ Low Frequency、EQ Mid Frequency、EQ High Frequency、Chaos Amount、Chaos Rate、Key Mode。</p>
+<h2 id="common">8. 共用操作</h2>
+<h3 id="common-1">HUE 與 BRIGHTNESS</h3>
+<p>六個外掛都有 HUE 鈕。</p>
+<figure><img class=narrow width=428 height=773 src="img/tk_hue.png" alt="HUE 面板（theKICK）。" loading="lazy">
+<figcaption>HUE 面板（theKICK）。</figcaption></figure>
+<table>
+<tr><td class="k">HUE 鈕</td><td>打開配色面板。圖示顯示目前的介面顏色。</td></tr>
+<tr><td class="k">HUE 面板</td><td>沿外環拖曳選擇介面色相；在中央圓內上下拖曳改變飽和度。色相與飽和度在放開時儲存。DARK / LIGHT 切換深色或淺色背景。</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>改變介面顏色的亮度，-100 % 到 +100 %，0 % 是原本的顏色。灰色背景與灰色文字不變；淺色背景時只有填色的部分會變。雙擊回到 0 %。放開時儲存。</td></tr>
+</table>
+<h3 id="common-2">HELP 與語言</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_help_zh.png" alt="說明模式開啟（theKICK）。" loading="lazy">
+<figcaption>說明模式開啟（theKICK）。</figcaption></figure>
+<table>
+<tr><td class="k">HELP（macOS）</td><td>開關說明模式。開啟時，滑鼠移到控件或顯示區上就會顯示它的說明，控件照常可以操作。再按一次關閉。</td></tr>
+<tr><td class="k">HELP（iPadOS、iOS）</td><td>開關說明模式。開啟時，點一下控件或顯示區會顯示它的說明，不會改變數值。再點同一個項目或點說明框即收起。再按一次 HELP 關閉說明模式。</td></tr>
+<tr><td class="k">MOD HUB</td><td>在 iPad 與 iPhone 上，HELP 開啟時點到的控件照常動作。點說明框可以收起說明。</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>選擇說明框的語言：中文、英文或日文。選擇記在這台裝置上，不存進專案。說明模式關閉時也可以切換。</td></tr>
+</table>
+<h3 id="common-3">Logic Pro：指派 MIDI 控制器</h3>
+<ul>
+<li>在外掛視窗點一下要控制的控件。</li>
+<li>按 Command-L（Learn），再轉動 MIDI 控制器上的旋鈕或推桿。</li>
+<li>再按一次 Command-L 結束 Learn。</li>
+</ul>
+<h3 id="common-4">Logic Pro：選擇自動化參數</h3>
+<p>在 Logic Pro 開啟 Mix &gt; Autoselect Automation Parameter in Read Mode。Read 模式下，點外掛視窗的控件，軌道的自動化線就會顯示該參數。</p>
+<h2 id="legal">9. 授權與商標</h2>
+<h3 id="legal-1">第三方授權</h3>
+<p>授權全文在 MADZINE AU Bundle App 的 Third-Party and Font Licenses。</p>
+<table>
+<tr><td class="k">DHE-Modules</td><td>MOD HUB 的 envelope SHAPE 與 Universal Rhythm 的 sampler 衰減曲線使用的公式。<br>Copyright 2018–2021 Dale H. Emery. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Rings / stmlib</td><td>ChaosTrio 的 KARPLUS 使用其部分程式碼。<br>Rings: Copyright 2015 Emilie Gillet. stmlib: Copyright 2012, 2014 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Beads</td><td>ChaosTrio 的 weiii Documenta 與 weiii Documenta Instrument 的 SHAPE 使用其 grain envelope。<br>Copyright 2017 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Barlow Condensed</td><td>畫面使用的字型。<br>Copyright 2017 The Barlow Project Authors. SIL Open Font License 1.1.</td></tr>
+</table>
+<h3 id="legal-2">商標</h3>
+<p>Finder、GarageBand、iPad、iPadOS、iPhone、Logic、Logic Pro、Mac 與 macOS 是 Apple Inc. 在美國及其他國家和地區註冊的商標。App Store 是 Apple Inc. 的服務標章。</p>
+<p>IOS 是 Cisco 在美國及其他國家的商標或註冊商標，並經授權使用。</p>
+<p>Ableton 是 Ableton AG 的商標。</p>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    nav.querySelectorAll('li.open').forEach(function (li) { li.classList.remove('open'); });
+    var top = a.closest('nav > ul > li'); if (top) top.classList.add('open');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

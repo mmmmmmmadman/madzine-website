@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADZINE AU Bundle User Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+
+/* 兩層目錄：只展開目前的外掛 */
+h3 { font-size:22px; margin:40px 0 10px; scroll-margin-top:24px; }
+h2 + h3 { margin-top:16px; }
+h4 { font-size:19px; font-weight:400; margin:24px 0 6px; color:#ECECEC; }
+main ul { margin:10px 0; padding-left:22px; }
+main li { font-size:18px; color:#C9C9C9; margin:4px 0; }
+nav.toc ul ul { display:none; padding:0 0 8px; }
+nav.toc li.open > ul { display:block; }
+nav.toc ul ul a { font-size:16px; padding:5px 10px 5px 28px; }
+nav.toc li.open > a { color:#ECECEC; }
+nav.toc li.open > a.active { color:#F27455; }
+figure img.narrow { width:auto; max-width:100%; }
+@media (max-width:600px) { nav.toc ul ul a { padding:6px 2px 6px 12px; } main ul { padding-left:18px; } }
+@media print { nav.toc ul ul { display:block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/aubundle.html">MADZINE</a></div>
+<h1>MADZINE AU Bundle</h1>
+<div class="sub">User Manual v1.2.0</div>
+<div class="langs"><a href="MADZINEAUBundle_Manual_en.html" lang="en" class=cur>English</a> <a href="MADZINEAUBundle_Manual_ja.html" lang="ja">日本語</a> <a href="MADZINEAUBundle_Manual_zh-Hant.html" lang="zh-Hant">繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="Contents">
+<div class="t">Contents</div>
+<ul>
+<li><a href="#start">1. Getting Started</a>
+<ul>
+<li><a href="#start-1">The Six Plug-Ins</a></li>
+<li><a href="#start-2">Requirements</a></li>
+<li><a href="#start-3">Installation</a></li>
+<li><a href="#start-4">Loading in a Host</a></li>
+</ul></li>
+<li><a href="#mh">2. MOD HUB</a>
+<ul>
+<li><a href="#mh-1">Introduction</a></li>
+<li><a href="#mh-2">Screen Overview</a></li>
+<li><a href="#mh-3">Drawing the Voltage</a></li>
+<li><a href="#mh-4">THRESHOLD and ENVELOPE</a></li>
+<li><a href="#mh-5">EUCLID</a></li>
+<li><a href="#mh-6">PRESET</a></li>
+<li><a href="#mh-7">Outputs</a></li>
+<li><a href="#mh-8">SETTING: Notes and Scales</a></li>
+<li><a href="#mh-9">Playback and NOTE RETRIGGER</a></li>
+<li><a href="#mh-10">Host Parameters and Automation</a></li>
+<li><a href="#mh-11">Default Values</a></li>
+<li><a href="#mh-12">What Is Saved</a></li>
+</ul></li>
+<li><a href="#ur">3. Universal Rhythm</a>
+<ul>
+<li><a href="#ur-1">Introduction</a></li>
+<li><a href="#ur-2">Screen Overview</a></li>
+<li><a href="#ur-3">Styles and the Four Roles</a></li>
+<li><a href="#ur-4">GENERATE, DEVELOP and FILL</a></li>
+<li><a href="#ur-5">STEP EDIT</a></li>
+<li><a href="#ur-6">Sampler</a></li>
+<li><a href="#ur-7">Multi-Output (Instrument Version)</a></li>
+<li><a href="#ur-8">DRAG MIDI and Recording MIDI</a></li>
+<li><a href="#ur-9">Automation and MIDI CC</a></li>
+</ul></li>
+<li><a href="#ct">4. ChaosTrio</a>
+<ul>
+<li><a href="#ct-1">Introduction</a></li>
+<li><a href="#ct-2">Screen Overview</a></li>
+<li><a href="#ct-3">FULL / SIMPLE</a></li>
+<li><a href="#ct-4">Routing and MIX</a></li>
+<li><a href="#ct-5">Slots</a></li>
+<li><a href="#ct-6">DELAY</a></li>
+<li><a href="#ct-7">KARPLUS</a></li>
+<li><a href="#ct-8">weiii Documenta</a></li>
+<li><a href="#ct-9">Shared Slot Parameters</a></li>
+<li><a href="#ct-10">COPY / PASTE</a></li>
+<li><a href="#ct-11">UNDO / REDO</a></li>
+<li><a href="#ct-12">Automation and MIDI CC</a></li>
+</ul></li>
+<li><a href="#os">5. Oscilloscope</a>
+<ul>
+<li><a href="#os-1">Introduction</a></li>
+<li><a href="#os-2">Screen Overview</a></li>
+<li><a href="#os-3">OSCILLOSCOPE</a></li>
+<li><a href="#os-4">SPECTRUM</a></li>
+<li><a href="#os-5">FOURIER BOX</a></li>
+<li><a href="#os-6">Settings Menu</a></li>
+<li><a href="#os-7">Automation and MIDI CC</a></li>
+</ul></li>
+<li><a href="#tk">6. theKICK</a>
+<ul>
+<li><a href="#tk-1">Introduction</a></li>
+<li><a href="#tk-2">Screen</a></li>
+<li><a href="#tk-3">SETUP</a></li>
+<li><a href="#tk-4">Pitch</a></li>
+<li><a href="#tk-5">Modulation</a></li>
+<li><a href="#tk-6">Tone and Level</a></li>
+<li><a href="#tk-7">Automation</a></li>
+</ul></li>
+<li><a href="#wd">7. weiii Documenta Instrument</a>
+<ul>
+<li><a href="#wd-1">Introduction</a></li>
+<li><a href="#wd-2">Screen and Loading</a></li>
+<li><a href="#wd-3">Slices</a></li>
+<li><a href="#wd-4">Playback</a></li>
+<li><a href="#wd-5">MORPH</a></li>
+<li><a href="#wd-6">EQ</a></li>
+<li><a href="#wd-7">CHAOS</a></li>
+<li><a href="#wd-8">SETUP</a></li>
+<li><a href="#wd-9">Automation</a></li>
+</ul></li>
+<li><a href="#common">8. Common Controls</a>
+<ul>
+<li><a href="#common-1">HUE and BRIGHTNESS</a></li>
+<li><a href="#common-2">HELP and Language</a></li>
+<li><a href="#common-3">Logic Pro: Assigning a MIDI Controller</a></li>
+<li><a href="#common-4">Logic Pro: Choosing the Automation Parameter</a></li>
+</ul></li>
+<li><a href="#legal">9. Licenses and Trademarks</a>
+<ul>
+<li><a href="#legal-1">Third-Party Licenses</a></li>
+<li><a href="#legal-2">Trademarks</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h2 id="start">1. Getting Started</h2>
+<h3 id="start-1">The Six Plug-Ins</h3>
+<p>MADZINE AU Bundle is one app that contains six Audio Unit (AUv3) plug-ins. The plug-ins are used inside a host that supports AUv3, such as Logic Pro, GarageBand or AUM. The app itself does not play or process sound.</p>
+<p>In the plug-in list of the host they appear under MADZINE as eight entries.</p>
+<table>
+<tr><td class="k">MOD HUB</td><td>MOD HUB MIDI<br>MOD HUB CV<br>Modulation source with hand-drawn voltages. The MIDI version sends MIDI CC; the CV version sends control signals on audio output channels.</td></tr>
+<tr><td class="k">Universal Rhythm</td><td>Universal Rhythm<br>Universal Rhythm Drums<br>Rhythm generator. Universal Rhythm sends MIDI notes; Universal Rhythm Drums has built-in drum sounds and a sampler.</td></tr>
+<tr><td class="k">ChaosTrio</td><td>Audio effect with three slots, modulated by chaos signals.</td></tr>
+<tr><td class="k">Oscilloscope</td><td>Shows the waveform, the spectrum and the FOURIER BOX. Does not change the sound.</td></tr>
+<tr><td class="k">theKICK</td><td>Kick drum synthesizer, played by MIDI notes.</td></tr>
+<tr><td class="k">weiii Documenta Instrument</td><td>Slice sampler, played by MIDI notes.</td></tr>
+</table>
+<h3 id="start-2">Requirements</h3>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 or later</td></tr>
+<tr><td class="k">iPad / iPhone</td><td>iPadOS 17 or iOS 17, or later</td></tr>
+<tr><td class="k">Host</td><td>An app that supports AUv3 plug-ins</td></tr>
+</table>
+<h3 id="start-3">Installation</h3>
+<table>
+<tr><td class="k">App Store</td><td>Install MADZINE AU Bundle, open it once, then open the host.</td></tr>
+<tr><td class="k">Mac disk image</td><td>Open the disk image and drag MADZINE AU Bundle to Applications. Open MADZINE AU Bundle once, then open the host.</td></tr>
+</table>
+<h3 id="start-4">Loading in a Host</h3>
+<p>In Logic Pro:</p>
+<table>
+<tr><td class="k">MIDI FX slot</td><td>MOD HUB MIDI<br>Universal Rhythm</td></tr>
+<tr><td class="k">Instrument slot</td><td>MOD HUB CV<br>Universal Rhythm Drums<br>theKICK<br>weiii Documenta Instrument</td></tr>
+<tr><td class="k">Audio FX slot</td><td>ChaosTrio<br>Oscilloscope</td></tr>
+</table>
+<h2 id="mh">2. MOD HUB</h2>
+<h3 id="mh-1">Introduction</h3>
+<p>MOD HUB is a modulation source plug-in by MADZINE. It has six sequencers. On each one you draw a voltage curve that repeats in time with the host, and each one has an envelope that the curve triggers. Every sequencer sends two signals: CV, the drawn voltage, and ENV, the envelope.</p>
+<p>MOD HUB runs as an Audio Unit (AUv3) on macOS 14 or later and on iPhone and iPad with iOS 17 or later.</p>
+<figure><img width=1520 height=998 src="img/mh_overview.png" alt="The six sequencers in MOD HUB MIDI." loading="lazy">
+<figcaption>The six sequencers in MOD HUB MIDI.</figcaption></figure>
+<h4>Two plug-ins</h4>
+<table>
+<tr><td class="k">MOD HUB MIDI</td><td>MIDI effect. Shown in the host as MADZINE: MOD HUB MIDI. Sends CV and ENV as MIDI CC, and CV also as notes. MIDI received by the plug-in is passed through. Its audio output is silent.</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>Instrument. Shown in the host as MADZINE: MOD HUB CV. Sends CV and ENV as audio signals on 12 audio output channels. MIDI CC and notes can also be selected.</td></tr>
+</table>
+<h4>Loading in a host</h4>
+<table>
+<tr><td class="k">Logic Pro</td><td>Insert MOD HUB MIDI in the MIDI FX slot of a software instrument track. Its CC and notes go to the instrument on that track. Insert MOD HUB CV in the Instrument slot. Its multi-output version is listed as Multi-Output (25xStereo).</td></tr>
+<tr><td class="k">Ableton Live</td><td>Live does not load Audio Unit MIDI effects, so MOD HUB MIDI cannot be used in it. MOD HUB CV is an instrument.</td></tr>
+</table>
+<h3 id="mh-2">Screen Overview</h3>
+<h4>Top bar</h4>
+<figure><img width=1520 height=67 src="img/mh_topbar.png" alt="Top bar. The round button on the right is HUE." loading="lazy">
+<figcaption>Top bar. The round button on the right is HUE.</figcaption></figure>
+<table>
+<tr><td class="k">NOTE RETRIGGER</td><td>Press while the host is playing: all six sequencers restart from the first beat. It works whether NOTE RETRIGGER in SETTING is on or off.</td></tr>
+<tr><td class="k">SETTING</td><td>RANGE, NOTE, SCALE and ROOT of all six sequencers, and NOTE RETRIGGER.</td></tr>
+<tr><td class="k">HELP</td><td>On: shows a description of the control under the pointer. On iPad and iPhone, tap a control to show its description.</td></tr>
+<tr><td class="k">EN / 中 / 日</td><td>Language of the HELP descriptions. The names of controls stay in English.</td></tr>
+<tr><td class="k">HUE</td><td>Opens the theme color panel: hue, saturation, DARK / LIGHT and BRIGHTNESS.</td></tr>
+</table>
+<h4>One sequencer</h4>
+<figure><img class=narrow width=754 height=694 src="img/mh_panel.png" alt="Sequencer 6 with a hand-drawn line." loading="lazy">
+<figcaption>Sequencer 6 with a hand-drawn line.</figcaption></figure>
+<ul>
+<li>Top row: number, FOCUS, PRESET and EUCLID. PRESET shows the name of the loaded shape, EDITED when the line has been drawn or changed, and PRESET when there is no line.</li>
+<li>Drawing area: the drawn line, the envelope in green, and a vertical line for the current position while the host plays.</li>
+<li>Below it: the SPEED menu, THRESHOLD, S&amp;H and CLEAR. With EUCLID on, THRESHOLD and S&amp;H become FILL and SHIFT.</li>
+<li>Bottom row: ENVELOPE, and the CV and ENV output buttons.</li>
+</ul>
+<h4>FOCUS</h4>
+<table>
+<tr><td class="k">FOCUS</td><td>Enlarges this sequencer to 60 % of the window. Press RESTORE to return to six equal panels, or FOCUS on another panel to switch.</td></tr>
+</table>
+<p>The enlarged sequencer also shows RANGE, SPEED as buttons, faders for ATTACK, DECAY and SHAPE with their values, NOTE, SCALE and ROOT, and the current value of each output.</p>
+<figure><img width=1520 height=998 src="img/mh_focus.png" alt="Sequencer 2 enlarged with FOCUS." loading="lazy">
+<figcaption>Sequencer 2 enlarged with FOCUS.</figcaption></figure>
+<h4>Faders and panels</h4>
+<ul>
+<li>Drag a fader to change it; the value is shown while dragging. Double-press to return to default.</li>
+<li>To close an open panel, press its button again or press outside it. On the Mac, Esc also closes it.</li>
+</ul>
+<h3 id="mh-3">Drawing the Voltage</h3>
+<table>
+<tr><td class="k">DRAW</td><td>Press and drag to draw the voltage over one loop. One loop is 4 beats at 1x. A later line replaces the earlier one. Undrawn parts output 0 V. In EUCLID, draw on a triggered step to set its envelope peak.</td></tr>
+<tr><td class="k">CLEAR</td><td>Erases the whole line of this sequencer.</td></tr>
+</table>
+<p>On iPad and iPhone, each finger draws its own line, so several sequencers can be drawn at the same time.</p>
+<h4>SPEED</h4>
+<table>
+<tr><td class="k">SPEED</td><td>Loop speed as a ratio of 4 beats, from /8 to x8.</td></tr>
+</table>
+<p>The settings are /8, /6, /4, /3, /2.5, /2, /1.5, 1x, x1.5, x2, x2.5, x3, x4, x6 and x8. At /2 one loop is 8 beats; at x2 it is 2 beats.</p>
+<h4>S&amp;H</h4>
+<table>
+<tr><td class="k">S&amp;H</td><td>Samples the line at the start of each step and holds it; the value is the number of steps per loop. OFF: the line is output as drawn. Double-press to return to default.</td></tr>
+</table>
+<p>S&amp;H can be OFF, 2 to 16, 24, 32, 48 or 64 steps. The held values are drawn as steps over the line.</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_sh.png" alt="Sequencer 2: S&amp;H set to 8 steps on a triangle." loading="lazy">
+<figcaption>Sequencer 2: S&amp;H set to 8 steps on a triangle.</figcaption></figure>
+<h4>RANGE</h4>
+<table>
+<tr><td class="k">RANGE</td><td>Voltage range of the CV output: 0 to +10 V or -10 to +10 V. MIDI CC 0 to 127 covers the same range.</td></tr>
+</table>
+<p>RANGE is in SETTING and in the panel enlarged with FOCUS.</p>
+<h3 id="mh-4">THRESHOLD and ENVELOPE</h3>
+<p>Each sequencer has one envelope with an attack and a decay. It triggers when the line rises to THRESHOLD.</p>
+<table>
+<tr><td class="k">THRESHOLD</td><td>The envelope triggers when the line rises to this voltage. Double-press to return to default.</td></tr>
+</table>
+<p>THRESHOLD goes from -10 to +10 V. With RANGE at 0 to +10 V, values below 0 V count as 0 V. A dashed line marks the voltage while you drag.</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_threshold.png" alt="Dragging THRESHOLD on sequencer 3." loading="lazy">
+<figcaption>Dragging THRESHOLD on sequencer 3.</figcaption></figure>
+<figure><img width=1462 height=276 src="img/mh_envelope.png" alt="ENVELOPE and its three faders in the enlarged panel." loading="lazy">
+<figcaption>ENVELOPE and its three faders in the enlarged panel.</figcaption></figure>
+<table>
+<tr><td class="k">ENVELOPE</td><td>Drag the top point for ATTACK, the end point for DECAY, and the curve itself for SHAPE; the curve follows the pointer. Double-press a point to return it to default.</td></tr>
+<tr><td class="k">ATTACK</td><td>Rise time of the envelope, 0.5 to 100 ms.</td></tr>
+<tr><td class="k">DECAY</td><td>Fall time of the envelope, 10 to 2000 ms.</td></tr>
+<tr><td class="k">SHAPE</td><td>Curve of the decay. Low: falls quickly at first. High: stays high and falls at the end.</td></tr>
+</table>
+<h3 id="mh-5">EUCLID</h3>
+<table>
+<tr><td class="k">EUCLID</td><td>On: 16 steps per loop. FILL sets how many steps trigger, SHIFT rotates the pattern. Draw on a triggered step to set its envelope peak. CV outputs 0 V.</td></tr>
+<tr><td class="k">FILL</td><td>Share of the 16 EUCLID steps that trigger, 0 to 100 %. The triggered steps are spread across the loop. Double-press to return to default.</td></tr>
+<tr><td class="k">SHIFT</td><td>Rotates the EUCLID pattern by 0 to 15 steps. Double-press to return to default.</td></tr>
+</table>
+<p>The envelope peak of a step is the height of the line at the start of that step. A step with no line uses full height. THRESHOLD and S&amp;H are not used while EUCLID is on.</p>
+<figure><img class=narrow width=754 height=694 src="img/mh_euclid.png" alt="Sequencer 5 with EUCLID on. The short bars mark the envelope peaks of the triggered steps." loading="lazy">
+<figcaption>Sequencer 5 with EUCLID on. The short bars mark the envelope peaks of the triggered steps.</figcaption></figure>
+<h3 id="mh-6">PRESET</h3>
+<table>
+<tr><td class="k">PRESET</td><td>Opens the shape presets. Selecting one replaces the drawn line only; envelope, speed and output stay as they are. User presets are shared by all six sequencers.</td></tr>
+</table>
+<table>
+<tr><td class="k">SHAPES</td><td>Press a shape to replace the drawn line of this sequencer. BUILT-IN shapes cannot be renamed or deleted. USER shapes are the ones you saved.</td></tr>
+<tr><td class="k">PAGE</td><td>Switches the page of USER shapes. Each page shows 6.</td></tr>
+<tr><td class="k">PRESET NAME</td><td>Name used by SAVE and RENAME, up to 14 characters. Letters become uppercase. If the name is already used, a number is added.</td></tr>
+<tr><td class="k">SAVE</td><td>Saves the drawn line of this sequencer as a new USER shape. Envelope, speed and output are not included. With no name entered, it is saved as PRESET.</td></tr>
+<tr><td class="k">RENAME</td><td>Gives the loaded USER shape the name entered above.</td></tr>
+<tr><td class="k">DELETE</td><td>Deletes the loaded USER shape. Press CONFIRM DELETE to finish. The drawn line stays.</td></tr>
+</table>
+<figure><img class=narrow width=736 height=900 src="img/mh_preset.png" alt="PRESET panel with four USER shapes." loading="lazy">
+<figcaption>PRESET panel with four USER shapes.</figcaption></figure>
+<p>The BUILT-IN shapes are SINE, TRIANGLE, SQUARE, SAWTOOTH UP, SAWTOOTH DOWN and S&amp;H. The S&amp;H shape is a fixed line of 16 steps.</p>
+<h3 id="mh-7">Outputs</h3>
+<p>Each sequencer has two output buttons, CV and ENV. The button shows the destination. Press it to change the destination.</p>
+<table>
+<tr><td class="k">CV OUTPUT</td><td>Opens the destination of the drawn voltage: MIDI CC number and channel. The CV plug-in can also send it to an audio output channel. The bar at the bottom shows the current value.</td></tr>
+<tr><td class="k">ENV OUTPUT</td><td>Opens the destination of the envelope: MIDI CC number and channel. The CV plug-in can also send it to an audio output channel. The bar at the bottom shows the current value.</td></tr>
+<tr><td class="k">OUTPUT</td><td>Where this signal goes. OFF: not sent. MIDI CC: sent as control change messages. AUDIO OUT (CV plug-in only): sent as an audio signal.</td></tr>
+</table>
+<h4>MIDI CC</h4>
+<figure><img class=narrow width=736 height=520 src="img/mh_output_cc.png" alt="CV OUTPUT of sequencer 6 set to MIDI CC." loading="lazy">
+<figcaption>CV OUTPUT of sequencer 6 set to MIDI CC.</figcaption></figure>
+<table>
+<tr><td class="k">CC NUMBER</td><td>MIDI CC number, 0 to 127. The buttons on both sides change it by 1.</td></tr>
+<tr><td class="k">CHANNEL</td><td>MIDI channel, 1 to 16. In CV OUTPUT, NOTE uses the same channel.</td></tr>
+</table>
+<p>A CC message is sent only when its value changes.</p>
+<h4>AUDIO OUT (MOD HUB CV only)</h4>
+<figure><img class=narrow width=736 height=496 src="img/mh_output_audio.png" alt="CV OUTPUT of sequencer 2 set to AUDIO OUT 2. The other channels show the signal that uses them." loading="lazy">
+<figcaption>CV OUTPUT of sequencer 2 set to AUDIO OUT 2. The other channels show the signal that uses them.</figcaption></figure>
+<table>
+<tr><td class="k">AUDIO OUT</td><td>Audio output channel, 1 to 12. 10 V is full scale. A channel takes one signal only; a channel in use shows its source and cannot be selected.</td></tr>
+</table>
+<p>MOD HUB CV has 25 stereo outputs. The first six, OUT 1/2 to OUT 11/12, carry AUDIO OUT 1 to 12. The other 19 are silent.</p>
+<h3 id="mh-8">SETTING: Notes and Scales</h3>
+<p>SETTING lists RANGE, NOTE, SCALE and ROOT for DRAW 1 to DRAW 6, the six sequencers. The same controls are in the panel enlarged with FOCUS.</p>
+<table>
+<tr><td class="k">NOTE</td><td>On: sends the CV as MIDI notes while the host plays. 0 V is C4, 1 V per octave, velocity 100. The MIDI channel is the CHANNEL of CV OUTPUT.</td></tr>
+<tr><td class="k">SCALE</td><td>Quantizes the CV output and notes to this scale. OFF: the CV is not quantized and notes use the nearest semitone.</td></tr>
+<tr><td class="k">ROOT</td><td>Root note of the scale.</td></tr>
+</table>
+<figure><img width=1376 height=680 src="img/mh_setting.png" alt="SETTING panel." loading="lazy">
+<figcaption>SETTING panel.</figcaption></figure>
+<p>The scales are Chromatic, Major, Minor, Penta Major, Penta Minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, Major Triad, Minor Triad, Blues, Arabic, Japanese and Whole Tone.</p>
+<p>NOTE does not depend on the destination of CV OUTPUT: notes are sent even when it is OFF or AUDIO OUT.</p>
+<h3 id="mh-9">Playback and NOTE RETRIGGER</h3>
+<p>MOD HUB has no play button. It follows the playback, position and tempo of the host.</p>
+<p>There are two controls named NOTE RETRIGGER.</p>
+<table>
+<tr><td class="k">NOTE RETRIGGER (top bar)</td><td>Press while the host is playing: all six sequencers restart from the first beat. It works whether NOTE RETRIGGER in SETTING is on or off.</td></tr>
+<tr><td class="k">NOTE RETRIGGER (SETTING)</td><td>On: every incoming MIDI note-on restarts all sequencers from the first beat.</td></tr>
+</table>
+<p>After a restart, the sequencers run from the first beat at the host tempo. When the host stops and plays again, they follow the host position.</p>
+<h3 id="mh-10">Host Parameters and Automation</h3>
+<p>MOD HUB has 134 host parameters: 21 settings and CLEAR for each sequencer, and two for NOTE RETRIGGER. They can be automated in the host.</p>
+<p>Parameters of a sequencer start with TRACK and its number, for example TRACK 1 THRESHOLD. Some names differ from the screen:</p>
+<table>
+<tr><td class="k">RATIO</td><td>SPEED</td></tr>
+<tr><td class="k">STEPS</td><td>S&amp;H</td></tr>
+<tr><td class="k">MODE</td><td>EUCLID (DRAW = off, EUCLID = on)</td></tr>
+<tr><td class="k">CV DEST / ENV DEST</td><td>Destination in CV OUTPUT / ENV OUTPUT</td></tr>
+<tr><td class="k">CV CC / ENV CC</td><td>CC NUMBER</td></tr>
+<tr><td class="k">CV CH / ENV CH</td><td>CHANNEL</td></tr>
+<tr><td class="k">CV AUDIO / ENV AUDIO</td><td>AUDIO OUT</td></tr>
+<tr><td class="k">NOTE RETRIGGER</td><td>The switch in SETTING</td></tr>
+<tr><td class="k">NOTE RETRIGGER BUTTON</td><td>The button in the top bar</td></tr>
+</table>
+<p>CLEAR and NOTE RETRIGGER BUTTON act once each time the value goes from 0 to 1.</p>
+<p>The drawn line, PRESET, FOCUS, HELP, the language and HUE are not host parameters.</p>
+<h3 id="mh-11">Default Values</h3>
+<table>
+<tr><td class="k">SPEED</td><td>1x</td></tr>
+<tr><td class="k">THRESHOLD</td><td>+1.00 V</td></tr>
+<tr><td class="k">S&amp;H</td><td>OFF</td></tr>
+<tr><td class="k">EUCLID</td><td>Off. FILL 100 %, SHIFT 0</td></tr>
+<tr><td class="k">RANGE</td><td>0 to +10 V</td></tr>
+<tr><td class="k">ATTACK</td><td>1.0 ms</td></tr>
+<tr><td class="k">DECAY</td><td>100 ms</td></tr>
+<tr><td class="k">SHAPE</td><td>0.10</td></tr>
+<tr><td class="k">NOTE / SCALE / ROOT</td><td>Off / OFF / C</td></tr>
+<tr><td class="k">NOTE RETRIGGER (SETTING)</td><td>Off</td></tr>
+<tr><td class="k">MOD HUB MIDI</td><td>CV: CC 20 to 25, ENV: CC 26 to 31, for sequencers 1 to 6. All on channel 1.</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>CV: AUDIO OUT 1 to 6, ENV: AUDIO OUT 7 to 12, for sequencers 1 to 6.</td></tr>
+</table>
+<h3 id="mh-12">What Is Saved</h3>
+<table>
+<tr><td class="k">In the host project</td><td>All settings, the six drawn lines, the names of the loaded shapes, and the hue, saturation and BRIGHTNESS of HUE.</td></tr>
+<tr><td class="k">On the computer or device</td><td>USER shapes, DARK / LIGHT and the HELP language.</td></tr>
+<tr><td class="k">Not saved</td><td>The HELP switch. It is off when the plug-in opens.</td></tr>
+</table>
+<h2 id="ur">3. Universal Rhythm</h2>
+<h3 id="ur-1">Introduction</h3>
+<p>Universal Rhythm generates drum patterns for four roles (LEAD, TIMELINE, GROOVE and FOUNDATION) in nine styles. It comes in two versions that share the same screen and the same pattern engine.</p>
+<table>
+<tr><td class="k">MIDI version</td><td>Audio Unit MIDI effect "MADZINE: Universal Rhythm". Makes no sound; sends MIDI notes on channel 10. Playback follows the host transport and tempo.</td></tr>
+<tr><td class="k">Instrument version</td><td>Audio Unit instrument "MADZINE: Universal Rhythm Drums". Plays the drum sounds and samples itself and sends the same MIDI notes. Can be loaded as Stereo or Multi-Output (see Multi-Output). Playback follows the host transport and tempo.</td></tr>
+</table>
+<figure><img width=1182 height=840 src="img/ur_m03_aumi.png" alt="MIDI version. There are no BRIGHTNESS or SPREAD controls, no FREQUENCY or DECAY columns and no sample icons." loading="lazy">
+<figcaption>MIDI version. There are no BRIGHTNESS or SPREAD controls, no FREQUENCY or DECAY columns and no sample icons.</figcaption></figure>
+<h4>Loading in Logic Pro</h4>
+<ul>
+<li>MIDI version: on a software instrument track, open a MIDI FX slot and choose MADZINE &gt; Universal Rhythm from the Audio Units list. The notes go to the instrument on the same track.</li>
+<li>Instrument version: in the instrument slot of a software instrument track, choose MADZINE &gt; Universal Rhythm Drums.</li>
+<li>The plugin settings, patterns and loaded samples are saved in the host project.</li>
+</ul>
+<h3 id="ur-2">Screen Overview</h3>
+<p>From top to bottom: the top bar, the PATTERN panel (bar row, role and voice columns, grid) and the function matrix.</p>
+<figure><img width=1188 height=840 src="img/ur_m02_aumu.png" alt="Instrument version." loading="lazy">
+<figcaption>Instrument version.</figcaption></figure>
+<h4>Top bar</h4>
+<figure><img class=narrow width=528 height=66 src="img/ur_c_topbar_left.png" alt="Left part of the top bar." loading="lazy">
+<figcaption>Left part of the top bar.</figcaption></figure>
+<figure><img class=narrow width=660 height=66 src="img/ur_c_topbar_right.png" alt="Right part of the top bar." loading="lazy">
+<figcaption>Right part of the top bar.</figcaption></figure>
+<table>
+<tr><td class="k">STYLE</td><td>Chooses the rhythm style. Roles whose own STYLE is set to GLOBAL follow this style. Changing it switches the built-in drum sounds and the voice names to that style and generates new patterns.</td></tr>
+<tr><td class="k">GENERATE</td><td>Creates new patterns for all four roles and new fills. Locked cells keep their content.</td></tr>
+<tr><td class="k">SWING</td><td>Delays every second step. Higher values delay more (default 50%). Only the timing changes; the pattern is not regenerated. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>Brightness of the drum sounds, including loaded samples. Lower values sound darker. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">SPREAD</td><td>Stereo width of the drum sounds. At 0 every voice is in the center; at 100% (default) each voice is at its full left or right position. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">DRAG MIDI</td><td>Press and drag out to get a MIDI file of all bars as they currently play, including fills, DEVELOP, step values, SWING, mute and solo. Drop it on a track in your DAW or in Finder. Clicking without dragging does nothing. PROBABILITY is drawn again for every drag.</td></tr>
+<tr><td class="k">HUE</td><td>Opens the color panel. The icon shows the current interface color.</td></tr>
+</table>
+<p>BRIGHTNESS and SPREAD are in the instrument version only.</p>
+<figure><img class=narrow width=266 height=436 src="img/ur_c_hue.png" alt="HUE panel. The MULTI-OUTPUT checkbox is in the instrument version only." loading="lazy">
+<figcaption>HUE panel. The MULTI-OUTPUT checkbox is in the instrument version only.</figcaption></figure>
+<h4>Bar row</h4>
+<figure><img class=narrow width=580 height=106 src="img/ur_c_barrow.png" alt="Bar row with BARS set to 8." loading="lazy">
+<figcaption>Bar row with BARS set to 8.</figcaption></figure>
+<table>
+<tr><td class="k">BAR</td><td>Selects which bar the grid shows and edits. A dot marks the bar that is playing. A line along the top edge marks a bar with a fill: full width is a main fill, half width is a short fill.</td></tr>
+<tr><td class="k">BARS</td><td>Number of bars in the loop, from 1 to 8 (default 4). The number of bars also decides where fills appear.</td></tr>
+<tr><td class="k">DEVELOP</td><td>How much the other bars change against the theme bars (bars 1 and 5). Hits are added and removed following the rules of the selected style's pattern generator. At 0 every bar plays the same. TIMELINE and locked cells do not change. The result is part of the pattern: the grid draws it as filled cells, and the same settings always give the same result. Editing a cell changes the theme pattern, and DEVELOP is applied to it again. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">FOLLOW</td><td>When checked, while playing with more than one bar, the grid switches to the bar that is playing. It pauses while you edit the grid.</td></tr>
+<tr><td class="k">LOCK</td><td>While checked, clicking or tapping a grid cell locks or unlocks it; velocity dragging is off. A locked cell, filled or empty, keeps its content through GENERATE, automatic regeneration and the playback changes of DEVELOP, VARIATION, REST, GHOST, ACCENT and FILL.</td></tr>
+<tr><td class="k">STEP EDIT</td><td>Chooses what the grid edits. VELOCITY: add or remove hits and change their velocity. PROBABILITY, DECAY, RATCHET, RATCHET COUNT and COUNT PROBABILITY: one value per step, separately for each bar and voice.</td></tr>
+<tr><td class="k">PATTERN</td><td>Shows the number of bars and the bar that is playing.</td></tr>
+<tr><td class="k">BEATS</td><td>Beat numbers of the bar. Every role fills the same bar width, so roles with different lengths line up by time.</td></tr>
+</table>
+<h4>Role and voice columns</h4>
+<figure><img class=narrow width=576 height=328 src="img/ur_c_roles.png" alt="Each role has its STYLE menu, and each voice has SOLO, MUTE, its name, its note and a sample icon." loading="lazy">
+<figcaption>Each role has its STYLE menu, and each voice has SOLO, MUTE, its name, its note and a sample icon.</figcaption></figure>
+<table>
+<tr><td class="k">ROLE</td><td>The four roles: LEAD, TIMELINE, GROOVE and FOUNDATION. Each role has its own voices, STYLE, and a slider in every column of the function area below.</td></tr>
+<tr><td class="k">ROLE STYLE</td><td>Style of this role only. GLOBAL follows the STYLE in the top bar. Changing it generates a new pattern for this role.</td></tr>
+<tr><td class="k">SOLO</td><td>Plays only the soloed voices. Several voices can be soloed at once. MUTE wins over SOLO. Affects sound and MIDI output only; the grid is unchanged.</td></tr>
+<tr><td class="k">MUTE</td><td>Silences this voice: no sound and no MIDI output. The grid is unchanged.</td></tr>
+<tr><td class="k">VOICE</td><td>Name of the voice. Click or tap the name to enlarge this row; the other rows get smaller. Click or tap it again to restore. Voice names change with the style.</td></tr>
+<tr><td class="k">PITCH</td><td>MIDI note of the voice (C3 = 60). Drag up or down to change it. Double-click or double-tap to type a note name such as C3, D#2 or Eb4, or a MIDI number from 0 to 127, then press Return. Esc or clicking elsewhere cancels. The note also changes the pitch of the built-in sound and selects the slice in SLICE mode.</td></tr>
+<tr><td class="k">SAMPLE</td><td>Opens the SAMPLER editor for this voice. Long press, or right-click on Mac, to remove the sample. You can also drop an audio file onto the voice. A voice with a sample plays it instead of the built-in sound.</td></tr>
+<tr><td class="k">FILE NAME</td><td>Name of the sample loaded on this voice. Click or tap to open the SAMPLER editor.</td></tr>
+</table>
+<figure><img width=1385 height=328 src="img/ur_c_expanded.png" alt="After clicking a voice name, that row is enlarged and the other rows get smaller." loading="lazy">
+<figcaption>After clicking a voice name, that row is enlarged and the other rows get smaller.</figcaption></figure>
+<h4>Function matrix</h4>
+<figure><img width=1400 height=268 src="img/ur_c_matrix.png" alt="Top row: master sliders. Below: one slider per role in each column." loading="lazy">
+<figcaption>Top row: master sliders. Below: one slider per role in each column.</figcaption></figure>
+<p>The master slider adds the same offset to all four roles and keeps their differences; the roles' own values are not rewritten. Double-click or double-tap to return to 0.</p>
+<p>One slider per role. Drag across the sliders to set several roles in one stroke: up and down choose the role, left and right set the value. Click or tap the same slider twice quickly to reset it. A short tick shows the value in effect after the master offset.</p>
+<table>
+<tr><td class="k">LENGTH</td><td>Number of steps in each role's cycle, from 1 to 16 (default 16). Changing it generates a new pattern for that role.</td></tr>
+<tr><td class="k">DENSITY</td><td>How many hits each role's pattern has. Changing it generates a new pattern for that role.</td></tr>
+<tr><td class="k">FREQUENCY</td><td>Pitch of each role's sounds, including samples, up to one octave up or down (default 0).</td></tr>
+<tr><td class="k">DECAY</td><td>Decay time of each role's sounds, including samples, from 20% to 200%.</td></tr>
+<tr><td class="k">VARIATION</td><td>Moves hits to a neighboring step and copies nearby hits into empty steps.</td></tr>
+<tr><td class="k">REST</td><td>Removes hits; hits on strong beats are removed less often.</td></tr>
+<tr><td class="k">GHOST</td><td>Adds quiet notes on empty weak-beat steps. This works on playback only: the stored grid is not rewritten, and locked steps are left as they are. The steps that get ghost notes are drawn again each time the pattern loops back to the start.</td></tr>
+<tr><td class="k">ACCENT</td><td>Lowers the velocity of hits on weak beats, so the strong beats stand out.</td></tr>
+<tr><td class="k">FILL</td><td>Fill amount, a continuous value (default 50%): it sets the fill length (up to 8 beats) and which sourced pattern the style uses; 0 means no fills. A higher value does not always give more hits, because each style switches between the patterns its sources give. BARS decides where fills appear (the last bar of the phrase). The fill type follows the LEAD role's style. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">FILL (role)</td><td>How much each role takes part in fills; 0 plays the theme. TIMELINE does not change in fills. Locked cells are left as they are.</td></tr>
+</table>
+<p>VARIATION, REST and ACCENT work on playback only: the stored grid is not rewritten, the same settings give the same result, and locked steps are left as they are.</p>
+<p>The master FILL slider sets the amount of fills directly; it is not an offset. The FREQUENCY and DECAY columns are in the instrument version only.</p>
+<h3 id="ur-3">Styles and the Four Roles</h3>
+<h4>Styles</h4>
+<p>Nine styles: WEST AFRICAN, AFRO-CUBAN, BRAZILIAN, BALKAN, INDIAN, GAMELAN, ELECTRONIC, BREAKBEAT and TECHNO.</p>
+<p>Chooses the rhythm style. Roles whose own STYLE is set to GLOBAL follow this style. Changing it switches the built-in drum sounds and the voice names to that style and generates new patterns.</p>
+<p>Style of this role only. GLOBAL follows the STYLE in the top bar. Changing it generates a new pattern for this role.</p>
+<h4>The four roles</h4>
+<p>On screen the roles are shown from top to bottom as LEAD, TIMELINE, GROOVE and FOUNDATION. LEAD, TIMELINE and FOUNDATION have two voices each; GROOVE has three.</p>
+<table>
+<tr><td class="k">LEAD</td><td>Ornamental, improvised-style part on top of the others.</td></tr>
+<tr><td class="k">TIMELINE</td><td>The constant reference pattern, such as a bell pattern or a clave. It does not change in fills or with DEVELOP.</td></tr>
+<tr><td class="k">GROOVE</td><td>Mid-range parts that fill in between, such as conga or snare.</td></tr>
+<tr><td class="k">FOUNDATION</td><td>Low drums that carry the base, such as a bass drum or surdo.</td></tr>
+</table>
+<p>Each role has its own length from 1 to 16 steps (ROLE LENGTH). Every role fills the same bar width, so roles with different lengths line up by time.</p>
+<p>Changing a role's STYLE, DENSITY or LENGTH generates a new pattern for that role only.</p>
+<h3 id="ur-4">GENERATE, DEVELOP and FILL</h3>
+<h4>GENERATE and LOCK</h4>
+<p>Creates new patterns for all four roles and new fills. Locked cells keep their content.</p>
+<p>While checked, clicking or tapping a grid cell locks or unlocks it; velocity dragging is off. A locked cell, filled or empty, keeps its content through GENERATE, automatic regeneration and the playback changes of DEVELOP, VARIATION, REST, GHOST, ACCENT and FILL.</p>
+<h4>DEVELOP</h4>
+<p>How much the other bars change against the theme bars (bars 1 and 5). Hits are added and removed following the rules of the selected style's pattern generator. At 0 every bar plays the same. TIMELINE and locked cells do not change. The result is part of the pattern: the grid draws it as filled cells, and the same settings always give the same result. Editing a cell changes the theme pattern, and DEVELOP is applied to it again. Double-click or double-tap to return to the default.</p>
+<h4>FILL</h4>
+<p>Fill amount, a continuous value (default 50%): it sets the fill length (up to 8 beats) and which sourced pattern the style uses; 0 means no fills. A higher value does not always give more hits, because each style switches between the patterns its sources give. BARS decides where fills appear (the last bar of the phrase). The fill type follows the LEAD role's style. Double-click or double-tap to return to the default.</p>
+<figure><img class=narrow width=668 height=362 src="img/ur_c_help_fill_en.png" alt="Help box for FILL in the function matrix." loading="lazy">
+<figcaption>Help box for FILL in the function matrix.</figcaption></figure>
+<p>Where fills are placed depends on BARS:</p>
+<ul>
+<li>BARS 1: no fills.</li>
+<li>BARS 2 to 3: a short fill in the last bar.</li>
+<li>BARS 4 to 8: a main fill in the last bar.</li>
+</ul>
+<ul>
+<li>A long fill can start in the bar before, but never in bar 1 or bar 5.</li>
+<li>ROLE FILL sets how much each role takes part; at 0 the role plays its theme. TIMELINE does not change in fills.</li>
+<li>Locked cells keep their content in fills.</li>
+<li>A line along the top edge of a bar tab marks a fill: full width is a main fill, half width is a short fill.</li>
+</ul>
+<h3 id="ur-5">STEP EDIT</h3>
+<p>Chooses what the grid edits. VELOCITY: add or remove hits and change their velocity. PROBABILITY, DECAY, RATCHET, RATCHET COUNT and COUNT PROBABILITY: one value per step, separately for each bar and voice.</p>
+<figure><img width=805 height=431 src="img/ur_c_step_velocity.png" alt="VELOCITY." loading="lazy">
+<figcaption>VELOCITY.</figcaption></figure>
+<p>The values are kept separately for each bar and each voice. They are included in DRAG MIDI.</p>
+<p>Editing in PROBABILITY, DECAY, RATCHET, RATCHET COUNT and COUNT PROBABILITY:</p>
+<p>Drag along a voice row: left and right choose the step, up and down set the value; the drag stays on the row where it started. Click or tap the same step twice quickly to reset it.</p>
+<table>
+<tr><td class="k">VELOCITY</td><td>One row per voice, one cell per step. Click or tap a cell to add or remove a hit. Drag up or down on a cell to change its velocity. Cells with only an outline are notes added during playback; they are not stored in the grid.</td></tr>
+<tr><td class="k">PROBABILITY</td><td>Chance that each hit plays, drawn again every time (default 100%).</td></tr>
+<tr><td class="k">STEP DECAY</td><td>Makes the hit on this step ring longer than the role's DECAY; it can only lengthen (default 0 = unchanged). For MIDI output it lengthens the note.</td></tr>
+<tr><td class="k">RATCHET</td><td>Chance that the hit is repeated several times within its step (default 0). The number of repeats is set in RATCHET COUNT.</td></tr>
+<tr><td class="k">RATCHET COUNT</td><td>Number of repeats within one step when RATCHET happens: 2, 3, 4, 6, 8, 12, 16, 24 or 32 (default 2).</td></tr>
+<tr><td class="k">COUNT PROBABILITY</td><td>When RATCHET happens, the chance that the count is picked at random instead of RATCHET COUNT: from the counts up to RATCHET COUNT, or a single hit (default 0).</td></tr>
+</table>
+<figure><img width=805 height=431 src="img/ur_c_step_probability.png" alt="PROBABILITY." loading="lazy">
+<figcaption>PROBABILITY.</figcaption></figure>
+<figure><img width=805 height=431 src="img/ur_c_step_ratchetcount.png" alt="RATCHET COUNT." loading="lazy">
+<figcaption>RATCHET COUNT.</figcaption></figure>
+<h3 id="ur-6">Sampler</h3>
+<p>In the instrument version, each voice can play a sample instead of the built-in sound. Click or tap the sample icon or the file name next to a voice to open its SAMPLER editor. The MIDI version has no sampler.</p>
+<ul>
+<li>Drop an audio file onto a voice to load it.</li>
+<li>Long press the sample icon, or right-click it on Mac, to remove the sample.</li>
+<li>Stereo samples are mixed to mono.</li>
+</ul>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_empty.png" alt="SAMPLER editor with no sample loaded." loading="lazy">
+<figcaption>SAMPLER editor with no sample loaded.</figcaption></figure>
+<h4>Loading and playback</h4>
+<table>
+<tr><td class="k">SAMPLER</td><td>Sample settings for the voice named here. Close with CLOSE, or click or tap the dark area outside.</td></tr>
+<tr><td class="k">CLOSE</td><td>Closes the SAMPLER editor. Changes are already applied.</td></tr>
+<tr><td class="k">LOAD SAMPLE</td><td>Chooses an audio file for this voice. The voice then plays the sample instead of the built-in sound. The audio is stored with the project.</td></tr>
+<tr><td class="k">SAMPLE NAME</td><td>Name of the loaded sample, LOADING while a file is being read, or NO SAMPLE.</td></tr>
+<tr><td class="k">PLAY MODE</td><td>Each press switches ONE SHOT, LOOP and SYNC LOOP. ONE SHOT plays from START to END once. LOOP repeats that region. SYNC LOOP stretches the region to the number of BEATS at the current tempo.</td></tr>
+<tr><td class="k">REVERSE</td><td>Plays the sample backward.</td></tr>
+<tr><td class="k">BEATS</td><td>Length of the SYNC LOOP region in beats, from 1 to 128.</td></tr>
+<tr><td class="k">SLICE</td><td>Divides the sample into slices. The voice's pitch note chooses which slice plays: MIDI note 24 plays the first slice, and each semitone up plays the next one.</td></tr>
+<tr><td class="k">SLICES</td><td>Number of slices, from 2 to 36. Available while SLICE is on. Changing it resets the slice boundaries to equal parts.</td></tr>
+<tr><td class="k">CLEAR</td><td>Removes the sample from this voice. The voice plays the built-in sound again.</td></tr>
+<tr><td class="k">WAVEFORM</td><td>Waveform of the sample. Drag near the START or END marker to move it; the marker nearest to where you start is moved. In SLICE mode you move the slice boundaries instead. Moving marks show the grains that are sounding.</td></tr>
+</table>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_syncloop.png" alt="SYNC LOOP with BEATS set to 8. S and E are the START and END markers." loading="lazy">
+<figcaption>SYNC LOOP with BEATS set to 8. S and E are the START and END markers.</figcaption></figure>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_slice8.png" alt="SLICE with 8 slices. The note names under the waveform are the notes that play each slice." loading="lazy">
+<figcaption>SLICE with 8 slices. The note names under the waveform are the notes that play each slice.</figcaption></figure>
+<h4>Granular playback, pitch and gain</h4>
+<table>
+<tr><td class="k">GRAIN SIZE / DENSITY</td><td>Granular playback. Left and right set GRAIN SIZE, the length of each grain. Up and down set DENSITY, grains per second; at the lowest DENSITY the sample plays normally. The minus and plus buttons step one axis; hold to repeat.</td></tr>
+<tr><td class="k">SPRAY / JITTER</td><td>Left and right set SPRAY, random spread of where each grain starts. Up and down set JITTER, random variation of the time between grains. They have an effect when DENSITY is above its lowest value. The minus and plus buttons step one axis; hold to repeat.</td></tr>
+<tr><td class="k">GRAIN SHAPE</td><td>Envelope of each grain: 0 is flat with hard edges, 100% fades in and out smoothly (default 0). Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">SAMPLE PITCH</td><td>Pitch of the sample in semitones, from -48 to +48 (default 0). The role FREQUENCY is added. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">GAIN</td><td>Volume of the sample, from 0 to 8 times (default 1 times). Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h4>Presets</h4>
+<table>
+<tr><td class="k">PRESET</td><td>Name of the preset last saved or loaded on this voice, or NONE. Results such as SAVED appear here for a few seconds.</td></tr>
+<tr><td class="k">SAVE</td><td>Overwrites the current preset with the sample and all settings. Without a current preset it works like SAVE AS. Needs a loaded sample.</td></tr>
+<tr><td class="k">SAVE AS</td><td>Saves a new preset under a name you enter. The preset contains a copy of the sample and all settings. Needs a loaded sample.</td></tr>
+<tr><td class="k">LOAD</td><td>Shows the saved presets. Choose one to load its sample and settings onto this voice.</td></tr>
+<tr><td class="k">DELETE</td><td>Shows the saved presets. Choose one and confirm to delete it. This cannot be undone.</td></tr>
+<tr><td class="k">PRESET LIST</td><td>Saved presets with the date they were created. CANCEL or a click or tap outside closes the list.</td></tr>
+<tr><td class="k">PRESET NAME</td><td>Name for the new preset. Return or SAVE saves it; CANCEL closes without saving.</td></tr>
+</table>
+<p>Presets are stored in Application Support/UniversalRhythm/SamplerPresets of the program that saves them. Each preset is a folder with a copy of the sample and the settings.</p>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_saveas.png" alt="SAVE AS dialog." loading="lazy">
+<figcaption>SAVE AS dialog.</figcaption></figure>
+<h3 id="ur-7">Multi-Output (Instrument Version)</h3>
+<p>In Logic Pro the instrument version can be loaded as Stereo or as Multi-Output. Logic shows the Multi-Output version as 25x Stereo.</p>
+<p>The MULTI-OUTPUT checkbox is in the HUE panel of the instrument version.</p>
+<table>
+<tr><td class="k">MULTI-OUTPUT</td><td>Off: all nine voices play on the main stereo output. On: a voice plays on its own output while the host uses that output; the main output keeps the rest. Saved with the project.</td></tr>
+</table>
+<h4>Setting up in Logic Pro</h4>
+<ul>
+<li>In the instrument slot choose MADZINE &gt; Universal Rhythm Drums &gt; Multi-Output (25x Stereo).</li>
+<li>If the Multi-Output option is not in the menu: load the Stereo version, then replace it in the same slot with Universal Rhythm Drums again and choose Multi-Output, or restart Logic.</li>
+<li>The instrument track itself carries Lead 1.</li>
+<li>In the Mixer, click the + button on the instrument channel strip to add auxes. They are added in the order shown in the table below.</li>
+</ul>
+<table>
+<tr><td class="k">Instrument track</td><td>Lead 1</td></tr>
+<tr><td class="k">Aux 1</td><td>Lead 2</td></tr>
+<tr><td class="k">Aux 2</td><td>Timeline 1</td></tr>
+<tr><td class="k">Aux 3</td><td>Timeline 2</td></tr>
+<tr><td class="k">Aux 4</td><td>Groove 1</td></tr>
+<tr><td class="k">Aux 5</td><td>Groove 2</td></tr>
+<tr><td class="k">Aux 6</td><td>Groove 3</td></tr>
+<tr><td class="k">Aux 7</td><td>Foundation 1</td></tr>
+<tr><td class="k">Aux 8</td><td>Foundation 2</td></tr>
+<tr><td class="k">Aux 9 - 24</td><td>No sound (Unused 10 to 25). No need to add them.</td></tr>
+</table>
+<h4>Where each voice is heard</h4>
+<ul>
+<li>Loaded as Stereo, all nine voices play on the instrument track.</li>
+<li>Loaded as Multi-Output with MULTI-OUTPUT unchecked, all nine voices play on the instrument track.</li>
+<li>Loaded as Multi-Output with MULTI-OUTPUT checked, a voice whose aux has not been added yet plays on the instrument track. Once its aux exists, the voice plays only on that aux.</li>
+<li>SOLO, MUTE, the voice settings, the step values and the samples go with each voice to its output.</li>
+</ul>
+<h4>Limits</h4>
+<ul>
+<li>The number of outputs is fixed at 25 because Logic did not load the multi-output version with other numbers. 16 of them are silent.</li>
+<li>Each output is soft-limited separately, so the sum of the outputs in Multi-Output is not identical to the Stereo sound.</li>
+<li>Multi-Output applies only to the instrument version. The MIDI version has no multiple outputs.</li>
+</ul>
+<h3 id="ur-8">DRAG MIDI and Recording MIDI</h3>
+<h4>DRAG MIDI</h4>
+<p>Press and drag out to get a MIDI file of all bars as they currently play, including fills, DEVELOP, step values, SWING, mute and solo. Drop it on a track in your DAW or in Finder. Clicking without dragging does nothing. PROBABILITY is drawn again for every drag.</p>
+<ul>
+<li>The file is a standard MIDI file (type 0) on channel 10, as long as the number of BARS.</li>
+<li>File name: "UniversalRhythm &lt;style&gt; &lt;tempo&gt; BPM.mid".</li>
+<li>Tempo: the host tempo.</li>
+<li>Note names on screen follow Logic: C3 = MIDI note 60.</li>
+</ul>
+<h4>Recording the MIDI version into a track</h4>
+<p>In Logic Pro, open the menu of the MIDI FX plugin and choose Record MIDI to Track Here.</p>
+<h4>Recording the instrument version into a track</h4>
+<p>Procedure from the Logic Pro user guide (route MIDI internally to software instrument tracks):</p>
+<ul>
+<li>Track 1: Universal Rhythm Drums in the instrument slot.</li>
+<li>Add track 2, a software instrument track that receives the notes.</li>
+<li>Select track 2. In the Track inspector, set Internal MIDI In to Instrument Output &gt; track 1.</li>
+<li>Set the Record menu of track 2 to Internal MIDI In, turn on Record Enable on track 2 and record.</li>
+<li>The notes are on channel 10. The MIDI In Channel of track 2 must accept channel 10.</li>
+</ul>
+<h3 id="ur-9">Automation and MIDI CC</h3>
+<p>The sliders, menus, on/off buttons and checkboxes are host parameters in the plugins. They can be automated and controlled with MIDI CC in Logic Pro. This includes STYLE, the role and master sliders, the role STYLE menus, voice notes, SOLO, MUTE, SWING, BARS, DEVELOP, FILL, FOLLOW, the STEP EDIT page, BRIGHTNESS and SPREAD.</p>
+<p>In the instrument version, the SAMPLER settings are also parameters: 14 per voice (START, END, play mode, BEATS, REVERSE, SLICE, SLICES, GRAIN SIZE, DENSITY, SPRAY, JITTER, GRAIN SHAPE, PITCH, GAIN). Their names include the voice, for example "Timeline 1 Start".</p>
+<p>Not parameters: GENERATE, LOCK, the bar tabs, the grid cells and step values, enlarging a voice row, HELP and the help language, HUE, LOAD SAMPLE, CLEAR, SAVE, SAVE AS, preset LOAD and DELETE, and slice boundaries.</p>
+<h2 id="ct">4. ChaosTrio</h2>
+<h3 id="ct-1">Introduction</h3>
+<p>ChaosTrio is an audio effect by MADZINE with three slots. Each slot runs one of three effects: DELAY, KARPLUS or weiii Documenta, or is set to NONE (no effect). Five routings decide how the input passes through the three slots. Each slot has its own chaos signal (a Lorenz attractor) that modulates its effect.</p>
+<p>An Audio Unit (AUv3) effect installed with MADZINE AU Bundle.</p>
+<h3 id="ct-2">Screen Overview</h3>
+<p>The FULL screen has three areas: the title bar at the top, the routing row with five diagrams, and the three slots.</p>
+<figure><img width=1520 height=1060 src="img/ct_full_en.png" alt="FULL screen. SLOT 1 runs DELAY, SLOT 2 weiii Documenta, SLOT 3 KARPLUS. Each slot uses its own color." loading="lazy">
+<figcaption>FULL screen. SLOT 1 runs DELAY, SLOT 2 weiii Documenta, SLOT 3 KARPLUS. Each slot uses its own color.</figcaption></figure>
+<p>Double-click or double-tap a fader to return it to its default value. The parameter tables in this manual list the default of each fader.</p>
+<h4>Title bar</h4>
+<figure><img width=1520 height=86 src="img/ct_topbar_en.png" alt="Title bar: FULL / SIMPLE, MIX, UNDO, REDO, HELP with the language buttons, and the HUE button." loading="lazy">
+<figcaption>Title bar: FULL / SIMPLE, MIX, UNDO, REDO, HELP with the language buttons, and the HUE button.</figcaption></figure>
+<p>FULL / SIMPLE is described in FULL / SIMPLE; MIX in Routing and MIX; UNDO and REDO in UNDO / REDO; HELP and the language buttons in Common Controls.</p>
+<h3 id="ct-3">FULL / SIMPLE</h3>
+<table>
+<tr><td class="k">FULL / SIMPLE</td><td>FULL uses all three slots and the routing diagrams. SIMPLE uses one slot only: the input goes straight into the chosen slot, the other two slots are not processed and the routing has no effect. Returning to FULL restores all three slots and the routing. The mode and the chosen slot are saved with the project.</td></tr>
+<tr><td class="k">SLOT 1 / 2 / 3</td><td>Chooses which slot SIMPLE uses (default 1). Only this slot is shown and processed.</td></tr>
+</table>
+<p>In SIMPLE the title bar is arranged in three rows: the ChaosTrio logo with the HUE button; FULL / SIMPLE with HELP and the language buttons; MIX with UNDO and REDO. Moving slots by dragging is available only in FULL.</p>
+<figure><img width=854 height=1722 src="img/ct_simple_en.png" alt="SIMPLE screen with SLOT 1 running weiii Documenta." loading="lazy">
+<figcaption>SIMPLE screen with SLOT 1 running weiii Documenta.</figcaption></figure>
+<h3 id="ct-4">Routing and MIX</h3>
+<p>Click a diagram in the routing row to choose how the three slots are connected. The selected routing is highlighted. MIX in the title bar sets the balance between the input and the result of the three slots.</p>
+<figure><img width=1520 height=159 src="img/ct_routing_en.png" alt="Routing row. From left: SERIAL (selected), PARALLEL, SPLIT, MERGE, FEEDBACK." loading="lazy">
+<figcaption>Routing row. From left: SERIAL (selected), PARALLEL, SPLIT, MERGE, FEEDBACK.</figcaption></figure>
+<table>
+<tr><td class="k">SERIAL</td><td>Routing: input to SLOT 1, then SLOT 2, then SLOT 3, then output.</td></tr>
+<tr><td class="k">PARALLEL</td><td>Routing: the input goes to all three slots at the same time. Their outputs are averaged.</td></tr>
+<tr><td class="k">SPLIT</td><td>Routing: input to SLOT 1, then the output of SLOT 1 goes to SLOT 2 and SLOT 3 at the same time. The outputs of SLOT 2 and SLOT 3 are averaged.</td></tr>
+<tr><td class="k">MERGE</td><td>Routing: the input goes to SLOT 1 and SLOT 2 at the same time. Their outputs are averaged and go through SLOT 3.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>Routing: input to SLOT 1 then SLOT 2, and at the same time input to SLOT 3. The two results are averaged. This routing has no feedback path.</td></tr>
+<tr><td class="k">MIX</td><td>Overall dry / wet balance, 0 to 100% (default 50%). 0% outputs only the input; 100% outputs only the result of the three slots (in SIMPLE, of the chosen slot).</td></tr>
+</table>
+<h3 id="ct-5">Slots</h3>
+<p>Each slot starts with a title row: the drag handle, the slot number, the effect menu and COPY. The controls below change with the selected effect. The last five controls are the same for every effect; see Shared Slot Parameters. With NONE the slot shows only PAN and LEVEL.</p>
+<figure><img width=1520 height=818 src="img/ct_drag_en.png" alt="Dragging SLOT 1 onto SLOT 3 by its handle. The dragged slot and the target slot are outlined." loading="lazy">
+<figcaption>Dragging SLOT 1 onto SLOT 3 by its handle. The dragged slot and the target slot are outlined.</figcaption></figure>
+<table>
+<tr><td class="k">MOVE SLOT</td><td>Drag onto another slot and release to swap the two slots. The effect, all its settings and a weiii Documenta recording move together. Only in FULL. One swap is one UNDO step.</td></tr>
+<tr><td class="k">EFFECT</td><td>Chooses the effect of this slot: DELAY, weiii Documenta, KARPLUS or NONE. Each effect keeps its own settings while another effect is selected. NONE runs no effect and uses less CPU: the input passes through, and only PAN and LEVEL apply. When DELAY or KARPLUS is selected again, it starts without the sound left from before.</td></tr>
+</table>
+<h3 id="ct-6">DELAY</h3>
+<p>Stereo delay with separate left and right times, a low-pass filter in the feedback loop, reverse playback and a built-in reverb.</p>
+<figure><img width=840 height=1378 src="img/ct_delay_en.png" alt="DELAY with SYNC unchecked: L TIME and R TIME in milliseconds." loading="lazy">
+<figcaption>DELAY with SYNC unchecked: L TIME and R TIME in milliseconds.</figcaption></figure>
+<table>
+<tr><td class="k">DELAY DISPLAY</td><td>Top half is the left channel, bottom half the right. Shows the sound in the delay line, the echo marks (their size follows FEEDBACK plus CHAOS) and the REVERSE read position. Drag left or right in one half to change that channel's time: 120 points doubles or halves it, from 1 ms to 2 s. With SYNC on, every 24 points steps one note length.</td></tr>
+<tr><td class="k">SYNC</td><td>Checked: L TIME and R TIME choose note lengths that follow the tempo (the host tempo, or 120 BPM when the host gives none). The time is limited to 2 s. Unchecked: L TIME and R TIME are set in milliseconds and seconds.</td></tr>
+<tr><td class="k">REVERSE</td><td>Checked: plays the delayed sound backwards. Each channel reads its delay line in reverse, in segments as long as its delay time. The feedback loop keeps running forwards. Switching fades over about 10 ms.</td></tr>
+<tr><td class="k">L TIME</td><td>Delay time of the left channel, 1 ms to 2 s (default 250 ms). The fader travel is curved so short times are easier to set. With SYNC on, it chooses a note length from 1/32T to 1/1D instead (default 1/8). T is triplet, D is dotted.</td></tr>
+<tr><td class="k">R TIME</td><td>Delay time of the right channel, 1 ms to 2 s (default 250 ms). The fader travel is curved so short times are easier to set. With SYNC on, it chooses a note length from 1/32T to 1/1D instead (default 1/8). T is triplet, D is dotted.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>How much of the delayed sound is fed back into the delay line, 0 to 95% (default 30%). Higher values give more repeats.</td></tr>
+<tr><td class="k">TONE</td><td>Low-pass filter inside the feedback loop, 0 to 100% (default 80%). The cutoff goes from 120 Hz at 0% up to no filtering at 100%. Lower values make each repeat darker.</td></tr>
+<tr><td class="k">REVERB SEND</td><td>Amount of the delayed sound sent to the reverb inside DELAY, 0 to 100% (default 0%). The reverb return is added to the delay output and follows DRY WET. At 0% the reverb is not processed.</td></tr>
+<tr><td class="k">REVERB ROOM</td><td>Room size of the reverb, 0 to 100% (default 50%). Has an effect only when REVERB SEND is above 0%.</td></tr>
+<tr><td class="k">REVERB TONE</td><td>Brightness of the reverb, 0 to 100% (default 40%). Lower values make the reverb tail darker. Has an effect only when REVERB SEND is above 0%.</td></tr>
+<tr><td class="k">REVERB DECAY</td><td>Length of the reverb tail, 0 to 100% (default 60%). Has an effect only when REVERB SEND is above 0%.</td></tr>
+</table>
+<figure><img width=840 height=1378 src="img/ct_delay_sync_en.png" alt="DELAY with SYNC checked: L TIME and R TIME show note lengths." loading="lazy">
+<figcaption>DELAY with SYNC checked: L TIME and R TIME show note lengths.</figcaption></figure>
+<h3 id="ct-7">KARPLUS</h3>
+<p>24 resonating strings excited by the sound entering the slot.</p>
+<figure><img width=840 height=1378 src="img/ct_karplus_en.png" alt="KARPLUS: the strings display (two rows of 12 keys) and its faders." loading="lazy">
+<figcaption>KARPLUS: the strings display (two rows of 12 keys) and its faders.</figcaption></figure>
+<table>
+<tr><td class="k">STRINGS</td><td>24 strings tuned in semitones over two octaves, starting at the PITCH note. The lower row is the lower octave, the upper row the higher octave. Drag up or down on a key to set that string's level (0 to 100%); one drag can sweep across several keys. The fill shows the setting; the narrow bar at the right edge of a key shows the string's current energy. Double-click or double-tap a key to return it to 100%.</td></tr>
+<tr><td class="k">PITCH</td><td>Note of the lowest string, from G0 to F7 in semitone steps (default C2). All 24 strings move together and stay in equal temperament (A = 440 Hz). The strings are excited by the sound entering the slot.</td></tr>
+<tr><td class="k">DRIFT</td><td>Fixed detune between the channels, up to 3 semitones (default 0). Positive values lower the left-channel strings and raise the right-channel strings; negative values do the opposite.</td></tr>
+<tr><td class="k">STIFF</td><td>String stiffness, 0 to 100% (default 0%). Higher values shift the overtones away from whole-number ratios, like a stiff metal string. The right-channel strings get up to 1.3 times more. 0% is off.</td></tr>
+<tr><td class="k">DECAY</td><td>How long the strings ring, 0 to 100% (default 50%). Up to 90% the ring time goes from 0.05 s to 20 s, the same for every pitch. Above 90% the strings sustain on their own (self-oscillation).</td></tr>
+<tr><td class="k">LPF</td><td>Brightness of the strings, 0 to 100% (default 100%, fully open). Lower values damp the high overtones more.</td></tr>
+<tr><td class="k">VERB</td><td>0%: each string resonates on its own. Higher values pass energy between the strings, spread their tuning by up to half a semitone and add a room reverb to the string sound (default 0%).</td></tr>
+<tr><td class="k">DIFFUSE</td><td>Amount of the diffuser inside each string, 0 to 100% (default 0%). Smears the attack and makes the strings ring longer. 0% is off.</td></tr>
+</table>
+<h3 id="ct-8">weiii Documenta</h3>
+<p>Records the sound entering the slot, cuts it into slices and plays them back with up to 8 voices.</p>
+<figure><img width=840 height=1378 src="img/ct_weiii_en.png" alt="weiii Documenta with a recording: status line, waveform with slice marks, faders and the EQ curve." loading="lazy">
+<figcaption>weiii Documenta with a recording: status line, waveform with slice marks, faders and the EQ curve.</figcaption></figure>
+<table>
+<tr><td class="k">REC</td><td>Press to start recording the sound entering this slot; press again to stop. Starting a new recording replaces the old one. Up to 60 seconds; after that nothing more is written. Slices are detected while recording.</td></tr>
+<tr><td class="k">PLAY / LOOP</td><td>Each press switches between LOOP and PLAY (from stopped, it starts in LOOP). LOOP repeats the current slice. PLAY plays the slices in order and starts again from the beginning at the loop end. With no slices, both repeat up to the loop end.</td></tr>
+<tr><td class="k">STOP / CLEAR</td><td>Press to stop playback. Hold for 2 seconds to clear the recording and its slices.</td></tr>
+<tr><td class="k">SETUP</td><td>Opens the SETUP panel of this slot: WAV loading and saving, MORPH TIME, MORPH AMOUNT and MORPH TARGETS.</td></tr>
+<tr><td class="k">STATUS</td><td>RECORDING, RECORDED or EMPTY; LOAD FAILED or SAVE FAILED after a failed WAV operation. LENGTH is the recorded time in seconds. SLICES is the number of detected slices.</td></tr>
+<tr><td class="k">WAVEFORM</td><td>The recording: left channel on top, right on the bottom. Lines mark the slice starts, the moving lines show the playback position of each voice, and the record position is shown while recording. Drag the loop end line left or right to set where playback loops, 1 to 100% of the recording.</td></tr>
+<tr><td class="k">THRESHOLD</td><td>Level that starts a new slice: a slice begins where the recorded sound rises past this level. 0 to 10, where 10 is full scale (default 1, which is -20 dB). The fader travel is curved. Changing it after recording detects the slices again.</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>Shortest slice length used when the slices are detected again, 1 ms to 1000 ms (default 50 ms). The fader travel is exponential: 50% is 100 ms. Changing it after recording detects the slices again.</td></tr>
+<tr><td class="k">SCAN</td><td>Chooses the slice to play (default 0%). At 0% playback moves through the slices by itself. Above 1%, 0 to 100% maps from the first slice to the last. Needs at least two slices. CHAOS AMT also moves this position.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>Feeds the output back into itself with soft saturation, 0 to 100% (default 0%). Works without any input.</td></tr>
+<tr><td class="k">SPEED</td><td>Playback speed (default 1x). 0% is -8x (backwards), 25% is 0 (stopped), 50% is 1x, 100% is 8x.</td></tr>
+<tr><td class="k">POLY</td><td>Number of voices, 1 to 8 (default 1). Extra voices play randomly chosen slices at random speeds from 0.5x to 2x, are spread across the stereo field, and jump to other slices at intervals set by CHAOS RATE. The output is divided by the number of voices.</td></tr>
+<tr><td class="k">SHAPE</td><td>Volume envelope applied to each slice (default 0%). 0%: no envelope, the original sound. Around 33%: each slice fades out over its length. 100%: each slice fades in over its length.</td></tr>
+<tr><td class="k">MORPH</td><td>Hold: the parameters turned on in MORPH TARGETS glide to random values over MORPH TIME and stay there while held. Release: they glide back to their settings over MORPH TIME. The size of the change follows MORPH AMOUNT and the slot's chaos signal.</td></tr>
+<tr><td class="k">EQ</td><td>Three-band EQ on the weiii Documenta output. Drag near a band: left or right sets its frequency (LOW 40 to 500 Hz, MID 200 to 5000 Hz, HIGH 1000 to 16000 Hz; defaults 80, 2500 and 12000 Hz), up or down sets its gain from -12 to +12 dB (default 0 dB, the center line). During MORPH the curve shows the values in use.</td></tr>
+</table>
+<h4>SETUP panel</h4>
+<figure><img width=840 height=1378 src="img/ct_weiii_setup_en.png" alt="SETUP panel of SLOT 2, opened with the gear button." loading="lazy">
+<figcaption>SETUP panel of SLOT 2, opened with the gear button.</figcaption></figure>
+<table>
+<tr><td class="k">CLOSE</td><td>Closes the SETUP panel. Clicking or tapping the dark area outside the panel also closes it.</td></tr>
+<tr><td class="k">LOAD WAV</td><td>Loads a WAV file as this slot's recording, replacing the current one. Up to the first 60 seconds (at 48 kHz) are used. Shows LOAD FAILED if the file cannot be read.</td></tr>
+<tr><td class="k">SAVE WAV</td><td>Saves this slot's recording as a WAV file. Available only when there is a recording. Shows SAVE FAILED if saving fails.</td></tr>
+<tr><td class="k">MORPH TIME</td><td>Glide time of MORPH, both toward the random values and back, 0 to 20 s (default 1 s).</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>Size of the random changes made by MORPH, 0 to 5x (default 1x).</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>Chooses which parameters MORPH changes. Check a box to include that parameter, uncheck it to leave the parameter out. Default: all checked except THRESHOLD and MIN SLICE TIME.</td></tr>
+</table>
+<h3 id="ct-9">Shared Slot Parameters</h3>
+<p>These five controls are at the bottom of every slot when DELAY, KARPLUS or weiii Documenta is selected. With NONE only PAN and LEVEL are shown.</p>
+<table>
+<tr><td class="k">DRY WET</td><td>Balance between the sound entering this slot and the effect sound, 0 to 100% (default 50%).</td></tr>
+<tr><td class="k">PAN</td><td>Stereo position of this slot's output, from LEFT 100% to RIGHT 100% (default CENTER). Linear pan law: at CENTER each channel is at half level.</td></tr>
+<tr><td class="k">LEVEL</td><td>Output level of this slot, 0 to 6x (default 3x, +9.5 dB). Shown as a multiplier and in dB; below 0.001x it shows MUTE.</td></tr>
+<tr><td class="k">CHAOS AMT</td><td>Amount of this slot's chaos signal (a Lorenz attractor), 0 to 100% (default 0%). DELAY: changes L TIME and R TIME by up to half an octave, and pushes FEEDBACK and the reverb. KARPLUS: random pitch drift of each string, up to 1 semitone. weiii Documenta: moves the SCAN position and sets the size of MORPH changes. 0% turns the chaos modulation off.</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>Speed of this slot's chaos signal, 0.01 to 2.00 (default 0.50). In weiii Documenta it also sets how often the extra POLY voices jump to another slice (CHAOS RATE x 2 per second on average).</td></tr>
+</table>
+<h3 id="ct-10">COPY / PASTE</h3>
+<figure><img width=1520 height=76 src="img/ct_copy_en.png" alt="COPY mode with SLOT 1 as the source: SLOT 1 shows EXIT, the other slots show PASTE." loading="lazy">
+<figcaption>COPY mode with SLOT 1 as the source: SLOT 1 shows EXIT, the other slots show PASTE.</figcaption></figure>
+<table>
+<tr><td class="k">COPY / PASTE / EXIT</td><td>COPY marks this slot as the source. The other slots then show PASTE: pressing it copies the effect and all settings of the source into that slot; for weiii Documenta the recording is copied too. Each PASTE is one UNDO step. COPY mode stays on after pasting; press EXIT on the source slot to leave it.</td></tr>
+</table>
+<h3 id="ct-11">UNDO / REDO</h3>
+<table>
+<tr><td class="k">UNDO</td><td>Undoes the last change made on screen, up to 5 steps. One fader drag, one menu choice, one switch, one slot move, one PASTE, one algorithm change, one recording and one STOP / CLEAR clear each count as one step. Host automation and preset loading are not steps. The history is not saved.</td></tr>
+<tr><td class="k">REDO</td><td>Redoes a change that was undone with UNDO. Making a new change clears the steps that can be redone.</td></tr>
+</table>
+<h3 id="ct-12">Automation and MIDI CC</h3>
+<p>Every fader, button, checkbox and menu in the slots, the effect menu of each slot, the routing and MIX are AU parameters and can be automated in the host. In the host's parameter list, slot parameters start with the slot name, for example Slot 1 Delay Time L. While automation plays, the controls on screen follow the parameter values.</p>
+<p>The FULL / SIMPLE mode and the slot used by SIMPLE are also parameters (Simple Mode, Simple Mode Slot). UNDO, REDO, COPY / PASTE, moving slots, HUE, HELP and the help language are not parameters.</p>
+<h2 id="os">5. Oscilloscope</h2>
+<h3 id="os-1">Introduction</h3>
+<p>Oscilloscope displays the incoming audio in three panels: OSCILLOSCOPE (waveform), SPECTRUM (frequency spectrum of the left and right channels) and FOURIER BOX (a 3D view of the waveform split into its frequency components). It is a display only: the audio passes through unchanged.</p>
+<h4>Formats</h4>
+<ul>
+<li>Audio Unit effect (type aufx), listed in the host as MADZINE: Oscilloscope.</li>
+</ul>
+<h4>Loading in a host</h4>
+<p>Insert MADZINE: Oscilloscope in an audio effect slot of the track or bus you want to see. The display shows the audio arriving at that slot. In Logic Pro, it is an Audio FX plugin.</p>
+<h3 id="os-2">Screen Overview</h3>
+<figure><img width=1520 height=979 src="img/os_overview_en.png" alt="Default window. Title bar at the top; OSCILLOSCOPE above, SPECTRUM and FOURIER BOX side by side below." loading="lazy">
+<figcaption>Default window. Title bar at the top; OSCILLOSCOPE above, SPECTRUM and FOURIER BOX side by side below.</figcaption></figure>
+<h4>Title bar</h4>
+<p>From right to left: the settings button (gear), the HUE button, the three language buttons and the HELP button.</p>
+<table>
+<tr><td class="k">Gear</td><td>Opens the settings menu. Click or tap anywhere outside the menu to close it.</td></tr>
+<tr><td class="k">HUE</td><td>Opens the color panel. The icon shows the current interface color.</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>Chooses the language of the help box: Chinese, English or Japanese. The choice is kept on this device and is not saved in the project. It can be changed while help mode is off.</td></tr>
+<tr><td class="k">HELP</td><td>Turns help mode on or off. While help mode is on, pointing at a control or display shows what it does. Controls still work while help mode is on. Press again to turn help mode off.</td></tr>
+</table>
+<h4>Panel arrangement</h4>
+<p>The three panels are arranged automatically from the window size: two rows (the default window), one row in a wide window, or one column in a tall window. The arrangement that gives the panels the largest size is used.</p>
+<figure><img width=1520 height=383 src="img/os_layout_row_en.png" alt="Wide window: the three panels in one row." loading="lazy">
+<figcaption>Wide window: the three panels in one row.</figcaption></figure>
+<figure><img width=1520 height=1991 src="img/os_layout_stacked_en.png" alt="Tall window: the three panels in one column." loading="lazy">
+<figcaption>Tall window: the three panels in one column.</figcaption></figure>
+<h4>Moving panels</h4>
+<table>
+<tr><td class="k">Handle (six dots)</td><td>Drag this handle over another panel to move this panel to that position. The panel order is saved.</td></tr>
+</table>
+<h3 id="os-3">OSCILLOSCOPE</h3>
+<figure><img width=1520 height=402 src="img/os_panel_scope.png" alt="OSCILLOSCOPE with TRIGGER checked: the level line, the trigger status (AUTO TRIGGERED), and the grid labels with the time zoom bar at the bottom." loading="lazy">
+<figcaption>OSCILLOSCOPE with TRIGGER checked: the level line, the trigger status (AUTO TRIGGERED), and the grid labels with the time zoom bar at the bottom.</figcaption></figure>
+<table>
+<tr><td class="k">OSCILLOSCOPE</td><td>Waveform of the input, with left and right mixed to mono. The grid has 10 divisions across. The labels below show time per division, the total time (when there is room) and full scale per division. The dashed line is COMPONENT SUM. With TRIGGER on, the trigger level line and the trigger status appear.</td></tr>
+<tr><td class="k">TRIGGER</td><td>Checkbox that turns the trigger on or off. On: OSCILLOSCOPE starts the display where the waveform crosses TRIGGER LEVEL, following the mode and direction in the settings menu, and shows the level line and the trigger status. Off: the waveform position is aligned automatically.</td></tr>
+<tr><td class="k">TRIGGER LEVEL</td><td>Sets the trigger level, shown as a line on OSCILLOSCOPE. The range runs from the top to the bottom of the visible grid, so the matching full-scale value also depends on Y GAIN. The bubble shows the full-scale value while dragging. Double-click or double-tap to return to 0.</td></tr>
+<tr><td class="k">Time zoom bar</td><td>Time zoom bar under the waveform. Drag right to zoom in (shorter time across the screen), drag left to zoom out (longer time). The fill shows the zoom amount. Double-click or double-tap to return to the default length. The time labels follow the zoom. Saved with the project; not automatable.</td></tr>
+<tr><td class="k">PEAK</td><td>PEAK: the largest absolute sample value in the displayed waveform, where 1 is full scale. The second number is the sample rate in kHz.</td></tr>
+</table>
+<p>The trigger mode (AUTO / NORMAL / SINGLE), the trigger direction (RISING / FALLING), Y GAIN and COMPONENT SUM are in the settings menu.</p>
+<h3 id="os-4">SPECTRUM</h3>
+<figure><img width=1476 height=736 src="img/os_panel_spec.png" alt="SPECTRUM with a reference file loaded. The level meters are on the right, the correlation strip at the bottom." loading="lazy">
+<figcaption>SPECTRUM with a reference file loaded. The level meters are on the right, the correlation strip at the bottom.</figcaption></figure>
+<table>
+<tr><td class="k">SPECTRUM</td><td>Frequency spectrum of the left and right channels, 20 Hz to 20 kHz on a logarithmic axis, level in dB. A loaded reference file appears as a separate curve. Press and hold, or drag, to read the frequency at that position. With CORRELATION on, the strip at the bottom shows left and right correlation.</td></tr>
+<tr><td class="k">LEFT</td><td>Checkbox. When checked, SPECTRUM shows the left channel curve. The checked box is filled with the curve color.</td></tr>
+<tr><td class="k">RIGHT</td><td>Checkbox. When checked, SPECTRUM shows the right channel curve. The checked box is filled with the curve color.</td></tr>
+<tr><td class="k">CORRELATION</td><td>Checkbox. When checked, SPECTRUM shows the correlation strip at the bottom. For each frequency band it shows how alike the left and right channels are: +1 identical, 0 unrelated, -1 opposite polarity. The line breaks where the level is too low to measure.</td></tr>
+<tr><td class="k">FILL</td><td>Checkbox. When checked, SPECTRUM fills the area under the left and right curves.</td></tr>
+<tr><td class="k">REFERENCE</td><td>Reference file status: no file loaded, analysing, the loaded file name, or a load failure. When a file is loaded, the word REFERENCE is shown in the reference curve color.</td></tr>
+<tr><td class="k">Correlation scale</td><td>Scale of the correlation strip: top +1 (left and right identical), bottom -1 (opposite polarity), middle line 0.</td></tr>
+<tr><td class="k">Level meter</td><td>Peak level of the left and right channels. The lines mark -6, -12, -24 and -48 dB below full scale; the bottom is -60 dB. The short line above each bar holds the recent peak briefly, then falls.</td></tr>
+</table>
+<p>Reference files are loaded and cleared in the settings menu (REFERENCE).</p>
+<h3 id="os-5">FOURIER BOX</h3>
+<figure><img width=816 height=736 src="img/os_panel_flip.png" alt="FOURIER BOX at 35 degrees: the waveform on the front face, the components as sine waves along the frequency axis." loading="lazy">
+<figcaption>FOURIER BOX at 35 degrees: the waveform on the front face, the components as sine waves along the frequency axis.</figcaption></figure>
+<figure><img width=816 height=736 src="img/os_panel_flip_side.png" alt="FOURIER BOX at 90 degrees: the side wall shows the spectrum, with a vertical line at each component." loading="lazy">
+<figcaption>FOURIER BOX at 90 degrees: the side wall shows the spectrum, with a vertical line at each component.</figcaption></figure>
+<table>
+<tr><td class="k">FOURIER BOX</td><td>3D view of the waveform split into its frequency components. Front face: the waveform. Depth: frequency, with each component drawn as a sine wave (COMPONENT LINES). Side wall: the spectrum, with a vertical line at each component. Click or tap to flip between the front view and the side view; drag sideways to set any angle from 0 to 90 degrees. Height is scaled automatically.</td></tr>
+<tr><td class="k">DEGREES / COMPONENTS</td><td>Current viewing angle of FOURIER BOX in degrees, and the number of components found.</td></tr>
+</table>
+<p>COMPONENTS, COMPONENT LINES and LOG FREQUENCY are in the settings menu.</p>
+<h3 id="os-6">Settings Menu</h3>
+<p>Opens the settings menu. Click or tap anywhere outside the menu to close it.</p>
+<figure><img width=1204 height=656 src="img/os_menu.png" alt="Settings menu: VIEW, TRIGGER and REFERENCE." loading="lazy">
+<figcaption>Settings menu: VIEW, TRIGGER and REFERENCE.</figcaption></figure>
+<h4>VIEW</h4>
+<table>
+<tr><td class="k">Y GAIN</td><td>Vertical zoom of the OSCILLOSCOPE waveform, from 0.5x to 8x (default 1x). FOURIER BOX scales itself automatically and is not affected. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">COMPONENTS</td><td>Maximum number of frequency components taken from the spectrum, from 1 to 48 (default 12). The largest peaks are chosen first; a sound with fewer peaks gives fewer components. The components are drawn as sine waves in FOURIER BOX and are added together for COMPONENT SUM. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">COMPONENT LINES</td><td>Checkbox. When checked, FOURIER BOX shows the sine wave of each component. Each component is colored by its frequency.</td></tr>
+<tr><td class="k">COMPONENT SUM</td><td>Checkbox. When checked, OSCILLOSCOPE shows a dashed line: the waveform made by adding the extracted components together.</td></tr>
+<tr><td class="k">LOG FREQUENCY</td><td>Checkbox. Checked: the FOURIER BOX frequency axis is logarithmic. Unchecked: linear. The SPECTRUM panel always uses a logarithmic axis.</td></tr>
+</table>
+<h4>TRIGGER</h4>
+<table>
+<tr><td class="k">AUTO / NORMAL / SINGLE</td><td>How OSCILLOSCOPE updates while TRIGGER is on. AUTO: updates where the waveform crosses the trigger level, and keeps updating when there is no crossing. NORMAL: updates only when the level is crossed; otherwise the last picture stays (WAITING). SINGLE: captures one crossing and stops (STOPPED). To capture again, turn TRIGGER off and on, or change the mode.</td></tr>
+<tr><td class="k">RISING / FALLING</td><td>Which direction of crossing the trigger uses while TRIGGER is on. RISING: the waveform passing the level upward. FALLING: passing it downward.</td></tr>
+</table>
+<h4>REFERENCE</h4>
+<table>
+<tr><td class="k">LOAD REFERENCE FILE</td><td>Chooses an audio file. The loudest section of the file is analysed and drawn on SPECTRUM as a fixed reference curve, for comparison with the live sound. The reference is saved with the host project.</td></tr>
+<tr><td class="k">CLEAR REFERENCE</td><td>Removes the reference curve from SPECTRUM. Available only while a reference file is loaded.</td></tr>
+</table>
+<h3 id="os-7">Automation and MIDI CC</h3>
+<p>All 14 parameters below can be written as host automation and assigned to MIDI CC in the host. Their values are saved with the host project. The following are not parameters: panel order, the FOURIER BOX angle, the time zoom, HUE and DARK / LIGHT, LOAD REFERENCE FILE, help mode and the help language.</p>
+<table>
+<tr><td class="k">Correlation</td><td>CORRELATION on SPECTRUM. On / Off.</td></tr>
+<tr><td class="k">Show Left</td><td>LEFT on SPECTRUM. On / Off.</td></tr>
+<tr><td class="k">Show Right</td><td>RIGHT on SPECTRUM. On / Off.</td></tr>
+<tr><td class="k">Show Fill</td><td>FILL on SPECTRUM. On / Off.</td></tr>
+<tr><td class="k">Clear Reference</td><td>Same as CLEAR REFERENCE. A value of 1 removes the reference curve; the parameter then returns to 0.</td></tr>
+<tr><td class="k">Trigger</td><td>TRIGGER on OSCILLOSCOPE. On / Off.</td></tr>
+<tr><td class="k">Trigger Mode</td><td>Auto / Normal / Single.</td></tr>
+<tr><td class="k">Trigger Level</td><td>TRIGGER LEVEL, -1 to 1 (default 0).</td></tr>
+<tr><td class="k">Trigger Slope</td><td>Rising / Falling.</td></tr>
+<tr><td class="k">Y Gain</td><td>Y GAIN, 0 to 100 in the host (default 25, which is 1x).</td></tr>
+<tr><td class="k">Components</td><td>COMPONENTS, 1 to 48 (default 12).</td></tr>
+<tr><td class="k">Component Lines</td><td>COMPONENT LINES. On / Off.</td></tr>
+<tr><td class="k">Component Sum</td><td>COMPONENT SUM. On / Off.</td></tr>
+<tr><td class="k">Log Frequency</td><td>LOG FREQUENCY. On / Off.</td></tr>
+</table>
+<h2 id="tk">6. theKICK</h2>
+<h3 id="tk-1">Introduction</h3>
+<p>theKICK is a kick drum synthesizer for instrument tracks, played by MIDI notes. It is listed in the host as MADZINE: theKICK.</p>
+<p>Any note with a velocity above 0 triggers the kick. PITCH sets the pitch, whichever key is played. Velocity is the accent: it changes the level, the depth of the pitch envelope and the gain before DRIVE.</p>
+<h3 id="tk-2">Screen</h3>
+<figure><img width=1520 height=950 src="img/tk_overview.png" alt="The theKICK screen." loading="lazy">
+<figcaption>The theKICK screen.</figcaption></figure>
+<table>
+<tr><td class="k">MODE</td><td>How the loaded modulation WAV changes the oscillator. The WAV plays at its original speed times RATIO, loops, and starts from the beginning on every note. Its depth starts at MOD AMOUNT and falls with MODULATION DECAY. PHASE MODULATION shifts the oscillator phase. RING MODULATION multiplies the oscillator by the WAV; below full depth part of the plain oscillator remains. EXPONENTIAL FM changes the oscillator frequency, up to 5 octaves up or down at full depth. HARD SYNC restarts the oscillator on every upward zero crossing of the WAV, raises the oscillator frequency by up to 10 octaves with the depth, and outputs only the oscillator; it stays synced at MOD AMOUNT 0. Without a WAV no mode has an effect.</td></tr>
+<tr><td class="k">WAVEFORM</td><td>At rest: the whole sound of one note at velocity 100, rendered with the current settings and scaled to its own peak. While a note plays: an oscilloscope of the signal sounding right now. The picture starts at an upward zero crossing so it does not drift, its length follows ZOOM, and its height follows the note velocity. When the note has died away, or the host stops, the whole sound returns.</td></tr>
+<tr><td class="k">ZOOM</td><td>The bar along the bottom of the waveform sets how much time is shown, always starting at 0 ms. Far left shows the whole sound, far right shows 20 ms; the travel is logarithmic. The time labels are drawn on the bar. Double-click or double-tap to show the whole sound. A display setting only: not a parameter and not saved.</td></tr>
+<tr><td class="k">MODULATION OSC STATUS</td><td>Shows the name of the loaded modulation WAV, LOADING MODULATION OSC while a file is being read, or the reason a file could not be loaded. Without a WAV it reads NO MODULATION OSC, MOD HAS NO EFFECT.</td></tr>
+<tr><td class="k">SETUP</td><td>Opens the SETUP panel: load or clear the modulation WAV, and the 2X OVERSAMPLING switch.</td></tr>
+</table>
+<h3 id="tk-3">SETUP</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_setup.png" alt="The SETUP panel." loading="lazy">
+<figcaption>The SETUP panel.</figcaption></figure>
+<table>
+<tr><td class="k">LOAD MODULATION OSC</td><td>Chooses a WAV file (16 or 24 bit) as the modulation signal. Only the first channel is used, and it is scaled so its peak is at full level. The samples are stored in the plug-in state, so they are saved with the host project.</td></tr>
+<tr><td class="k">CLEAR MODULATION OSC</td><td>Removes the loaded modulation WAV. After that, MOD AMOUNT, RATIO, MODULATION DECAY and MODE have no effect. Unavailable when no WAV is loaded.</td></tr>
+<tr><td class="k">2X OVERSAMPLING</td><td>On: the sound is calculated at twice the sample rate and filtered back down. Off: calculated at the sample rate. The level is the same either way. On by default; saved with the plug-in state.</td></tr>
+<tr><td class="k">CLOSE</td><td>Closes the SETUP panel. Clicking or tapping outside the panel also closes it.</td></tr>
+</table>
+<h3 id="tk-4">Pitch</h3>
+<table>
+<tr><td class="k">PITCH</td><td>Base frequency of the oscillator, 20 to 200 Hz (default 47 Hz). The value is always shown on the bar. Double-click or double-tap to type a number.</td></tr>
+<tr><td class="k">FREQ AMT</td><td>Depth of the pitch envelope, -100 to +100% (default 27.075%). At +100% each note starts 10 octaves above PITCH and falls back to PITCH; negative values start below PITCH and rise back. Note velocity deepens the envelope by up to 1.8 times. Double-click or double-tap to go to 0 (no pitch envelope).</td></tr>
+<tr><td class="k">FREQ DECAY</td><td>Time constant of the pitch envelope, 3.75 to 500 ms (default 17.05 ms). The middle of the travel is 80 ms. Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="tk-5">Modulation</h3>
+<table>
+<tr><td class="k">RATIO</td><td>Playback speed of the modulation WAV, 0.25x to 16x (default 1x). 1x is the original speed. The travel is logarithmic. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">MOD AMOUNT</td><td>Depth of the modulation at the start of each note, 0 to 10 (default 0). At 0, PHASE MODULATION, RING MODULATION and EXPONENTIAL FM are bypassed; HARD SYNC stays synced. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">MODULATION DECAY</td><td>Time constant of the modulation depth, 5 to 500 ms (default 136 ms). The depth starts at MOD AMOUNT and falls with this time. The middle of the travel is 80 ms. Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="tk-6">Tone and Level</h3>
+<table>
+<tr><td class="k">DRIVE</td><td>Saturation after the LPF, 0 to 10 (default 0.3). Note velocity adds gain before the saturation. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>The oscillator modulates its own phase with its output, 0 to 1 (default 0). Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">LPF</td><td>4-pole low-pass filter, 24 dB per octave, 0 to 10 (default 10). 0 is 40 Hz and 10 is 20 kHz, on a logarithmic scale. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">DECAY</td><td>Time constant of the amplitude envelope, 10 to 1000 ms (default 136 ms). Note velocity sets the level, from half level at velocity 0 to full level at velocity 127. Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="tk-7">Automation</h3>
+<p>There are 11 host parameters: Pitch, Freq Amt, Freq Decay, Decay, Drive, Mod Amount, Feedback, LPF, Mode, Ratio and Mod Decay. 2X OVERSAMPLING and ZOOM are not host parameters.</p>
+<h2 id="wd">7. weiii Documenta Instrument</h2>
+<h3 id="wd-1">Introduction</h3>
+<p>weiii Documenta Instrument is a slice sampler for instrument tracks, played by MIDI notes. A loaded WAV file is sliced automatically. It is listed in the host as MADZINE: weiii Documenta Instrument.</p>
+<p>It responds to the sustain pedal (CC 64) and to pitch bend (2 semitones up or down).</p>
+<h3 id="wd-2">Screen and Loading</h3>
+<figure><img width=1520 height=950 src="img/wd_overview.png" alt="The weiii Documenta Instrument screen." loading="lazy">
+<figcaption>The weiii Documenta Instrument screen.</figcaption></figure>
+<table>
+<tr><td class="k">LOAD</td><td>Loads a WAV file (16-bit, 24-bit or 32-bit PCM, or 32-bit float), replacing the current sound. The length limit is a number of samples: 60 seconds at 48 kHz, 30 seconds at 96 kHz. A longer file is cut and only its start is loaded; the status line then shows WAV TOO LONG, ONLY THE START WAS LOADED. Sounding voices fade out, then stop. After loading, the loop end is set to 100%, SPEED to 1x and FEEDBACK to 0%, and the slices are detected with the current THRESHOLD and MIN SLICE TIME. The sound is stored in the host project. If the file cannot be loaded, the status line shows the reason.</td></tr>
+<tr><td class="k">CLEAR</td><td>Removes the loaded sound and its slices. Sounding voices fade out, then stop. Available only when a sound is loaded.</td></tr>
+<tr><td class="k">SETUP</td><td>Opens the SETUP panel: KEY MODE, MORPH TIME, MORPH AMOUNT and MORPH TARGETS.</td></tr>
+<tr><td class="k">STATUS</td><td>Shows the file name and SLICES, the number of detected slices. Shows NO FILE when no sound is loaded, LOADING while a file is loading, the reason when loading fails, and WAV TOO LONG, ONLY THE START WAS LOADED when the loaded file was longer than the limit.</td></tr>
+<tr><td class="k">WAVEFORM</td><td>The loaded sound: left channel on top, right on the bottom. Lines mark the slice starts, and the moving lines show the playback position of each sounding voice. Drag the loop end line left or right to set where playback loops, 1 to 100% of the sound.</td></tr>
+</table>
+<h3 id="wd-3">Slices</h3>
+<table>
+<tr><td class="k">THRESHOLD</td><td>Level that starts a new slice: a slice begins where the loaded sound rises past this level. 0 to 10, where 10 is full scale (default 1, which is -20 dB). The fader travel is curved. Changing it after loading detects the slices again. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>Shortest slice length used when the slices are detected again, 1 ms to 1000 ms (default 50 ms). The fader travel is exponential: 50% is 100 ms. Changing it after loading detects the slices again. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">SCAN</td><td>Chooses the slice played in PITCH mode, and by every key when POLY is 1: 0% is the first slice, 100% the last (default 0%). Above 1%, held keys in PITCH mode follow SCAN to the new slice. Needs at least two slices. CHAOS AMT also moves this position. Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="wd-4">Playback</h3>
+<table>
+<tr><td class="k">SPEED</td><td>Playback speed (default 1x). 0% is -8x (backwards), 25% is 0 (stopped), 50% is 1x, 100% is 8x. In PITCH mode, C3 plays at this speed. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">POLY</td><td>Number of voices, 1 to 8 (default 1): how many keys can sound at once. When two or more keys sound, the voices spread across the stereo field and the level is balanced. At 1, every key plays the slice chosen by SCAN and changes only the pitch, in both KEY MODE settings. When CHAOS AMT is above 0%, voices after the first jump to random slices at random speeds from 0.5x to 2x, at intervals set by CHAOS RATE. Lowering POLY fades out the voices above the new number. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">SHAPE</td><td>Volume envelope applied to each slice (default 0%). 0%: no envelope, the original sound. Around 33%: each slice fades out over its length. 100%: each slice fades in over its length. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">FEEDBACK</td><td>Feeds the output back into itself with soft saturation, 0 to 100% (default 0%). Works without any input. Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="wd-5">MORPH</h3>
+<table>
+<tr><td class="k">MORPH</td><td>Hold: the parameters turned on in MORPH TARGETS glide to random values over MORPH TIME and stay there while held. Release: they glide back to their settings over MORPH TIME. The size of the change follows MORPH AMOUNT and the chaos signal. The faders and the EQ curve show the values in use, and the button stays lit until the glide back ends.</td></tr>
+</table>
+<h3 id="wd-6">EQ</h3>
+<table>
+<tr><td class="k">EQ</td><td>Three-band EQ on the output. Drag near a band: left or right sets its frequency (LOW 40 to 500 Hz, MID 200 to 5000 Hz, HIGH 1000 to 16000 Hz; defaults 80, 2500 and 12000 Hz), up or down sets its gain from -12 to +12 dB (default 0 dB, the center line). During MORPH the curve shows the values in use.</td></tr>
+</table>
+<h3 id="wd-7">CHAOS</h3>
+<table>
+<tr><td class="k">CHAOS AMT</td><td>Amount of the chaos signal (a Lorenz attractor), 0 to 100% (default 0%). Moves the SCAN position and sets the size of MORPH changes. Above 0%, voices after the first jump to random slices at random speeds (see POLY). 0% turns the chaos modulation off. Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>Speed of the chaos signal, 0.01 to 2.00 (default 0.50). When CHAOS AMT is above 0%, it also sets how often voices after the first jump to another slice (CHAOS RATE x 2 per second on average). Double-click or double-tap to return to the default.</td></tr>
+</table>
+<h3 id="wd-8">SETUP</h3>
+<figure><img width=1520 height=950 src="img/wd_setup.png" alt="The SETUP panel." loading="lazy">
+<figcaption>The SETUP panel.</figcaption></figure>
+<table>
+<tr><td class="k">KEY MODE</td><td>How MIDI notes choose what to play (default SLICE). SLICE: the lowest MIDI note (note 0) plays the first slice, and each semitone up plays the next slice. When the slices run out, the next key starts again from the first slice. With more than 128 slices, only the first 128 can be played from keys; the rest can only be reached with SCAN. PITCH: every key starts on the slice chosen by SCAN; C3 (MIDI note 60) plays at the SPEED setting and each semitone changes the speed by one semitone. When POLY is 1, every key works as in PITCH. Note velocity sets the volume.</td></tr>
+<tr><td class="k">MORPH TIME</td><td>Glide time of MORPH, both toward the random values and back, 0 to 20 s (default 1 s). Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>Size of the random changes made by MORPH, 0 to 5x (default 1x). Double-click or double-tap to return to the default.</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>Chooses which parameters MORPH changes. Click or tap a checkbox to turn it on or off. Default: all on except THRESHOLD and MIN SLICE TIME.</td></tr>
+<tr><td class="k">CLOSE</td><td>Closes the SETUP panel. Clicking or tapping the dark area outside the panel also closes it.</td></tr>
+</table>
+<h3 id="wd-9">Automation</h3>
+<p>There are 28 host parameters: Scan, Threshold, Min Slice Time, Loop End, Feedback, EQ Low, EQ Mid, EQ High, Speed, Poly, Shape, Morph, Morph Time, Morph Amount, Morph EQ Low, Morph EQ Mid, Morph EQ High, Morph Threshold, Morph Min Slice Time, Morph Scan, Morph Feedback, Morph Speed, EQ Low Frequency, EQ Mid Frequency, EQ High Frequency, Chaos Amount, Chaos Rate, Key Mode.</p>
+<h2 id="common">8. Common Controls</h2>
+<h3 id="common-1">HUE and BRIGHTNESS</h3>
+<p>All six plug-ins have the HUE button.</p>
+<figure><img class=narrow width=428 height=773 src="img/tk_hue.png" alt="The HUE panel (theKICK)." loading="lazy">
+<figcaption>The HUE panel (theKICK).</figcaption></figure>
+<table>
+<tr><td class="k">HUE button</td><td>Opens the color panel. The icon shows the current interface color.</td></tr>
+<tr><td class="k">HUE panel</td><td>Drag along the outer ring to choose the interface hue. Drag up or down inside the center circle to change saturation. Hue and saturation are saved when you release. DARK and LIGHT switch the background between dark and light.</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>Changes the brightness of the interface color, from -100 % to +100 %. 0 % is the original color. The gray background and gray text do not change. On the light background only the filled areas change. Double-click or double-tap to return to 0 %. Saved when you release.</td></tr>
+</table>
+<h3 id="common-2">HELP and Language</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_help_en.png" alt="Help mode on (theKICK)." loading="lazy">
+<figcaption>Help mode on (theKICK).</figcaption></figure>
+<table>
+<tr><td class="k">HELP (macOS)</td><td>Turns help mode on or off. While help mode is on, pointing at a control or display shows what it does. Controls still work while help mode is on. Press again to turn help mode off.</td></tr>
+<tr><td class="k">HELP (iPadOS, iOS)</td><td>Turns help mode on or off. While help mode is on, tapping a control or display shows what it does without changing its value. Tap the same item or the help box again to close it. Press HELP again to turn help mode off.</td></tr>
+<tr><td class="k">MOD HUB</td><td>On iPad and iPhone, the control you tap still works while HELP is on. Tap the description to close it.</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>Chooses the language of the help box: Chinese, English or Japanese. The choice is kept on this device and is not saved in the project. It can be changed while help mode is off.</td></tr>
+</table>
+<h3 id="common-3">Logic Pro: Assigning a MIDI Controller</h3>
+<ul>
+<li>Click the control in the plugin window.</li>
+<li>Press Command-L (Learn), then move the knob or slider on the MIDI controller.</li>
+<li>Press Command-L again to end Learn.</li>
+</ul>
+<h3 id="common-4">Logic Pro: Choosing the Automation Parameter</h3>
+<p>In Logic Pro, turn on Mix &gt; Autoselect Automation Parameter in Read Mode. In Read mode, clicking a control in the plugin window shows that parameter in the track's automation lane.</p>
+<h2 id="legal">9. Licenses and Trademarks</h2>
+<h3 id="legal-1">Third-Party Licenses</h3>
+<p>The full license texts are in the MADZINE AU Bundle app, under Third-Party and Font Licenses.</p>
+<table>
+<tr><td class="k">DHE-Modules</td><td>Curve formula used for the envelope SHAPE of MOD HUB and the sampler decay curve of Universal Rhythm.<br>Copyright 2018–2021 Dale H. Emery. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Rings / stmlib</td><td>KARPLUS in ChaosTrio uses parts of this code.<br>Rings: Copyright 2015 Emilie Gillet. stmlib: Copyright 2012, 2014 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Beads</td><td>SHAPE in the weiii Documenta effect of ChaosTrio and in weiii Documenta Instrument uses its grain envelope.<br>Copyright 2017 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Barlow Condensed</td><td>Font used on the screen.<br>Copyright 2017 The Barlow Project Authors. SIL Open Font License 1.1.</td></tr>
+</table>
+<h3 id="legal-2">Trademarks</h3>
+<p>Finder, GarageBand, iPad, iPadOS, iPhone, Logic, Logic Pro, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+<p>IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license.</p>
+<p>Ableton is a trademark of Ableton AG.</p>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    nav.querySelectorAll('li.open').forEach(function (li) { li.classList.remove('open'); });
+    var top = a.closest('nav > ul > li'); if (top) top.classList.add('open');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

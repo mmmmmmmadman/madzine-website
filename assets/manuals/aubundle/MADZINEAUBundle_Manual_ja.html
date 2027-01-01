@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADZINE AU Bundle ユーザーマニュアル</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#0B0B0B; color:#ECECEC; font-family:"Barlow Condensed","Noto Sans JP",-apple-system,sans-serif; font-weight:300; line-height:1.6; }
+.layout { display:grid; grid-template-columns:250px minmax(0,760px); grid-template-rows:auto 1fr;
+  grid-template-areas:"toc head" "toc main"; column-gap:56px; justify-content:center; padding:0 40px; }
+header { grid-area:head; padding:64px 0 28px; margin-bottom:40px; border-bottom:1px solid #2A2A2A; }
+.brand { font-size:16px; letter-spacing:.32em; }
+.brand a { color:#F27455; text-decoration:none; }
+h1 { font-size:48px; font-weight:300; margin:8px 0 4px; letter-spacing:.02em; }
+.sub { font-size:17px; color:#9A9A9A; }
+.langs { margin-top:10px; font-size:16px; letter-spacing:.06em; }
+.langs a { display:inline-block; color:#9A9A9A; text-decoration:none; margin-right:14px; padding:6px 0; }
+.langs a:hover, .langs a.cur { color:#F27455; }
+main { grid-area:main; min-width:0; padding-bottom:120px; }
+h2 { font-size:26px; font-weight:400; color:#F27455; margin:56px 0 16px; padding-bottom:10px;
+  border-bottom:1px solid #2A2A2A; letter-spacing:.04em; scroll-margin-top:24px; }
+main > h2:first-child { margin-top:0; }
+h3 { font-size:20px; font-weight:400; margin:26px 0 8px; }
+p { font-size:18px; color:#C9C9C9; margin:8px 0; overflow-wrap:break-word; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+td { font-size:17px; padding:8px 10px; border-bottom:1px solid #222; color:#C9C9C9; vertical-align:top; overflow-wrap:anywhere; }
+td.k { color:#ECECEC; font-weight:400; width:30%; }
+.sym { width:1.1em; height:1.1em; vertical-align:-.18em; }
+figure { margin:20px 0 16px; }
+figure img { width:100%; height:auto; border:1px solid #2A2A2A; display:block; }
+figcaption { font-size:16px; color:#9A9A9A; margin-top:6px; }
+/* 目錄：任何寬度都固定在左邊 */
+nav.toc { grid-area:toc; align-self:start; position:sticky; top:0; height:100vh; height:100dvh; overflow-y:auto;
+  padding:64px 16px 32px 0; border-right:1px solid #2A2A2A; }
+nav.toc .t { font-size:16px; color:#ECECEC; padding:0 12px 10px 16px; }
+nav.toc ul { list-style:none; margin:0; padding:0; }
+nav.toc a { display:block; color:#9A9A9A; text-decoration:none; font-size:17px; line-height:1.35;
+  padding:7px 12px 7px 14px; border-left:2px solid transparent; }
+nav.toc a:hover { color:#F27455; }
+nav.toc a.active { color:#F27455; border-left-color:#F27455; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid #2A2A2A; font-size:14px; color:#9A9A9A; }
+@media (max-width:899px) {
+  .layout { grid-template-columns:190px minmax(0,1fr); column-gap:28px; padding:0 24px 0 12px; }
+  header { padding-top:40px; } nav.toc { padding-top:40px; padding-right:8px; }
+}
+@media (max-width:600px) {
+  .layout { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:0 14px 0 4px; }
+  header { padding:24px 0 18px; margin-bottom:24px; } h1 { font-size:38px; }
+  nav.toc { padding:24px 2px 24px 0; }
+  nav.toc .t { padding-left:8px; }
+  nav.toc a { font-size:16px; padding:8px 4px 8px 6px; overflow-wrap:anywhere; }
+  .langs a { margin-right:10px; } h2 { font-size:24px; margin-top:44px; }
+  td { display:block; padding:0 0 10px; } td.k { width:auto; padding:10px 0 2px; border-bottom:0; }
+}
+@media print { nav.toc { position:static; height:auto; } }
+
+/* 兩層目錄：只展開目前的外掛 */
+h3 { font-size:22px; margin:40px 0 10px; scroll-margin-top:24px; }
+h2 + h3 { margin-top:16px; }
+h4 { font-size:19px; font-weight:400; margin:24px 0 6px; color:#ECECEC; }
+main ul { margin:10px 0; padding-left:22px; }
+main li { font-size:18px; color:#C9C9C9; margin:4px 0; }
+nav.toc ul ul { display:none; padding:0 0 8px; }
+nav.toc li.open > ul { display:block; }
+nav.toc ul ul a { font-size:16px; padding:5px 10px 5px 28px; }
+nav.toc li.open > a { color:#ECECEC; }
+nav.toc li.open > a.active { color:#F27455; }
+figure img.narrow { width:auto; max-width:100%; }
+@media (max-width:600px) { nav.toc ul ul a { padding:6px 2px 6px 12px; } main ul { padding-left:18px; } }
+@media print { nav.toc ul ul { display:block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+<div class="brand"><a href="https://madzine.work/aubundle.html">MADZINE</a></div>
+<h1>MADZINE AU Bundle</h1>
+<div class="sub">ユーザーマニュアル v1.2.0</div>
+<div class="langs"><a href="MADZINEAUBundle_Manual_en.html" lang="en">English</a> <a href="MADZINEAUBundle_Manual_ja.html" lang="ja" class=cur>日本語</a> <a href="MADZINEAUBundle_Manual_zh-Hant.html" lang="zh-Hant">繁體中文</a></div>
+</header>
+<nav class="toc" aria-label="目次">
+<div class="t">目次</div>
+<ul>
+<li><a href="#start">1. はじめに</a>
+<ul>
+<li><a href="#start-1">6 つのプラグイン</a></li>
+<li><a href="#start-2">動作環境</a></li>
+<li><a href="#start-3">インストール</a></li>
+<li><a href="#start-4">ホストでの読み込み</a></li>
+</ul></li>
+<li><a href="#mh">2. MOD HUB</a>
+<ul>
+<li><a href="#mh-1">はじめに</a></li>
+<li><a href="#mh-2">画面の概要</a></li>
+<li><a href="#mh-3">電圧を描く</a></li>
+<li><a href="#mh-4">THRESHOLD と ENVELOPE</a></li>
+<li><a href="#mh-5">EUCLID</a></li>
+<li><a href="#mh-6">PRESET</a></li>
+<li><a href="#mh-7">出力</a></li>
+<li><a href="#mh-8">SETTING：ノートとスケール</a></li>
+<li><a href="#mh-9">再生と NOTE RETRIGGER</a></li>
+<li><a href="#mh-10">ホストパラメータとオートメーション</a></li>
+<li><a href="#mh-11">初期値</a></li>
+<li><a href="#mh-12">保存される内容</a></li>
+</ul></li>
+<li><a href="#ur">3. Universal Rhythm</a>
+<ul>
+<li><a href="#ur-1">はじめに</a></li>
+<li><a href="#ur-2">画面の構成</a></li>
+<li><a href="#ur-3">スタイルと 4 つのロール</a></li>
+<li><a href="#ur-4">GENERATE、DEVELOP、FILL</a></li>
+<li><a href="#ur-5">STEP EDIT</a></li>
+<li><a href="#ur-6">サンプラー</a></li>
+<li><a href="#ur-7">マルチ出力（インストゥルメント版）</a></li>
+<li><a href="#ur-8">DRAG MIDI と MIDI の録音</a></li>
+<li><a href="#ur-9">オートメーションと MIDI CC</a></li>
+</ul></li>
+<li><a href="#ct">4. ChaosTrio</a>
+<ul>
+<li><a href="#ct-1">はじめに</a></li>
+<li><a href="#ct-2">画面の概要</a></li>
+<li><a href="#ct-3">FULL / SIMPLE</a></li>
+<li><a href="#ct-4">ルーティングと MIX</a></li>
+<li><a href="#ct-5">スロット</a></li>
+<li><a href="#ct-6">DELAY</a></li>
+<li><a href="#ct-7">KARPLUS</a></li>
+<li><a href="#ct-8">weiii Documenta</a></li>
+<li><a href="#ct-9">スロット共通パラメータ</a></li>
+<li><a href="#ct-10">COPY / PASTE</a></li>
+<li><a href="#ct-11">UNDO / REDO</a></li>
+<li><a href="#ct-12">オートメーションと MIDI CC</a></li>
+</ul></li>
+<li><a href="#os">5. Oscilloscope</a>
+<ul>
+<li><a href="#os-1">はじめに</a></li>
+<li><a href="#os-2">画面の概要</a></li>
+<li><a href="#os-3">OSCILLOSCOPE</a></li>
+<li><a href="#os-4">SPECTRUM</a></li>
+<li><a href="#os-5">FOURIER BOX</a></li>
+<li><a href="#os-6">設定メニュー</a></li>
+<li><a href="#os-7">オートメーションと MIDI CC</a></li>
+</ul></li>
+<li><a href="#tk">6. theKICK</a>
+<ul>
+<li><a href="#tk-1">はじめに</a></li>
+<li><a href="#tk-2">画面</a></li>
+<li><a href="#tk-3">SETUP</a></li>
+<li><a href="#tk-4">ピッチ</a></li>
+<li><a href="#tk-5">モジュレーション</a></li>
+<li><a href="#tk-6">音色と音量</a></li>
+<li><a href="#tk-7">オートメーション</a></li>
+</ul></li>
+<li><a href="#wd">7. weiii Documenta Instrument</a>
+<ul>
+<li><a href="#wd-1">はじめに</a></li>
+<li><a href="#wd-2">画面と読み込み</a></li>
+<li><a href="#wd-3">スライス</a></li>
+<li><a href="#wd-4">再生</a></li>
+<li><a href="#wd-5">MORPH</a></li>
+<li><a href="#wd-6">EQ</a></li>
+<li><a href="#wd-7">CHAOS</a></li>
+<li><a href="#wd-8">SETUP</a></li>
+<li><a href="#wd-9">オートメーション</a></li>
+</ul></li>
+<li><a href="#common">8. 共通の操作</a>
+<ul>
+<li><a href="#common-1">HUE と BRIGHTNESS</a></li>
+<li><a href="#common-2">HELP と言語</a></li>
+<li><a href="#common-3">Logic Pro：MIDI コントローラの割り当て</a></li>
+<li><a href="#common-4">Logic Pro：オートメーションのパラメータを選ぶ</a></li>
+</ul></li>
+<li><a href="#legal">9. ライセンスと商標</a>
+<ul>
+<li><a href="#legal-1">サードパーティライセンス</a></li>
+<li><a href="#legal-2">商標</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h2 id="start">1. はじめに</h2>
+<h3 id="start-1">6 つのプラグイン</h3>
+<p>MADZINE AU Bundle は、6 つの Audio Unit（AUv3）プラグインを収録した 1 つのアプリです。プラグインは Logic Pro、GarageBand、AUM など AUv3 に対応したホストの中で使います。アプリ自体は音の再生や処理を行いません。</p>
+<p>ホストのプラグイン一覧では、MADZINE の下に 8 つの項目として表示されます。</p>
+<table>
+<tr><td class="k">MOD HUB</td><td>MOD HUB MIDI<br>MOD HUB CV<br>手描きの電圧によるモジュレーションソース。MIDI 版は MIDI CC を、CV 版はオーディオ出力チャンネルから制御信号を送ります。</td></tr>
+<tr><td class="k">Universal Rhythm</td><td>Universal Rhythm<br>Universal Rhythm Drums<br>リズムジェネレーター。Universal Rhythm は MIDI ノートを送り、Universal Rhythm Drums はドラム音とサンプラーを内蔵します。</td></tr>
+<tr><td class="k">ChaosTrio</td><td>3 つのスロットを持ち、カオス信号で変調するオーディオエフェクト。</td></tr>
+<tr><td class="k">Oscilloscope</td><td>波形、スペクトラム、FOURIER BOX を表示します。音は変えません。</td></tr>
+<tr><td class="k">theKICK</td><td>MIDI ノートで演奏するキックドラムシンセサイザー。</td></tr>
+<tr><td class="k">weiii Documenta Instrument</td><td>MIDI ノートで演奏するスライスサンプラー。</td></tr>
+</table>
+<h3 id="start-2">動作環境</h3>
+<table>
+<tr><td class="k">Mac</td><td>macOS 14 以降</td></tr>
+<tr><td class="k">iPad / iPhone</td><td>iPadOS 17、iOS 17 以降</td></tr>
+<tr><td class="k">ホスト</td><td>AUv3 プラグインに対応したアプリ</td></tr>
+</table>
+<h3 id="start-3">インストール</h3>
+<table>
+<tr><td class="k">App Store</td><td>MADZINE AU Bundle をインストールし、一度開いてからホストを開きます。</td></tr>
+<tr><td class="k">Mac ディスクイメージ</td><td>ディスクイメージを開き、MADZINE AU Bundle を Applications にドラッグします。MADZINE AU Bundle を一度開いてからホストを開きます。</td></tr>
+</table>
+<h3 id="start-4">ホストでの読み込み</h3>
+<p>Logic Pro の場合：</p>
+<table>
+<tr><td class="k">MIDI FX スロット</td><td>MOD HUB MIDI<br>Universal Rhythm</td></tr>
+<tr><td class="k">音源スロット</td><td>MOD HUB CV<br>Universal Rhythm Drums<br>theKICK<br>weiii Documenta Instrument</td></tr>
+<tr><td class="k">Audio FX スロット</td><td>ChaosTrio<br>Oscilloscope</td></tr>
+</table>
+<h2 id="mh">2. MOD HUB</h2>
+<h3 id="mh-1">はじめに</h3>
+<p>MOD HUB は MADZINE によるモジュレーションソースのプラグインです。シーケンサーを 6 系統備えます。各シーケンサーに電圧の線を描くと、線はホストの拍に合わせて繰り返され、エンベロープをトリガーします。各シーケンサーは 2 つの信号を送ります。CV は描いた電圧、ENV はエンベロープです。</p>
+<p>MOD HUB は Audio Unit（AUv3）として、macOS 14 以降、および iOS 17 以降の iPhone と iPad で動作します。</p>
+<figure><img width=1520 height=998 src="img/mh_overview.png" alt="MOD HUB MIDI の 6 系統の画面。" loading="lazy">
+<figcaption>MOD HUB MIDI の 6 系統の画面。</figcaption></figure>
+<h4>2 つのプラグイン</h4>
+<table>
+<tr><td class="k">MOD HUB MIDI</td><td>MIDI エフェクト。ホストでは MADZINE: MOD HUB MIDI と表示されます。CV と ENV を MIDI CC として送り、CV はノートとしても送れます。受け取った MIDI はそのまま通します。オーディオ出力は無音です。</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>インストゥルメント。ホストでは MADZINE: MOD HUB CV と表示されます。CV と ENV をオーディオ信号として 12 のオーディオ出力チャンネルから送ります。MIDI CC とノートも選べます。</td></tr>
+</table>
+<h4>ホストでの読み込み</h4>
+<table>
+<tr><td class="k">Logic Pro</td><td>MOD HUB MIDI はソフトウェア音源トラックの MIDI FX スロットに挿します。CC とノートはそのトラックの音源に入ります。MOD HUB CV は Instrument スロットに挿します。マルチ出力版はメニューに Multi-Output (25xStereo) と表示されます。</td></tr>
+<tr><td class="k">Ableton Live</td><td>Live は Audio Unit の MIDI エフェクトを読み込まないため、MOD HUB MIDI は使えません。MOD HUB CV はインストゥルメントです。</td></tr>
+</table>
+<h3 id="mh-2">画面の概要</h3>
+<h4>上部のバー</h4>
+<figure><img width=1520 height=67 src="img/mh_topbar.png" alt="上部のバー。右端の丸いボタンが HUE です。" loading="lazy">
+<figcaption>上部のバー。右端の丸いボタンが HUE です。</figcaption></figure>
+<table>
+<tr><td class="k">NOTE RETRIGGER</td><td>ホストの再生中に押すと、6 系統すべてが 1 拍目から始まります。SETTING の NOTE RETRIGGER がオンでもオフでも働きます。</td></tr>
+<tr><td class="k">SETTING</td><td>6 系統の RANGE、NOTE、SCALE、ROOT と、NOTE RETRIGGER。</td></tr>
+<tr><td class="k">HELP</td><td>オン：ポインターの下にあるコントロールの説明を表示します。iPad と iPhone ではコントロールをタップすると説明が表示されます。</td></tr>
+<tr><td class="k">EN / 中 / 日</td><td>HELP の説明の言語です。コントロールの名前は英語のままです。</td></tr>
+<tr><td class="k">HUE</td><td>テーマカラーのパネルを開きます。色相、彩度、DARK / LIGHT、BRIGHTNESS を変えられます。</td></tr>
+</table>
+<h4>1 系統の構成</h4>
+<figure><img class=narrow width=754 height=694 src="img/mh_panel.png" alt="シーケンサー 6。線は手描きです。" loading="lazy">
+<figcaption>シーケンサー 6。線は手描きです。</figcaption></figure>
+<ul>
+<li>上段：番号、FOCUS、PRESET、EUCLID。PRESET には読み込んでいる形の名前が表示されます。線を描いたり変えたりすると EDITED、線がないときは PRESET と表示されます。</li>
+<li>描画エリア：描いた線、緑色のエンベロープ、ホストの再生中に現在位置を示す縦線。</li>
+<li>その下：SPEED のメニュー、THRESHOLD、S&amp;H、CLEAR。EUCLID がオンのとき、THRESHOLD と S&amp;H は FILL と SHIFT に変わります。</li>
+<li>下段：ENVELOPE と、CV・ENV の出力ボタン。</li>
+</ul>
+<h4>FOCUS</h4>
+<table>
+<tr><td class="k">FOCUS</td><td>このシーケンサーをウィンドウの 60 % に拡大します。RESTORE で 6 面表示に戻ります。別のパネルの FOCUS で切り替わります。</td></tr>
+</table>
+<p>拡大したシーケンサーには、RANGE、ボタン式の SPEED、値付きの ATTACK・DECAY・SHAPE フェーダー、NOTE、SCALE、ROOT、各出力の現在の値も表示されます。</p>
+<figure><img width=1520 height=998 src="img/mh_focus.png" alt="FOCUS でシーケンサー 2 を拡大した画面。" loading="lazy">
+<figcaption>FOCUS でシーケンサー 2 を拡大した画面。</figcaption></figure>
+<h4>フェーダーとパネル</h4>
+<ul>
+<li>フェーダーはドラッグで変えます。ドラッグ中は値が表示されます。2 回押すと初期値に戻ります。</li>
+<li>開いたパネルは、同じボタンをもう一度押すか、パネルの外を押すと閉じます。Mac では Esc でも閉じます。</li>
+</ul>
+<h3 id="mh-3">電圧を描く</h3>
+<table>
+<tr><td class="k">DRAW</td><td>押してドラッグし、1 周分の電圧を描きます。1x のとき 1 周は 4 拍です。後から描いた線が前の線を置き換えます。描いていない部分は 0 V です。EUCLID では、トリガーするステップの上で描くとエンベロープのピークが決まります。</td></tr>
+<tr><td class="k">CLEAR</td><td>このシーケンサーの線をすべて消します。</td></tr>
+</table>
+<p>iPad と iPhone では指ごとに線を描けるため、複数のシーケンサーに同時に描けます。</p>
+<h4>SPEED</h4>
+<table>
+<tr><td class="k">SPEED</td><td>4 拍を基準にした周期の倍率。/8 から x8 まで。</td></tr>
+</table>
+<p>選べる値は /8、/6、/4、/3、/2.5、/2、/1.5、1x、x1.5、x2、x2.5、x3、x4、x6、x8 です。/2 では 1 周が 8 拍、x2 では 2 拍になります。</p>
+<h4>S&amp;H</h4>
+<table>
+<tr><td class="k">S&amp;H</td><td>各ステップの先頭で線の値を取り、保持します。値は 1 周のステップ数です。OFF：描いた線をそのまま出力します。2 回押すと初期値に戻ります。</td></tr>
+</table>
+<p>S&amp;H は OFF、2〜16、24、32、48、64 ステップから選べます。保持した値は、描いた線の上に階段状の線で表示されます。</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_sh.png" alt="シーケンサー 2：三角形の線に S&amp;H を 8 ステップで設定。" loading="lazy">
+<figcaption>シーケンサー 2：三角形の線に S&amp;H を 8 ステップで設定。</figcaption></figure>
+<h4>RANGE</h4>
+<table>
+<tr><td class="k">RANGE</td><td>CV 出力の電圧範囲：0〜+10 V または -10〜+10 V。MIDI CC の 0〜127 も同じ範囲に対応します。</td></tr>
+</table>
+<p>RANGE は SETTING のパネルと、FOCUS で拡大したパネルにあります。</p>
+<h3 id="mh-4">THRESHOLD と ENVELOPE</h3>
+<p>各シーケンサーには、アタックとディケイからなるエンベロープが 1 つあります。線が THRESHOLD まで上がるとトリガーされます。</p>
+<table>
+<tr><td class="k">THRESHOLD</td><td>線がこの電圧まで上がるとエンベロープがトリガーされます。2 回押すと初期値に戻ります。</td></tr>
+</table>
+<p>THRESHOLD の範囲は -10〜+10 V です。RANGE が 0〜+10 V のとき、0 V より低い値は 0 V として扱われます。ドラッグ中は電圧の位置が破線で表示されます。</p>
+<figure><img class=narrow width=754 height=508 src="img/mh_threshold.png" alt="シーケンサー 3 の THRESHOLD をドラッグ中。" loading="lazy">
+<figcaption>シーケンサー 3 の THRESHOLD をドラッグ中。</figcaption></figure>
+<figure><img width=1462 height=276 src="img/mh_envelope.png" alt="拡大したパネルの ENVELOPE と 3 本のフェーダー。" loading="lazy">
+<figcaption>拡大したパネルの ENVELOPE と 3 本のフェーダー。</figcaption></figure>
+<table>
+<tr><td class="k">ENVELOPE</td><td>上の点で ATTACK、終点で DECAY、曲線そのもので SHAPE を調整します。曲線はポインターに追従します。点を 2 回押すと初期値に戻ります。</td></tr>
+<tr><td class="k">ATTACK</td><td>エンベロープの立ち上がり時間。0.5〜100 ms。</td></tr>
+<tr><td class="k">DECAY</td><td>エンベロープの減衰時間。10〜2000 ms。</td></tr>
+<tr><td class="k">SHAPE</td><td>ディケイのカーブ。低い値は最初に速く下がり、高い値は高いまま保って最後に下がります。</td></tr>
+</table>
+<h3 id="mh-5">EUCLID</h3>
+<table>
+<tr><td class="k">EUCLID</td><td>オン：1 周 16 ステップ。FILL でトリガーするステップ数、SHIFT でパターンの回転を決めます。トリガーするステップの上で描くとエンベロープのピークが決まります。CV は 0 V です。</td></tr>
+<tr><td class="k">FILL</td><td>EUCLID の 16 ステップのうちトリガーする割合。0〜100 %。トリガーするステップは 1 周の中に分散します。2 回押すと初期値に戻ります。</td></tr>
+<tr><td class="k">SHIFT</td><td>EUCLID のパターンを 0〜15 ステップ回転します。2 回押すと初期値に戻ります。</td></tr>
+</table>
+<p>各ステップのエンベロープのピークは、そのステップの先頭での線の高さです。線がないステップは最大の高さになります。EUCLID がオンの間、THRESHOLD と S&amp;H は使われません。</p>
+<figure><img class=narrow width=754 height=694 src="img/mh_euclid.png" alt="EUCLID をオンにしたシーケンサー 5。短い横線は、トリガーするステップのエンベロープのピークです。" loading="lazy">
+<figcaption>EUCLID をオンにしたシーケンサー 5。短い横線は、トリガーするステップのエンベロープのピークです。</figcaption></figure>
+<h3 id="mh-6">PRESET</h3>
+<table>
+<tr><td class="k">PRESET</td><td>形のプリセットを開きます。選ぶと描いた線だけが置き換わり、エンベロープ、速度、出力は変わりません。ユーザープリセットは 6 系統で共用です。</td></tr>
+</table>
+<table>
+<tr><td class="k">SHAPES</td><td>形を押すと、このシーケンサーの描いた線が置き換わります。BUILT-IN の形は名前の変更と削除ができません。USER は自分で保存した形です。</td></tr>
+<tr><td class="k">PAGE</td><td>USER の形のページを切り替えます。1 ページに 6 個表示します。</td></tr>
+<tr><td class="k">PRESET NAME</td><td>SAVE と RENAME で使う名前。14 文字まで。英字は大文字になります。同じ名前があるときは番号が付きます。</td></tr>
+<tr><td class="k">SAVE</td><td>このシーケンサーの描いた線を新しい USER の形として保存します。エンベロープ、速度、出力は含みません。名前を入れないと PRESET という名前になります。</td></tr>
+<tr><td class="k">RENAME</td><td>読み込んでいる USER の形を、上に入力した名前に変えます。</td></tr>
+<tr><td class="k">DELETE</td><td>読み込んでいる USER の形を削除します。CONFIRM DELETE を押すと削除されます。描いた線は残ります。</td></tr>
+</table>
+<figure><img class=narrow width=736 height=900 src="img/mh_preset.png" alt="PRESET のパネル。USER に 4 つの形があります。" loading="lazy">
+<figcaption>PRESET のパネル。USER に 4 つの形があります。</figcaption></figure>
+<p>BUILT-IN の形は SINE、TRIANGLE、SQUARE、SAWTOOTH UP、SAWTOOTH DOWN、S&amp;H です。S&amp;H の形は 16 ステップの固定の線です。</p>
+<h3 id="mh-7">出力</h3>
+<p>各シーケンサーには CV と ENV の 2 つの出力ボタンがあります。ボタンには送り先が表示され、押すと変更できます。</p>
+<table>
+<tr><td class="k">CV OUTPUT</td><td>描いた電圧の送り先を開きます。MIDI CC の番号とチャンネルを選びます。CV 版プラグインではオーディオ出力チャンネルにも送れます。下のバーは現在の値です。</td></tr>
+<tr><td class="k">ENV OUTPUT</td><td>エンベロープの送り先を開きます。MIDI CC の番号とチャンネルを選びます。CV 版プラグインではオーディオ出力チャンネルにも送れます。下のバーは現在の値です。</td></tr>
+<tr><td class="k">OUTPUT</td><td>この信号の送り先です。OFF：送りません。MIDI CC：コントロールチェンジとして送ります。AUDIO OUT（CV 版プラグインのみ）：オーディオ信号として送ります。</td></tr>
+</table>
+<h4>MIDI CC</h4>
+<figure><img class=narrow width=736 height=520 src="img/mh_output_cc.png" alt="シーケンサー 6 の CV OUTPUT を MIDI CC に設定。" loading="lazy">
+<figcaption>シーケンサー 6 の CV OUTPUT を MIDI CC に設定。</figcaption></figure>
+<table>
+<tr><td class="k">CC NUMBER</td><td>MIDI CC の番号。0〜127。両側のボタンで 1 ずつ変わります。</td></tr>
+<tr><td class="k">CHANNEL</td><td>MIDI チャンネル。1〜16。CV OUTPUT では NOTE も同じチャンネルを使います。</td></tr>
+</table>
+<p>CC は値が変わったときだけ送られます。</p>
+<h4>AUDIO OUT（MOD HUB CV のみ）</h4>
+<figure><img class=narrow width=736 height=496 src="img/mh_output_audio.png" alt="シーケンサー 2 の CV OUTPUT を AUDIO OUT 2 に設定。ほかのチャンネルには使用中の信号が表示されます。" loading="lazy">
+<figcaption>シーケンサー 2 の CV OUTPUT を AUDIO OUT 2 に設定。ほかのチャンネルには使用中の信号が表示されます。</figcaption></figure>
+<table>
+<tr><td class="k">AUDIO OUT</td><td>オーディオ出力チャンネル。1〜12。10 V がフルスケールです。1 つのチャンネルに送れる信号は 1 つです。使用中のチャンネルには送り元が表示され、選べません。</td></tr>
+</table>
+<p>MOD HUB CV には 25 組のステレオ出力があります。最初の 6 組 OUT 1/2〜OUT 11/12 が AUDIO OUT 1〜12 に対応し、残りの 19 組は無音です。</p>
+<h3 id="mh-8">SETTING：ノートとスケール</h3>
+<p>SETTING には DRAW 1〜DRAW 6（6 系統）の RANGE、NOTE、SCALE、ROOT が並びます。FOCUS で拡大したパネルにも同じコントロールがあります。</p>
+<table>
+<tr><td class="k">NOTE</td><td>オン：ホストの再生中、CV を MIDI ノートとして送ります。0 V が C4、1 V で 1 オクターブ、ベロシティは 100。MIDI チャンネルは CV OUTPUT の CHANNEL です。</td></tr>
+<tr><td class="k">SCALE</td><td>CV 出力とノートをこのスケールに合わせます。OFF：CV はそのまま、ノートは最も近い半音になります。</td></tr>
+<tr><td class="k">ROOT</td><td>スケールの根音。</td></tr>
+</table>
+<figure><img width=1376 height=680 src="img/mh_setting.png" alt="SETTING のパネル。" loading="lazy">
+<figcaption>SETTING のパネル。</figcaption></figure>
+<p>スケールは Chromatic、Major、Minor、Penta Major、Penta Minor、Dorian、Phrygian、Lydian、Mixolydian、Locrian、Major Triad、Minor Triad、Blues、Arabic、Japanese、Whole Tone です。</p>
+<p>NOTE は CV OUTPUT の送り先とは独立しています。送り先が OFF や AUDIO OUT でも、ノートは送られます。</p>
+<h3 id="mh-9">再生と NOTE RETRIGGER</h3>
+<p>MOD HUB に再生ボタンはありません。再生、位置、テンポはホストに従います。</p>
+<p>NOTE RETRIGGER という名前のコントロールは 2 つあります。</p>
+<table>
+<tr><td class="k">NOTE RETRIGGER（上部のバー）</td><td>ホストの再生中に押すと、6 系統すべてが 1 拍目から始まります。SETTING の NOTE RETRIGGER がオンでもオフでも働きます。</td></tr>
+<tr><td class="k">NOTE RETRIGGER（SETTING）</td><td>オン：MIDI ノートオンを受けるたびに、すべてのシーケンサーが 1 拍目から始まります。</td></tr>
+</table>
+<p>再スタート後は、ホストのテンポで 1 拍目から進みます。ホストを停止して再び再生すると、ホストの位置に従います。</p>
+<h3 id="mh-10">ホストパラメータとオートメーション</h3>
+<p>MOD HUB には 134 個のホストパラメータがあります。各シーケンサーの 21 の設定と CLEAR、そして NOTE RETRIGGER の 2 つです。ホストでオートメーションを書けます。</p>
+<p>各シーケンサーのパラメータ名は TRACK と番号で始まります（例：TRACK 1 THRESHOLD）。次のパラメータは画面と名前が異なります。</p>
+<table>
+<tr><td class="k">RATIO</td><td>SPEED</td></tr>
+<tr><td class="k">STEPS</td><td>S&amp;H</td></tr>
+<tr><td class="k">MODE</td><td>EUCLID（DRAW = オフ、EUCLID = オン）</td></tr>
+<tr><td class="k">CV DEST / ENV DEST</td><td>CV OUTPUT / ENV OUTPUT の送り先</td></tr>
+<tr><td class="k">CV CC / ENV CC</td><td>CC NUMBER</td></tr>
+<tr><td class="k">CV CH / ENV CH</td><td>CHANNEL</td></tr>
+<tr><td class="k">CV AUDIO / ENV AUDIO</td><td>AUDIO OUT</td></tr>
+<tr><td class="k">NOTE RETRIGGER</td><td>SETTING のスイッチ</td></tr>
+<tr><td class="k">NOTE RETRIGGER BUTTON</td><td>上部のバーのボタン</td></tr>
+</table>
+<p>CLEAR と NOTE RETRIGGER BUTTON は、値が 0 から 1 になるたびに 1 回動作します。</p>
+<p>描いた線、PRESET、FOCUS、HELP、言語、HUE はホストパラメータではありません。</p>
+<h3 id="mh-11">初期値</h3>
+<table>
+<tr><td class="k">SPEED</td><td>1x</td></tr>
+<tr><td class="k">THRESHOLD</td><td>+1.00 V</td></tr>
+<tr><td class="k">S&amp;H</td><td>OFF</td></tr>
+<tr><td class="k">EUCLID</td><td>オフ。FILL 100 %、SHIFT 0</td></tr>
+<tr><td class="k">RANGE</td><td>0〜+10 V</td></tr>
+<tr><td class="k">ATTACK</td><td>1.0 ms</td></tr>
+<tr><td class="k">DECAY</td><td>100 ms</td></tr>
+<tr><td class="k">SHAPE</td><td>0.10</td></tr>
+<tr><td class="k">NOTE / SCALE / ROOT</td><td>オフ / OFF / C</td></tr>
+<tr><td class="k">NOTE RETRIGGER (SETTING)</td><td>オフ</td></tr>
+<tr><td class="k">MOD HUB MIDI</td><td>シーケンサー 1〜6 の CV は CC 20〜25、ENV は CC 26〜31。チャンネルはすべて 1。</td></tr>
+<tr><td class="k">MOD HUB CV</td><td>シーケンサー 1〜6 の CV は AUDIO OUT 1〜6、ENV は AUDIO OUT 7〜12。</td></tr>
+</table>
+<h3 id="mh-12">保存される内容</h3>
+<table>
+<tr><td class="k">ホストのプロジェクト</td><td>すべての設定、6 系統の描いた線、読み込んだ形の名前、HUE の色相・彩度・BRIGHTNESS。</td></tr>
+<tr><td class="k">コンピューターまたはデバイス</td><td>USER の形、DARK / LIGHT、HELP の言語。</td></tr>
+<tr><td class="k">保存されないもの</td><td>HELP のオン / オフ。プラグインを開いたときはオフです。</td></tr>
+</table>
+<h2 id="ur">3. Universal Rhythm</h2>
+<h3 id="ur-1">はじめに</h3>
+<p>Universal Rhythm は、4 つのロール（LEAD、TIMELINE、GROOVE、FOUNDATION）のドラムパターンを 9 種類のスタイルで生成します。2 つのバージョンがあり、画面とパターンエンジンは共通です。</p>
+<table>
+<tr><td class="k">MIDI 版</td><td>Audio Unit MIDI エフェクト「MADZINE: Universal Rhythm」。音は出さず、チャンネル 10 の MIDI ノートを送ります。再生はホストのトランスポートとテンポに従います。</td></tr>
+<tr><td class="k">インストゥルメント版</td><td>Audio Unit インストゥルメント「MADZINE: Universal Rhythm Drums」。ドラム音とサンプルを自身で鳴らし、同じ MIDI ノートも送ります。Stereo または Multi-Output で読み込めます（「マルチ出力」を参照）。再生はホストのトランスポートとテンポに従います。</td></tr>
+</table>
+<figure><img width=1182 height=840 src="img/ur_m03_aumi.png" alt="MIDI 版。BRIGHTNESS、SPREAD、FREQUENCY と DECAY の列、サンプルアイコンはありません。" loading="lazy">
+<figcaption>MIDI 版。BRIGHTNESS、SPREAD、FREQUENCY と DECAY の列、サンプルアイコンはありません。</figcaption></figure>
+<h4>Logic Pro での読み込み</h4>
+<ul>
+<li>MIDI 版：ソフトウェア音源トラックの MIDI FX スロットを開き、Audio Units の一覧から MADZINE &gt; Universal Rhythm を選びます。ノートは同じトラックの音源に送られます。</li>
+<li>インストゥルメント版：ソフトウェア音源トラックの音源スロットで MADZINE &gt; Universal Rhythm Drums を選びます。</li>
+<li>プラグインの設定、パターン、読み込んだサンプルはホストのプロジェクトに保存されます。</li>
+</ul>
+<h3 id="ur-2">画面の構成</h3>
+<p>上から順に、トップバー、PATTERN パネル（小節の列、ロールとボイスの列、グリッド）、機能マトリクスです。</p>
+<figure><img width=1188 height=840 src="img/ur_m02_aumu.png" alt="インストゥルメント版。" loading="lazy">
+<figcaption>インストゥルメント版。</figcaption></figure>
+<h4>トップバー</h4>
+<figure><img class=narrow width=528 height=66 src="img/ur_c_topbar_left.png" alt="トップバー左側。" loading="lazy">
+<figcaption>トップバー左側。</figcaption></figure>
+<figure><img class=narrow width=660 height=66 src="img/ur_c_topbar_right.png" alt="トップバー右側。" loading="lazy">
+<figcaption>トップバー右側。</figcaption></figure>
+<table>
+<tr><td class="k">STYLE</td><td>リズムのスタイルを選びます。各ロールの STYLE が GLOBAL のロールはこのスタイルに従います。変更すると内蔵ドラム音とボイス名がそのスタイルのものに切り替わり、新しいパターンが生成されます。</td></tr>
+<tr><td class="k">GENERATE</td><td>4 つのロールすべてに新しいパターンとフィルを作ります。ロックしたセルは内容を保ちます。</td></tr>
+<tr><td class="k">SWING</td><td>偶数番目のステップを遅らせます。値が大きいほど遅れが大きくなります（初期値 50%）。タイミングだけが変わり、パターンは作り直されません。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>ドラム音（読み込んだサンプルを含む）の明るさです。値を下げるほど暗い音になります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">SPREAD</td><td>ドラム音のステレオの広がりです。0 ではすべてのボイスが中央、100%（初期値）では各ボイスが本来の左右位置になります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">DRAG MIDI</td><td>押したままドラッグすると、現在の再生内容（フィル、DEVELOP、ステップ値、SWING、ミュート／ソロを含む）全小節の MIDI ファイルを取り出せます。DAW のトラックや Finder にドロップします。ドラッグせずにクリックしても何も起きません。PROBABILITY はドラッグのたびに抽選し直されます。</td></tr>
+<tr><td class="k">HUE</td><td>カラーパネルを開きます。アイコンは現在のインターフェースの色を示します。</td></tr>
+</table>
+<p>BRIGHTNESS と SPREAD はインストゥルメント版のみです。</p>
+<figure><img class=narrow width=266 height=436 src="img/ur_c_hue.png" alt="HUE パネル。MULTI-OUTPUT チェックボックスはインストゥルメント版のみです。" loading="lazy">
+<figcaption>HUE パネル。MULTI-OUTPUT チェックボックスはインストゥルメント版のみです。</figcaption></figure>
+<h4>小節の列</h4>
+<figure><img class=narrow width=580 height=106 src="img/ur_c_barrow.png" alt="BARS を 8 にしたときの小節の列。" loading="lazy">
+<figcaption>BARS を 8 にしたときの小節の列。</figcaption></figure>
+<table>
+<tr><td class="k">BAR</td><td>グリッドに表示・編集する小節を選びます。点は再生中の小節を示します。上端の線はフィルのある小節を示し、全幅はメインのフィル、半分の幅は短いフィルです。</td></tr>
+<tr><td class="k">BARS</td><td>ループの小節数、1〜8（初期値 4）。小節数はフィルが入る位置も決めます。</td></tr>
+<tr><td class="k">DEVELOP</td><td>テーマの小節（1 小節目と 5 小節目）に対して、ほかの小節がどれだけ変化するかを決めます。選んだスタイルのパターン生成の規則に従って、打点を追加・削除します。0 ではすべての小節が同じです。TIMELINE とロックしたセルは変化しません。結果はパターンの一部として、グリッドに塗りつぶしのセルで表示されます。同じ設定では常に同じ結果になります。セルを編集するとテーマのパターンが変わり、そこに DEVELOP がもう一度適用されます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">FOLLOW</td><td>チェックすると、複数の小節を再生中、グリッドが再生中の小節に切り替わります。グリッドを編集している間は止まります。</td></tr>
+<tr><td class="k">LOCK</td><td>チェックしている間、グリッドのセルをクリックまたはタップするとロック／解除できます。ベロシティのドラッグは無効になります。ロックしたセルは、打点の有無にかかわらず、GENERATE、自動の再生成、DEVELOP・VARIATION・REST・GHOST・ACCENT・FILL による再生時の変化でも内容を保ちます。</td></tr>
+<tr><td class="k">STEP EDIT</td><td>グリッドで編集する内容を選びます。VELOCITY：打点の追加・削除とベロシティの変更。PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY：小節とボイスごとに、ステップごとの値を編集します。</td></tr>
+<tr><td class="k">PATTERN</td><td>小節数と再生中の小節を表示します。</td></tr>
+<tr><td class="k">BEATS</td><td>小節内の拍番号です。すべてのロールが同じ小節幅を使うため、長さの違うロールも時間で揃います。</td></tr>
+</table>
+<h4>ロールとボイスの列</h4>
+<figure><img class=narrow width=576 height=328 src="img/ur_c_roles.png" alt="各ロールに STYLE メニューがあり、各ボイスに SOLO、MUTE、名前、ノート、サンプルアイコンがあります。" loading="lazy">
+<figcaption>各ロールに STYLE メニューがあり、各ボイスに SOLO、MUTE、名前、ノート、サンプルアイコンがあります。</figcaption></figure>
+<table>
+<tr><td class="k">ROLE</td><td>4 つのロール：LEAD、TIMELINE、GROOVE、FOUNDATION。各ロールにボイス、STYLE、下の機能エリアの各列のスライダーがあります。</td></tr>
+<tr><td class="k">ROLE STYLE</td><td>このロールだけのスタイルです。GLOBAL は上部の STYLE に従います。変更するとこのロールに新しいパターンが生成されます。</td></tr>
+<tr><td class="k">SOLO</td><td>ソロにしたボイスだけを鳴らします。複数のボイスを同時にソロにできます。MUTE が SOLO より優先されます。音と MIDI 出力だけに影響し、グリッドは変わりません。</td></tr>
+<tr><td class="k">MUTE</td><td>このボイスを消音します。音も MIDI 出力も出ません。グリッドは変わりません。</td></tr>
+<tr><td class="k">VOICE</td><td>ボイス名です。名前をクリックまたはタップするとこの行が大きくなり、ほかの行は小さくなります。もう一度クリックまたはタップすると元に戻ります。ボイス名はスタイルによって変わります。</td></tr>
+<tr><td class="k">PITCH</td><td>ボイスの MIDI ノート（C3 = 60）です。上下にドラッグして変更します。ダブルクリックまたはダブルタップで、C3、D#2、Eb4 のような音名か 0〜127 の MIDI 番号を入力し、Return で確定します。Esc かほかの場所をクリックすると取り消します。ノートは内蔵音の音程も変え、SLICE モードではスライスを選びます。</td></tr>
+<tr><td class="k">SAMPLE</td><td>このボイスの SAMPLER 編集画面を開きます。長押し（Mac では右クリックも可）でサンプルを外します。オーディオファイルをボイスにドロップすることもできます。サンプルのあるボイスは内蔵音の代わりにサンプルを鳴らします。</td></tr>
+<tr><td class="k">FILE NAME</td><td>このボイスに読み込んだサンプルの名前です。クリックまたはタップで SAMPLER 編集画面を開きます。</td></tr>
+</table>
+<figure><img width=1385 height=328 src="img/ur_c_expanded.png" alt="ボイス名をクリックすると、その行が拡大され、ほかの行は小さくなります。" loading="lazy">
+<figcaption>ボイス名をクリックすると、その行が拡大され、ほかの行は小さくなります。</figcaption></figure>
+<h4>機能マトリクス</h4>
+<figure><img width=1400 height=268 src="img/ur_c_matrix.png" alt="上段：マスタースライダー。その下：各列にロールごとのスライダー。" loading="lazy">
+<figcaption>上段：マスタースライダー。その下：各列にロールごとのスライダー。</figcaption></figure>
+<p>マスタースライダーは 4 つのロールに同じオフセットを加え、ロール間の差を保ちます。各ロール自体の値は書き換えません。ダブルクリックまたはダブルタップで 0 に戻ります。</p>
+<p>ロールごとに 1 本のスライダーです。スライダーをまたいでドラッグすると 1 回で複数のロールを設定できます。上下でロール、左右で値を決めます。同じスライダーを素早く 2 回クリックまたはタップするとリセットされます。短い目盛りはマスターのオフセットを加えた実際の値を示します。</p>
+<table>
+<tr><td class="k">LENGTH</td><td>各ロールの 1 周期のステップ数、1〜16（初期値 16）。変更するとそのロールに新しいパターンが生成されます。</td></tr>
+<tr><td class="k">DENSITY</td><td>各ロールのパターンの打点の多さです。変更するとそのロールに新しいパターンが生成されます。</td></tr>
+<tr><td class="k">FREQUENCY</td><td>各ロールの音（サンプルを含む）の音程で、上下 1 オクターブまで（初期値 0）。</td></tr>
+<tr><td class="k">DECAY</td><td>各ロールの音（サンプルを含む）の減衰時間、20%〜200%。</td></tr>
+<tr><td class="k">VARIATION</td><td>打点を隣のステップへ移し、近くの打点を空いたステップにコピーします。</td></tr>
+<tr><td class="k">REST</td><td>打点を取り除きます。強拍の打点は取り除かれにくくなります。</td></tr>
+<tr><td class="k">GHOST</td><td>空いた弱拍のステップに小さな音（ゴーストノート）を加えます。再生時だけに働きます。保存されたグリッドは書き換えられず、ロックしたステップはそのまま残ります。ゴーストノートが入るステップは、パターンが先頭に戻るたびに選び直されます。</td></tr>
+<tr><td class="k">ACCENT</td><td>弱拍の打点のベロシティを下げ、強拍を際立たせます。</td></tr>
+<tr><td class="k">FILL</td><td>フィルの量で、連続値です（初期値 50%）。フィルの長さ（最大 8 拍）と、そのスタイルが使う出典のある型を決めます。0 ではフィルが入りません。値を上げても打数が増えるとは限りません。各スタイルは文献にある型の間で切り替わるためです。フィルが入る位置は BARS で決まります（フレーズの最終小節）。フィルの種類は LEAD ロールのスタイルに従います。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">FILL (role)</td><td>各ロールがフィルに参加する度合いです。0 ではテーマを演奏します。TIMELINE はフィルで変化しません。ロックしたセルはそのまま残ります。</td></tr>
+</table>
+<p>VARIATION、REST、ACCENT は再生にのみ作用します。保存されたグリッドは書き換えられず、同じ設定からは同じ結果になり、ロックしたステップはそのまま残ります。</p>
+<p>マスターの FILL スライダーはフィルの量を直接設定します（オフセットではありません）。FREQUENCY と DECAY の列はインストゥルメント版のみです。</p>
+<h3 id="ur-3">スタイルと 4 つのロール</h3>
+<h4>スタイル</h4>
+<p>9 種類のスタイル：WEST AFRICAN、AFRO-CUBAN、BRAZILIAN、BALKAN、INDIAN、GAMELAN、ELECTRONIC、BREAKBEAT、TECHNO。</p>
+<p>リズムのスタイルを選びます。各ロールの STYLE が GLOBAL のロールはこのスタイルに従います。変更すると内蔵ドラム音とボイス名がそのスタイルのものに切り替わり、新しいパターンが生成されます。</p>
+<p>このロールだけのスタイルです。GLOBAL は上部の STYLE に従います。変更するとこのロールに新しいパターンが生成されます。</p>
+<h4>4 つのロール</h4>
+<p>画面では上から LEAD、TIMELINE、GROOVE、FOUNDATION の順です。LEAD、TIMELINE、FOUNDATION はそれぞれ 2 ボイス、GROOVE は 3 ボイスです。</p>
+<table>
+<tr><td class="k">LEAD</td><td>ほかのロールの上にのる装飾的・即興的なパート。</td></tr>
+<tr><td class="k">TIMELINE</td><td>ベルのパターンやクラーベのような、一定の基準パターン。フィルでも DEVELOP でも変わりません。</td></tr>
+<tr><td class="k">GROOVE</td><td>コンガやスネアのように、間を埋める中音域のパート。</td></tr>
+<tr><td class="k">FOUNDATION</td><td>バスドラムやスルドのように、土台を支える低音のドラム。</td></tr>
+</table>
+<p>各ロールは 1〜16 ステップの独自の長さを持ちます（ROLE LENGTH）。どのロールも同じ小節幅を埋めるため、長さの違うロールも時間でそろいます。</p>
+<p>ロールの STYLE、DENSITY、LENGTH を変えると、そのロールだけ新しいパターンが生成されます。</p>
+<h3 id="ur-4">GENERATE、DEVELOP、FILL</h3>
+<h4>GENERATE と LOCK</h4>
+<p>4 つのロールすべてに新しいパターンとフィルを作ります。ロックしたセルは内容を保ちます。</p>
+<p>チェックしている間、グリッドのセルをクリックまたはタップするとロック／解除できます。ベロシティのドラッグは無効になります。ロックしたセルは、打点の有無にかかわらず、GENERATE、自動の再生成、DEVELOP・VARIATION・REST・GHOST・ACCENT・FILL による再生時の変化でも内容を保ちます。</p>
+<h4>DEVELOP</h4>
+<p>テーマの小節（1 小節目と 5 小節目）に対して、ほかの小節がどれだけ変化するかを決めます。選んだスタイルのパターン生成の規則に従って、打点を追加・削除します。0 ではすべての小節が同じです。TIMELINE とロックしたセルは変化しません。結果はパターンの一部として、グリッドに塗りつぶしのセルで表示されます。同じ設定では常に同じ結果になります。セルを編集するとテーマのパターンが変わり、そこに DEVELOP がもう一度適用されます。ダブルクリックまたはダブルタップで初期値に戻ります。</p>
+<h4>FILL</h4>
+<p>フィルの量で、連続値です（初期値 50%）。フィルの長さ（最大 8 拍）と、そのスタイルが使う出典のある型を決めます。0 ではフィルが入りません。値を上げても打数が増えるとは限りません。各スタイルは文献にある型の間で切り替わるためです。フィルが入る位置は BARS で決まります（フレーズの最終小節）。フィルの種類は LEAD ロールのスタイルに従います。ダブルクリックまたはダブルタップで初期値に戻ります。</p>
+<figure><img class=narrow width=668 height=362 src="img/ur_c_help_fill_ja.png" alt="機能マトリクスの FILL のヘルプ表示。" loading="lazy">
+<figcaption>機能マトリクスの FILL のヘルプ表示。</figcaption></figure>
+<p>フィルの位置は BARS によって決まります。</p>
+<ul>
+<li>BARS 1：フィルなし。</li>
+<li>BARS 2〜3：最後の小節に短いフィル。</li>
+<li>BARS 4〜8：最後の小節にメインのフィル。</li>
+</ul>
+<ul>
+<li>長いフィルは前の小節から始まることがありますが、1 小節目と 5 小節目には入りません。</li>
+<li>ROLE FILL で各ロールの参加度を決めます。0 のロールはテーマを演奏します。TIMELINE はフィルで変わりません。</li>
+<li>ロックしたセルはフィルでも内容が保たれます。</li>
+<li>小節タブの上端の線がフィルを示します。全幅はメインのフィル、半分の幅は短いフィルです。</li>
+</ul>
+<h3 id="ur-5">STEP EDIT</h3>
+<p>グリッドで編集する内容を選びます。VELOCITY：打点の追加・削除とベロシティの変更。PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY：小節とボイスごとに、ステップごとの値を編集します。</p>
+<figure><img width=805 height=431 src="img/ur_c_step_velocity.png" alt="VELOCITY。" loading="lazy">
+<figcaption>VELOCITY。</figcaption></figure>
+<p>値は小節ごと、ボイスごとに別々に保持され、DRAG MIDI にも含まれます。</p>
+<p>PROBABILITY、DECAY、RATCHET、RATCHET COUNT、COUNT PROBABILITY の編集方法：</p>
+<p>ボイスの行に沿ってドラッグします。左右でステップ、上下で値を決めます。ドラッグは開始した行に固定されます。同じステップを素早く 2 回クリックまたはタップするとリセットされます。</p>
+<table>
+<tr><td class="k">VELOCITY</td><td>1 行が 1 ボイス、1 セルが 1 ステップです。セルをクリックまたはタップすると打点を追加・削除します。セル上で上下にドラッグするとベロシティが変わります。枠線だけのセルは再生時に追加される音で、グリッドには保存されません。</td></tr>
+<tr><td class="k">PROBABILITY</td><td>各打点が鳴る確率で、毎回抽選されます（初期値 100%）。</td></tr>
+<tr><td class="k">STEP DECAY</td><td>このステップの打点をロールの DECAY より長く響かせます。長くする方向だけです（初期値 0 = 変化なし）。MIDI 出力ではノートが長くなります。</td></tr>
+<tr><td class="k">RATCHET</td><td>打点がそのステップ内で複数回繰り返される確率です（初期値 0）。繰り返し回数は RATCHET COUNT で決めます。</td></tr>
+<tr><td class="k">RATCHET COUNT</td><td>RATCHET が起きたときの 1 ステップ内の回数：2、3、4、6、8、12、16、24、32（初期値 2）。</td></tr>
+<tr><td class="k">COUNT PROBABILITY</td><td>RATCHET が起きたとき、回数を RATCHET COUNT の代わりにランダムに選ぶ確率です。RATCHET COUNT 以下の回数か、1 回だけのどれかになります（初期値 0）。</td></tr>
+</table>
+<figure><img width=805 height=431 src="img/ur_c_step_probability.png" alt="PROBABILITY。" loading="lazy">
+<figcaption>PROBABILITY。</figcaption></figure>
+<figure><img width=805 height=431 src="img/ur_c_step_ratchetcount.png" alt="RATCHET COUNT。" loading="lazy">
+<figcaption>RATCHET COUNT。</figcaption></figure>
+<h3 id="ur-6">サンプラー</h3>
+<p>インストゥルメント版では、各ボイスが内蔵音の代わりにサンプルを鳴らせます。ボイスの横のサンプルアイコンまたはファイル名をクリック（タップ）すると、そのボイスの SAMPLER 編集画面が開きます。MIDI 版にはサンプラーはありません。</p>
+<ul>
+<li>オーディオファイルをボイスにドロップすると読み込まれます。</li>
+<li>サンプルアイコンを長押し（Mac では右クリックも可）するとサンプルが外れます。</li>
+<li>ステレオのサンプルはモノラルにまとめられます。</li>
+</ul>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_empty.png" alt="サンプル未読み込みの SAMPLER 編集画面。" loading="lazy">
+<figcaption>サンプル未読み込みの SAMPLER 編集画面。</figcaption></figure>
+<h4>読み込みと再生</h4>
+<table>
+<tr><td class="k">SAMPLER</td><td>ここに表示されたボイスのサンプル設定です。CLOSE を押すか、外側の暗い部分をクリックまたはタップすると閉じます。</td></tr>
+<tr><td class="k">CLOSE</td><td>SAMPLER 編集画面を閉じます。変更はすでに反映されています。</td></tr>
+<tr><td class="k">LOAD SAMPLE</td><td>このボイスのオーディオファイルを選びます。ボイスは内蔵音の代わりにサンプルを鳴らします。音声はプロジェクトに保存されます。</td></tr>
+<tr><td class="k">SAMPLE NAME</td><td>読み込んだサンプルの名前です。読み込み中は LOADING、サンプルがないときは NO SAMPLE と表示します。</td></tr>
+<tr><td class="k">PLAY MODE</td><td>押すたびに ONE SHOT、LOOP、SYNC LOOP が切り替わります。ONE SHOT は START から END まで 1 回再生します。LOOP はその範囲を繰り返します。SYNC LOOP はその範囲を現在のテンポで BEATS の拍数に合わせて伸縮します。</td></tr>
+<tr><td class="k">REVERSE</td><td>サンプルを逆再生します。</td></tr>
+<tr><td class="k">BEATS</td><td>SYNC LOOP の範囲の長さ（拍数）、1〜128。</td></tr>
+<tr><td class="k">SLICE</td><td>サンプルをスライスに分けます。どのスライスを鳴らすかはボイスの音程ノートで決まります。MIDI ノート 24 が最初のスライスで、半音上がるごとに次のスライスになります。</td></tr>
+<tr><td class="k">SLICES</td><td>スライス数、2〜36。SLICE がオンのときに使えます。変更するとスライスの境界が等分に戻ります。</td></tr>
+<tr><td class="k">CLEAR</td><td>このボイスからサンプルを外します。ボイスは再び内蔵音を鳴らします。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>サンプルの波形です。START か END のマーカーの近くをドラッグすると移動します。ドラッグを始めた位置に一番近いマーカーが動きます。SLICE モードではスライスの境界を動かします。動く印は鳴っている粒子を示します。</td></tr>
+</table>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_syncloop.png" alt="SYNC LOOP、BEATS 8。S と E は START と END のマーカーです。" loading="lazy">
+<figcaption>SYNC LOOP、BEATS 8。S と E は START と END のマーカーです。</figcaption></figure>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_slice8.png" alt="SLICE で 8 分割。波形の下の音名は、各スライスを鳴らすノートです。" loading="lazy">
+<figcaption>SLICE で 8 分割。波形の下の音名は、各スライスを鳴らすノートです。</figcaption></figure>
+<h4>グラニュラー再生、ピッチ、ゲイン</h4>
+<table>
+<tr><td class="k">GRAIN SIZE / DENSITY</td><td>粒子合成の再生です。左右で GRAIN SIZE（各粒子の長さ）、上下で DENSITY（1 秒あたりの粒子数）を決めます。DENSITY が最小のときはサンプルを通常再生します。マイナス／プラスボタンで 1 つの軸を 1 段ずつ動かし、押し続けると連続で動きます。</td></tr>
+<tr><td class="k">SPRAY / JITTER</td><td>左右で SPRAY（各粒子の開始位置のランダムな散らばり）、上下で JITTER（粒子の間隔のランダムな揺れ）を決めます。DENSITY が最小より大きいときに効果があります。マイナス／プラスボタンで 1 つの軸を 1 段ずつ動かし、押し続けると連続で動きます。</td></tr>
+<tr><td class="k">GRAIN SHAPE</td><td>各粒子のエンベロープです。0 は平らで端が急、100% はなめらかにフェードイン・アウトします（初期値 0）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">SAMPLE PITCH</td><td>サンプルの音程（半音単位）、-48〜+48（初期値 0）。ロールの FREQUENCY が加算されます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">GAIN</td><td>サンプルの音量、0〜8 倍（初期値 1 倍）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h4>プリセット</h4>
+<table>
+<tr><td class="k">PRESET</td><td>このボイスで最後に保存または読み込んだプリセットの名前、または NONE です。SAVED などの結果がここに数秒表示されます。</td></tr>
+<tr><td class="k">SAVE</td><td>現在のプリセットをサンプルとすべての設定で上書きします。現在のプリセットがないときは SAVE AS と同じです。サンプルの読み込みが必要です。</td></tr>
+<tr><td class="k">SAVE AS</td><td>入力した名前で新しいプリセットを保存します。プリセットにはサンプルのコピーとすべての設定が含まれます。サンプルの読み込みが必要です。</td></tr>
+<tr><td class="k">LOAD</td><td>保存したプリセットの一覧を表示します。選ぶと、そのサンプルと設定がこのボイスに読み込まれます。</td></tr>
+<tr><td class="k">DELETE</td><td>保存したプリセットの一覧を表示します。選んで確認すると削除します。元に戻せません。</td></tr>
+<tr><td class="k">PRESET LIST</td><td>保存したプリセットと作成日時です。CANCEL か外側のクリックまたはタップで一覧を閉じます。</td></tr>
+<tr><td class="k">PRESET NAME</td><td>新しいプリセットの名前です。Return か SAVE で保存し、CANCEL で保存せずに閉じます。</td></tr>
+</table>
+<p>プリセットは、保存したプログラムの Application Support/UniversalRhythm/SamplerPresets に置かれます。各プリセットはサンプルのコピーと設定を含むフォルダです。</p>
+<figure><img width=1108 height=628 src="img/ur_c_sampler_saveas.png" alt="SAVE AS ダイアログ。" loading="lazy">
+<figcaption>SAVE AS ダイアログ。</figcaption></figure>
+<h3 id="ur-7">マルチ出力（インストゥルメント版）</h3>
+<p>Logic Pro では、インストゥルメント版を Stereo または Multi-Output で読み込めます。Logic ではマルチ出力版が 25x Stereo と表示されます。</p>
+<p>MULTI-OUTPUT チェックボックスはインストゥルメント版の HUE パネルにあります。</p>
+<table>
+<tr><td class="k">MULTI-OUTPUT</td><td>オフ：9 つの音色すべてがメインのステレオ出力から出ます。オン：ホストがその出力を使っている音色だけが専用の出力に分かれ、残りはメイン出力に残ります。プロジェクトに保存されます。</td></tr>
+</table>
+<h4>Logic Pro での設定</h4>
+<ul>
+<li>音源スロットで MADZINE &gt; Universal Rhythm Drums &gt; Multi-Output（25x Stereo）を選びます。</li>
+<li>メニューに Multi-Output がない場合：Stereo 版を読み込み、同じスロットで Universal Rhythm Drums に置き換えて Multi-Output を選ぶか、Logic を再起動します。</li>
+<li>音源トラック自体には Lead 1 が出ます。</li>
+<li>ミキサーで音源チャンネルストリップの + ボタンを押して Aux を追加します。追加される順番は下の表のとおりです。</li>
+</ul>
+<table>
+<tr><td class="k">音源トラック</td><td>Lead 1</td></tr>
+<tr><td class="k">Aux 1</td><td>Lead 2</td></tr>
+<tr><td class="k">Aux 2</td><td>Timeline 1</td></tr>
+<tr><td class="k">Aux 3</td><td>Timeline 2</td></tr>
+<tr><td class="k">Aux 4</td><td>Groove 1</td></tr>
+<tr><td class="k">Aux 5</td><td>Groove 2</td></tr>
+<tr><td class="k">Aux 6</td><td>Groove 3</td></tr>
+<tr><td class="k">Aux 7</td><td>Foundation 1</td></tr>
+<tr><td class="k">Aux 8</td><td>Foundation 2</td></tr>
+<tr><td class="k">Aux 9 - 24</td><td>音は出ません（Unused 10〜25）。追加は不要です。</td></tr>
+</table>
+<h4>各ボイスの出力先</h4>
+<ul>
+<li>Stereo で読み込んだ場合、9 ボイスすべてが音源トラックから出ます。</li>
+<li>Multi-Output で読み込み、MULTI-OUTPUT のチェックを外している場合、9 ボイスすべてが音源トラックから出ます。</li>
+<li>Multi-Output で読み込み、MULTI-OUTPUT をチェックしている場合、Aux をまだ追加していないボイスは音源トラックから出ます。Aux を追加すると、そのボイスはその Aux からのみ出ます。</li>
+<li>SOLO、MUTE、ボイスの設定、ステップの値、サンプルは、各ボイスと一緒にその出力へ送られます。</li>
+</ul>
+<h4>制限</h4>
+<ul>
+<li>出力数は 25 に固定されています。ほかの数では Logic がマルチ出力版を読み込めなかったためです。そのうち 16 は無音です。</li>
+<li>各出力は個別にソフトリミットされるため、マルチ出力時の出力の合計は Stereo の音と完全には一致しません。</li>
+<li>マルチ出力はインストゥルメント版のみです。MIDI 版にはありません。</li>
+</ul>
+<h3 id="ur-8">DRAG MIDI と MIDI の録音</h3>
+<h4>DRAG MIDI</h4>
+<p>押したままドラッグすると、現在の再生内容（フィル、DEVELOP、ステップ値、SWING、ミュート／ソロを含む）全小節の MIDI ファイルを取り出せます。DAW のトラックや Finder にドロップします。ドラッグせずにクリックしても何も起きません。PROBABILITY はドラッグのたびに抽選し直されます。</p>
+<ul>
+<li>ファイルは標準 MIDI ファイル（タイプ 0）、チャンネル 10 で、長さは BARS の小節数です。</li>
+<li>ファイル名：「UniversalRhythm &lt;スタイル&gt; &lt;テンポ&gt; BPM.mid」。</li>
+<li>テンポ：ホストのテンポ。</li>
+<li>画面の音名は Logic と同じく C3 = MIDI ノート 60 です。</li>
+</ul>
+<h4>MIDI 版をトラックに録音する</h4>
+<p>Logic Pro で MIDI FX プラグインのメニューを開き、Record MIDI to Track Here を選びます。</p>
+<h4>インストゥルメント版をトラックに録音する</h4>
+<p>Logic Pro ユーザガイド（MIDI を内部でソフトウェア音源トラックに送る）の手順：</p>
+<ul>
+<li>トラック 1：音源スロットに Universal Rhythm Drums。</li>
+<li>ノートを受けるソフトウェア音源トラックとしてトラック 2 を追加します。</li>
+<li>トラック 2 を選び、トラックインスペクタで Internal MIDI In を Instrument Output &gt; トラック 1 に設定します。</li>
+<li>トラック 2 の Record メニューを Internal MIDI In にし、トラック 2 の Record Enable をオンにして録音します。</li>
+<li>ノートはチャンネル 10 です。トラック 2 の MIDI In Channel はチャンネル 10 を受ける設定にします。</li>
+</ul>
+<h3 id="ur-9">オートメーションと MIDI CC</h3>
+<p>プラグインのスライダー、メニュー、オン／オフボタン、チェックボックスはホストパラメータで、Logic Pro でオートメーションや MIDI CC による操作ができます。STYLE、ロールとマスターのスライダー、ロールの STYLE メニュー、ボイスのノート、SOLO、MUTE、SWING、BARS、DEVELOP、FILL、FOLLOW、STEP EDIT のページ、BRIGHTNESS、SPREAD が含まれます。</p>
+<p>インストゥルメント版では SAMPLER の設定もパラメータです。ボイスごとに 14 個（START、END、再生モード、BEATS、REVERSE、SLICE、SLICES、GRAIN SIZE、DENSITY、SPRAY、JITTER、GRAIN SHAPE、PITCH、GAIN）。名前にはボイス名が入ります（例：「Timeline 1 Start」）。</p>
+<p>パラメータではないもの：GENERATE、LOCK、小節タブ、グリッドのセルとステップの値、ボイス行の拡大、HELP とヘルプの言語、HUE、LOAD SAMPLE、CLEAR、SAVE、SAVE AS、プリセットの LOAD と DELETE、スライスの境界。</p>
+<h2 id="ct">4. ChaosTrio</h2>
+<h3 id="ct-1">はじめに</h3>
+<p>ChaosTrio は MADZINE のオーディオエフェクトで、3 つのスロットを持ちます。各スロットは DELAY、KARPLUS、weiii Documenta の 3 種類のエフェクトから 1 つを実行するか、NONE（エフェクトなし）に設定します。5 種類のルーティングで、入力音が 3 つのスロットをどう通るかを決めます。各スロットには、そのエフェクトを変調する独自のカオス信号（ローレンツアトラクタ）があります。</p>
+<p>MADZINE AU Bundle と一緒にインストールされる Audio Unit（AUv3）エフェクトです。</p>
+<h3 id="ct-2">画面の概要</h3>
+<p>FULL 画面は 3 つの領域に分かれます：上部のタイトルバー、5 つの図が並ぶルーティング列、3 つのスロットです。</p>
+<figure><img width=1520 height=1060 src="img/ct_full_ja.png" alt="FULL 画面。SLOT 1 は DELAY、SLOT 2 は weiii Documenta、SLOT 3 は KARPLUS。各スロットはそれぞれの色で表示されます。" loading="lazy">
+<figcaption>FULL 画面。SLOT 1 は DELAY、SLOT 2 は weiii Documenta、SLOT 3 は KARPLUS。各スロットはそれぞれの色で表示されます。</figcaption></figure>
+<p>フェーダーをダブルクリックまたはダブルタップすると初期値に戻ります。本書のパラメータ表に各フェーダーの初期値を記載しています。</p>
+<h4>タイトルバー</h4>
+<figure><img width=1520 height=86 src="img/ct_topbar_ja.png" alt="タイトルバー：FULL / SIMPLE、MIX、UNDO、REDO、HELP と言語ボタン、HUE ボタン。" loading="lazy">
+<figcaption>タイトルバー：FULL / SIMPLE、MIX、UNDO、REDO、HELP と言語ボタン、HUE ボタン。</figcaption></figure>
+<p>FULL / SIMPLE は「FULL / SIMPLE」、MIX は「ルーティングと MIX」、UNDO と REDO は「UNDO / REDO」、HELP と言語ボタンは「共通の操作」を参照してください。</p>
+<h3 id="ct-3">FULL / SIMPLE</h3>
+<table>
+<tr><td class="k">FULL / SIMPLE</td><td>FULL は 3 つのスロットとルーティング図をすべて使います。SIMPLE はスロットを 1 つだけ使います。入力は選んだスロットに直接入り、他の 2 つのスロットは処理されず、ルーティングは影響しません。FULL に戻すと 3 つのスロットの設定とルーティングが元どおりになります。モードと選んだスロットはプロジェクトに保存されます。</td></tr>
+<tr><td class="k">SLOT 1 / 2 / 3</td><td>SIMPLE で使うスロットを選びます（初期値 1）。選んだスロットだけが表示され、処理されます。</td></tr>
+</table>
+<p>SIMPLE ではタイトルバーが 3 段になります：ChaosTrio のロゴと HUE ボタン、FULL / SIMPLE と HELP・言語ボタン、MIX と UNDO・REDO。ドラッグによるスロットの移動は FULL でのみ使えます。</p>
+<figure><img width=854 height=1722 src="img/ct_simple_ja.png" alt="SIMPLE 画面。SLOT 1 は weiii Documenta。" loading="lazy">
+<figcaption>SIMPLE 画面。SLOT 1 は weiii Documenta。</figcaption></figure>
+<h3 id="ct-4">ルーティングと MIX</h3>
+<p>ルーティング列の図をクリックすると、3 つのスロットのつなぎ方を選べます。選ばれたルーティングが強調表示されます。タイトルバーの MIX は、入力音と 3 つのスロットを通った音のバランスを設定します。</p>
+<figure><img width=1520 height=159 src="img/ct_routing_ja.png" alt="ルーティング列。左から SERIAL（選択中）、PARALLEL、SPLIT、MERGE、FEEDBACK。" loading="lazy">
+<figcaption>ルーティング列。左から SERIAL（選択中）、PARALLEL、SPLIT、MERGE、FEEDBACK。</figcaption></figure>
+<table>
+<tr><td class="k">SERIAL</td><td>ルーティング：入力 から SLOT 1、SLOT 2、SLOT 3 の順に通って出力します。</td></tr>
+<tr><td class="k">PARALLEL</td><td>ルーティング：入力を 3 つのスロットに同時に送り、3 つの出力を平均します。</td></tr>
+<tr><td class="k">SPLIT</td><td>ルーティング：入力を SLOT 1 に通し、その出力を SLOT 2 と SLOT 3 に同時に送ります。SLOT 2 と SLOT 3 の出力を平均します。</td></tr>
+<tr><td class="k">MERGE</td><td>ルーティング：入力を SLOT 1 と SLOT 2 に同時に送り、2 つの出力を平均して SLOT 3 に通します。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>ルーティング：入力を SLOT 1、SLOT 2 の順に通す経路と、入力を SLOT 3 に通す経路を同時に使い、2 つの結果を平均します。フィードバック経路はありません。</td></tr>
+<tr><td class="k">MIX</td><td>全体のドライ／ウェットのバランスです（0〜100%、初期値 50%）。0% は入力音だけ、100% は 3 つのスロット（SIMPLE では選んだスロット）を通った音だけを出力します。</td></tr>
+</table>
+<h3 id="ct-5">スロット</h3>
+<p>各スロットの上部はタイトル行です：ドラッグハンドル、スロット番号、エフェクトメニュー、COPY。その下の操作部は選んだエフェクトによって変わります。最後の 5 つの操作部はどのエフェクトでも共通です（「スロット共通パラメータ」参照）。NONE ではスロットに PAN と LEVEL だけが表示されます。</p>
+<figure><img width=1520 height=818 src="img/ct_drag_ja.png" alt="SLOT 1 のハンドルを SLOT 3 までドラッグしているところ。ドラッグ中のスロットと移動先のスロットに枠が付きます。" loading="lazy">
+<figcaption>SLOT 1 のハンドルを SLOT 3 までドラッグしているところ。ドラッグ中のスロットと移動先のスロットに枠が付きます。</figcaption></figure>
+<table>
+<tr><td class="k">MOVE SLOT</td><td>別のスロットまでドラッグして離すと、2 つのスロットが入れ替わります。エフェクト、すべての設定、weiii Documenta の録音が一緒に移動します。FULL のときだけ使えます。入れ替え 1 回が UNDO の 1 ステップです。</td></tr>
+<tr><td class="k">EFFECT</td><td>このスロットのエフェクトを選びます：DELAY、weiii Documenta、KARPLUS、NONE。別のエフェクトを選んでいる間も、各エフェクトの設定は保持されます。NONE はエフェクトを処理せず、CPU 負荷が下がります。入力音はそのまま通り、PAN と LEVEL だけが働きます。DELAY や KARPLUS を選び直すと、以前の残り音なしで始まります。</td></tr>
+</table>
+<h3 id="ct-6">DELAY</h3>
+<p>左右の時間を別々に設定できるステレオディレイです。フィードバックループ内のローパスフィルター、逆再生、内蔵リバーブを備えます。</p>
+<figure><img width=840 height=1378 src="img/ct_delay_ja.png" alt="SYNC にチェックなしの DELAY：L TIME と R TIME はミリ秒表示。" loading="lazy">
+<figcaption>SYNC にチェックなしの DELAY：L TIME と R TIME はミリ秒表示。</figcaption></figure>
+<table>
+<tr><td class="k">DELAY DISPLAY</td><td>上半分が左チャンネル、下半分が右チャンネルです。ディレイラインの音、エコーの目印（大きさは FEEDBACK と CHAOS に従います）、REVERSE の読み取り位置を表示します。各半分を左右にドラッグするとそのチャンネルの時間が変わります。120 ポイントで 2 倍または半分になり、範囲は 1 ms〜2 s です。SYNC オン時は 24 ポイントごとに音符の長さが 1 段階変わります。</td></tr>
+<tr><td class="k">SYNC</td><td>チェックあり：L TIME と R TIME はテンポに従う音符の長さを選びます（ホストのテンポ、ホストから得られないときは 120 BPM）。時間の上限は 2 s です。チェックなし：L TIME と R TIME はミリ秒・秒で設定します。</td></tr>
+<tr><td class="k">REVERSE</td><td>チェックあり：ディレイ音を逆再生します。各チャンネルはディレイ時間と同じ長さの区間ごとにディレイラインを逆向きに読みます。フィードバックループは順方向のままです。切り替えは約 10 ms でクロスフェードします。</td></tr>
+<tr><td class="k">L TIME</td><td>左チャンネルのディレイ時間です（1 ms〜2 s、初期値 250 ms）。短い時間を設定しやすいよう、フェーダーの動きは曲線になっています。SYNC オン時は代わりに 1/32T〜1/1D の音符の長さを選びます（初期値 1/8）。T は 3 連符、D は付点です。</td></tr>
+<tr><td class="k">R TIME</td><td>右チャンネルのディレイ時間です（1 ms〜2 s、初期値 250 ms）。短い時間を設定しやすいよう、フェーダーの動きは曲線になっています。SYNC オン時は代わりに 1/32T〜1/1D の音符の長さを選びます（初期値 1/8）。T は 3 連符、D は付点です。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>ディレイ音をディレイラインに戻す量です（0〜95%、初期値 30%）。大きいほど繰り返しが増えます。</td></tr>
+<tr><td class="k">TONE</td><td>フィードバックループ内のローパスフィルターです（0〜100%、初期値 80%）。カットオフは 0% で 120 Hz、100% でフィルターなしになります。低いほど繰り返すたびに音が暗くなります。</td></tr>
+<tr><td class="k">REVERB SEND</td><td>DELAY 内のリバーブに送るディレイ音の量です（0〜100%、初期値 0%）。リバーブの戻りはディレイ出力に加わり、DRY WET に従います。0% のときリバーブは処理されません。</td></tr>
+<tr><td class="k">REVERB ROOM</td><td>リバーブの部屋の大きさです（0〜100%、初期値 50%）。REVERB SEND が 0% より大きいときだけ効きます。</td></tr>
+<tr><td class="k">REVERB TONE</td><td>リバーブの明るさです（0〜100%、初期値 40%）。低いほど残響が暗くなります。REVERB SEND が 0% より大きいときだけ効きます。</td></tr>
+<tr><td class="k">REVERB DECAY</td><td>残響の長さです（0〜100%、初期値 60%）。REVERB SEND が 0% より大きいときだけ効きます。</td></tr>
+</table>
+<figure><img width=840 height=1378 src="img/ct_delay_sync_ja.png" alt="SYNC にチェックありの DELAY：L TIME と R TIME は音符の長さで表示されます。" loading="lazy">
+<figcaption>SYNC にチェックありの DELAY：L TIME と R TIME は音符の長さで表示されます。</figcaption></figure>
+<h3 id="ct-7">KARPLUS</h3>
+<p>スロットに入る音で励振される 24 本の共鳴弦です。</p>
+<figure><img width=840 height=1378 src="img/ct_karplus_ja.png" alt="KARPLUS：弦の表示部（12 鍵 × 2 段）とフェーダー。" loading="lazy">
+<figcaption>KARPLUS：弦の表示部（12 鍵 × 2 段）とフェーダー。</figcaption></figure>
+<table>
+<tr><td class="k">STRINGS</td><td>PITCH の音から半音ずつ 2 オクターブに調律された 24 本の弦です。下の段が低いオクターブ、上の段が高いオクターブです。鍵盤を上下にドラッグするとその弦のレベル（0〜100%）が変わり、1 回のドラッグで複数の鍵盤をなぞれます。塗りは設定値、鍵盤右端の細いバーはその弦の現在のエネルギーです。鍵盤をダブルクリックまたはダブルタップすると 100% に戻ります。</td></tr>
+<tr><td class="k">PITCH</td><td>最も低い弦の音です（G0〜F7、半音単位、初期値 C2）。24 本の弦は一緒に移動し、平均律（A = 440 Hz）のままです。弦はスロットに入る音で励振されます。</td></tr>
+<tr><td class="k">DRIFT</td><td>左右チャンネル間の固定デチューンです（最大 3 半音、初期値 0）。正の値で左チャンネルの弦が下がり右チャンネルの弦が上がります。負の値はその逆です。</td></tr>
+<tr><td class="k">STIFF</td><td>弦の硬さです（0〜100%、初期値 0%）。大きいほど倍音が整数比からずれ、硬い金属弦のような響きになります。右チャンネルの弦には最大 1.3 倍かかります。0% でオフです。</td></tr>
+<tr><td class="k">DECAY</td><td>弦が鳴り続ける長さです（0〜100%、初期値 50%）。90% までは響きの長さが 0.05 s〜20 s で、音の高さによらず同じです。90% を超えると弦は自己発振して鳴り続けます。</td></tr>
+<tr><td class="k">LPF</td><td>弦の明るさです（0〜100%、初期値 100% = 全開）。低いほど高い倍音が強く減衰します。</td></tr>
+<tr><td class="k">VERB</td><td>0%：各弦が独立して共鳴します。大きいほど弦同士でエネルギーが行き来し、調律が最大半音の半分ずれ、弦の音にルームリバーブが加わります（初期値 0%）。</td></tr>
+<tr><td class="k">DIFFUSE</td><td>各弦の内部にあるディフューザーの量です（0〜100%、初期値 0%）。アタックがにじみ、弦の響きが長くなります。0% でオフです。</td></tr>
+</table>
+<h3 id="ct-8">weiii Documenta</h3>
+<p>スロットに入る音を録音してスライスに分け、最大 8 ボイスで再生します。</p>
+<figure><img width=840 height=1378 src="img/ct_weiii_ja.png" alt="録音済みの weiii Documenta：ステータス行、スライス位置付きの波形、フェーダー、EQ カーブ。" loading="lazy">
+<figcaption>録音済みの weiii Documenta：ステータス行、スライス位置付きの波形、フェーダー、EQ カーブ。</figcaption></figure>
+<table>
+<tr><td class="k">REC</td><td>押すとこのスロットに入る音の録音を開始し、もう一度押すと停止します。新しく録音を始めると前の録音は置き換わります。最大 60 秒で、それ以降は書き込まれません。録音中にスライスが検出されます。</td></tr>
+<tr><td class="k">PLAY / LOOP</td><td>押すたびに LOOP と PLAY が切り替わります（停止中からは LOOP で始まります）。LOOP は現在のスライスを繰り返します。PLAY はスライスを順に再生し、ループの終わりで先頭に戻ります。スライスがないときはどちらもループの終わりまでを繰り返します。</td></tr>
+<tr><td class="k">STOP / CLEAR</td><td>押すと再生が止まります。2 秒押し続けると録音とスライスが消去されます。</td></tr>
+<tr><td class="k">SETUP</td><td>このスロットの SETUP パネルを開きます：WAV の読み込みと保存、MORPH TIME、MORPH AMOUNT、MORPH TARGETS。</td></tr>
+<tr><td class="k">STATUS</td><td>RECORDING（録音中）、RECORDED（録音あり）、EMPTY（録音なし）を表示し、WAV の操作に失敗したときは LOAD FAILED または SAVE FAILED を表示します。LENGTH は録音の長さ（秒）、SLICES は検出されたスライスの数です。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>録音の波形です。上が左チャンネル、下が右チャンネルです。線はスライスの開始位置、動く線は各ボイスの再生位置を示し、録音中は録音位置も表示します。ループ終点の線を左右にドラッグすると、再生がループする位置（録音の 1〜100%）が変わります。</td></tr>
+<tr><td class="k">THRESHOLD</td><td>新しいスライスを始めるレベルです。録音された音がこのレベルを超えて立ち上がる位置でスライスが始まります。0〜10 で、10 がフルスケールです（初期値 1 = -20 dB）。フェーダーの動きは曲線です。録音後に変えるとスライスを検出し直します。</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>スライスを検出し直すときの最短スライス長です（1〜1000 ms、初期値 50 ms）。フェーダーの動きは指数カーブで、50% が 100 ms です。録音後に変えるとスライスを検出し直します。</td></tr>
+<tr><td class="k">SCAN</td><td>再生するスライスを選びます（初期値 0%）。0% では再生がスライスを自動で進みます。1% を超えると、0〜100% が最初のスライスから最後のスライスに対応します。スライスが 2 つ以上必要です。CHAOS AMT もこの位置を動かします。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>出力をソフトサチュレーションを通して自身に戻します（0〜100%、初期値 0%）。入力がなくても働きます。</td></tr>
+<tr><td class="k">SPEED</td><td>再生速度です（初期値 1 倍）。0% が -8 倍（逆再生）、25% が 0（停止）、50% が 1 倍、100% が 8 倍です。</td></tr>
+<tr><td class="k">POLY</td><td>ボイス数です（1〜8、初期値 1）。追加のボイスはランダムに選んだスライスを 0.5〜2 倍のランダムな速度で再生し、左右に広がり、CHAOS RATE で決まる間隔で別のスライスへ移ります。出力はボイス数で割られます。</td></tr>
+<tr><td class="k">SHAPE</td><td>各スライスにかける音量エンベロープです（初期値 0%）。0%：エンベロープなし（元の音）。33% 付近：各スライスが全長にわたってフェードアウトします。100%：各スライスが全長にわたってフェードインします。</td></tr>
+<tr><td class="k">MORPH</td><td>押し続ける：MORPH TARGETS でオンにしたパラメーターが MORPH TIME かけてランダムな値へ移り、押している間その値を保ちます。離す：MORPH TIME かけて元の設定値に戻ります。変化の大きさは MORPH AMOUNT とスロットのカオス信号に従います。</td></tr>
+<tr><td class="k">EQ</td><td>weiii Documenta の出力にかかる 3 バンド EQ です。バンドの近くをドラッグします。左右で周波数（LOW 40〜500 Hz、MID 200〜5000 Hz、HIGH 1000〜16000 Hz、初期値 80 / 2500 / 12000 Hz）、上下でゲイン（-12〜+12 dB、初期値 0 dB = 中央の線）が変わります。MORPH 中は実際に使われている値を表示します。</td></tr>
+</table>
+<h4>SETUP パネル</h4>
+<figure><img width=840 height=1378 src="img/ct_weiii_setup_ja.png" alt="歯車ボタンで開いた SLOT 2 の SETUP パネル。" loading="lazy">
+<figcaption>歯車ボタンで開いた SLOT 2 の SETUP パネル。</figcaption></figure>
+<table>
+<tr><td class="k">CLOSE</td><td>SETUP パネルを閉じます。パネルの外の暗い部分をクリックまたはタップしても閉じます。</td></tr>
+<tr><td class="k">LOAD WAV</td><td>WAV ファイルをこのスロットの録音として読み込み、現在の録音を置き換えます。先頭から最大 60 秒分（48 kHz 換算）が使われます。読み込めないときは LOAD FAILED と表示します。</td></tr>
+<tr><td class="k">SAVE WAV</td><td>このスロットの録音を WAV ファイルとして保存します。録音があるときだけ使えます。保存に失敗したときは SAVE FAILED と表示します。</td></tr>
+<tr><td class="k">MORPH TIME</td><td>MORPH の移行時間です。ランダムな値へ向かうときも戻るときも同じです（0〜20 s、初期値 1 s）。</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>MORPH によるランダムな変化の大きさです（0〜5 倍、初期値 1 倍）。</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>MORPH が変化させるパラメーターを選びます。チェックを入れたパラメーターが対象になり、外すと対象から外れます。初期状態は THRESHOLD と MIN SLICE TIME 以外すべてチェックが入っています。</td></tr>
+</table>
+<h3 id="ct-9">スロット共通パラメータ</h3>
+<p>DELAY、KARPLUS、weiii Documenta を選んでいるとき、次の 5 つの操作部は各スロットの最下部にあります。NONE では PAN と LEVEL だけが表示されます。</p>
+<table>
+<tr><td class="k">DRY WET</td><td>このスロットに入る音とエフェクト音のバランスです（0〜100%、初期値 50%）。</td></tr>
+<tr><td class="k">PAN</td><td>このスロットの出力の左右の位置です（LEFT 100%〜RIGHT 100%、初期値 CENTER）。リニアパンで、CENTER では各チャンネルが半分の音量になります。</td></tr>
+<tr><td class="k">LEVEL</td><td>このスロットの出力レベルです（0〜6 倍、初期値 3 倍 = +9.5 dB）。倍率と dB で表示し、0.001 倍未満は MUTE と表示します。</td></tr>
+<tr><td class="k">CHAOS AMT</td><td>このスロットのカオス信号（ローレンツアトラクター）の量です（0〜100%、初期値 0%）。DELAY：L TIME と R TIME を最大半オクターブ変化させ、FEEDBACK とリバーブにも加わります。KARPLUS：各弦の音程をランダムに最大 1 半音揺らします。weiii Documenta：SCAN の位置を動かし、MORPH の変化の大きさも決めます。0% でカオスによる変調はオフになります。</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>このスロットのカオス信号の速さです（0.01〜2.00、初期値 0.50）。weiii Documenta では、POLY の追加ボイスが別のスライスへ移る頻度も決めます（平均で毎秒 CHAOS RATE x 2 回）。</td></tr>
+</table>
+<h3 id="ct-10">COPY / PASTE</h3>
+<figure><img width=1520 height=76 src="img/ct_copy_ja.png" alt="SLOT 1 をコピー元にした COPY モード：SLOT 1 に EXIT、他のスロットに PASTE が表示されます。" loading="lazy">
+<figcaption>SLOT 1 をコピー元にした COPY モード：SLOT 1 に EXIT、他のスロットに PASTE が表示されます。</figcaption></figure>
+<table>
+<tr><td class="k">COPY / PASTE / EXIT</td><td>COPY でこのスロットをコピー元にします。他のスロットには PASTE が表示され、押すとコピー元のエフェクトとすべての設定がそのスロットにコピーされます。weiii Documenta の場合は録音もコピーされます。PASTE 1 回が UNDO の 1 ステップです。貼り付け後も COPY モードは続き、コピー元の EXIT で終了します。</td></tr>
+</table>
+<h3 id="ct-11">UNDO / REDO</h3>
+<table>
+<tr><td class="k">UNDO</td><td>画面上での直前の変更を取り消します（最大 5 ステップ）。フェーダーのドラッグ 1 回、メニュー選択、スイッチ、スロットの移動、PASTE、アルゴリズムの変更、録音 1 回、STOP / CLEAR による消去がそれぞれ 1 ステップです。ホストのオートメーションやプリセットの読み込みはステップになりません。履歴は保存されません。</td></tr>
+<tr><td class="k">REDO</td><td>UNDO で取り消した変更をやり直します。新しい変更をするとやり直せるステップは消えます。</td></tr>
+</table>
+<h3 id="ct-12">オートメーションと MIDI CC</h3>
+<p>各スロットのすべてのフェーダー、ボタン、チェックボックス、メニュー、各スロットのエフェクトメニュー、ルーティング、MIX は AU パラメータで、ホストでオートメーションできます。ホストのパラメータ一覧では、スロットのパラメータはスロット名から始まります（例：Slot 1 Delay Time L）。オートメーション再生中は、画面上の操作部がパラメータの値に合わせて動きます。</p>
+<p>FULL / SIMPLE のモードと SIMPLE で使うスロットもパラメータです（Simple Mode、Simple Mode Slot）。UNDO、REDO、COPY / PASTE、スロットの移動、HUE、HELP、説明の言語はパラメータではありません。</p>
+<h2 id="os">5. Oscilloscope</h2>
+<h3 id="os-1">はじめに</h3>
+<p>Oscilloscope は入力音声を 3 つのパネルで表示します。OSCILLOSCOPE（波形）、SPECTRUM（左右チャンネルの周波数スペクトル）、FOURIER BOX（波形を周波数成分に分けた立体表示）です。表示専用で、音声はそのまま通過し、変更されません。</p>
+<h4>フォーマット</h4>
+<ul>
+<li>Audio Unit エフェクト（タイプ aufx）。ホストでは MADZINE: Oscilloscope と表示されます。</li>
+</ul>
+<h4>ホストでの読み込み</h4>
+<p>見たいトラックまたはバスのオーディオエフェクトスロットに MADZINE: Oscilloscope を挿入します。表示されるのは、そのスロットに届いた音声です。Logic Pro では Audio FX プラグインです。</p>
+<h3 id="os-2">画面の概要</h3>
+<figure><img width=1520 height=979 src="img/os_overview_ja.png" alt="初期ウィンドウ。最上部がタイトルバー、上に OSCILLOSCOPE、下に SPECTRUM と FOURIER BOX が並びます。" loading="lazy">
+<figcaption>初期ウィンドウ。最上部がタイトルバー、上に OSCILLOSCOPE、下に SPECTRUM と FOURIER BOX が並びます。</figcaption></figure>
+<h4>タイトルバー</h4>
+<p>右から順に、設定ボタン（歯車）、HUE ボタン、3 つの言語ボタン、HELP ボタンです。</p>
+<table>
+<tr><td class="k">歯車</td><td>設定メニューを開きます。メニューの外側をクリックまたはタップすると閉じます。</td></tr>
+<tr><td class="k">HUE</td><td>カラーパネルを開きます。アイコンは現在のインターフェースの色を示します。</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>説明枠の言語を中国語・英語・日本語から選びます。選んだ言語はこの端末に記憶され、プロジェクトには保存されません。ヘルプモードがオフの間も切り替えられます。</td></tr>
+<tr><td class="k">HELP</td><td>ヘルプモードのオン／オフを切り替えます。オンの間、操作部や表示部にポインタを重ねると、その説明が表示されます。ヘルプモード中も操作部はそのまま使えます。もう一度押すとオフになります。</td></tr>
+</table>
+<h4>パネルの配置</h4>
+<p>3 つのパネルはウィンドウの大きさに応じて自動で配置されます。2 段（初期ウィンドウ）、横長のウィンドウでは 1 列、縦長のウィンドウでは 1 段ずつ縦に並びます。パネルが最も大きく表示される配置が選ばれます。</p>
+<figure><img width=1520 height=383 src="img/os_layout_row_ja.png" alt="横長のウィンドウ：3 つのパネルが 1 列に並びます。" loading="lazy">
+<figcaption>横長のウィンドウ：3 つのパネルが 1 列に並びます。</figcaption></figure>
+<figure><img width=1520 height=1991 src="img/os_layout_stacked_ja.png" alt="縦長のウィンドウ：3 つのパネルが縦に並びます。" loading="lazy">
+<figcaption>縦長のウィンドウ：3 つのパネルが縦に並びます。</figcaption></figure>
+<h4>パネルの移動</h4>
+<table>
+<tr><td class="k">ハンドル（6 つの点）</td><td>このハンドルを別のパネルの上までドラッグすると、このパネルがその位置に移動します。パネルの並び順は保存されます。</td></tr>
+</table>
+<h3 id="os-3">OSCILLOSCOPE</h3>
+<figure><img width=1520 height=402 src="img/os_panel_scope.png" alt="TRIGGER をチェックした OSCILLOSCOPE：レベル線、トリガー状態（AUTO TRIGGERED）、下部にグリッドの表示と時間ズームバー。" loading="lazy">
+<figcaption>TRIGGER をチェックした OSCILLOSCOPE：レベル線、トリガー状態（AUTO TRIGGERED）、下部にグリッドの表示と時間ズームバー。</figcaption></figure>
+<table>
+<tr><td class="k">OSCILLOSCOPE</td><td>入力の波形です（左右を混ぜたモノラル）。横は 10 目盛りです。下の表示は 1 目盛りあたりの時間、全体の時間（表示できる幅があるとき）、1 目盛りあたりのフルスケール値です。破線は COMPONENT SUM です。TRIGGER オン時はトリガーレベル線とトリガーの状態が表示されます。</td></tr>
+<tr><td class="k">TRIGGER</td><td>トリガーのオン／オフを切り替えるチェックボックスです。オンにすると、波形が TRIGGER LEVEL を横切る位置から OSCILLOSCOPE を表示し、設定メニューのモードと方向に従います。レベル線とトリガーの状態も表示されます。オフのときは波形の位置が自動で合わせられます。</td></tr>
+<tr><td class="k">TRIGGER LEVEL</td><td>トリガーレベルを設定します。OSCILLOSCOPE 上に線で表示されます。範囲は表示中のグリッドの上端から下端までなので、対応するフルスケール値は Y GAIN によっても変わります。ドラッグ中の吹き出しにフルスケール値が表示されます。ダブルクリックまたはダブルタップで 0 に戻ります。</td></tr>
+<tr><td class="k">時間ズームバー</td><td>波形の下にある時間ズームバーです。右へドラッグで拡大（画面の横幅に入る時間が短くなる）、左へドラッグで縮小（長くなる）します。塗りの長さがズーム量です。ダブルクリックまたはダブルタップで既定の長さに戻ります。時間表示もズームに合わせて変わります。プロジェクトに保存されます。オートメーションはできません。</td></tr>
+<tr><td class="k">PEAK</td><td>PEAK：表示中の波形でいちばん大きいサンプル値の絶対値です（1 がフルスケール）。後ろの数値はサンプリングレート（kHz）です。</td></tr>
+</table>
+<p>トリガーモード（AUTO / NORMAL / SINGLE）、トリガーの方向（RISING / FALLING）、Y GAIN、COMPONENT SUM は設定メニューにあります。</p>
+<h3 id="os-4">SPECTRUM</h3>
+<figure><img width=1476 height=736 src="img/os_panel_spec.png" alt="リファレンスファイルを読み込んだ状態の SPECTRUM。右にレベルメーター、下に相関ストリップがあります。" loading="lazy">
+<figcaption>リファレンスファイルを読み込んだ状態の SPECTRUM。右にレベルメーター、下に相関ストリップがあります。</figcaption></figure>
+<table>
+<tr><td class="k">SPECTRUM</td><td>左右チャンネルの周波数スペクトルです。横軸は 20 Hz〜20 kHz の対数、縦軸はレベル（dB）です。参照ファイルを読み込むと別のカーブとして表示されます。押し続けるかドラッグすると、その位置の周波数が表示されます。CORRELATION オン時は下部のストリップに左右の相関が表示されます。</td></tr>
+<tr><td class="k">LEFT</td><td>チェックボックスです。チェックすると SPECTRUM に左チャンネルのカーブを表示します。チェック時に四角を塗る色はカーブの色です。</td></tr>
+<tr><td class="k">RIGHT</td><td>チェックボックスです。チェックすると SPECTRUM に右チャンネルのカーブを表示します。チェック時に四角を塗る色はカーブの色です。</td></tr>
+<tr><td class="k">CORRELATION</td><td>チェックボックスです。チェックすると SPECTRUM 下部に相関ストリップを表示します。周波数帯ごとに左右チャンネルの似ている度合いを示します。+1 は同じ、0 は無関係、-1 は逆相です。レベルが低すぎて測れない帯域では線が途切れます。</td></tr>
+<tr><td class="k">FILL</td><td>チェックボックスです。チェックすると SPECTRUM の左右カーブの下を塗りつぶします。</td></tr>
+<tr><td class="k">REFERENCE</td><td>参照ファイルの状態です。未読み込み、解析中、読み込んだファイル名、読み込み失敗のいずれかを表示します。読み込み済みのときは、REFERENCE の文字が参照カーブと同じ色になります。</td></tr>
+<tr><td class="k">相関スケール</td><td>相関ストリップの目盛りです。上が +1（左右が同じ）、下が -1（逆相）、中央の線が 0 です。</td></tr>
+<tr><td class="k">レベルメーター</td><td>左右チャンネルのピークレベルです。線はフルスケールから -6、-12、-24、-48 dB の位置で、下端は -60 dB です。各バーの上の短い線は直近のピークをしばらく保持し、その後下がります。</td></tr>
+</table>
+<p>リファレンスファイルの読み込みと解除は設定メニューの REFERENCE で行います。</p>
+<h3 id="os-5">FOURIER BOX</h3>
+<figure><img width=816 height=736 src="img/os_panel_flip.png" alt="35 度の FOURIER BOX：正面に波形、各成分が正弦波として周波数軸に沿って並びます。" loading="lazy">
+<figcaption>35 度の FOURIER BOX：正面に波形、各成分が正弦波として周波数軸に沿って並びます。</figcaption></figure>
+<figure><img width=816 height=736 src="img/os_panel_flip_side.png" alt="90 度の FOURIER BOX：側面に周波数スペクトルが表示され、各成分の位置に縦線があります。" loading="lazy">
+<figcaption>90 度の FOURIER BOX：側面に周波数スペクトルが表示され、各成分の位置に縦線があります。</figcaption></figure>
+<table>
+<tr><td class="k">FOURIER BOX</td><td>波形を周波数成分に分けて立体的に表示します。正面は波形、奥行きは周波数で、各成分が正弦波として並びます（COMPONENT LINES）。側面の壁はスペクトルで、各成分の位置に縦線が入ります。クリックまたはタップで正面と側面を切り替え、左右にドラッグすると 0〜90 度の任意の角度に設定できます。高さは自動で調整されます。</td></tr>
+<tr><td class="k">DEGREES / COMPONENTS</td><td>FOURIER BOX の現在の視点の角度（度）と、見つかった成分の数です。</td></tr>
+</table>
+<p>COMPONENTS、COMPONENT LINES、LOG FREQUENCY は設定メニューにあります。</p>
+<h3 id="os-6">設定メニュー</h3>
+<p>設定メニューを開きます。メニューの外側をクリックまたはタップすると閉じます。</p>
+<figure><img width=1204 height=656 src="img/os_menu.png" alt="設定メニュー：VIEW、TRIGGER、REFERENCE。" loading="lazy">
+<figcaption>設定メニュー：VIEW、TRIGGER、REFERENCE。</figcaption></figure>
+<h4>VIEW</h4>
+<table>
+<tr><td class="k">Y GAIN</td><td>OSCILLOSCOPE の波形の縦方向の拡大率です。0.5 倍から 8 倍まで（初期値 1 倍）。FOURIER BOX は自動で大きさを合わせるため影響を受けません。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">COMPONENTS</td><td>スペクトルから取り出す周波数成分の最大数です（1〜48、初期値 12）。大きいピークから順に選ばれ、ピークが少ない音ではこれより少なくなります。成分は FOURIER BOX に正弦波として描かれ、COMPONENT SUM の合成にも使われます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">COMPONENT LINES</td><td>チェックボックスです。チェックすると FOURIER BOX に各成分の正弦波を表示します。成分は周波数ごとに色分けされます。</td></tr>
+<tr><td class="k">COMPONENT SUM</td><td>チェックボックスです。チェックすると、取り出した成分を足し合わせた波形を OSCILLOSCOPE に破線で表示します。</td></tr>
+<tr><td class="k">LOG FREQUENCY</td><td>チェックボックスです。チェックすると FOURIER BOX の周波数軸が対数、外すとリニアになります。SPECTRUM パネルは常に対数軸です。</td></tr>
+</table>
+<h4>TRIGGER</h4>
+<table>
+<tr><td class="k">AUTO / NORMAL / SINGLE</td><td>TRIGGER オン時の OSCILLOSCOPE の更新方法です。AUTO：波形がトリガーレベルを横切った位置で更新し、横切らないときもそのまま更新を続けます。NORMAL：横切ったときだけ更新し、それ以外は直前の画面を保持します（WAITING）。SINGLE：一度とらえたら停止します（STOPPED）。もう一度とらえるには、TRIGGER をオフにしてからオンにするか、モードを切り替えます。</td></tr>
+<tr><td class="k">RISING / FALLING</td><td>TRIGGER オン時に、波形がレベルをどちら向きに横切ったときをトリガーとするかを選びます。RISING は上向き、FALLING は下向きです。</td></tr>
+</table>
+<h4>REFERENCE</h4>
+<table>
+<tr><td class="k">LOAD REFERENCE FILE</td><td>音声ファイルを選びます。ファイル内で最も音量の大きい区間を解析し、SPECTRUM に固定の参照カーブとして表示します。リアルタイムの音と比べるためのものです。ホストのプロジェクトと一緒に保存されます。</td></tr>
+<tr><td class="k">CLEAR REFERENCE</td><td>SPECTRUM から参照カーブを消します。参照ファイルを読み込んでいるときだけ押せます。</td></tr>
+</table>
+<h3 id="os-7">オートメーションと MIDI CC</h3>
+<p>以下の 14 個のパラメータはすべてホストのオートメーションに書き込め、ホストで MIDI CC に割り当てられます。値はホストのプロジェクトと一緒に保存されます。パネルの順序、FOURIER BOX の角度、時間ズーム、HUE と DARK / LIGHT、LOAD REFERENCE FILE、ヘルプモードとヘルプの言語はパラメータではありません。</p>
+<table>
+<tr><td class="k">Correlation</td><td>SPECTRUM の CORRELATION。オン / オフ。</td></tr>
+<tr><td class="k">Show Left</td><td>SPECTRUM の LEFT。オン / オフ。</td></tr>
+<tr><td class="k">Show Right</td><td>SPECTRUM の RIGHT。オン / オフ。</td></tr>
+<tr><td class="k">Show Fill</td><td>SPECTRUM の FILL。オン / オフ。</td></tr>
+<tr><td class="k">Clear Reference</td><td>CLEAR REFERENCE と同じです。値が 1 になるとリファレンス曲線を削除し、その後パラメータは 0 に戻ります。</td></tr>
+<tr><td class="k">Trigger</td><td>OSCILLOSCOPE の TRIGGER。オン / オフ。</td></tr>
+<tr><td class="k">Trigger Mode</td><td>Auto / Normal / Single。</td></tr>
+<tr><td class="k">Trigger Level</td><td>TRIGGER LEVEL。-1〜1（初期値 0）。</td></tr>
+<tr><td class="k">Trigger Slope</td><td>Rising / Falling。</td></tr>
+<tr><td class="k">Y Gain</td><td>Y GAIN。ホストでは 0〜100（初期値 25 が 1 倍）。</td></tr>
+<tr><td class="k">Components</td><td>COMPONENTS。1〜48（初期値 12）。</td></tr>
+<tr><td class="k">Component Lines</td><td>COMPONENT LINES。オン / オフ。</td></tr>
+<tr><td class="k">Component Sum</td><td>COMPONENT SUM。オン / オフ。</td></tr>
+<tr><td class="k">Log Frequency</td><td>LOG FREQUENCY。オン / オフ。</td></tr>
+</table>
+<h2 id="tk">6. theKICK</h2>
+<h3 id="tk-1">はじめに</h3>
+<p>theKICK はインストゥルメントトラック用のキックドラムシンセサイザーで、MIDI ノートで演奏します。ホストでは MADZINE: theKICK と表示されます。</p>
+<p>ベロシティが 0 より大きいノートは、どの鍵盤でもキックを鳴らします。音の高さは PITCH で決まり、弾いた鍵盤には左右されません。ベロシティはアクセントとして、音量、ピッチエンベロープの深さ、DRIVE の前のゲインを変えます。</p>
+<h3 id="tk-2">画面</h3>
+<figure><img width=1520 height=950 src="img/tk_overview.png" alt="theKICK の画面。" loading="lazy">
+<figcaption>theKICK の画面。</figcaption></figure>
+<table>
+<tr><td class="k">MODE</td><td>読み込んだモジュレーション WAV がオシレーターをどう変えるかを選びます。WAV は元の速度 × RATIO で再生され、ループし、ノートごとに先頭から始まります。深さは MOD AMOUNT から始まり、MODULATION DECAY で減っていきます。PHASE MODULATION はオシレーターの位相をずらします。RING MODULATION はオシレーターに WAV を掛けます。深さが最大より小さいときは元のオシレーターも一部残ります。EXPONENTIAL FM はオシレーターの周波数を変え、最大の深さで上下 5 オクターブまで動きます。HARD SYNC は WAV が負から正に変わるたびにオシレーターを最初からやり直し、深さに応じてオシレーターの周波数を最大 10 オクターブ上げ、オシレーターだけを出力します。MOD AMOUNT が 0 でも同期は続きます。WAV がない場合はどのモードも効果がありません。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>通常時：現在の設定でベロシティ 100 の 1 ノートを鳴らした音全体を、そのピークに合わせた大きさで表示します。ノートが鳴っている間は、いま出ている信号をオシロスコープのように表示します。画面が流れないよう負から正への ゼロクロスから描き、長さは ZOOM、高さはノートのベロシティに従います。音が消えるか、ホストが停止すると音全体の表示に戻ります。</td></tr>
+<tr><td class="k">ZOOM</td><td>波形の下端にあるバーで、表示する時間の長さを決めます（常に 0 ms から）。左端は音全体、右端は 20 ms で、動きは対数です。時間の目盛りはバーの上に表示されます。ダブルクリックまたはダブルタップで音全体の表示に戻ります。表示の設定だけで、パラメーターではなく保存もされません。</td></tr>
+<tr><td class="k">MODULATION OSC STATUS</td><td>読み込んだモジュレーション WAV の名前を表示します。読み込み中は LOADING MODULATION OSC、読み込めなかった場合はその理由を表示します。WAV がないときは NO MODULATION OSC, MOD HAS NO EFFECT と表示します。</td></tr>
+<tr><td class="k">SETUP</td><td>SETUP パネルを開きます。モジュレーション WAV の読み込みと消去、2X OVERSAMPLING のスイッチがあります。</td></tr>
+</table>
+<h3 id="tk-3">SETUP</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_setup.png" alt="SETUP パネル。" loading="lazy">
+<figcaption>SETUP パネル。</figcaption></figure>
+<table>
+<tr><td class="k">LOAD MODULATION OSC</td><td>モジュレーション信号にする WAV ファイル（16 または 24 ビット）を選びます。使うのは最初のチャンネルだけで、ピークが最大レベルになるよう大きさをそろえます。サンプルはプラグインの状態に保存されるので、ホストのプロジェクトと一緒に保存されます。</td></tr>
+<tr><td class="k">CLEAR MODULATION OSC</td><td>読み込んだモジュレーション WAV を消去します。消去後は MOD AMOUNT、RATIO、MODULATION DECAY、MODE は効果がありません。WAV がないときは使えません。</td></tr>
+<tr><td class="k">2X OVERSAMPLING</td><td>オン：音を 2 倍のサンプルレートで計算し、フィルターを通して元のレートに戻します。オフ：そのままのサンプルレートで計算します。音量はどちらでも同じです。初期状態はオンで、プラグインの状態に保存されます。</td></tr>
+<tr><td class="k">CLOSE</td><td>SETUP パネルを閉じます。パネルの外側をクリックまたはタップしても閉じます。</td></tr>
+</table>
+<h3 id="tk-4">ピッチ</h3>
+<table>
+<tr><td class="k">PITCH</td><td>オシレーターの基本周波数です（20〜200 Hz、初期値 47 Hz）。値は常にバーの上に表示されます。ダブルクリックまたはダブルタップで数値を入力できます。</td></tr>
+<tr><td class="k">FREQ AMT</td><td>ピッチエンベロープの深さです（-100〜+100%、初期値 27.075%）。+100% では各ノートが PITCH の 10 オクターブ上から始まり PITCH まで下がります。マイナスの値では PITCH より下から始まり、上がって戻ります。ノートのベロシティでエンベロープは最大 1.8 倍深くなります。ダブルクリックまたはダブルタップで 0（ピッチエンベロープなし）になります。</td></tr>
+<tr><td class="k">FREQ DECAY</td><td>ピッチエンベロープの時定数です（3.75〜500 ms、初期値 17.05 ms）。行程の中央は 80 ms です。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="tk-5">モジュレーション</h3>
+<table>
+<tr><td class="k">RATIO</td><td>モジュレーション WAV の再生速度です（0.25x〜16x、初期値 1x）。1x が元の速度です。行程は対数です。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">MOD AMOUNT</td><td>各ノートの始まりでのモジュレーションの深さです（0〜10、初期値 0）。0 では PHASE MODULATION、RING MODULATION、EXPONENTIAL FM はバイパスされます。HARD SYNC は同期を続けます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">MODULATION DECAY</td><td>モジュレーションの深さの時定数です（5〜500 ms、初期値 136 ms）。深さは MOD AMOUNT から始まり、この時間で減っていきます。行程の中央は 80 ms です。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="tk-6">音色と音量</h3>
+<table>
+<tr><td class="k">DRIVE</td><td>LPF の後のサチュレーションです（0〜10、初期値 0.3）。ノートのベロシティでサチュレーション前のゲインが上がります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>オシレーターが自分の出力で自分の位相を変調します（0〜1、初期値 0）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">LPF</td><td>4 ポールのローパスフィルター（24 dB／オクターブ）です（0〜10、初期値 10）。0 が 40 Hz、10 が 20 kHz で、対数で変わります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">DECAY</td><td>音量エンベロープの時定数です（10〜1000 ms、初期値 136 ms）。ノートのベロシティで音量が決まり、ベロシティ 0 で半分、127 で最大になります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="tk-7">オートメーション</h3>
+<p>ホストパラメータは 11 個です：Pitch、Freq Amt、Freq Decay、Decay、Drive、Mod Amount、Feedback、LPF、Mode、Ratio、Mod Decay。2X OVERSAMPLING と ZOOM はホストパラメータではありません。</p>
+<h2 id="wd">7. weiii Documenta Instrument</h2>
+<h3 id="wd-1">はじめに</h3>
+<p>weiii Documenta Instrument はインストゥルメントトラック用のスライスサンプラーで、MIDI ノートで演奏します。読み込んだ WAV ファイルは自動でスライスされます。ホストでは MADZINE: weiii Documenta Instrument と表示されます。</p>
+<p>サステインペダル（CC 64）とピッチベンド（上下 2 半音）に対応します。</p>
+<h3 id="wd-2">画面と読み込み</h3>
+<figure><img width=1520 height=950 src="img/wd_overview.png" alt="weiii Documenta Instrument の画面。" loading="lazy">
+<figcaption>weiii Documenta Instrument の画面。</figcaption></figure>
+<table>
+<tr><td class="k">LOAD</td><td>WAV ファイル（16／24／32 ビット PCM、または 32 ビット浮動小数点）を読み込み、現在の音を置き換えます。長さの上限はサンプル数で決まります：48 kHz なら 60 秒、96 kHz なら 30 秒。それより長いファイルは先頭だけが読み込まれ、ステータス行に WAV TOO LONG, ONLY THE START WAS LOADED と表示します。鳴っているボイスはフェードアウトしてから止まります。読み込み後、ループ終点は 100%、SPEED は 1 倍、FEEDBACK は 0% になり、現在の THRESHOLD と MIN SLICE TIME でスライスを検出します。音はホストのプロジェクトに保存されます。読み込めないときはステータス行に理由を表示します。</td></tr>
+<tr><td class="k">CLEAR</td><td>読み込んだ音とスライスを消去します。鳴っているボイスはフェードアウトしてから止まります。音が読み込まれているときだけ使えます。</td></tr>
+<tr><td class="k">SETUP</td><td>SETUP パネルを開きます：KEY MODE、MORPH TIME、MORPH AMOUNT、MORPH TARGETS。</td></tr>
+<tr><td class="k">STATUS</td><td>ファイル名と SLICES（検出されたスライスの数）を表示します。音が読み込まれていないときは NO FILE、読み込み中は LOADING、読み込みに失敗したときはその理由、読み込んだファイルが上限より長かったときは WAV TOO LONG, ONLY THE START WAS LOADED を表示します。</td></tr>
+<tr><td class="k">WAVEFORM</td><td>読み込んだ音の波形です。上が左チャンネル、下が右チャンネルです。線はスライスの開始位置、動く線は鳴っている各ボイスの再生位置を示します。ループ終点の線を左右にドラッグすると、再生がループする位置（音の 1〜100%）が変わります。</td></tr>
+</table>
+<h3 id="wd-3">スライス</h3>
+<table>
+<tr><td class="k">THRESHOLD</td><td>新しいスライスを始めるレベルです。読み込んだ音がこのレベルを超えて立ち上がる位置でスライスが始まります。0〜10 で、10 がフルスケールです（初期値 1 = -20 dB）。フェーダーの動きは曲線です。読み込み後に変えるとスライスを検出し直します。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">MIN SLICE TIME</td><td>スライスを検出し直すときの最短スライス長です（1〜1000 ms、初期値 50 ms）。フェーダーの動きは指数カーブで、50% が 100 ms です。読み込み後に変えるとスライスを検出し直します。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">SCAN</td><td>PITCH モードで、また POLY が 1 のときはすべての鍵盤で再生するスライスを選びます。0% が最初のスライス、100% が最後のスライスです（初期値 0%）。1% を超えると、PITCH モードで押さえている鍵盤も SCAN に従って新しいスライスへ移ります。スライスが 2 つ以上必要です。CHAOS AMT もこの位置を動かします。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="wd-4">再生</h3>
+<table>
+<tr><td class="k">SPEED</td><td>再生速度です（初期値 1 倍）。0% が -8 倍（逆再生）、25% が 0（停止）、50% が 1 倍、100% が 8 倍です。PITCH モードでは C3 がこの速度で再生されます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">POLY</td><td>ボイス数です（1〜8、初期値 1）。同時に鳴らせる鍵盤の数です。2 つ以上の鍵盤が鳴っているとき、ボイスは左右に広がり、音量が釣り合うよう調整されます。1 のときは KEY MODE にかかわらず、すべての鍵盤が SCAN で選んだスライスを再生し、音程だけが変わります。CHAOS AMT が 0% より大きいとき、2 番目以降のボイスは CHAOS RATE で決まる間隔で、ランダムなスライスへ 0.5〜2 倍のランダムな速度で移ります。POLY を下げると、新しい数を超えるボイスはフェードアウトします。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">SHAPE</td><td>各スライスにかける音量エンベロープです（初期値 0%）。0%：エンベロープなし（元の音）。33% 付近：各スライスが全長にわたってフェードアウトします。100%：各スライスが全長にわたってフェードインします。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">FEEDBACK</td><td>出力をソフトサチュレーションを通して自身に戻します（0〜100%、初期値 0%）。入力がなくても働きます。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="wd-5">MORPH</h3>
+<table>
+<tr><td class="k">MORPH</td><td>押し続ける：MORPH TARGETS でオンにしたパラメーターが MORPH TIME かけてランダムな値へ移り、押している間その値を保ちます。離す：MORPH TIME かけて元の設定値に戻ります。変化の大きさは MORPH AMOUNT とカオス信号に従います。フェーダーと EQ カーブは実際に使われている値を表示し、ボタンは戻り終わるまで点灯します。</td></tr>
+</table>
+<h3 id="wd-6">EQ</h3>
+<table>
+<tr><td class="k">EQ</td><td>出力にかかる 3 バンド EQ です。バンドの近くをドラッグします。左右で周波数（LOW 40〜500 Hz、MID 200〜5000 Hz、HIGH 1000〜16000 Hz、初期値 80 / 2500 / 12000 Hz）、上下でゲイン（-12〜+12 dB、初期値 0 dB = 中央の線）が変わります。MORPH 中は実際に使われている値を表示します。</td></tr>
+</table>
+<h3 id="wd-7">CHAOS</h3>
+<table>
+<tr><td class="k">CHAOS AMT</td><td>カオス信号（ローレンツアトラクター）の量です（0〜100%、初期値 0%）。SCAN の位置を動かし、MORPH の変化の大きさも決めます。0% より大きいと、2 番目以降のボイスがランダムなスライスへランダムな速度で移ります（POLY を参照）。0% でカオスによる変調はオフになります。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">CHAOS RATE</td><td>カオス信号の速さです（0.01〜2.00、初期値 0.50）。CHAOS AMT が 0% より大きいときは、2 番目以降のボイスが別のスライスへ移る頻度も決めます（平均で毎秒 CHAOS RATE x 2 回）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+</table>
+<h3 id="wd-8">SETUP</h3>
+<figure><img width=1520 height=950 src="img/wd_setup.png" alt="SETUP パネル。" loading="lazy">
+<figcaption>SETUP パネル。</figcaption></figure>
+<table>
+<tr><td class="k">KEY MODE</td><td>MIDI ノートが何を再生するかを選びます（初期値 SLICE）。SLICE：いちばん低い MIDI ノート（ノート 0）が最初のスライスを再生し、半音上がるごとに次のスライスを再生します。スライスを使い切ると、次の鍵盤は最初のスライスに戻ります。スライスが 128 を超える場合、鍵盤で再生できるのは最初の 128 個だけで、それ以降は SCAN でのみ選べます。PITCH：すべての鍵盤が SCAN で選んだスライスから始まり、C3（MIDI ノート 60）は SPEED の設定どおりの速度、半音ごとに速度が半音分変わります。POLY が 1 のときはすべての鍵盤が PITCH と同じ動作になります。ベロシティで音量が変わります。</td></tr>
+<tr><td class="k">MORPH TIME</td><td>MORPH の移行時間です。ランダムな値へ向かうときも戻るときも同じです（0〜20 s、初期値 1 s）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">MORPH AMOUNT</td><td>MORPH によるランダムな変化の大きさです（0〜5 倍、初期値 1 倍）。ダブルクリックまたはダブルタップで初期値に戻ります。</td></tr>
+<tr><td class="k">MORPH TARGETS</td><td>MORPH が変化させるパラメーターを選びます。チェックボックスをクリックまたはタップするたびにオン／オフが切り替わります。初期状態は THRESHOLD と MIN SLICE TIME 以外すべてオンです。</td></tr>
+<tr><td class="k">CLOSE</td><td>SETUP パネルを閉じます。パネルの外の暗い部分をクリックまたはタップしても閉じます。</td></tr>
+</table>
+<h3 id="wd-9">オートメーション</h3>
+<p>ホストパラメータは 28 個です：Scan、Threshold、Min Slice Time、Loop End、Feedback、EQ Low、EQ Mid、EQ High、Speed、Poly、Shape、Morph、Morph Time、Morph Amount、Morph EQ Low、Morph EQ Mid、Morph EQ High、Morph Threshold、Morph Min Slice Time、Morph Scan、Morph Feedback、Morph Speed、EQ Low Frequency、EQ Mid Frequency、EQ High Frequency、Chaos Amount、Chaos Rate、Key Mode。</p>
+<h2 id="common">8. 共通の操作</h2>
+<h3 id="common-1">HUE と BRIGHTNESS</h3>
+<p>6 つのプラグインすべてに HUE ボタンがあります。</p>
+<figure><img class=narrow width=428 height=773 src="img/tk_hue.png" alt="HUE パネル（theKICK）。" loading="lazy">
+<figcaption>HUE パネル（theKICK）。</figcaption></figure>
+<table>
+<tr><td class="k">HUE ボタン</td><td>カラーパネルを開きます。アイコンは現在のインターフェースの色を示します。</td></tr>
+<tr><td class="k">HUE パネル</td><td>外側のリングをドラッグしてインターフェースの色相を選びます。中央の円の中を上下にドラッグすると彩度が変わります。色相と彩度は離したときに保存されます。DARK と LIGHT で背景を暗い色と明るい色に切り替えます。</td></tr>
+<tr><td class="k">BRIGHTNESS</td><td>インターフェースの色の明るさを -100 % から +100 % まで変えます。0 % が元の色です。灰色の背景と灰色の文字は変わりません。明るい背景では塗りの部分だけが変わります。ダブルクリックまたはダブルタップで 0 % に戻ります。離したときに保存されます。</td></tr>
+</table>
+<h3 id="common-2">HELP と言語</h3>
+<figure><img class=narrow width=428 height=773 src="img/tk_help_ja.png" alt="ヘルプモードがオンの状態（theKICK）。" loading="lazy">
+<figcaption>ヘルプモードがオンの状態（theKICK）。</figcaption></figure>
+<table>
+<tr><td class="k">HELP（macOS）</td><td>ヘルプモードのオン／オフを切り替えます。オンの間、操作部や表示部にポインタを重ねると、その説明が表示されます。ヘルプモード中も操作部はそのまま使えます。もう一度押すとオフになります。</td></tr>
+<tr><td class="k">HELP（iPadOS、iOS）</td><td>ヘルプモードのオン／オフを切り替えます。オンの間、操作部や表示部をタップすると、値を変えずにその説明が表示されます。同じ項目か説明枠をもう一度タップすると閉じます。HELP をもう一度押すとオフになります。</td></tr>
+<tr><td class="k">MOD HUB</td><td>iPad と iPhone では、HELP がオンでもタップしたコントロールは通常どおり動作します。説明の枠をタップすると閉じます。</td></tr>
+<tr><td class="k">中 / 英 / 日</td><td>説明枠の言語を中国語・英語・日本語から選びます。選んだ言語はこの端末に記憶され、プロジェクトには保存されません。ヘルプモードがオフの間も切り替えられます。</td></tr>
+</table>
+<h3 id="common-3">Logic Pro：MIDI コントローラの割り当て</h3>
+<ul>
+<li>プラグインウインドウで操作したいコントロールをクリックします。</li>
+<li>Command-L（Learn）を押し、MIDI コントローラのノブやスライダーを動かします。</li>
+<li>もう一度 Command-L を押して Learn を終えます。</li>
+</ul>
+<h3 id="common-4">Logic Pro：オートメーションのパラメータを選ぶ</h3>
+<p>Logic Pro で Mix &gt; Autoselect Automation Parameter in Read Mode をオンにします。Read モードでプラグインウインドウのコントロールをクリックすると、そのパラメータがトラックのオートメーションレーンに表示されます。</p>
+<h2 id="legal">9. ライセンスと商標</h2>
+<h3 id="legal-1">サードパーティライセンス</h3>
+<p>ライセンスの全文は、MADZINE AU Bundle アプリの Third-Party and Font Licenses にあります。</p>
+<table>
+<tr><td class="k">DHE-Modules</td><td>MOD HUB のエンベロープの SHAPE と Universal Rhythm のサンプラーの減衰カーブに使われている式。<br>Copyright 2018–2021 Dale H. Emery. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Rings / stmlib</td><td>ChaosTrio の KARPLUS がコードの一部を使用しています。<br>Rings: Copyright 2015 Emilie Gillet. stmlib: Copyright 2012, 2014 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Mutable Instruments Beads</td><td>ChaosTrio の weiii Documenta と weiii Documenta Instrument の SHAPE が、グレインエンベロープを使用しています。<br>Copyright 2017 Emilie Gillet. MIT License.</td></tr>
+<tr><td class="k">Barlow Condensed</td><td>画面に使われているフォント。<br>Copyright 2017 The Barlow Project Authors. SIL Open Font License 1.1.</td></tr>
+</table>
+<h3 id="legal-2">商標</h3>
+<p>Finder、GarageBand、iPad、iPadOS、iPhone、Logic、Logic Pro、Mac、macOS は、米国およびその他の国や地域で登録された Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。</p>
+<p>IOS は、米国およびその他の国における Cisco の商標または登録商標であり、ライセンスに基づき使用されています。</p>
+<p>Ableton は Ableton AG の商標です。</p>
+</main>
+</div>
+<script>
+(function () {
+  var nav = document.querySelector('nav.toc'), links = [].slice.call(nav.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function update() {
+    wait = false;
+    var n = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 120) n = i; });
+    if (window.scrollY > 0 && innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) n = links.length - 1;
+    var a = links[n];
+    if (a === cur) return;
+    if (cur) { cur.classList.remove('active'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+    nav.querySelectorAll('li.open').forEach(function (li) { li.classList.remove('open'); });
+    var top = a.closest('nav > ul > li'); if (top) top.classList.add('open');
+    var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (r.top < b.top) nav.scrollTop += r.top - b.top - 16;
+    else if (r.bottom > b.bottom) nav.scrollTop += r.bottom - b.bottom + 16;
+  }
+  function queue() { if (!wait) { wait = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

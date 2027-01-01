@@ -2,6 +2,13 @@
 
 ## 2027-01-01
 
+### AU Bundle 三語 HTML 說明書
+
+- 新增 `assets/manuals/aubundle/MADZINEAUBundle_Manual_{zh-Hant,en,ja}.html` 與 `img/`，由 `Commercial/MADZINEAUBundle/tools/gen_manual_html.py` 產生，複製自該專案 `docs/manual/`；檢查用同資料夾的 `check_manual.py`
+- 版型取自 MADO 說明書，目錄改為兩層，只展開目前所在的外掛
+- `aubundle.html` 在特色一覽之後加「使用手冊」三語連結，樣式複製自 mado.html；`js/i18n.js` 三語加 `apps.aubundle.manual`
+- 引用 `js/i18n.js` 的 45 個 HTML 的 `?v=` 改為 `20270101b`
+
 ### MADO 說明書由 PDF 改為 HTML，目錄固定在左側
 
 - 新增 `assets/manuals/mado/MADO_Manual_{zh-Hant,en,ja}.html` 與 `img/`，由 MADO 專案 `tools/build_manual_html.py` 產生（內容來源 `tools/manual_content.py`），複製自該專案 `docs/manual/web/`；三份 PDF 從本站移除
