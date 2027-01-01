@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+### MADO 頁嵌入兩支 YouTube 說明影片
+
+- `mado.html` 右欄最上方加兩個 16:9 iframe：中文版 `jUlNwbqesOg`、英文版 `_6EYB_jmt8U`；樣式與參數自 honki.html 的 `.video-frame` 複製（本頁行內 CSS）
+
 ### MADO 頁：說明書換成三語 PDF
 
 - 新增 `assets/manuals/mado/MADO_v0.2.3_Manual_{ZH,EN,JA}.pdf`（來源：MADO 專案 `docs/manual/`）；`mado.html` 的文字版說明書按鈕改為「使用手冊」三語連結，寫法同 honki.html。`assets/downloads/MADO_MANUAL.txt` 保留，頁面不再連結

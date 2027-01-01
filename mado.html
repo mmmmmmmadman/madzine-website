@@ -145,6 +145,21 @@
     .buy-btn:hover {
       opacity: 0.85;
     }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      overflow: hidden;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
     @media (max-width: 768px) {
       .bg-hero {
         height: auto;
@@ -244,6 +259,18 @@
           </div>
 
           <div class="col-right">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/jUlNwbqesOg?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
+                      title="MADO 無痕影片播放程式說明"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen></iframe>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/_6EYB_jmt8U?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
+                      title="MADO: Seamless Video Playback App Guide"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen></iframe>
+            </div>
             <img id="main-image" src="assets/images/software/MADO_4.png" alt="MADO">
             <!-- Thumbnail strip under main image -->
             <div class="thumb-strip">
